@@ -1,0 +1,6 @@
+# Shell scripts run inside Linux containers; CRLF would break them.
+*.sh text eol=lf
+# Compose, CI and the env template are read by Linux tooling and compared in reviews.
+*.yml text eol=lf
+*.yaml text eol=lf
+.env.example text eol=lf
