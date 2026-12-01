@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17.5-alpine
+        env:
+          # Throwaway CI-only credentials for an ephemeral service container.
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-ephemeral-superuser
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      redis:
+        image: redis:7.4.5-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      # Ephemeral values for the throwaway service containers above.
+      POSTGRES_USER: ci
+      POSTGRES_DB: ci
+      PGHOST: localhost
+      PGPASSWORD: ci-ephemeral-superuser
+      AGNOHIRE_DB_MIGRATOR_PASSWORD: ci-ephemeral-migrator
+      AGNOHIRE_DB_APP_PASSWORD: ci-ephemeral-app
+      AGNOHIRE_DB_PLATFORM_PASSWORD: ci-ephemeral-platform
+      AGNOHIRE_DB_AUTH_PASSWORD: ci-ephemeral-auth
+      AGNOHIRE_MIGRATION_DATABASE_URL: postgresql+psycopg://agnohire_migrator:ci-ephemeral-migrator@localhost:5432/ci
+      AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:ci-ephemeral-app@localhost:5432/ci
+      AGNOHIRE_REDIS_URL: redis://localhost:6379/0
+      # Tests flush this database (15), never the one above.
+      AGNOHIRE_TEST_REDIS_URL: redis://localhost:6379/15
+      AGNOHIRE_REQUIRE_DB_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: backend/.python-version
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock
+      - run: pip install -r requirements-dev.lock
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Type check
+        run: mypy app scripts tests
+      - name: Bootstrap database roles (superuser, once per cluster)
+        run: sh ../infra/db/bootstrap_roles.sh
+      - name: Apply migrations as the migrator role
+        run: alembic upgrade head
+      - name: Tests (permanent tenant-isolation suite, as non-superuser roles)
+        env:
+          AGNOHIRE_TEST_ADMIN_DATABASE_URL: postgresql://ci:ci-ephemeral-superuser@localhost:5432/ci
+          # Fail instead of silently skipping if the DB suite is not configured.
+          AGNOHIRE_REQUIRE_DB_TESTS: "1"
+        # The API-settings unit tests expect unreachable services, so hide the real URLs here;
+        # the DB suite builds its own connections from AGNOHIRE_TEST_ADMIN_DATABASE_URL.
+        run: >-
+          env -u AGNOHIRE_DATABASE_URL -u AGNOHIRE_REDIS_URL -u AGNOHIRE_MIGRATION_DATABASE_URL
+          pytest
+      - name: RLS coverage check on the migrated database
+        run: python scripts/check_rls_coverage.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,186 @@
+# Local development services (PostgreSQL + Redis) plus containerized backend tooling.
+# Credentials come from .env (see .env.example); there are no secrets in this file.
+x-backend-base: &backend-base
+  build:
+    context: ./backend
+    dockerfile: Dockerfile.dev
+  working_dir: /app
+  volumes:
+    - ./backend:/app
+
+services:
+  postgres:
+    image: postgres:17.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      # Used only by the first-start role bootstrap (ADR-0016).
+      AGNOHIRE_DB_MIGRATOR_PASSWORD: ${AGNOHIRE_DB_MIGRATOR_PASSWORD:?set in .env}
+      AGNOHIRE_DB_APP_PASSWORD: ${AGNOHIRE_DB_APP_PASSWORD:?set in .env}
+      AGNOHIRE_DB_PLATFORM_PASSWORD: ${AGNOHIRE_DB_PLATFORM_PASSWORD:?set in .env}
+      AGNOHIRE_DB_AUTH_PASSWORD: ${AGNOHIRE_DB_AUTH_PASSWORD:?set in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - agnohire_pgdata:/var/lib/postgresql/data
+      # Runs only when the data volume is empty. To re-run: docker compose down -v
+      - ./infra/db/bootstrap_roles.sh:/docker-entrypoint-initdb.d/00-bootstrap-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4.5-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Runs the API with auto-reload as the NON-superuser application role.
+  # Usage: docker compose --profile app up backend
+  backend:
+    <<: *backend-base
+    profiles: ["app"]
+    environment:
+      AGNOHIRE_ENVIRONMENT: local
+      AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:${AGNOHIRE_DB_APP_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_PLATFORM_DATABASE_URL: postgresql+psycopg://agnohire_platform:${AGNOHIRE_DB_PLATFORM_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_AUTH_DATABASE_URL: postgresql+psycopg://agnohire_auth:${AGNOHIRE_DB_AUTH_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_REDIS_URL: redis://redis:6379/0
+      # Empty is allowed here so tooling profiles still start; the API refuses to boot without it.
+      AGNOHIRE_JWT_SIGNING_KEY: ${AGNOHIRE_JWT_SIGNING_KEY:-}
+      AGNOHIRE_INVITATION_TOKEN_KEY: ${AGNOHIRE_INVITATION_TOKEN_KEY:-}
+      # Encrypts the SMTP password saved in the portal (ADR-0041). Empty: the portal cannot save a
+      # password, and the settings from the SMTP variables below keep working.
+      AGNOHIRE_SETTINGS_ENCRYPTION_KEY: ${AGNOHIRE_SETTINGS_ENCRYPTION_KEY:-}
+      # The fallback mail server, used while nothing is saved in the portal. It is also what the
+      # "Send test email" button uses (that button runs in the API). Defaults to Mailpit.
+      AGNOHIRE_SMTP_HOST: ${AGNOHIRE_SMTP_HOST:-mailpit}
+      AGNOHIRE_SMTP_PORT: ${AGNOHIRE_SMTP_PORT:-1025}
+      AGNOHIRE_SMTP_USERNAME: ${AGNOHIRE_SMTP_USERNAME:-}
+      AGNOHIRE_SMTP_PASSWORD: ${AGNOHIRE_SMTP_PASSWORD:-}
+      AGNOHIRE_SMTP_STARTTLS: ${AGNOHIRE_SMTP_STARTTLS:-false}
+      AGNOHIRE_MAIL_FROM: ${AGNOHIRE_MAIL_FROM:-no-reply@agnohire.local}
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Local mail catcher: SMTP on 1025, web inbox on http://localhost:8025 (loopback only).
+  # Usage: docker compose --profile app up mailpit
+  mailpit:
+    image: axllent/mailpit:v1.27.0
+    profiles: ["app"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+
+  # The background worker (invitation email). Run ONE instance.
+  # Usage: docker compose --profile app up worker
+  worker:
+    <<: *backend-base
+    profiles: ["app"]
+    environment:
+      AGNOHIRE_ENVIRONMENT: local
+      AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:${AGNOHIRE_DB_APP_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_PLATFORM_DATABASE_URL: postgresql+psycopg://agnohire_platform:${AGNOHIRE_DB_PLATFORM_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_REDIS_URL: redis://redis:6379/0
+      AGNOHIRE_INVITATION_TOKEN_KEY: ${AGNOHIRE_INVITATION_TOKEN_KEY:-}
+      AGNOHIRE_APP_BASE_URL: ${AGNOHIRE_APP_BASE_URL:-}
+      # Portal settings win; these are the fallback (defaults: Mailpit). The key reads a saved
+      # password (ADR-0041); the worker must have the same key as the API.
+      AGNOHIRE_SETTINGS_ENCRYPTION_KEY: ${AGNOHIRE_SETTINGS_ENCRYPTION_KEY:-}
+      AGNOHIRE_SMTP_HOST: ${AGNOHIRE_SMTP_HOST:-mailpit}
+      AGNOHIRE_SMTP_PORT: ${AGNOHIRE_SMTP_PORT:-1025}
+      AGNOHIRE_SMTP_USERNAME: ${AGNOHIRE_SMTP_USERNAME:-}
+      AGNOHIRE_SMTP_PASSWORD: ${AGNOHIRE_SMTP_PASSWORD:-}
+      AGNOHIRE_SMTP_STARTTLS: ${AGNOHIRE_SMTP_STARTTLS:-false}
+      AGNOHIRE_MAIL_FROM: ${AGNOHIRE_MAIL_FROM:-no-reply@agnohire.local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    command: python -m app.workers.runner
+
+  # Applies migrations as the migrator role.
+  # Usage: docker compose --profile migrate run --rm migrate [alembic args, default: upgrade head]
+  migrate:
+    <<: *backend-base
+    profiles: ["migrate"]
+    environment:
+      AGNOHIRE_ENVIRONMENT: local
+      AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:${AGNOHIRE_DB_APP_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_MIGRATION_DATABASE_URL: postgresql+psycopg://agnohire_migrator:${AGNOHIRE_DB_MIGRATOR_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: ["alembic"]
+    command: ["upgrade", "head"]
+
+  # One-time first Super Admin: issues a single-use setup link, printed once and never logged.
+  # Usage: docker compose --profile bootstrap run --rm bootstrap [--reissue] [--confirm-production]
+  # No password is ever read; the admin chooses theirs on the setup page.
+  bootstrap:
+    <<: *backend-base
+    profiles: ["bootstrap"]
+    environment:
+      AGNOHIRE_ENVIRONMENT: ${AGNOHIRE_ENVIRONMENT:-local}
+      AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:${AGNOHIRE_DB_APP_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_PLATFORM_DATABASE_URL: postgresql+psycopg://agnohire_platform:${AGNOHIRE_DB_PLATFORM_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}
+      AGNOHIRE_REDIS_URL: redis://redis:6379/0
+      # No default: without the key a link cannot be issued, and compose says so.
+      AGNOHIRE_INVITATION_TOKEN_KEY: ${AGNOHIRE_INVITATION_TOKEN_KEY:?set AGNOHIRE_INVITATION_TOKEN_KEY in .env}
+      AGNOHIRE_BOOTSTRAP_ADMIN_EMAIL: ${AGNOHIRE_BOOTSTRAP_ADMIN_EMAIL:-}
+      AGNOHIRE_BOOTSTRAP_ADMIN_NAME: ${AGNOHIRE_BOOTSTRAP_ADMIN_NAME:-}
+      # Passed through only so the command can detect it and refuse; it is never used.
+      AGNOHIRE_BOOTSTRAP_ADMIN_PASSWORD: ${AGNOHIRE_BOOTSTRAP_ADMIN_PASSWORD:-}
+      AGNOHIRE_APP_BASE_URL: ${AGNOHIRE_APP_BASE_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: ["python", "-m", "scripts.bootstrap_super_admin"]
+
+  # Lint + mypy + the full test suite (incl. the permanent tenant-isolation suite).
+  # Usage: docker compose --profile test run --rm backend-test
+  # DB tests create their own throwaway database using the superuser URL below, apply all
+  # migrations as the migrator, and assert as the non-superuser app/platform/auth roles.
+  backend-test:
+    <<: *backend-base
+    profiles: ["test"]
+    environment:
+      # libpq key=value form (not a URL), so passwords containing @ : / need no URL-encoding.
+      AGNOHIRE_TEST_ADMIN_DATABASE_URL: host=postgres port=5432 dbname=${POSTGRES_DB} user=${POSTGRES_USER} password=${POSTGRES_PASSWORD}
+      AGNOHIRE_DB_MIGRATOR_PASSWORD: ${AGNOHIRE_DB_MIGRATOR_PASSWORD}
+      AGNOHIRE_DB_APP_PASSWORD: ${AGNOHIRE_DB_APP_PASSWORD}
+      AGNOHIRE_DB_PLATFORM_PASSWORD: ${AGNOHIRE_DB_PLATFORM_PASSWORD}
+      AGNOHIRE_DB_AUTH_PASSWORD: ${AGNOHIRE_DB_AUTH_PASSWORD}
+      # Fail instead of silently skipping the DB suite.
+      AGNOHIRE_REQUIRE_DB_TESTS: "1"
+      # A separate Redis database (15) that the tests may flush; the dev data lives in 0.
+      AGNOHIRE_TEST_REDIS_URL: redis://redis:6379/15
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: sh -c "ruff check . && ruff format --check . && mypy app scripts tests && pytest"
+
+volumes:
+  agnohire_pgdata:
