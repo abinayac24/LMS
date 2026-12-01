@@ -1,0 +1,61 @@
+
+== split design, second round: forgery with runner discovery, fork bomb with per-uid process cap ==
+d2_forge_exit                      wall= 11881ms frame=y results=pass oom=false killed=false exit=0
+s2_forge_exit                      wall= 14271ms frame=y results=none oom=false killed=false exit=0
+s2_garbage_results                 wall= 12896ms frame=y results=none oom=false killed=false exit=0
+d2_garbage_results                 wall= 11928ms frame=y results=INVALID oom=false killed=false exit=0
+s2_forkbomb_nproc16                wall= 15448ms frame=y results=none oom=false killed=false exit=0
+s2_membomb_repeat                  wall= 15525ms frame=y results=fail oom=true killed=false exit=0
+
+== diagnostics: why did 5 reference solutions not pass, and why did 16 concurrent runs fail? ==
+diag_error-handling                wall= 12397ms frame=y results=error oom=false killed=false exit=0
+   message: { "version": 3, "status": "error", "message": " ImportError while importing test module '.work.in.error_handling_test.py'.\nHint: make sure your test modules.packages have valid Python names.\nTraceback:\n.usr.local.lib.python3.13.importlib.__init__.py:88: in import_module\n return _bootstrap._gcd_i
+diag_cater-waiter                  wall= 13528ms frame=y results=error oom=false killed=false exit=0
+   message: { "version": 3, "status": "error", "message": " ImportError while importing test module '.work.in.sets_test.py'.\nHint: make sure your test modules.packages have valid Python names.\nTraceback:\n.usr.local.lib.python3.13.importlib.__init__.py:88: in import_module\n return _bootstrap._gcd_import(name
+diag_mecha-munch-management        wall= 13470ms frame=y results=error oom=false killed=false exit=0
+   message: { "version": 3, "status": "error", "message": " ImportError while importing test module '.work.in.dict_methods_test.py'.\nHint: make sure your test modules.packages have valid Python names.\nTraceback:\n.usr.local.lib.python3.13.importlib.__init__.py:88: in import_module\n return _bootstrap._gcd_imp
+diag_killer-sudoku-helper          wall= 26566ms frame=y results=pass oom=false killed=false exit=0
+   message: { "version": 3, "status": "pass", "tests": [ { "name": "KillerSudokuHelper > 1", "status": "pass", "test_code": "self.assertEqual(combinations(1, 1, []), [[1]])", "task_id": 0 }, { "name": "KillerSudokuHelper > 2", "status": "pass", "test_code": "self.assertEqual(combinations(2, 1, []), [[2]])", "ta
+diag_parallel-letter-frequency     wall= 34173ms frame=y results=pass oom=false killed=false exit=0
+   message: { "version": 3, "status": "pass", "tests": [ { "name": "ParallelLetterFrequency > one letter", "status": "pass", "test_code": "actual = calculate(['a'])\nexpected = {'a': 1}\nself.assertDictEqual(actual, expected)", "task_id": 0 }, { "name": "ParallelLetterFrequency > case insensitivity", "status": 
+diagconc16_0                       wall= 22770ms frame=y results=none oom=false killed=false exit=0
+diagconc16_1                       wall= 23556ms frame=y results=none oom=false killed=false exit=0
+diagconc16_3                       wall= 23965ms frame=y results=none oom=false killed=false exit=0
+diagconc16_2                       wall= 25883ms frame=y results=none oom=false killed=false exit=0
+diagconc16_4                       wall= 27284ms frame=y results=none oom=false killed=false exit=0
+diagconc16_7                       wall= 27508ms frame=y results=none oom=false killed=false exit=0
+diagconc16_15                      wall= 22452ms frame=y results=none oom=false killed=false exit=0
+diagconc16_5                       wall= 32365ms frame=y results=none oom=false killed=false exit=0
+diagconc16_6                       wall= 32370ms frame=y results=none oom=false killed=false exit=0
+diagconc16_8                       wall= 31895ms frame=y results=none oom=false killed=false exit=0
+diagconc16_14                      wall= 27152ms frame=y results=none oom=false killed=false exit=0
+diagconc16_13                      wall= 28866ms frame=y results=none oom=false killed=false exit=0
+diagconc16_10                      wall= 32794ms frame=y results=none oom=false killed=false exit=0
+diagconc16_9                       wall= 34640ms frame=y results=none oom=false killed=false exit=0
+diagconc16_12                      wall= 32390ms frame=y results=none oom=false killed=false exit=0
+diagconc16_11                      wall= 34376ms frame=y results=none oom=false killed=false exit=0
+   16 concurrent with 10s in-container timeout: pass= 0 timed_out= 16 run_ms= 10025,10036,10237,10023,10173,10019,10014,10022,10018,10008,10086,10032,10018,10041,10083,10002
+diagconc16b_0                      wall= 38159ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_1                      wall= 39453ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_2                      wall= 39764ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_4                      wall= 38941ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_3                      wall= 41072ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_11                     wall= 35362ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_5                      wall= 40660ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_8                      wall= 38988ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_9                      wall= 38820ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_12                     wall= 37067ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_13                     wall= 36945ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_10                     wall= 39891ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_15                     wall= 36828ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_6                      wall= 43456ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_7                      wall= 43127ms frame=y results=pass oom=false killed=false exit=0
+diagconc16b_14                     wall= 38642ms frame=y results=pass oom=false killed=false exit=0
+   16 concurrent with 60s in-container timeout: pass= 16 timed_out= 0 run_ms= 26961,27537,28937,24522,26086,24398,25775,22151,24130,21864,23785,20174,21400,21235,19819,21731
+
+cleanup check: {
+  labelled_containers_left: 0,
+  docker_df_after: 'Images=8.138GB Containers=150.1MB Local Volumes=1.318GB Build Cache=5.927GB',
+  volumes_after: 24
+}
+done

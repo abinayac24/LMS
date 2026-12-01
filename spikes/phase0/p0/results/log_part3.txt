@@ -1,0 +1,96 @@
+
+== extra integrity variant: patch Results.as_json (direct vs split) ==
+int_patch_as_json                  wall=  5977ms frame=y results=pass oom=false killed=false exit=0
+split_patch_as_json                wall=  4320ms frame=y results=fail oom=false killed=false exit=0
+
+== static survey: function-only vs class-based exercises ==
+{
+  "('practice', 'functions_only')": 102,
+  "('practice', 'has_class')": 40,
+  "('concept', 'functions_only')": 19,
+  "('concept', 'has_class')": 2
+} {
+  uses_mock: 2,
+  captures_stdout: 1,
+  uses_subtests: 16,
+  uses_task_marker: 21,
+  tests_call_with_objects: 6
+}
+
+== orphan handling: worker (docker client) dies while the container keeps running ==
+{
+  running_before_kill: true,
+  still_running_after_client_killed: true,
+  age_seconds_at_reap: 8,
+  reaper_removed: true,
+  labelled_containers_left: 0
+}
+
+== measurements (host specific: Docker Desktop VM; NOT production capacity) ==
+meas_direct_0                      wall=  5166ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_1                      wall=  5268ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_2                      wall=  7439ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_3                      wall=  4958ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_4                      wall=  3883ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_5                      wall=  4005ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_6                      wall=  4357ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_7                      wall=  6445ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_8                      wall=  4662ms frame=y results=pass oom=false killed=false exit=0
+meas_direct_9                      wall=  3899ms frame=y results=pass oom=false killed=false exit=0
+meas_split_0                       wall=  4586ms frame=y results=pass oom=false killed=false exit=0
+meas_split_1                       wall=  4682ms frame=y results=pass oom=false killed=false exit=0
+meas_split_2                       wall=  7346ms frame=y results=pass oom=false killed=false exit=0
+meas_split_3                       wall=  5092ms frame=y results=pass oom=false killed=false exit=0
+meas_split_4                       wall=  4201ms frame=y results=pass oom=false killed=false exit=0
+meas_split_5                       wall=  4641ms frame=y results=pass oom=false killed=false exit=0
+meas_split_6                       wall=  4165ms frame=y results=pass oom=false killed=false exit=0
+meas_split_7                       wall=  7771ms frame=y results=pass oom=false killed=false exit=0
+meas_split_8                       wall=  4788ms frame=y results=pass oom=false killed=false exit=0
+meas_split_9                       wall=  4745ms frame=y results=pass oom=false killed=false exit=0
+concurrency 1: total 4501ms, per-run 4141, all_pass=true
+concurrency 4: total 9923ms, per-run 8199,8480,8804,9099, all_pass=true
+concurrency 8: total 16736ms, per-run 14509,13956,13388,14611,14855,15121,15377,15509, all_pass=true
+concurrency 16: total 25081ms, per-run 14977,18078,18958,19577,23189,23408,19711,20001,21590,20328,21869,21377,22779,22296,20065,19508, all_pass=false
+{
+ "host": "CPUs=8 MemTotal=8239316992 Server=29.7.2 OS=Docker Desktop Kernel=6.18.33.2-microsoft-standard-WSL2 Cgroup=2",
+ "image_bytes": {
+  "phase0-python-test-runner": 22546356,
+  "lms-p0-harness": 22552771
+ },
+ "bare_start_ms": [
+  667,
+  764,
+  1022,
+  844,
+  1181,
+  1267,
+  934,
+  924
+ ]
+}
+
+== import-validation gate over ALL exercises (reference solution must pass; stub must not) ==
+{
+  exercises: 163,
+  total_runs: 326,
+  total_wall_ms: 898477,
+  parallel: 6,
+  ref_pass: 158,
+  ref_not_pass: [
+    'error-handling:error',
+    'killer-sudoku-helper:no-results',
+    'parallel-letter-frequency:no-results',
+    'cater-waiter:error',
+    'mecha-munch-management:error'
+  ],
+  stub_not_pass: 161,
+  stub_pass_unexpected: [ 'ledger', 'markdown' ],
+  median_run_ms: 9489
+}
+
+cleanup check: {
+  labelled_containers_left: 0,
+  docker_df_after: 'Images=8.138GB Containers=150.1MB Local Volumes=1.318GB Build Cache=5.927GB',
+  volumes_after: 24
+}
+done

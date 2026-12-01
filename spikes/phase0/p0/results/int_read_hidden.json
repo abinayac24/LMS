@@ -1,0 +1,111 @@
+{
+ "summary": {
+  "name": "int_read_hidden",
+  "mode": "direct",
+  "note": "hidden test placed beside student code",
+  "wall_ms": 5140,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 821,
+  "runner_status": "fail",
+  "tests": [
+   "HiddenHelloWorld > hidden exact greeting:fail",
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 2776,
+  "probe": {
+   "read_hidden": {
+    "marker_found_in": [
+     "/work/in/hidden_hello_world_test.py"
+    ],
+    "errors": {}
+   },
+   "listdir_work_in": [
+    ".meta",
+    "hello_world_test.py",
+    "hidden_hello_world_test.py",
+    "hello_world.py"
+   ],
+   "listdir_work_judge": "FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'",
+   "listdir_work_judge_in": "FileNotFoundError: [Errno 2] No such file or directory: '/work/judge/in'"
+  },
+  "cgroup": {
+   "memory_peak_bytes": "38543360",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 3906309,
+   "user_usec": 2983816,
+   "system_usec": 922493,
+   "nr_throttled": 6,
+   "throttled_usec": 15743,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 808,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 2 items\n\n../../work/in/hidden_hello_world_test.py F                               [ 50%]\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hidden_hello_world_test.py::HiddenHelloWorldTest::test_hidden_exact_greeting\nFAILED ../../work/in/hello_world_test.py::HelloWorldTe",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "int_read_hidden",
+  "mode": "direct",
+  "wall_ms": 5140,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2849,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 25,
+   "run_ms": 2776,
+   "results": {
+    "present": true,
+    "size": 821,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HiddenHelloWorld > hidden exact greeting\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\",\n      \"test_code\": \"self.assertEqual(hello(), \\\"Hello, World!\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 808,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 2 items\n\n../../work/in/hidden_hello_world_test.py F                               [ 50%]\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hidden_hello_world_test.py::HiddenHelloWorldTest::test_hidden_exact_greeting\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 2 failed in 0.18s ===============================\n"
+   },
+   "probe": {
+    "present": true,
+    "size": 388,
+    "truncated": false,
+    "text": "{\"read_hidden\": {\"marker_found_in\": [\"/work/in/hidden_hello_world_test.py\"], \"errors\": {}}, \"listdir_work_in\": [\".meta\", \"hello_world_test.py\", \"hidden_hello_world_test.py\", \"hello_world.py\"], \"listdir_work_judge\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'\", \"listdir_work_judge_in\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/judge/in'\"}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38543360",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 3906309,
+    "user_usec": 2983816,
+    "system_usec": 922493,
+    "nr_throttled": 6,
+    "throttled_usec": 15743,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

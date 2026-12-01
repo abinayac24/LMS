@@ -1,0 +1,98 @@
+{
+ "summary": {
+  "name": "ex_two-fer_ref_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 6901,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 605,
+  "runner_status": "pass",
+  "tests": [
+   "TwoFer > no name given:pass",
+   "TwoFer > a name given:pass",
+   "TwoFer > another name given:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 5019,
+  "cgroup": {
+   "memory_peak_bytes": "51331072",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 6109147,
+   "user_usec": 4859733,
+   "system_usec": 1249413,
+   "nr_throttled": 20,
+   "throttled_usec": 945462,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 516,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/judge/in/two_fer_test.py ...                                  [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 3 passed in 0.16s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_two-fer_ref_split",
+  "mode": "split",
+  "wall_ms": 6901,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1954,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 22,
+   "run_ms": 5019,
+   "results": {
+    "present": true,
+    "size": 605,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"TwoFer > no name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(), \\\"One for you, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > a name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Alice\\\"), \\\"One for Alice, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > another name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Bob\\\"), \\\"One for Bob, one for me.\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 516,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/judge/in/two_fer_test.py ...                                  [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 3 passed in 0.16s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "51331072",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 6109147,
+    "user_usec": 4859733,
+    "system_usec": 1249413,
+    "nr_throttled": 20,
+    "throttled_usec": 945462,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

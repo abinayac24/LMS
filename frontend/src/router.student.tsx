@@ -1,0 +1,73 @@
+/**
+ * Student Portal routes (built with VITE_PORTAL=student, see main.tsx).
+ *
+ * Only student sign-in, invitation activation, password change and the student area exist here:
+ * no /app (staff) and no /platform routes are part of this bundle. Guards are UX only; the API
+ * refuses non-student accounts on this portal (X-Portal: student) and enforces the first-login
+ * password change on every request.
+ */
+import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
+import { ChangePasswordPage } from "@/features/auth/ChangePasswordPage";
+import { LoginPage } from "@/features/auth/LoginPage";
+import { ComingSoon, NotFound, Splash } from "@/features/common/Pages";
+import { StudentDashboard, StudentProfilePage } from "@/features/dashboard/Dashboards";
+import { StudentCalendarPage } from "@/features/lms/coursework/CalendarPages";
+import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
+import { LessonPage } from "@/features/learning/LessonPage";
+import { MyLearningPage } from "@/features/learning/MyLearningPage";
+import { StudentAssignmentPage } from "@/features/learning/StudentAssignmentPage";
+import { StudentAssignmentsPage } from "@/features/learning/StudentAssignmentsPage";
+import { NotificationsPage } from "@/features/notifications/NotificationsPage";
+import { StudentLayout } from "@/layouts/StudentLayout";
+import { studentNav } from "@/navigation/nav";
+import { useAuth } from "@/stores/authStore";
+
+function StudentGuard() {
+  const status = useAuth((s) => s.status);
+  const session = useAuth((s) => s.session);
+  if (status === "loading") return <Splash />;
+  if (status !== "authenticated" || !session) return <Navigate to="/login" replace />;
+  if (session.mustChangePassword) return <Navigate to="/change-password" replace />;
+  if (session.user.userType !== "student") return <Navigate to="/login" replace />;
+  return <Outlet />;
+}
+
+function Root() {
+  const status = useAuth((s) => s.status);
+  const session = useAuth((s) => s.session);
+  if (status === "loading") return <Splash />;
+  return <Navigate to={session ? "/student" : "/login"} replace />;
+}
+
+export const router = createBrowserRouter([
+  { path: "/", element: <Root /> },
+  { path: "/login", element: <LoginPage /> },
+  { path: "/change-password", element: <ChangePasswordPage /> },
+  { path: "/accept-invitation", element: <AcceptInvitationPage /> },
+  {
+    path: "/student",
+    element: <StudentGuard />,
+    children: [
+      {
+        element: <StudentLayout />,
+        children: [
+          { index: true, element: <StudentDashboard /> },
+          { path: "profile", element: <StudentProfilePage /> },
+          { path: "notifications", element: <NotificationsPage /> },
+          { path: "calendar", element: <StudentCalendarPage /> },
+          { path: "learning", element: <MyLearningPage /> },
+          { path: "learning/:courseId", element: <CourseDetailPage /> },
+          { path: "learning/:courseId/lessons/:lessonId", element: <LessonPage /> },
+          { path: "assignments", element: <StudentAssignmentsPage /> },
+          { path: "assignments/:assignmentId", element: <StudentAssignmentPage /> },
+          ...studentNav
+            .filter((i) => i.soon)
+            .map((i) => ({ path: i.to.replace("/student/", ""), element: <ComingSoon title={i.label} /> })),
+          { path: "*", element: <NotFound /> },
+        ],
+      },
+    ],
+  },
+  { path: "*", element: <NotFound /> },
+]);

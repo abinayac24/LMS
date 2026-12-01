@@ -1,0 +1,89 @@
+{
+ "summary": {
+  "name": "diag_cater-waiter",
+  "mode": "direct",
+  "note": "reference solution, alone (no contention)",
+  "wall_ms": 13528,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 642,
+  "runner_status": "error",
+  "tests": [],
+  "wrapper_timed_out": false,
+  "run_ms": 9470,
+  "cgroup": {
+   "memory_peak_bytes": "44453888",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 11318877,
+   "user_usec": 8947382,
+   "system_usec": 2371494,
+   "nr_throttled": 30,
+   "throttled_usec": 85517,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 592,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/sets_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.47s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "diag_cater-waiter",
+  "mode": "direct",
+  "wall_ms": 13528,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1933,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 37,
+   "run_ms": 9470,
+   "results": {
+    "present": true,
+    "size": 642,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"error\",\n  \"message\": \"  ImportError while importing test module '.work.in.sets_test.py'.\\nHint: make sure your test modules.packages have valid Python names.\\nTraceback:\\n.usr.local.lib.python3.13.importlib.__init__.py:88: in import_module\\n    return _bootstrap._gcd_import(name[level:], package, level)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n.work.in.sets_test.py:5: in <module>\\n    from sets import (clean_ingredients,\\n.work.in.sets.py:4: in <module>\\n    from sets_categories_data import (VEGAN,\\nE   ModuleNotFoundError: No module named 'sets_categories_data'\",\n  \"tests\": []\n}"
+   },
+   "runner_log": {
+    "bytes_total": 592,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/sets_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.47s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "44453888",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 11318877,
+    "user_usec": 8947382,
+    "system_usec": 2371494,
+    "nr_throttled": 30,
+    "throttled_usec": 85517,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+# P0 experiment: same as Dockerfile.p0 plus precompiled bytecode (adds .pyc files only; no source changes).
+# Hypothesis: the stock image installs with --no-compile, so every run (read-only root, no writable
+# __pycache__) recompiles pytest and the stdlib from source, which dominates the ~3 s in-container time.
+FROM lms-p0-harness
+RUN python -m compileall -q /usr/local/lib/python3.13 /opt/test-runner /opt/p0 || true

@@ -1,0 +1,81 @@
+[project]
+name = "agnohire-lms-backend"
+version = "0.1.0"
+description = "AgnoHire Institution LMS - FastAPI backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.7,<3",
+    "sqlalchemy[asyncio]>=2.0.36,<2.1",
+    "asyncpg>=0.30,<1",
+    "alembic>=1.14,<2",
+    "pyjwt>=2.9,<3",
+    "argon2-cffi>=23.1,<26",
+    "redis>=5.0,<6",
+    "arq>=0.26,<1",
+    "structlog>=24.4,<26",
+    "cryptography>=43,<46",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.24,<2",
+    "httpx>=0.27,<1",
+    "ruff>=0.8,<1",
+    "mypy>=1.13,<2",
+]
+
+[tool.uv]
+# Application, not a distributable package: dependencies only.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["S101", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S608", "E501", "B008", "ASYNC240"]
+"alembic/**" = ["S608", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs PostgreSQL + Redis (RUN_DB_TESTS=1)"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependency declarations in argument defaults are the framework idiom.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Cookie", "fastapi.Header", "app.authz.dependencies.require_permission"]
+
+[[tool.mypy.overrides]]
+# Spec-driven router factory builds response models dynamically.
+module = "app.modules.institution.crud"
+disable_error_code = ["valid-type", "unused-ignore"]
+
+[tool.pyright]
+extraPaths = [
+    ".venv/lib/python3.12/site-packages",
+    "."
+]
+venvPath = "."
+venv = ".venv"
+
+[tool.pyrefly]
+search_paths = [
+    ".venv/lib/python3.12/site-packages",
+    "."
+]

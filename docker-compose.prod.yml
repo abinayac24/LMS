@@ -1,0 +1,143 @@
+name: agnohire-lms-prod
+
+x-backend-env: &backend-env
+  ENV: production
+  DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+  MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?MIGRATION_DATABASE_URL is required}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
+  ACCESS_TTL_MIN: ${ACCESS_TTL_MIN:-15}
+  REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
+  COOKIE_SECURE: "true"
+  COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+  HSTS_MAX_AGE_SECONDS: "0"   # HSTS is set by the gateway (Caddyfile.prod)
+  CORS_ORIGINS: ${CORS_ORIGINS:-https://lms.agnocon.com}
+  BASE_DOMAIN: ${BASE_DOMAIN:-agnocon.com}
+  DEV_TENANT_HEADER_ENABLED: "false"
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+  SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+  MAIL_FROM: ${MAIL_FROM:-AgnoHire LMS <no-reply@lms.agnocon.com>}
+  LOGIN_URL_TEMPLATE: ${LOGIN_URL_TEMPLATE:-https://lms.agnocon.com/login}
+  # Learning-resource files (Sprint 1C): local disk on the lms_files volume until the S3 adapter exists.
+  STORAGE_BACKEND: local
+  STORAGE_LOCAL_ROOT: /srv/var/storage
+  LMS_MAX_DOCUMENT_MB: ${LMS_MAX_DOCUMENT_MB:-50}
+  LMS_MAX_VIDEO_MB: ${LMS_MAX_VIDEO_MB:-500}
+  LMS_UPLOAD_PART_MB: ${LMS_UPLOAD_PART_MB:-8}
+  LMS_FILE_URL_TTL_SECONDS: ${LMS_FILE_URL_TTL_SECONDS:-300}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL is required (certificate expiry notices)}
+    volumes:
+      - ./infra/caddy/Caddyfile.prod:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        ipv4_address: ${CADDY_IP:-172.30.251.2}   # fixed: the only address the backend trusts for X-Forwarded-*
+    depends_on:
+      - backend
+      - frontend
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-lms}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    # No ports published to the host for security: accessible only inside Docker network
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-lms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    # No ports published to the host for security: accessible only inside Docker network
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.scripts.sync_system_roles &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4 --proxy-headers --forwarded-allow-ips=${CADDY_IP:-172.30.251.2}"
+    environment: *backend-env
+    volumes:
+      - lms_files:/srv/var/storage   # uploaded files + cached previews: BACK THIS UP with the database (see GO_LIVE.md)
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    command: arq app.workers.settings.WorkerSettings
+    environment: *backend-env
+    volumes:
+      - lms_files:/srv/var/storage   # the SAME volume as the backend (STORAGE_LOCAL_ROOT): jobs read/write uploaded files
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    restart: always
+    expose:
+      - "80"
+    depends_on:
+      - backend
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${LMS_SUBNET:-172.30.251.0/24}
+          ip_range: ${LMS_DYNAMIC_RANGE:-172.30.251.128/25}   # dynamic containers never take the fixed .2 address
+
+volumes:
+  pgdata:
+  lms_files:
+  caddy_data:
+  caddy_config:

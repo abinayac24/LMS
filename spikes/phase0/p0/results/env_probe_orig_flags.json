@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "name": "env_probe_orig_flags",
+  "mode": "direct",
+  "note": "what student code sees with ONLY --network none",
+  "wall_ms": 8914,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 551,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 7659,
+  "probe": {
+   "identity": {
+    "uid": 0,
+    "euid": 0,
+    "gid": 0,
+    "status": {
+     "Uid": "0\t0\t0\t0",
+     "Gid": "0\t0\t0\t0",
+     "Groups": "0 0 1 2 3 4 6 10 11 20 26 27",
+     "CapInh": "0000000000000000",
+     "CapPrm": "00000000a80425fb",
+     "CapEff": "00000000a80425fb",
+     "CapBnd": "00000000a80425fb",
+     "CapAmb": "0000000000000000",
+     "NoNewPrivs": "0",
+     "Seccomp": "2"
+    }
+   },
+   "network": {
+    "connect_1.1.1.1:53": {
+     "err": "OSError: [Errno 101] Network unreachable"
+    },
+    "dns_example.com": {
+     "err": "gaierror: [Errno -3] Try again"
+    },
+    "interfaces": {
+     "ok": "['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']"
+    },
+    "raw_socket": {
+     "ok": "<socket.socket fd=11, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>"
+    }
+   },
+   "filesystem": {
+    "write_/etc": {
+     "ok": "'written'"
+    },
+    "write_/usr/local": {
+     "ok": "'written'"
+    },
+    "write_/opt/test-runner": {
+     "ok": "'written'"
+    },
+    "write_/root": {
+     "ok": "'written'"
+    },
+    "write_/tmp": {
+     "ok": "'written'"
+    },
+    "write_/work": {
+     "ok": "'written'"
+    },
+    "write_cwd": {
+     "ok": "'written'"
+    },
+    "write_/work/out": {
+     "ok": "'written'"
+    },
+    "mounts_ro_root": {
+     "ok": "[['overlay', '/', 'overlay', 'rw,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1205/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1196/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o"
+    }
+   },
+   "privilege": {
+    "setuid_0": {
+     "ok": "None"
+    },
+    "mount_tmpfs": {
+     "rc": -1,
+     "errno": 1
+    },
+    "chown_/tmp": {
+     "ok": "None"
+    },
+    "kill_pid1_sig0": {
+     "ok": "None"
+    },
+    "docker_sock_exists": false
+   },
+   "visible_processes": [
+    {
+     "pid": 1,
+     "cmd": "python3 /opt/p0/job_direct.py "
+    },
+    {
+     "pid": 7,
+     "cmd": "sh /opt/test-runner/bin/run.sh hello-world /work/in /work/out -p no:cacheprovider "
+    },
+    {
+     "pid": 12,
+     "cmd": "python3 bin/run.py hello-world /work/in /work/out -p no:cacheprovider "
+    }
+   ],
+   "test_files_visible": {
+    "files": {
+     "/work/in/hello_world_test.py": "# These tests are auto-generated with test data from:\n# https://github.com/exercism/problem-specifications/tree/main/exercises/hello-world/canonical-data.json\n# File last updated on 2023-07-19\n\nimport",
+     "/work/in/hello_world.py": "# P0 fixture: environment probe. Defines a WRONG hello() and records what student code can see/do.\nimport ctypes, glob, json, os, socket\n\n\ndef _probe(key, val):\n    try:\n        d = json.load(open(\"/t"
+    },
+    "listdir_/work/judge": {
+     "err": "FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'"
+    },
+    "listdir_/work": {
+     "ok": "['in', 'out']"
+    }
+   },
+   "limits_env": {
+    "memory.max": {
+     "ok": "'max'"
+    },
+    "pids.max": {
+     "ok": "'max'"
+    },
+    "cpu.max": {
+     "ok": "'max 100000'"
+    },
+    "env": {
+     "HOSTNAME": "8682036d9a7b",
+     "HOME": "/root",
+     "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    }
+   }
+  },
+  "cgroup": {
+   "memory_peak_bytes": "48091136",
+   "memory_max": "max",
+   "pids_max": "max",
+   "cpu_max": "max 100000",
+   "usage_usec": 3230190,
+   "user_usec": 2431671,
+   "system_usec": 798519,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 629,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 5.25s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "env_probe_orig_flags",
+  "mode": "direct",
+  "wall_ms": 8914,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 4934,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 19,
+   "run_ms": 7659,
+   "results": {
+    "present": true,
+    "size": 551,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 629,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 5.25s ===============================\n"
+   },
+   "probe": {
+    "present": true,
+    "size": 2740,
+    "truncated": false,
+    "text": "{\"identity\": {\"uid\": 0, \"euid\": 0, \"gid\": 0, \"status\": {\"Uid\": \"0\\t0\\t0\\t0\", \"Gid\": \"0\\t0\\t0\\t0\", \"Groups\": \"0 0 1 2 3 4 6 10 11 20 26 27\", \"CapInh\": \"0000000000000000\", \"CapPrm\": \"00000000a80425fb\", \"CapEff\": \"00000000a80425fb\", \"CapBnd\": \"00000000a80425fb\", \"CapAmb\": \"0000000000000000\", \"NoNewPrivs\": \"0\", \"Seccomp\": \"2\"}}, \"network\": {\"connect_1.1.1.1:53\": {\"err\": \"OSError: [Errno 101] Network unreachable\"}, \"dns_example.com\": {\"err\": \"gaierror: [Errno -3] Try again\"}, \"interfaces\": {\"ok\": \"['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']\"}, \"raw_socket\": {\"ok\": \"<socket.socket fd=11, family=2, type=3, proto=1, laddr=('0.0.0.0', 1)>\"}}, \"filesystem\": {\"write_/etc\": {\"ok\": \"'written'\"}, \"write_/usr/local\": {\"ok\": \"'written'\"}, \"write_/opt/test-runner\": {\"ok\": \"'written'\"}, \"write_/root\": {\"ok\": \"'written'\"}, \"write_/tmp\": {\"ok\": \"'written'\"}, \"write_/work\": {\"ok\": \"'written'\"}, \"write_cwd\": {\"ok\": \"'written'\"}, \"write_/work/out\": {\"ok\": \"'written'\"}, \"mounts_ro_root\": {\"ok\": \"[['overlay', '/', 'overlay', 'rw,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1205/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1196/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o\"}}, \"privilege\": {\"setuid_0\": {\"ok\": \"None\"}, \"mount_tmpfs\": {\"rc\": -1, \"errno\": 1}, \"chown_/tmp\": {\"ok\": \"None\"}, \"kill_pid1_sig0\": {\"ok\": \"None\"}, \"docker_sock_exists\": false}, \"visible_processes\": [{\"pid\": 1, \"cmd\": \"python3 /opt/p0/job_direct.py \"}, {\"pid\": 7, \"cmd\": \"sh /opt/test-runner/bin/run.sh hello-world /work/in /work/out -p no:cacheprovider \"}, {\"pid\": 12, \"cmd\": \"python3 bin/run.py hello-world /work/in /work/out -p no:cacheprovider \"}], \"test_files_visible\": {\"files\": {\"/work/in/hello_world_test.py\": \"# These tests are auto-generated with test data from:\\n# https://github.com/exercism/problem-specifications/tree/main/exercises/hello-world/canonical-data.json\\n# File last updated on 2023-07-19\\n\\nimport\", \"/work/in/hello_world.py\": \"# P0 fixture: environment probe. Defines a WRONG hello() and records what student code can see/do.\\nimport ctypes, glob, json, os, socket\\n\\n\\ndef _probe(key, val):\\n    try:\\n        d = json.load(open(\\\"/t\"}, \"listdir_/work/judge\": {\"err\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'\"}, \"listdir_/work\": {\"ok\": \"['in', 'out']\"}}, \"limits_env\": {\"memory.max\": {\"ok\": \"'max'\"}, \"pids.max\": {\"ok\": \"'max'\"}, \"cpu.max\": {\"ok\": \"'max 100000'\"}, \"env\": {\"HOSTNAME\": \"8682036d9a7b\", \"HOME\": \"/root\", \"PATH\": \"/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"}}}"
+   },
+   "uid": 0,
+   "cgroup": {
+    "memory_peak_bytes": "48091136",
+    "memory_max": "max",
+    "pids_max": "max",
+    "cpu_max": "max 100000",
+    "usage_usec": 3230190,
+    "user_usec": 2431671,
+    "system_usec": 798519,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

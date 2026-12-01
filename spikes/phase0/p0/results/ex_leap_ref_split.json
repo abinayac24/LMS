@@ -1,0 +1,104 @@
+{
+ "summary": {
+  "name": "ex_leap_ref_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 4651,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 1774,
+  "runner_status": "pass",
+  "tests": [
+   "Leap > year not divisible by 4 in common year:pass",
+   "Leap > year divisible by 2 not divisible by 4 in common year:pass",
+   "Leap > year divisible by 4 not divisible by 100 in leap year:pass",
+   "Leap > year divisible by 4 and 5 is still a leap year:pass",
+   "Leap > year divisible by 100 not divisible by 400 in common year:pass",
+   "Leap > year divisible by 100 but not by 3 is still not a leap year:pass",
+   "Leap > year divisible by 400 is leap year:pass",
+   "Leap > year divisible by 400 but not by 125 is still a leap year:pass",
+   "Leap > year divisible by 200 not divisible by 400 in common year:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3393,
+  "cgroup": {
+   "memory_peak_bytes": "52064256",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4110763,
+   "user_usec": 3149088,
+   "system_usec": 961674,
+   "nr_throttled": 10,
+   "throttled_usec": 633825,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 516,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 9 items\n\n../../work/judge/in/leap_test.py .........                               [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 9 passed in 0.14s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_leap_ref_split",
+  "mode": "split",
+  "wall_ms": 4651,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 3223,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 30,
+   "run_ms": 3393,
+   "results": {
+    "present": true,
+    "size": 1774,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"Leap > year not divisible by 4 in common year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(2015), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 2 not divisible by 4 in common year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(1970), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 4 not divisible by 100 in leap year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(1996), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 4 and 5 is still a leap year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(1960), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 100 not divisible by 400 in common year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(2100), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 100 but not by 3 is still not a leap year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(1900), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 400 is leap year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(2000), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 400 but not by 125 is still a leap year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(2400), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Leap > year divisible by 200 not divisible by 400 in common year\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(leap_year(1800), False)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 516,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 9 items\n\n../../work/judge/in/leap_test.py .........                               [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 9 passed in 0.14s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "52064256",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4110763,
+    "user_usec": 3149088,
+    "system_usec": 961674,
+    "nr_throttled": 10,
+    "throttled_usec": 633825,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

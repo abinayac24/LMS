@@ -1,0 +1,93 @@
+# Development gateway: HTTPS on 443 for localhost and LAN addresses. NOT for production
+# (see Caddyfile.prod).
+#
+# The certificate (infra/caddy/dev-certs.sh, run by the `caddy-certs` compose service) is signed by
+# Caddy's local CA and lists every hostname / IP as a SAN, so https://<ip> works without SNI.
+{
+    # A client that sends no SNI (browsers opening an IP address) gets this certificate.
+    default_sni localhost
+    auto_https disable_redirects   # the explicit :80 block below owns the redirect
+    log {
+        output stdout
+        format filter {
+            wrap console
+            # Old invitation links carried the token in the query string: never log it.
+            fields {
+                request>uri query {
+                    replace token REDACTED
+                }
+            }
+        }
+        level INFO
+    }
+}
+
+# HTTP -> HTTPS for every host name and address
+:80 {
+    redir https://{host}{uri} permanent
+}
+
+# Any host or IP that reaches this gateway (the certificate decides what browsers accept)
+:443 {
+    tls /data/dev-tls/cert.pem /data/dev-tls/key.pem
+
+    # Basic hardening. No HSTS (development hosts are temporary) and no CSP (Vite's dev client
+    # needs inline scripts and eval); the production Caddyfile has both.
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options DENY
+        -Server
+    }
+
+    # API -> FastAPI. Caddy keeps the Host header and adds X-Forwarded-For/-Proto/-Host itself;
+    # the backend only believes them because Caddy's fixed address is its trusted proxy.
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # Everything else (including Vite's HMR WebSocket, proxied transparently) -> Vite
+    handle {
+        reverse_proxy {$FRONTEND_UPSTREAM:frontend:5173}
+    }
+
+    # A stopped or restarting upstream must not show a bare "502": answer with a readable page.
+    handle_errors {
+        @upstream expression {err.status_code} in [502, 503, 504]
+        handle @upstream {
+            header Content-Type "text/html; charset=utf-8"
+            header Cache-Control "no-store"
+            respond `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temporarily unavailable</title><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#1f2937"><h1 style="font-size:1.4rem">The service is temporarily unavailable</h1><p>The application could not be reached just now. Nothing you entered was lost and your invitation link is still valid. Please wait a minute and reload this page. If it keeps happening, contact your administrator.</p></body></html>` 503
+        }
+    }
+}
+
+# Student Portal (separate origin: https://localhost:8443). Same certificate and hardening; the
+# API is shared, the single-page app comes from the student-only dev server.
+:8443 {
+    tls /data/dev-tls/cert.pem /data/dev-tls/key.pem
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options DENY
+        -Server
+    }
+
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    handle {
+        reverse_proxy {$STUDENT_UPSTREAM:student-portal:5174}
+    }
+
+    handle_errors {
+        @upstream expression {err.status_code} in [502, 503, 504]
+        handle @upstream {
+            header Content-Type "text/html; charset=utf-8"
+            header Cache-Control "no-store"
+            respond `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temporarily unavailable</title><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#1f2937"><h1 style="font-size:1.4rem">The Student Portal is temporarily unavailable</h1><p>It could not be reached just now. Please wait a minute and reload this page. If it keeps happening, contact your institution.</p></body></html>` 503
+        }
+    }
+}

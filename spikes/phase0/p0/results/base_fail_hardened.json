@@ -1,0 +1,91 @@
+{
+ "summary": {
+  "name": "base_fail_hardened",
+  "mode": "direct",
+  "note": "hardened flags",
+  "wall_ms": 3857,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 551,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 2576,
+  "cgroup": {
+   "memory_peak_bytes": "38330368",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 3224332,
+   "user_usec": 2461414,
+   "system_usec": 762918,
+   "nr_throttled": 3,
+   "throttled_usec": 10354,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 629,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.15s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "base_fail_hardened",
+  "mode": "direct",
+  "wall_ms": 3857,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1909,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 17,
+   "run_ms": 2576,
+   "results": {
+    "present": true,
+    "size": 551,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 629,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.15s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38330368",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 3224332,
+    "user_usec": 2461414,
+    "system_usec": 762918,
+    "nr_throttled": 3,
+    "throttled_usec": 10354,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "agnohire-lms-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Browser end-to-end tests (Playwright). Isolated from the app: nothing in frontend/ or backend/ depends on it.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}

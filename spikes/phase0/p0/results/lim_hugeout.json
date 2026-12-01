@@ -1,0 +1,89 @@
+{
+ "summary": {
+  "name": "lim_hugeout",
+  "mode": "direct",
+  "note": "200MB stdout + 50MB stderr at import",
+  "wall_ms": 5139,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 114,
+  "runner_status": "error",
+  "tests": [],
+  "wrapper_timed_out": false,
+  "run_ms": 3648,
+  "cgroup": {
+   "memory_peak_bytes": "86245376",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4134736,
+   "user_usec": 3291726,
+   "system_usec": 843010,
+   "nr_throttled": 5,
+   "throttled_usec": 22824,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 640,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/hello_world_test.py - OSError: [Errno 28] No space left o...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.45s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "lim_hugeout",
+  "mode": "direct",
+  "wall_ms": 5139,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1440,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 11,
+   "run_ms": 3648,
+   "results": {
+    "present": true,
+    "size": 114,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"error\",\n  \"message\": \"OSError: [Errno 28] No space left on device\",\n  \"tests\": []\n}"
+   },
+   "runner_log": {
+    "bytes_total": 640,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/hello_world_test.py - OSError: [Errno 28] No space left o...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.45s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "86245376",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4134736,
+    "user_usec": 3291726,
+    "system_usec": 843010,
+    "nr_throttled": 5,
+    "throttled_usec": 22824,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

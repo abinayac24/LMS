@@ -1,0 +1,95 @@
+{
+ "summary": {
+  "name": "s2_garbage_results",
+  "mode": "split",
+  "note": "split design, garbage write attempt",
+  "wall_ms": 12896,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": false,
+  "results_valid_json": false,
+  "wrapper_timed_out": true,
+  "run_ms": 10025,
+  "probe": {
+   "outdir": "/work/verdict",
+   "write": "PermissionError: [Errno 13] Permission denied: '/work/verdict/results.json'"
+  },
+  "cgroup": {
+   "memory_peak_bytes": "45158400",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 11547881,
+   "user_usec": 8818530,
+   "system_usec": 2729351,
+   "nr_throttled": 55,
+   "throttled_usec": 2013936,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 0,
+  "student_log_bytes": 0,
+  "runner_log_head": "",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "s2_garbage_results",
+  "mode": "split",
+  "wall_ms": 12896,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 855,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": null,
+   "timed_out": true,
+   "layout_ms": 52,
+   "run_ms": 10025,
+   "results": {
+    "present": false
+   },
+   "judge_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": true,
+    "size": 115,
+    "truncated": false,
+    "text": "{\"outdir\": \"/work/verdict\", \"write\": \"PermissionError: [Errno 13] Permission denied: '/work/verdict/results.json'\"}"
+   },
+   "cgroup": {
+    "memory_peak_bytes": "45158400",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 11547881,
+    "user_usec": 8818530,
+    "system_usec": 2729351,
+    "nr_throttled": 55,
+    "throttled_usec": 2013936,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

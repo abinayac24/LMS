@@ -1,0 +1,34 @@
+{
+ "summary": {
+  "name": "lim_infinite_external_kill",
+  "mode": "direct",
+  "note": "wrapper timeout set to 300s so ONLY the external kill can stop it",
+  "wall_ms": 12429,
+  "killed_by_harness": true,
+  "oom_killed": false,
+  "container_exit": "137",
+  "container_state": "exited",
+  "frame_returned": false,
+  "results_present": false,
+  "results_valid_json": false,
+  "results_size": null,
+  "wrapper_timed_out": null,
+  "run_ms": null,
+  "cgroup": null,
+  "runner_log_bytes": null,
+  "student_log_bytes": null,
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "lim_infinite_external_kill",
+  "mode": "direct",
+  "wall_ms": 12429,
+  "docker_rc": 137,
+  "killed_by_harness": true,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|137|exited",
+  "stdout_bytes": 0,
+  "stderr_head": "",
+  "frame": null
+ }
+}

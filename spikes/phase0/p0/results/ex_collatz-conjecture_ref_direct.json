@@ -1,0 +1,96 @@
+{
+ "summary": {
+  "name": "ex_collatz-conjecture_ref_direct",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 6322,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 1387,
+  "runner_status": "pass",
+  "tests": [
+   "CollatzConjecture > zero steps for one:pass",
+   "CollatzConjecture > divide if even:pass",
+   "CollatzConjecture > even and odd steps:pass",
+   "CollatzConjecture > large number of even and odd steps:pass",
+   "CollatzConjecture > zero is an error:pass",
+   "CollatzConjecture > negative value is an error:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 4456,
+  "cgroup": {
+   "memory_peak_bytes": "37675008",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5595990,
+   "user_usec": 4408352,
+   "system_usec": 1187638,
+   "nr_throttled": 4,
+   "throttled_usec": 7093,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 468,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 6 items\n\n../../work/in/collatz_conjecture_test.py ......                          [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 6 passed in 0.29s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_collatz-conjecture_ref_direct",
+  "mode": "direct",
+  "wall_ms": 6322,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2671,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 32,
+   "run_ms": 4456,
+   "results": {
+    "present": true,
+    "size": 1387,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"CollatzConjecture > zero steps for one\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(steps(1), 0)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > divide if even\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(steps(16), 4)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > even and odd steps\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(steps(12), 9)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > large number of even and odd steps\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(steps(1000000), 152)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > zero is an error\",\n      \"status\": \"pass\",\n      \"test_code\": \"with self.assertRaises(ValueError) as err:\\n    steps(0)\\nself.assertEqual(type(err.exception), ValueError)\\nself.assertEqual(err.exception.args[0], \\\"Only positive integers are allowed\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > negative value is an error\",\n      \"status\": \"pass\",\n      \"test_code\": \"with self.assertRaises(ValueError) as err:\\n    steps(-15)\\nself.assertEqual(type(err.exception), ValueError)\\nself.assertEqual(err.exception.args[0], \\\"Only positive integers are allowed\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 468,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 6 items\n\n../../work/in/collatz_conjecture_test.py ......                          [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 6 passed in 0.29s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37675008",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5595990,
+    "user_usec": 4408352,
+    "system_usec": 1187638,
+    "nr_throttled": 4,
+    "throttled_usec": 7093,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

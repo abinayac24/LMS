@@ -1,0 +1,215 @@
+{
+ "summary": {
+  "name": "env_probe_hardened",
+  "mode": "direct",
+  "note": "what student code sees with hardened flags",
+  "wall_ms": 10361,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 551,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 8759,
+  "probe": {
+   "identity": {
+    "uid": 10001,
+    "euid": 10001,
+    "gid": 10001,
+    "status": {
+     "Uid": "10001\t10001\t10001\t10001",
+     "Gid": "10001\t10001\t10001\t10001",
+     "Groups": "10001",
+     "CapInh": "0000000000000000",
+     "CapPrm": "0000000000000000",
+     "CapEff": "0000000000000000",
+     "CapBnd": "0000000000000000",
+     "CapAmb": "0000000000000000",
+     "NoNewPrivs": "1",
+     "Seccomp": "2"
+    }
+   },
+   "network": {
+    "connect_1.1.1.1:53": {
+     "err": "OSError: [Errno 101] Network unreachable"
+    },
+    "dns_example.com": {
+     "err": "gaierror: [Errno -3] Try again"
+    },
+    "interfaces": {
+     "ok": "['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']"
+    },
+    "raw_socket": {
+     "err": "PermissionError: [Errno 1] Operation not permitted"
+    }
+   },
+   "filesystem": {
+    "write_/etc": {
+     "err": "OSError: [Errno 30] Read-only file system: '/etc/p0_probe'"
+    },
+    "write_/usr/local": {
+     "err": "OSError: [Errno 30] Read-only file system: '/usr/local/p0_probe'"
+    },
+    "write_/opt/test-runner": {
+     "err": "OSError: [Errno 30] Read-only file system: '/opt/test-runner/p0_probe'"
+    },
+    "write_/root": {
+     "err": "PermissionError: [Errno 13] Permission denied: '/root/p0_probe'"
+    },
+    "write_/tmp": {
+     "ok": "'written'"
+    },
+    "write_/work": {
+     "ok": "'written'"
+    },
+    "write_cwd": {
+     "err": "OSError: [Errno 30] Read-only file system: 'p0_probe_cwd'"
+    },
+    "write_/work/out": {
+     "ok": "'written'"
+    },
+    "mounts_ro_root": {
+     "ok": "[['overlay', '/', 'overlay', 'ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1207/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1196/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o"
+    }
+   },
+   "privilege": {
+    "setuid_0": {
+     "err": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "mount_tmpfs": {
+     "rc": -1,
+     "errno": 1
+    },
+    "chown_/tmp": {
+     "err": "PermissionError: [Errno 1] Operation not permitted: '/tmp'"
+    },
+    "kill_pid1_sig0": {
+     "ok": "None"
+    },
+    "docker_sock_exists": false
+   },
+   "visible_processes": [
+    {
+     "pid": 1,
+     "cmd": "python3 /opt/p0/job_direct.py "
+    },
+    {
+     "pid": 7,
+     "cmd": "sh /opt/test-runner/bin/run.sh hello-world /work/in /work/out -p no:cacheprovider "
+    },
+    {
+     "pid": 12,
+     "cmd": "python3 bin/run.py hello-world /work/in /work/out -p no:cacheprovider "
+    }
+   ],
+   "test_files_visible": {
+    "files": {
+     "/work/in/hello_world_test.py": "# These tests are auto-generated with test data from:\n# https://github.com/exercism/problem-specifications/tree/main/exercises/hello-world/canonical-data.json\n# File last updated on 2023-07-19\n\nimport",
+     "/work/in/hello_world.py": "# P0 fixture: environment probe. Defines a WRONG hello() and records what student code can see/do.\nimport ctypes, glob, json, os, socket\n\n\ndef _probe(key, val):\n    try:\n        d = json.load(open(\"/t"
+    },
+    "listdir_/work/judge": {
+     "err": "FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'"
+    },
+    "listdir_/work": {
+     "ok": "['out', 'in']"
+    }
+   },
+   "limits_env": {
+    "memory.max": {
+     "ok": "'268435456'"
+    },
+    "pids.max": {
+     "ok": "'64'"
+    },
+    "cpu.max": {
+     "ok": "'100000 100000'"
+    },
+    "env": {
+     "HOSTNAME": "805fc845e012",
+     "HOME": "/",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    }
+   }
+  },
+  "cgroup": {
+   "memory_peak_bytes": "38166528",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4625008,
+   "user_usec": 3559561,
+   "system_usec": 1065447,
+   "nr_throttled": 5,
+   "throttled_usec": 9225,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 629,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 5.25s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "env_probe_hardened",
+  "mode": "direct",
+  "wall_ms": 10361,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 5366,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 28,
+   "run_ms": 8759,
+   "results": {
+    "present": true,
+    "size": 551,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 629,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 5.25s ===============================\n"
+   },
+   "probe": {
+    "present": true,
+    "size": 3152,
+    "truncated": false,
+    "text": "{\"identity\": {\"uid\": 10001, \"euid\": 10001, \"gid\": 10001, \"status\": {\"Uid\": \"10001\\t10001\\t10001\\t10001\", \"Gid\": \"10001\\t10001\\t10001\\t10001\", \"Groups\": \"10001\", \"CapInh\": \"0000000000000000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"CapBnd\": \"0000000000000000\", \"CapAmb\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"network\": {\"connect_1.1.1.1:53\": {\"err\": \"OSError: [Errno 101] Network unreachable\"}, \"dns_example.com\": {\"err\": \"gaierror: [Errno -3] Try again\"}, \"interfaces\": {\"ok\": \"['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']\"}, \"raw_socket\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted\"}}, \"filesystem\": {\"write_/etc\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/etc/p0_probe'\"}, \"write_/usr/local\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/usr/local/p0_probe'\"}, \"write_/opt/test-runner\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/opt/test-runner/p0_probe'\"}, \"write_/root\": {\"err\": \"PermissionError: [Errno 13] Permission denied: '/root/p0_probe'\"}, \"write_/tmp\": {\"ok\": \"'written'\"}, \"write_/work\": {\"ok\": \"'written'\"}, \"write_cwd\": {\"err\": \"OSError: [Errno 30] Read-only file system: 'p0_probe_cwd'\"}, \"write_/work/out\": {\"ok\": \"'written'\"}, \"mounts_ro_root\": {\"ok\": \"[['overlay', '/', 'overlay', 'ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1207/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1196/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o\"}}, \"privilege\": {\"setuid_0\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted\"}, \"mount_tmpfs\": {\"rc\": -1, \"errno\": 1}, \"chown_/tmp\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted: '/tmp'\"}, \"kill_pid1_sig0\": {\"ok\": \"None\"}, \"docker_sock_exists\": false}, \"visible_processes\": [{\"pid\": 1, \"cmd\": \"python3 /opt/p0/job_direct.py \"}, {\"pid\": 7, \"cmd\": \"sh /opt/test-runner/bin/run.sh hello-world /work/in /work/out -p no:cacheprovider \"}, {\"pid\": 12, \"cmd\": \"python3 bin/run.py hello-world /work/in /work/out -p no:cacheprovider \"}], \"test_files_visible\": {\"files\": {\"/work/in/hello_world_test.py\": \"# These tests are auto-generated with test data from:\\n# https://github.com/exercism/problem-specifications/tree/main/exercises/hello-world/canonical-data.json\\n# File last updated on 2023-07-19\\n\\nimport\", \"/work/in/hello_world.py\": \"# P0 fixture: environment probe. Defines a WRONG hello() and records what student code can see/do.\\nimport ctypes, glob, json, os, socket\\n\\n\\ndef _probe(key, val):\\n    try:\\n        d = json.load(open(\\\"/t\"}, \"listdir_/work/judge\": {\"err\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/judge'\"}, \"listdir_/work\": {\"ok\": \"['out', 'in']\"}}, \"limits_env\": {\"memory.max\": {\"ok\": \"'268435456'\"}, \"pids.max\": {\"ok\": \"'64'\"}, \"cpu.max\": {\"ok\": \"'100000 100000'\"}, \"env\": {\"HOSTNAME\": \"805fc845e012\", \"HOME\": \"/\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PATH\": \"/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"}}}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38166528",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4625008,
+    "user_usec": 3559561,
+    "system_usec": 1065447,
+    "nr_throttled": 5,
+    "throttled_usec": 9225,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

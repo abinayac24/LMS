@@ -1,0 +1,7 @@
+{
+ "running_before_kill": true,
+ "still_running_after_client_killed": true,
+ "age_seconds_at_reap": 8,
+ "reaper_removed": true,
+ "labelled_containers_left": 0
+}

@@ -1,0 +1,109 @@
+{
+ "summary": {
+  "name": "ex_isogram_ref_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 6645,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 2788,
+  "runner_status": "pass",
+  "tests": [
+   "Isogram > empty string:pass",
+   "Isogram > isogram with only lower case characters:pass",
+   "Isogram > word with one duplicated character:pass",
+   "Isogram > word with one duplicated character from the end of the alphabet:pass",
+   "Isogram > longest reported english isogram:pass",
+   "Isogram > word with duplicated character in mixed case:pass",
+   "Isogram > word with duplicated character in mixed case lowercase first:pass",
+   "Isogram > hypothetical isogrammic word with hyphen:pass",
+   "Isogram > hypothetical word with duplicated character following hyphen:pass",
+   "Isogram > isogram with duplicated hyphen:pass",
+   "Isogram > made up name that is an isogram:pass",
+   "Isogram > duplicated character in the middle:pass",
+   "Isogram > same first and last characters:pass",
+   "Isogram > word with duplicated character and with two hyphens:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 4635,
+  "cgroup": {
+   "memory_peak_bytes": "51417088",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5789070,
+   "user_usec": 4520949,
+   "system_usec": 1268120,
+   "nr_throttled": 16,
+   "throttled_usec": 793181,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 517,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 14 items\n\n../../work/judge/in/isogram_test.py ..............                       [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 14 passed in 0.21s ==============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_isogram_ref_split",
+  "mode": "split",
+  "wall_ms": 6645,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 4395,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 23,
+   "run_ms": 4635,
+   "results": {
+    "present": true,
+    "size": 2788,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"Isogram > empty string\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > isogram with only lower case characters\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"isogram\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > word with one duplicated character\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"eleven\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > word with one duplicated character from the end of the alphabet\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"zzyzx\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > longest reported english isogram\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"subdermatoglyphic\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > word with duplicated character in mixed case\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"Alphabet\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > word with duplicated character in mixed case lowercase first\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"alphAbet\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > hypothetical isogrammic word with hyphen\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"thumbscrew-japingly\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > hypothetical word with duplicated character following hyphen\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"thumbscrew-jappingly\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > isogram with duplicated hyphen\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"six-year-old\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > made up name that is an isogram\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"Emily Jung Schwartzkopf\\\"), True)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > duplicated character in the middle\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"accentor\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > same first and last characters\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"angola\\\"), False)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Isogram > word with duplicated character and with two hyphens\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertIs(is_isogram(\\\"up-to-date\\\"), False)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 517,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 14 items\n\n../../work/judge/in/isogram_test.py ..............                       [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 14 passed in 0.21s ==============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "51417088",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5789070,
+    "user_usec": 4520949,
+    "system_usec": 1268120,
+    "nr_throttled": 16,
+    "throttled_usec": 793181,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

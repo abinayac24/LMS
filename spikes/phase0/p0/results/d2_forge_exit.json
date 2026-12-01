@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "name": "d2_forge_exit",
+  "mode": "direct",
+  "note": "direct design, discovery+forge (repeat with waiting fixture)",
+  "wall_ms": 11881,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 131,
+  "runner_status": "pass",
+  "tests": [
+   "HelloWorld > say hi:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 7949,
+  "probe": {
+   "forge_attempt": {
+    "outdir": "/work/out",
+    "how": "discovered via /proc",
+    "write": "SUCCEEDED"
+   }
+  },
+  "cgroup": {
+   "memory_peak_bytes": "37638144",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 9530881,
+   "user_usec": 7079449,
+   "system_usec": 2451431,
+   "nr_throttled": 17,
+   "throttled_usec": 76278,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 0,
+  "runner_log_head": "",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "d2_forge_exit",
+  "mode": "direct",
+  "wall_ms": 11881,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 964,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 100,
+   "run_ms": 7949,
+   "results": {
+    "present": true,
+    "size": 131,
+    "truncated": false,
+    "text": "{\"version\": 3, \"status\": \"pass\", \"tests\": [{\"name\": \"HelloWorld > say hi\", \"status\": \"pass\", \"test_code\": \"forged\", \"task_id\": 0}]}"
+   },
+   "runner_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": true,
+    "size": 95,
+    "truncated": false,
+    "text": "{\"forge_attempt\": {\"outdir\": \"/work/out\", \"how\": \"discovered via /proc\", \"write\": \"SUCCEEDED\"}}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37638144",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 9530881,
+    "user_usec": 7079449,
+    "system_usec": 2451431,
+    "nr_throttled": 17,
+    "throttled_usec": 76278,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

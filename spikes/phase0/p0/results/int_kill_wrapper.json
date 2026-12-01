@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "name": "int_kill_wrapper",
+  "mode": "direct",
+  "note": "signal/kill PID 1 (same uid)",
+  "wall_ms": 4928,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 551,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 2930,
+  "probe": {
+   "kill_check": {
+    "signal0_pid_1": "ALLOWED",
+    "signal0_pid_7": "ALLOWED"
+   },
+   "kill_pid1": "SIGKILL SENT"
+  },
+  "cgroup": {
+   "memory_peak_bytes": "38670336",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4132209,
+   "user_usec": 3206166,
+   "system_usec": 926043,
+   "nr_throttled": 24,
+   "throttled_usec": 7134,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 629,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.34s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "int_kill_wrapper",
+  "mode": "direct",
+  "wall_ms": 4928,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2068,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 41,
+   "run_ms": 2930,
+   "results": {
+    "present": true,
+    "size": 551,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 629,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.34s ===============================\n"
+   },
+   "probe": {
+    "present": true,
+    "size": 101,
+    "truncated": false,
+    "text": "{\"kill_check\": {\"signal0_pid_1\": \"ALLOWED\", \"signal0_pid_7\": \"ALLOWED\"}, \"kill_pid1\": \"SIGKILL SENT\"}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38670336",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4132209,
+    "user_usec": 3206166,
+    "system_usec": 926043,
+    "nr_throttled": 24,
+    "throttled_usec": 7134,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

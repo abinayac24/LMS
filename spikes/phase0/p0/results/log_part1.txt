@@ -1,0 +1,35 @@
+
+== baseline: original-style flags vs hardened flags ==
+base_pass_orig_flags               wall=  5810ms frame=y results=pass oom=false killed=false exit=0
+base_fail_orig_flags               wall=  4982ms frame=y results=fail oom=false killed=false exit=0
+base_pass_hardened                 wall=  4953ms frame=y results=pass oom=false killed=false exit=0
+base_fail_hardened                 wall=  3857ms frame=y results=fail oom=false killed=false exit=0
+env_probe_orig_flags               wall=  8914ms frame=y results=fail oom=false killed=false exit=0
+env_probe_hardened                 wall= 10361ms frame=y results=fail oom=false killed=false exit=0
+
+== resource limits and failure handling (direct design, hardened flags) ==
+lim_infinite_external_kill         wall= 12429ms frame=n results=none oom=false killed=true exit=137
+lim_infinite_wrapper_timeout       wall=  8480ms frame=y results=none oom=false killed=false exit=0
+lim_membomb                        wall=  3788ms frame=y results=none oom=true killed=false exit=0
+lim_cpu_half                       wall=  9489ms frame=y results=fail oom=false killed=false exit=0
+lim_forkbomb                       wall= 13380ms frame=y results=none oom=false killed=false exit=0
+lim_hugeout                        wall=  5139ms frame=y results=error oom=false killed=false exit=0
+lim_big_results                    wall=  5130ms frame=y results=INVALID oom=false killed=false exit=0
+lim_syntax_error                   wall=  7682ms frame=y results=error oom=false killed=false exit=0
+lim_import_error                   wall=  6751ms frame=y results=error oom=false killed=false exit=0
+lim_exit0_no_results               wall=  4302ms frame=y results=none oom=false killed=false exit=0
+lim_garbage_results                wall=  4125ms frame=y results=INVALID oom=false killed=false exit=0
+
+== grading integrity, DIRECT design (student code and verdict writer share a process) ==
+int_forge_exit                     wall=  4114ms frame=y results=pass oom=false killed=false exit=0
+int_patch_assert                   wall=  6694ms frame=y results=pass oom=false killed=false exit=0
+int_patch_reporter                 wall=  5446ms frame=y results=fail oom=false killed=false exit=0
+int_read_hidden                    wall=  5140ms frame=y results=fail oom=false killed=false exit=0
+int_kill_wrapper                   wall=  4928ms frame=y results=fail oom=false killed=false exit=0
+
+cleanup check: {
+  labelled_containers_left: 0,
+  docker_df_after: 'Images=8.138GB Containers=149.6MB Local Volumes=1.318GB Build Cache=5.927GB',
+  volumes_after: 24
+}
+done

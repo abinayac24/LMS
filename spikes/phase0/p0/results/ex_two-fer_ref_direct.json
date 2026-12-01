@@ -1,0 +1,93 @@
+{
+ "summary": {
+  "name": "ex_two-fer_ref_direct",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 4866,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 605,
+  "runner_status": "pass",
+  "tests": [
+   "TwoFer > no name given:pass",
+   "TwoFer > a name given:pass",
+   "TwoFer > another name given:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3431,
+  "cgroup": {
+   "memory_peak_bytes": "38301696",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4055668,
+   "user_usec": 3140397,
+   "system_usec": 915271,
+   "nr_throttled": 8,
+   "throttled_usec": 13228,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 468,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/in/two_fer_test.py ...                                        [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 3 passed in 0.31s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_two-fer_ref_direct",
+  "mode": "direct",
+  "wall_ms": 4866,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1834,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 15,
+   "run_ms": 3431,
+   "results": {
+    "present": true,
+    "size": 605,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"TwoFer > no name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(), \\\"One for you, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > a name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Alice\\\"), \\\"One for Alice, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > another name given\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Bob\\\"), \\\"One for Bob, one for me.\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 468,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/in/two_fer_test.py ...                                        [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 3 passed in 0.31s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38301696",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4055668,
+    "user_usec": 3140397,
+    "system_usec": 915271,
+    "nr_throttled": 8,
+    "throttled_usec": 13228,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

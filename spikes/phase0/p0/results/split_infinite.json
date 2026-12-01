@@ -1,0 +1,94 @@
+{
+ "summary": {
+  "name": "split_infinite",
+  "mode": "split",
+  "note": "import-time infinite loop",
+  "wall_ms": 10392,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 94,
+  "runner_status": "error",
+  "tests": [],
+  "wrapper_timed_out": false,
+  "run_ms": 9013,
+  "cgroup": {
+   "memory_peak_bytes": "58007552",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 9910408,
+   "user_usec": 8888879,
+   "system_usec": 1021528,
+   "nr_throttled": 71,
+   "throttled_usec": 6115883,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 679,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/judge/in/hello_world_test.py - TimeoutError: timed out\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 3.42s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "split_infinite",
+  "mode": "split",
+  "wall_ms": 10392,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1531,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 56,
+   "run_ms": 9013,
+   "results": {
+    "present": true,
+    "size": 94,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"error\",\n  \"message\": \"TimeoutError: timed out\",\n  \"tests\": []\n}"
+   },
+   "judge_log": {
+    "bytes_total": 679,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/judge/in/hello_world_test.py - TimeoutError: timed out\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 3.42s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "58007552",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 9910408,
+    "user_usec": 8888879,
+    "system_usec": 1021528,
+    "nr_throttled": 71,
+    "throttled_usec": 6115883,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

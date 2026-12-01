@@ -1,0 +1,89 @@
+{
+ "summary": {
+  "name": "lim_import_error",
+  "mode": "direct",
+  "note": "missing module import",
+  "wall_ms": 6751,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 353,
+  "runner_status": "error",
+  "tests": [],
+  "wrapper_timed_out": false,
+  "run_ms": 4660,
+  "cgroup": {
+   "memory_peak_bytes": "44277760",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5842303,
+   "user_usec": 4550890,
+   "system_usec": 1291413,
+   "nr_throttled": 7,
+   "throttled_usec": 15567,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 599,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/hello_world_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.42s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "lim_import_error",
+  "mode": "direct",
+  "wall_ms": 6751,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1652,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 68,
+   "run_ms": 4660,
+   "results": {
+    "present": true,
+    "size": 353,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"error\",\n  \"message\": \"ImportError: \\n\\nMISSING FUNCTION --> In your 'hello_world.py' file, we can not find or import the function named 'no_such_module_xyz()'. \\nThe tests for this first exercise expect a function that returns the string \\\"Hello, World!\\\"\\n\\nDid you use print(\\\"Hello, World!\\\") instead?\",\n  \"tests\": []\n}"
+   },
+   "runner_log": {
+    "bytes_total": 599,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/hello_world_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.42s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "44277760",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5842303,
+    "user_usec": 4550890,
+    "system_usec": 1291413,
+    "nr_throttled": 7,
+    "throttled_usec": 15567,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

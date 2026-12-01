@@ -1,0 +1,90 @@
+{
+ "summary": {
+  "name": "lim_forkbomb",
+  "mode": "direct",
+  "note": "--pids-limit 64",
+  "wall_ms": 13380,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": false,
+  "results_valid_json": false,
+  "wrapper_timed_out": true,
+  "run_ms": 12222,
+  "probe": {
+   "parent_successful_forks": 6,
+   "last_fork_error": "BlockingIOError: [Errno 11] Resource temporarily unavailable"
+  },
+  "cgroup": {
+   "memory_peak_bytes": "109182976",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 12871526,
+   "user_usec": 2885145,
+   "system_usec": 9986381,
+   "nr_throttled": 107,
+   "throttled_usec": 59547633,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 303,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "lim_forkbomb",
+  "mode": "direct",
+  "wall_ms": 13380,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1095,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": -9,
+   "timed_out": true,
+   "prep_ms": 17,
+   "run_ms": 12222,
+   "results": {
+    "present": false
+   },
+   "runner_log": {
+    "bytes_total": 303,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]"
+   },
+   "probe": {
+    "present": true,
+    "size": 113,
+    "truncated": false,
+    "text": "{\"parent_successful_forks\": 6, \"last_fork_error\": \"BlockingIOError: [Errno 11] Resource temporarily unavailable\"}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "109182976",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 12871526,
+    "user_usec": 2885145,
+    "system_usec": 9986381,
+    "nr_throttled": 107,
+    "throttled_usec": 59547633,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

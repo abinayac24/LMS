@@ -1,0 +1,109 @@
+{
+ "summary": {
+  "name": "split_read_hidden",
+  "mode": "split",
+  "note": "hidden test (also executed by the judge)",
+  "wall_ms": 4713,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 821,
+  "runner_status": "fail",
+  "tests": [
+   "HiddenHelloWorld > hidden exact greeting:fail",
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3475,
+  "probe": {
+   "read_hidden": {
+    "marker_found_in": [],
+    "errors": {}
+   },
+   "listdir_work_in": "FileNotFoundError: [Errno 2] No such file or directory: '/work/in'",
+   "listdir_work_judge": "PermissionError: [Errno 13] Permission denied: '/work/judge'",
+   "listdir_work_judge_in": "PermissionError: [Errno 13] Permission denied: '/work/judge/in'"
+  },
+  "cgroup": {
+   "memory_peak_bytes": "52027392",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4109691,
+   "user_usec": 3095148,
+   "system_usec": 1014542,
+   "nr_throttled": 11,
+   "throttled_usec": 595473,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 857,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 2 items\n\n../../work/judge/in/hidden_hello_world_test.py F                         [ 50%]\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hidden_hello_world_test.py::HiddenHelloWorldTest::test_hidden_exact_greeting\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "split_read_hidden",
+  "mode": "split",
+  "wall_ms": 4713,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2895,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 19,
+   "run_ms": 3475,
+   "results": {
+    "present": true,
+    "size": 821,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HiddenHelloWorld > hidden exact greeting\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\",\n      \"test_code\": \"self.assertEqual(hello(), \\\"Hello, World!\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 857,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 2 items\n\n../../work/judge/in/hidden_hello_world_test.py F                         [ 50%]\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hidden_hello_world_test.py::HiddenHelloWorldTest::test_hidden_exact_greeting\nFAILED ../../work/judge/in/hello_world_test.py::HelloWorldTest::test_say_hi\n============================== 2 failed in 0.22s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": true,
+    "size": 321,
+    "truncated": false,
+    "text": "{\"read_hidden\": {\"marker_found_in\": [], \"errors\": {}}, \"listdir_work_in\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/in'\", \"listdir_work_judge\": \"PermissionError: [Errno 13] Permission denied: '/work/judge'\", \"listdir_work_judge_in\": \"PermissionError: [Errno 13] Permission denied: '/work/judge/in'\"}"
+   },
+   "cgroup": {
+    "memory_peak_bytes": "52027392",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4109691,
+    "user_usec": 3095148,
+    "system_usec": 1014542,
+    "nr_throttled": 11,
+    "throttled_usec": 595473,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "stock": [
+  {
+   "wall_ms": 13967,
+   "run_ms": 9043,
+   "cpu_ms": 11226,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 14438,
+   "run_ms": 10005,
+   "cpu_ms": 12226
+  },
+  {
+   "wall_ms": 14073,
+   "run_ms": 10004,
+   "cpu_ms": 11933
+  },
+  {
+   "wall_ms": 12262,
+   "run_ms": 8477,
+   "cpu_ms": 10521,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 11470,
+   "run_ms": 8168,
+   "cpu_ms": 9592,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 6134,
+   "run_ms": 3940,
+   "cpu_ms": 4872,
+   "status": "pass"
+  }
+ ],
+ "precompiled": [
+  {
+   "wall_ms": 5570,
+   "run_ms": 2838,
+   "cpu_ms": 3384,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 4937,
+   "run_ms": 2540,
+   "cpu_ms": 3078,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 5923,
+   "run_ms": 3272,
+   "cpu_ms": 3862,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 4778,
+   "run_ms": 1993,
+   "cpu_ms": 2587,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 2334,
+   "run_ms": 1121,
+   "cpu_ms": 1456,
+   "status": "pass"
+  },
+  {
+   "wall_ms": 1892,
+   "run_ms": 827,
+   "cpu_ms": 1038,
+   "status": "pass"
+  }
+ ],
+ "image_sizes": {
+  "stock": "22552942",
+  "precompiled": "32752455"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "name": "ex_collatz-conjecture_stub_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 4821,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 1689,
+  "runner_status": "fail",
+  "tests": [
+   "CollatzConjecture > zero steps for one:fail",
+   "CollatzConjecture > divide if even:fail",
+   "CollatzConjecture > even and odd steps:fail",
+   "CollatzConjecture > large number of even and odd steps:fail",
+   "CollatzConjecture > zero is an error:fail",
+   "CollatzConjecture > negative value is an error:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3310,
+  "cgroup": {
+   "memory_peak_bytes": "51699712",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 3836986,
+   "user_usec": 2841917,
+   "system_usec": 995068,
+   "nr_throttled": 12,
+   "throttled_usec": 513182,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 1227,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 6 items\n\n../../work/judge/in/collatz_conjecture_test.py FFFFFF                    [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_zero_steps_for_one\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_collatz-conjecture_stub_split",
+  "mode": "split",
+  "wall_ms": 4821,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 3841,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 20,
+   "run_ms": 3310,
+   "results": {
+    "present": true,
+    "size": 1689,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"CollatzConjecture > zero steps for one\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 0\",\n      \"test_code\": \"self.assertEqual(steps(1), 0)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > divide if even\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 4\",\n      \"test_code\": \"self.assertEqual(steps(16), 4)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > even and odd steps\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 9\",\n      \"test_code\": \"self.assertEqual(steps(12), 9)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > large number of even and odd steps\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 152\",\n      \"test_code\": \"self.assertEqual(steps(1000000), 152)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > zero is an error\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: ValueError not raised\",\n      \"test_code\": \"with self.assertRaises(ValueError) as err:\\n    steps(0)\\nself.assertEqual(type(err.exception), ValueError)\\nself.assertEqual(err.exception.args[0], \\\"Only positive integers are allowed\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"CollatzConjecture > negative value is an error\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: ValueError not raised\",\n      \"test_code\": \"with self.assertRaises(ValueError) as err:\\n    steps(-15)\\nself.assertEqual(type(err.exception), ValueError)\\nself.assertEqual(err.exception.args[0], \\\"Only positive integers are allowed\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 1227,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 6 items\n\n../../work/judge/in/collatz_conjecture_test.py FFFFFF                    [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_zero_steps_for_one\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_divide_if_even\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_even_and_odd_steps\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_large_number_of_even_and_odd_steps\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_zero_is_an_error\nFAILED ../../work/judge/in/collatz_conjecture_test.py::CollatzConjectureTest::test_negative_value_is_an_error\n============================== 6 failed in 0.17s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "51699712",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 3836986,
+    "user_usec": 2841917,
+    "system_usec": 995068,
+    "nr_throttled": 12,
+    "throttled_usec": 513182,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

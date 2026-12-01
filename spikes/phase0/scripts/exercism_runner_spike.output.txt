@@ -1,0 +1,40 @@
+============================== 1 passed in 0.59s ===============================
+=== pass: results.json ===
+{
+  "version": 3,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "HelloWorld > say hi",
+      "status": "pass",
+      "test_code": "msg = \"\\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\"\nself.assertEqual(hello(), \"Hello, World!\", msg=msg)",
+      "task_id": 0
+    }
+  ]
+}
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0
+rootdir: /solution
+plugins: platformdirs-4.14.7, subtests-0.14.2
+collected 1 item
+
+../../solution/hello_world_test.py F                                     [100%]
+
+---------------------------- generated results.json ----------------------------
+=========================== short test summary info ============================
+FAILED ../../solution/hello_world_test.py::HelloWorldTest::test_say_hi - Asse...
+============================== 1 failed in 0.48s ===============================
+=== fail: results.json ===
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "HelloWorld > say hi",
+      "status": "fail",
+      "message": "AssertionError: 'Wrong' != 'Hello, World!'\n- Wrong\n+ Hello, World!\n : \n\nThis test expects a return of the string 'Hello, World!' \nDid you use print('Hello, World!') by mistake?",
+      "test_code": "msg = \"\\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\"\nself.assertEqual(hello(), \"Hello, World!\", msg=msg)",
+      "task_id": 0
+    }
+  ]
+}

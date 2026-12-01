@@ -1,0 +1,89 @@
+{
+ "summary": {
+  "name": "diag_mecha-munch-management",
+  "mode": "direct",
+  "note": "reference solution, alone (no contention)",
+  "wall_ms": 13470,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 582,
+  "runner_status": "error",
+  "tests": [],
+  "wrapper_timed_out": false,
+  "run_ms": 9905,
+  "cgroup": {
+   "memory_peak_bytes": "44212224",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 11755253,
+   "user_usec": 9147174,
+   "system_usec": 2608078,
+   "nr_throttled": 25,
+   "throttled_usec": 77617,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 600,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/dict_methods_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.39s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "diag_mecha-munch-management",
+  "mode": "direct",
+  "wall_ms": 13470,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1879,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 71,
+   "run_ms": 9905,
+   "results": {
+    "present": true,
+    "size": 582,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"error\",\n  \"message\": \"  ImportError while importing test module '.work.in.dict_methods_test.py'.\\nHint: make sure your test modules.packages have valid Python names.\\nTraceback:\\n.usr.local.lib.python3.13.importlib.__init__.py:88: in import_module\\n    return _bootstrap._gcd_import(name[level:], package, level)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n.work.in.dict_methods_test.py:13: in <module>\\n    from dict_methods_test_data import (\\nE   ModuleNotFoundError: No module named 'dict_methods_test_data'\",\n  \"tests\": []\n}"
+   },
+   "runner_log": {
+    "bytes_total": 600,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 0 items / 1 error\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nERROR ../../work/in/dict_methods_test.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 1.39s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "44212224",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 11755253,
+    "user_usec": 9147174,
+    "system_usec": 2608078,
+    "nr_throttled": 25,
+    "throttled_usec": 77617,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

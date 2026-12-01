@@ -1,0 +1,97 @@
+{
+ "summary": {
+  "name": "ex_reverse-string_ref_direct",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 3627,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 1308,
+  "runner_status": "pass",
+  "tests": [
+   "ReverseString > an empty string:pass",
+   "ReverseString > a word:pass",
+   "ReverseString > a capitalized word:pass",
+   "ReverseString > a sentence with punctuation:pass",
+   "ReverseString > a palindrome:pass",
+   "ReverseString > an even sized word:pass",
+   "ReverseString > wide characters:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 2474,
+  "cgroup": {
+   "memory_peak_bytes": "37847040",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 3017229,
+   "user_usec": 2336952,
+   "system_usec": 680277,
+   "nr_throttled": 10,
+   "throttled_usec": 7591,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 468,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/in/reverse_string_test.py .......                             [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 7 passed in 0.13s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_reverse-string_ref_direct",
+  "mode": "direct",
+  "wall_ms": 3627,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2658,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 21,
+   "run_ms": 2474,
+   "results": {
+    "present": true,
+    "size": 1308,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"ReverseString > an empty string\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"\\\"), \\\"\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"robot\\\"), \\\"tobor\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a capitalized word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"Ramen\\\"), \\\"nemaR\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a sentence with punctuation\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"I'm hungry!\\\"), \\\"!yrgnuh m'I\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a palindrome\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"racecar\\\"), \\\"racecar\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > an even sized word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"drawer\\\"), \\\"reward\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > wide characters\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"\\u5b50\\u732b\\\"), \\\"\\u732b\\u5b50\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 468,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/in/reverse_string_test.py .......                             [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 7 passed in 0.13s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37847040",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 3017229,
+    "user_usec": 2336952,
+    "system_usec": 680277,
+    "nr_throttled": 10,
+    "throttled_usec": 7591,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

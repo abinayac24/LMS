@@ -1,0 +1,88 @@
+{
+ "summary": {
+  "name": "split_forkbomb",
+  "mode": "split",
+  "note": "--pids-limit 64",
+  "wall_ms": 4350,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": false,
+  "results_valid_json": false,
+  "wrapper_timed_out": false,
+  "run_ms": 2417,
+  "cgroup": {
+   "memory_peak_bytes": "53260288",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 3286975,
+   "user_usec": 1733274,
+   "system_usec": 1553700,
+   "nr_throttled": 25,
+   "throttled_usec": 6700881,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 1316,
+  "student_log_bytes": 0,
+  "runner_log_head": "Traceback (most recent call last):\n  File \"/opt/p0/judge_main.py\", line 94, in <module>\n    proc = subprocess.run(\n        [\n    ...<11 lines>...\n        stderr=subprocess.STDOUT,\n    )\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 1040, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n   ",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "split_forkbomb",
+  "mode": "split",
+  "wall_ms": 4350,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2044,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 256,
+   "timed_out": false,
+   "layout_ms": 27,
+   "run_ms": 2417,
+   "results": {
+    "present": false
+   },
+   "judge_log": {
+    "bytes_total": 1316,
+    "head": "Traceback (most recent call last):\n  File \"/opt/p0/judge_main.py\", line 94, in <module>\n    proc = subprocess.run(\n        [\n    ...<11 lines>...\n        stderr=subprocess.STDOUT,\n    )\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 1040, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 1922, in _execute_child\n    self.pid = _fork_exec(\n               ~~~~~~~~~~^\n            args, executable_list,\n            ^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n            process_group, gid, gids, uid, umask,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            preexec_fn, _USE_VFORK)\n            ^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "53260288",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 3286975,
+    "user_usec": 1733274,
+    "system_usec": 1553700,
+    "nr_throttled": 25,
+    "throttled_usec": 6700881,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

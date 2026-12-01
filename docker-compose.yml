@@ -1,0 +1,198 @@
+name: agnohire-lms
+
+x-backend-env: &backend-env
+  ENV: ${ENV:-development}
+  DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://lms_app:lms_app_dev_password@postgres:5432/lms}
+  MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:-postgresql+asyncpg://lms_owner:lms_owner_dev_password@postgres:5432/lms}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret-min-32-chars-long}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-refresh-secret-min-32-chars-long}
+  ACCESS_TTL_MIN: ${ACCESS_TTL_MIN:-15}
+  REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}
+  HSTS_MAX_AGE_SECONDS: ${HSTS_MAX_AGE_SECONDS:-0}   # never send HSTS for temporary dev hosts
+  CORS_ORIGINS: ${CORS_ORIGINS:-https://172.22.32.1,https://192.168.24.119,https://localhost,https://127.0.0.1,https://localhost:8443,https://127.0.0.1:8443,https://172.22.32.1:8443,https://192.168.24.119:8443}
+  BASE_DOMAIN: ${BASE_DOMAIN:-lms.localhost}
+  DEV_TENANT_HEADER_ENABLED: ${DEV_TENANT_HEADER_ENABLED:-true}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  # Outgoing mail. Dev default: the Mailpit container below (inbox UI at http://localhost:8025).
+  SMTP_HOST: ${SMTP_HOST-mailpit}
+  SMTP_PORT: ${SMTP_PORT:-1025}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+  SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+  MAIL_FROM: ${MAIL_FROM:-AgnoHire LMS <no-reply@lms.localhost>}
+  LOGIN_URL_TEMPLATE: ${LOGIN_URL_TEMPLATE:-https://172.22.32.1/login}
+  # Student invitations link to the separate Student Portal (HTTPS gateway port 8443 in development).
+  STUDENT_LOGIN_URL_TEMPLATE: ${STUDENT_LOGIN_URL_TEMPLATE:-https://localhost:8443/login}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8443:8443"   # Student Portal
+    environment:
+      # frontend container by default; set to host.docker.internal:5173 to proxy a Vite running on the host
+      FRONTEND_UPSTREAM: ${FRONTEND_UPSTREAM:-frontend:5173}
+      # Student Portal dev server; set to host.docker.internal:5174 for a Vite running on the host
+      STUDENT_UPSTREAM: ${STUDENT_UPSTREAM:-student-portal:5174}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        ipv4_address: ${CADDY_IP:-172.30.250.2}   # fixed: the only address the backend trusts for X-Forwarded-*
+    depends_on:
+      caddy-certs:
+        condition: service_completed_successfully
+      backend:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # One-shot: issues the dev TLS certificate (all hostnames and IPs as SANs) into the caddy_data
+  # volume and exports the PUBLIC root CA to infra/caddy/root.crt. Re-runs are no-ops.
+  caddy-certs:
+    image: alpine/openssl:latest
+    entrypoint: ["sh", "/dev-certs.sh"]
+    environment:
+      LOCAL_TLS_HOSTS: ${LOCAL_TLS_HOSTS:-localhost,127.0.0.1,::1,172.22.32.1,192.168.24.119,caddy}
+    volumes:
+      - ./infra/caddy/dev-certs.sh:/dev-certs.sh:ro
+      - caddy_data:/data
+      - ./infra/caddy:/export
+    restart: "no"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-lms}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"  # uncommon host port: native PostgreSQL uses 5432 and other tools use 5433
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-lms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "127.0.0.1:8025:8025"   # web inbox
+      - "127.0.0.1:1025:1025"   # SMTP
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.scripts.sync_system_roles &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --proxy-headers --forwarded-allow-ips=${CADDY_IP:-172.30.250.2}"
+    environment: *backend-env
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend/app:/srv/app
+      - ./backend/alembic:/srv/alembic
+      - ./backend/tests:/srv/tests
+      - ./backend/pyproject.toml:/srv/pyproject.toml:ro
+      - lms_files:/srv/var/storage   # uploaded learning resources (STORAGE_LOCAL_ROOT=./var/storage); survives container re-creation
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    command: arq app.workers.settings.WorkerSettings
+    environment: *backend-env
+    volumes:
+      - ./backend/app:/srv/app
+      - lms_files:/srv/var/storage   # the SAME volume as the backend: jobs read/write uploaded files (STORAGE_LOCAL_ROOT=./var/storage)
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    command: pnpm dev --host 0.0.0.0
+    environment:
+      VITE_API_URL: /api/v1
+      VITE_DEV_TENANT_SLUG: ${VITE_DEV_TENANT_SLUG:-demo}
+      VITE_DEV_PROXY_TARGET: http://backend:8000
+      VITE_ALLOWED_HOSTS: ${VITE_ALLOWED_HOSTS:-localhost,.localhost,caddy,frontend}
+    ports:
+      - "5173:5173"
+    expose:
+      - "5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts:ro
+    depends_on:
+      - backend
+
+  # Student Portal: the same code base built as a student-only app (VITE_PORTAL=student) on its own
+  # port. Reached through the HTTPS gateway at https://localhost:8443.
+  student-portal:
+    build: ./frontend
+    restart: unless-stopped
+    command: pnpm dev --host 0.0.0.0 --port 5174
+    environment:
+      VITE_PORTAL: student
+      VITE_API_URL: /api/v1
+      VITE_DEV_TENANT_SLUG: ${VITE_DEV_TENANT_SLUG:-demo}
+      VITE_DEV_PROXY_TARGET: http://backend:8000
+      VITE_ALLOWED_HOSTS: ${VITE_ALLOWED_HOSTS:-localhost,.localhost,caddy,student-portal}
+    ports:
+      - "5174:5174"
+    expose:
+      - "5174"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts:ro
+    depends_on:
+      - backend
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${LMS_SUBNET:-172.30.250.0/24}
+          ip_range: ${LMS_DYNAMIC_RANGE:-172.30.250.128/25}   # dynamic containers never take the fixed .2 address
+
+volumes:
+  pgdata:
+  lms_files:
+  caddy_data:
+  caddy_config:

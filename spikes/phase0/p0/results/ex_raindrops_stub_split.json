@@ -1,0 +1,113 @@
+{
+ "summary": {
+  "name": "ex_raindrops_stub_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 4547,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 4519,
+  "runner_status": "fail",
+  "tests": [
+   "Raindrops > the sound for 1 is 1:fail",
+   "Raindrops > the sound for 3 is pling:fail",
+   "Raindrops > the sound for 5 is plang:fail",
+   "Raindrops > the sound for 7 is plong:fail",
+   "Raindrops > the sound for 6 is pling as it has a factor 3:fail",
+   "Raindrops > 2 to the power 3 does not make a raindrop sound as 3 is the exponent not the base:fail",
+   "Raindrops > the sound for 9 is pling as it has a factor 3:fail",
+   "Raindrops > the sound for 10 is plang as it has a factor 5:fail",
+   "Raindrops > the sound for 14 is plong as it has a factor of 7:fail",
+   "Raindrops > the sound for 15 is pling plang as it has factors 3 and 5:fail",
+   "Raindrops > the sound for 21 is pling plong as it has factors 3 and 7:fail",
+   "Raindrops > the sound for 25 is plang as it has a factor 5:fail",
+   "Raindrops > the sound for 27 is pling as it has a factor 3:fail",
+   "Raindrops > the sound for 35 is plang plong as it has factors 5 and 7:fail",
+   "Raindrops > the sound for 49 is plong as it has a factor 7:fail",
+   "Raindrops > the sound for 52 is 52:fail",
+   "Raindrops > the sound for 105 is pling plang plong as it has factors 3 5 and 7:fail",
+   "Raindrops > the sound for 3125 is plang as it has a factor 5:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3141,
+  "cgroup": {
+   "memory_peak_bytes": "52195328",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4018011,
+   "user_usec": 3062290,
+   "system_usec": 955721,
+   "nr_throttled": 26,
+   "throttled_usec": 577596,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 2607,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 18 items\n\n../../work/judge/in/raindrops_test.py FFFFFFFFFFFFFFFFFF                 [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_1_is_1\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_3_is_pling\nFAILE",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_raindrops_stub_split",
+  "mode": "split",
+  "wall_ms": 4547,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 8423,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 15,
+   "run_ms": 3141,
+   "results": {
+    "present": true,
+    "size": 4519,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"Raindrops > the sound for 1 is 1\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != '1'\",\n      \"test_code\": \"self.assertEqual(convert(1), \\\"1\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 3 is pling\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Pling'\",\n      \"test_code\": \"self.assertEqual(convert(3), \\\"Pling\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 5 is plang\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plang'\",\n      \"test_code\": \"self.assertEqual(convert(5), \\\"Plang\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 7 is plong\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plong'\",\n      \"test_code\": \"self.assertEqual(convert(7), \\\"Plong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 6 is pling as it has a factor 3\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Pling'\",\n      \"test_code\": \"self.assertEqual(convert(6), \\\"Pling\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > 2 to the power 3 does not make a raindrop sound as 3 is the exponent not the base\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != '8'\",\n      \"test_code\": \"    self,\\n):\\n    self.assertEqual(convert(8), \\\"8\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 9 is pling as it has a factor 3\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Pling'\",\n      \"test_code\": \"self.assertEqual(convert(9), \\\"Pling\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 10 is plang as it has a factor 5\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plang'\",\n      \"test_code\": \"self.assertEqual(convert(10), \\\"Plang\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 14 is plong as it has a factor of 7\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plong'\",\n      \"test_code\": \"self.assertEqual(convert(14), \\\"Plong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 15 is pling plang as it has factors 3 and 5\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'PlingPlang'\",\n      \"test_code\": \"self.assertEqual(convert(15), \\\"PlingPlang\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 21 is pling plong as it has factors 3 and 7\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'PlingPlong'\",\n      \"test_code\": \"self.assertEqual(convert(21), \\\"PlingPlong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 25 is plang as it has a factor 5\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plang'\",\n      \"test_code\": \"self.assertEqual(convert(25), \\\"Plang\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 27 is pling as it has a factor 3\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Pling'\",\n      \"test_code\": \"self.assertEqual(convert(27), \\\"Pling\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 35 is plang plong as it has factors 5 and 7\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'PlangPlong'\",\n      \"test_code\": \"self.assertEqual(convert(35), \\\"PlangPlong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 49 is plong as it has a factor 7\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plong'\",\n      \"test_code\": \"self.assertEqual(convert(49), \\\"Plong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 52 is 52\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != '52'\",\n      \"test_code\": \"self.assertEqual(convert(52), \\\"52\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 105 is pling plang plong as it has factors 3 5 and 7\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'PlingPlangPlong'\",\n      \"test_code\": \"self.assertEqual(convert(105), \\\"PlingPlangPlong\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"Raindrops > the sound for 3125 is plang as it has a factor 5\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'Plang'\",\n      \"test_code\": \"self.assertEqual(convert(3125), \\\"Plang\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 2607,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 18 items\n\n../../work/judge/in/raindrops_test.py FFFFFFFFFFFFFFFFFF                 [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_1_is_1\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_3_is_pling\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_5_is_plang\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_7_is_plong\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_6_is_pling_as_it_has_a_factor_3\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_2_to_the_power_3_does_not_make_a_raindrop_sound_as_3_is_the_exponent_not_the_base\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_9_is_pling_as_it_has_a_factor_3\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_10_is_plang_as_it_has_a_factor_5\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_14_is_plong_as_it_has_a_factor_of_7\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_15_is_pling_plang_as_it_has_factors_3_and_5\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_21_is_pling_plong_as_it_has_factors_3_and_7\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_25_is_plang_as_it_has_a_factor_5\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_27_is_pling_as_it_has_a_factor_3\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_35_is_plang_plong_as_it_has_factors_5_and_7\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_49_is_plong_as_it_has_a_factor_7\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_52_is_52\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_105_is_pling_plang_plong_as_it_has_factors_3_5_and_7\nFAILED ../../work/judge/in/raindrops_test.py::RaindropsTest::test_the_sound_for_3125_is_plang_as_it_has_a_factor_5\n============================== 18 failed in 0.19s ==============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "52195328",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4018011,
+    "user_usec": 3062290,
+    "system_usec": 955721,
+    "nr_throttled": 26,
+    "throttled_usec": 577596,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

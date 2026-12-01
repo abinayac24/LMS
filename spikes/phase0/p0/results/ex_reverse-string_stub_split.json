@@ -1,0 +1,102 @@
+{
+ "summary": {
+  "name": "ex_reverse-string_stub_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 4722,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 1685,
+  "runner_status": "fail",
+  "tests": [
+   "ReverseString > an empty string:fail",
+   "ReverseString > a word:fail",
+   "ReverseString > a capitalized word:fail",
+   "ReverseString > a sentence with punctuation:fail",
+   "ReverseString > a palindrome:fail",
+   "ReverseString > an even sized word:fail",
+   "ReverseString > wide characters:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3246,
+  "cgroup": {
+   "memory_peak_bytes": "51339264",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4124492,
+   "user_usec": 3152606,
+   "system_usec": 971886,
+   "nr_throttled": 12,
+   "throttled_usec": 640119,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 1240,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/judge/in/reverse_string_test.py FFFFFFF                       [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_an_empty_string\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_a_word\nFAILED ../.",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_reverse-string_stub_split",
+  "mode": "split",
+  "wall_ms": 4722,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 3928,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 17,
+   "run_ms": 3246,
+   "results": {
+    "present": true,
+    "size": 1685,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"ReverseString > an empty string\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != ''\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"\\\"), \\\"\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a word\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'tobor'\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"robot\\\"), \\\"tobor\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a capitalized word\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'nemaR'\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"Ramen\\\"), \\\"nemaR\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a sentence with punctuation\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != \\\"!yrgnuh m'I\\\"\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"I'm hungry!\\\"), \\\"!yrgnuh m'I\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > a palindrome\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'racecar'\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"racecar\\\"), \\\"racecar\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > an even sized word\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'reward'\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"drawer\\\"), \\\"reward\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ReverseString > wide characters\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != '\\u732b\\u5b50'\",\n      \"test_code\": \"self.assertEqual(reverse(\\\"\\u5b50\\u732b\\\"), \\\"\\u732b\\u5b50\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 1240,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/judge/in/reverse_string_test.py FFFFFFF                       [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_an_empty_string\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_a_word\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_a_capitalized_word\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_a_sentence_with_punctuation\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_a_palindrome\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_an_even_sized_word\nFAILED ../../work/judge/in/reverse_string_test.py::ReverseStringTest::test_wide_characters\n============================== 7 failed in 0.14s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "51339264",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4124492,
+    "user_usec": 3152606,
+    "system_usec": 971886,
+    "nr_throttled": 12,
+    "throttled_usec": 640119,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

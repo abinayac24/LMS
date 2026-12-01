@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "HelloWorld > say hi",
+      "status": "fail",
+      "message": "AssertionError: 'Wrong' != 'Hello, World!'\n- Wrong\n+ Hello, World!\n : \n\nThis test expects a return of the string 'Hello, World!' \nDid you use print('Hello, World!') by mistake?",
+      "test_code": "msg = \"\\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\"\nself.assertEqual(hello(), \"Hello, World!\", msg=msg)",
+      "task_id": 0
+    }
+  ]
+}

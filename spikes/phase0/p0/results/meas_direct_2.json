@@ -1,0 +1,91 @@
+{
+ "summary": {
+  "name": "meas_direct_2",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 7439,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 348,
+  "runner_status": "pass",
+  "tests": [
+   "HelloWorld > say hi:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 4912,
+  "cgroup": {
+   "memory_peak_bytes": "37662720",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5945403,
+   "user_usec": 4606275,
+   "system_usec": 1339127,
+   "nr_throttled": 2,
+   "throttled_usec": 3942,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 467,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py .                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 1 passed in 0.30s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "meas_direct_2",
+  "mode": "direct",
+  "wall_ms": 7439,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1531,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 47,
+   "run_ms": 4912,
+   "results": {
+    "present": true,
+    "size": 348,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"pass\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 467,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py .                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 1 passed in 0.30s ===============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37662720",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5945403,
+    "user_usec": 4606275,
+    "system_usec": 1339127,
+    "nr_throttled": 2,
+    "throttled_usec": 3942,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

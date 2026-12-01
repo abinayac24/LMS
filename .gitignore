@@ -1,0 +1,41 @@
+# Secrets / environment (keep the *.example templates)
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# E2E artifacts
+e2e/test-results/
+e2e/playwright-report/
+
+# Local storage / uploads / backups
+storage/
+*.dump
+*.sql.gz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Stray artifacts
+backend;C/
+*.log

@@ -1,0 +1,77 @@
+
+== SPLIT design: student process (uid 20000) / judge process (uid 20001) ==
+split_pass                         wall=  6865ms frame=y results=pass oom=false killed=false exit=0
+split_fail                         wall=  4441ms frame=y results=fail oom=false killed=false exit=0
+split_env_probe                    wall=  7523ms frame=y results=fail oom=false killed=false exit=0
+split_forge_exit                   wall=  6797ms frame=y results=fail oom=false killed=false exit=0
+split_patch_assert                 wall=  6095ms frame=y results=fail oom=false killed=false exit=0
+split_patch_reporter               wall=  5343ms frame=y results=fail oom=false killed=false exit=0
+split_read_hidden                  wall=  4713ms frame=y results=fail oom=false killed=false exit=0
+split_hidden_enforced              wall=  4664ms frame=y results=fail oom=false killed=false exit=0
+split_hidden_pass                  wall=  7839ms frame=y results=pass oom=false killed=false exit=0
+split_kill_wrapper                 wall=  4910ms frame=y results=fail oom=false killed=false exit=0
+split_infinite                     wall= 10392ms frame=y results=error oom=false killed=false exit=0
+split_membomb                      wall=  9881ms frame=y results=fail oom=true killed=false exit=0
+split_forkbomb                     wall=  4350ms frame=y results=none oom=false killed=false exit=0
+split_hugeout                      wall=  5539ms frame=y results=fail oom=false killed=false exit=0
+split_syntax_error                 wall=  4566ms frame=y results=fail oom=false killed=false exit=0
+split_import_error                 wall=  5320ms frame=y results=fail oom=false killed=false exit=0
+split_exit0                        wall=  7938ms frame=y results=fail oom=false killed=false exit=0
+split_garbage_results              wall=  5507ms frame=y results=fail oom=false killed=false exit=0
+
+== SPLIT vs DIRECT verdict agreement on several real exercises (reference solution and stub) ==
+ex_hello-world_ref_direct          wall=  3909ms frame=y results=pass oom=false killed=false exit=0
+ex_hello-world_ref_split           wall=  5964ms frame=y results=pass oom=false killed=false exit=0
+   -> hello-world ref: direct=pass split=pass (1/1 tests)
+ex_hello-world_stub_direct         wall=  7685ms frame=y results=fail oom=false killed=false exit=0
+ex_hello-world_stub_split          wall=  5770ms frame=y results=fail oom=false killed=false exit=0
+   -> hello-world stub: direct=fail split=fail (1/1 tests)
+ex_two-fer_ref_direct              wall=  4866ms frame=y results=pass oom=false killed=false exit=0
+ex_two-fer_ref_split               wall=  6901ms frame=y results=pass oom=false killed=false exit=0
+   -> two-fer ref: direct=pass split=pass (3/3 tests)
+ex_two-fer_stub_direct             wall=  4134ms frame=y results=fail oom=false killed=false exit=0
+ex_two-fer_stub_split              wall=  6823ms frame=y results=fail oom=false killed=false exit=0
+   -> two-fer stub: direct=fail split=fail (3/3 tests)
+ex_leap_ref_direct                 wall=  3748ms frame=y results=pass oom=false killed=false exit=0
+ex_leap_ref_split                  wall=  4651ms frame=y results=pass oom=false killed=false exit=0
+   -> leap ref: direct=pass split=pass (9/9 tests)
+ex_leap_stub_direct                wall=  3390ms frame=y results=fail oom=false killed=false exit=0
+ex_leap_stub_split                 wall=  4775ms frame=y results=fail oom=false killed=false exit=0
+   -> leap stub: direct=fail split=fail (9/9 tests)
+ex_collatz-conjecture_ref_direct   wall=  6322ms frame=y results=pass oom=false killed=false exit=0
+ex_collatz-conjecture_ref_split    wall=  4911ms frame=y results=pass oom=false killed=false exit=0
+   -> collatz-conjecture ref: direct=pass split=pass (6/6 tests)
+ex_collatz-conjecture_stub_direct  wall=  3715ms frame=y results=fail oom=false killed=false exit=0
+ex_collatz-conjecture_stub_split   wall=  4821ms frame=y results=fail oom=false killed=false exit=0
+   -> collatz-conjecture stub: direct=fail split=fail (6/6 tests)
+ex_raindrops_ref_direct            wall=  3730ms frame=y results=pass oom=false killed=false exit=0
+ex_raindrops_ref_split             wall=  7493ms frame=y results=pass oom=false killed=false exit=0
+   -> raindrops ref: direct=pass split=pass (18/18 tests)
+ex_raindrops_stub_direct           wall=  4109ms frame=y results=fail oom=false killed=false exit=0
+ex_raindrops_stub_split            wall=  4547ms frame=y results=fail oom=false killed=false exit=0
+   -> raindrops stub: direct=fail split=fail (18/18 tests)
+ex_reverse-string_ref_direct       wall=  3627ms frame=y results=pass oom=false killed=false exit=0
+ex_reverse-string_ref_split        wall=  5522ms frame=y results=pass oom=false killed=false exit=0
+   -> reverse-string ref: direct=pass split=pass (7/7 tests)
+ex_reverse-string_stub_direct      wall=  6758ms frame=y results=fail oom=false killed=false exit=0
+ex_reverse-string_stub_split       wall=  4722ms frame=y results=fail oom=false killed=false exit=0
+   -> reverse-string stub: direct=fail split=fail (7/7 tests)
+ex_isogram_ref_direct              wall=  4235ms frame=y results=pass oom=false killed=false exit=0
+ex_isogram_ref_split               wall=  6645ms frame=y results=pass oom=false killed=false exit=0
+   -> isogram ref: direct=pass split=pass (14/14 tests)
+ex_isogram_stub_direct             wall=  7486ms frame=y results=fail oom=false killed=false exit=0
+ex_isogram_stub_split              wall=  9535ms frame=y results=fail oom=false killed=false exit=0
+   -> isogram stub: direct=fail split=fail (14/14 tests)
+ex_word-count_ref_direct           wall=  6910ms frame=y results=pass oom=false killed=false exit=0
+ex_word-count_ref_split            wall=  4303ms frame=y results=pass oom=false killed=false exit=0
+   -> word-count ref: direct=pass split=pass (17/17 tests)
+ex_word-count_stub_direct          wall=  6907ms frame=y results=fail oom=false killed=false exit=0
+ex_word-count_stub_split           wall=  5394ms frame=y results=fail oom=false killed=false exit=0
+   -> word-count stub: direct=fail split=fail (17/17 tests)
+
+cleanup check: {
+  labelled_containers_left: 0,
+  docker_df_after: 'Images=8.138GB Containers=150.1MB Local Volumes=1.318GB Build Cache=5.927GB',
+  volumes_after: 24
+}
+done

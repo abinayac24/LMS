@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "name": "diagconc16_4",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 27284,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": false,
+  "results_valid_json": false,
+  "wrapper_timed_out": true,
+  "run_ms": 10173,
+  "cgroup": {
+   "memory_peak_bytes": "28712960",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 7718896,
+   "user_usec": 4752725,
+   "system_usec": 2966170,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 0,
+  "runner_log_head": "",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "diagconc16_4",
+  "mode": "direct",
+  "wall_ms": 27284,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 611,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": -9,
+   "timed_out": true,
+   "prep_ms": 289,
+   "run_ms": 10173,
+   "results": {
+    "present": false
+   },
+   "runner_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "28712960",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 7718896,
+    "user_usec": 4752725,
+    "system_usec": 2966170,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

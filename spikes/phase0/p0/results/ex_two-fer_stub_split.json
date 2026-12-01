@@ -1,0 +1,98 @@
+{
+ "summary": {
+  "name": "ex_two-fer_stub_split",
+  "mode": "split",
+  "note": "",
+  "wall_ms": 6823,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 840,
+  "runner_status": "fail",
+  "tests": [
+   "TwoFer > no name given:fail",
+   "TwoFer > a name given:fail",
+   "TwoFer > another name given:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 4744,
+  "cgroup": {
+   "memory_peak_bytes": "51630080",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5704556,
+   "user_usec": 4438225,
+   "system_usec": 1266330,
+   "nr_throttled": 19,
+   "throttled_usec": 776400,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 839,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/judge/in/two_fer_test.py FFF                                  [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/two_fer_test.py::TwoFerTest::test_no_name_given - ...\nFAILED ../../work/judge/in/two_fer_test.py::TwoFerTest::test_a_name_given - A...\nFAILED ../../work/judg",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_two-fer_stub_split",
+  "mode": "split",
+  "wall_ms": 6823,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 2531,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 20,
+   "run_ms": 4744,
+   "results": {
+    "present": true,
+    "size": 840,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"TwoFer > no name given\",\n      \"status\": \"fail\",\n      \"message\": \"RuntimeError: two_fer() missing 1 required positional argument: 'name'\",\n      \"test_code\": \"self.assertEqual(two_fer(), \\\"One for you, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > a name given\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'One for Alice, one for me.'\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Alice\\\"), \\\"One for Alice, one for me.\\\")\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"TwoFer > another name given\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: None != 'One for Bob, one for me.'\",\n      \"test_code\": \"self.assertEqual(two_fer(\\\"Bob\\\"), \\\"One for Bob, one for me.\\\")\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 839,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 3 items\n\n../../work/judge/in/two_fer_test.py FFF                                  [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/two_fer_test.py::TwoFerTest::test_no_name_given - ...\nFAILED ../../work/judge/in/two_fer_test.py::TwoFerTest::test_a_name_given - A...\nFAILED ../../work/judge/in/two_fer_test.py::TwoFerTest::test_another_name_given\n============================== 3 failed in 0.23s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": false
+   },
+   "cgroup": {
+    "memory_peak_bytes": "51630080",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5704556,
+    "user_usec": 4438225,
+    "system_usec": 1266330,
+    "nr_throttled": 19,
+    "throttled_usec": 776400,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

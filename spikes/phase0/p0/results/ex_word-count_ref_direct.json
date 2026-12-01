@@ -1,0 +1,107 @@
+{
+ "summary": {
+  "name": "ex_word-count_ref_direct",
+  "mode": "direct",
+  "note": "",
+  "wall_ms": 6910,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 3665,
+  "runner_status": "pass",
+  "tests": [
+   "WordCount > count one word:pass",
+   "WordCount > count one of each word:pass",
+   "WordCount > multiple occurrences of a word:pass",
+   "WordCount > handles cramped lists:pass",
+   "WordCount > handles expanded lists:pass",
+   "WordCount > ignore punctuation:pass",
+   "WordCount > include numbers:pass",
+   "WordCount > normalize case:pass",
+   "WordCount > with apostrophes:pass",
+   "WordCount > with quotations:pass",
+   "WordCount > substrings from the beginning:pass",
+   "WordCount > multiple spaces not detected as a word:pass",
+   "WordCount > alternating word separators not detected as a word:pass",
+   "WordCount > quotation for word with apostrophe:pass",
+   "WordCount > tabs:pass",
+   "WordCount > non alphanumeric:pass",
+   "WordCount > multiple apostrophes ignored:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 4608,
+  "cgroup": {
+   "memory_peak_bytes": "37707776",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5985307,
+   "user_usec": 4660723,
+   "system_usec": 1324583,
+   "nr_throttled": 7,
+   "throttled_usec": 23454,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 469,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 17 items\n\n../../work/in/word_count_test.py .................                       [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 17 passed in 0.27s ==============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "ex_word-count_ref_direct",
+  "mode": "direct",
+  "wall_ms": 6910,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 5334,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 57,
+   "run_ms": 4608,
+   "results": {
+    "present": true,
+    "size": 3665,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"WordCount > count one word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"word\\\"), {\\\"word\\\": 1})\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > count one of each word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"one of each\\\"), {\\\"one\\\": 1, \\\"of\\\": 1, \\\"each\\\": 1})\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > multiple occurrences of a word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"one fish two fish red fish blue fish\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > handles cramped lists\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"one,two,three\\\"), {\\\"one\\\": 1, \\\"two\\\": 1, \\\"three\\\": 1})\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > handles expanded lists\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"one,\\\\ntwo,\\\\nthree\\\"), {\\\"one\\\": 1, \\\"two\\\": 1, \\\"three\\\": 1}\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > ignore punctuation\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"car: carpet as java: javascript!!&@$%^&\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > include numbers\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"testing, 1, 2 testing\\\"), {\\\"testing\\\": 2, \\\"1\\\": 1, \\\"2\\\": 1}\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > normalize case\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"go Go GO Stop stop\\\"), {\\\"go\\\": 3, \\\"stop\\\": 2})\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > with apostrophes\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"'First: don't laugh. Then: don't cry. You're getting it.'\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > with quotations\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"Joe can't tell between 'large' and large.\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > substrings from the beginning\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"Joe can't tell between app, apple and a.\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > multiple spaces not detected as a word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\" multiple   whitespaces\\\"), {\\\"multiple\\\": 1, \\\"whitespaces\\\": 1}\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > alternating word separators not detected as a word\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\",\\\\n,one,\\\\n ,two \\\\n 'three'\\\"), {\\\"one\\\": 1, \\\"two\\\": 1, \\\"three\\\": 1}\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > quotation for word with apostrophe\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"can, can't, 'can't'\\\"), {\\\"can\\\": 1, \\\"can't\\\": 2})\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > tabs\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > non alphanumeric\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(\\n    count_words(\\\"hey,my_spacebar_is_broken\\\"),\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"WordCount > multiple apostrophes ignored\",\n      \"status\": \"pass\",\n      \"test_code\": \"self.assertEqual(count_words(\\\"''hey''\\\"), {\\\"hey\\\": 1})\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 469,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 17 items\n\n../../work/in/word_count_test.py .................                       [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 17 passed in 0.27s ==============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37707776",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5985307,
+    "user_usec": 4660723,
+    "system_usec": 1324583,
+    "nr_throttled": 7,
+    "throttled_usec": 23454,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

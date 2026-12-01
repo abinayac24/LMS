@@ -1,0 +1,224 @@
+{
+ "host": "CPUs=8 MemTotal=8239316992 Server=29.7.2 OS=Docker Desktop Kernel=6.18.33.2-microsoft-standard-WSL2 Cgroup=2",
+ "image_bytes": {
+  "phase0-python-test-runner": 22546356,
+  "lms-p0-harness": 22552771
+ },
+ "bare_container_start_ms": [
+  667,
+  764,
+  1022,
+  844,
+  1181,
+  1267,
+  934,
+  924
+ ],
+ "sequential": {
+  "direct": [
+   {
+    "wall_ms": 5166,
+    "run_ms": 3688,
+    "mem_peak": "38117376",
+    "cpu_usec": 4369293,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 5268,
+    "run_ms": 3081,
+    "mem_peak": "37851136",
+    "cpu_usec": 4294347,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 7439,
+    "run_ms": 4912,
+    "mem_peak": "37662720",
+    "cpu_usec": 5945403,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4958,
+    "run_ms": 3389,
+    "mem_peak": "37675008",
+    "cpu_usec": 4163483,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 3883,
+    "run_ms": 2375,
+    "mem_peak": "38371328",
+    "cpu_usec": 3168867,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4005,
+    "run_ms": 2726,
+    "mem_peak": "38129664",
+    "cpu_usec": 3345081,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4357,
+    "run_ms": 2780,
+    "mem_peak": "37949440",
+    "cpu_usec": 3744462,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 6445,
+    "run_ms": 4932,
+    "mem_peak": "37650432",
+    "cpu_usec": 5616811,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4662,
+    "run_ms": 2878,
+    "mem_peak": "37781504",
+    "cpu_usec": 3698119,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 3899,
+    "run_ms": 2676,
+    "mem_peak": "37896192",
+    "cpu_usec": 3310839,
+    "status": "pass"
+   }
+  ],
+  "split": [
+   {
+    "wall_ms": 4586,
+    "run_ms": 3060,
+    "mem_peak": "51933184",
+    "cpu_usec": 3820988,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4682,
+    "run_ms": 3354,
+    "mem_peak": "51654656",
+    "cpu_usec": 4021560,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 7346,
+    "run_ms": 5836,
+    "mem_peak": "51335168",
+    "cpu_usec": 6711243,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 5092,
+    "run_ms": 3580,
+    "mem_peak": "51417088",
+    "cpu_usec": 4309970,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4201,
+    "run_ms": 3012,
+    "mem_peak": "51990528",
+    "cpu_usec": 3643913,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4641,
+    "run_ms": 3258,
+    "mem_peak": "51773440",
+    "cpu_usec": 4046174,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4165,
+    "run_ms": 2732,
+    "mem_peak": "51806208",
+    "cpu_usec": 3328458,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 7771,
+    "run_ms": 5850,
+    "mem_peak": "51376128",
+    "cpu_usec": 7083902,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4788,
+    "run_ms": 3293,
+    "mem_peak": "51613696",
+    "cpu_usec": 4124505,
+    "status": "pass"
+   },
+   {
+    "wall_ms": 4745,
+    "run_ms": 3192,
+    "mem_peak": "52191232",
+    "cpu_usec": 3846038,
+    "status": "pass"
+   }
+  ]
+ },
+ "concurrency": {
+  "1": {
+   "total_wall_ms": 4501,
+   "per_run_wall_ms": [
+    4141
+   ],
+   "all_pass": true,
+   "failures": 0
+  },
+  "4": {
+   "total_wall_ms": 9923,
+   "per_run_wall_ms": [
+    8199,
+    8480,
+    8804,
+    9099
+   ],
+   "all_pass": true,
+   "failures": 0
+  },
+  "8": {
+   "total_wall_ms": 16736,
+   "per_run_wall_ms": [
+    14509,
+    13956,
+    13388,
+    14611,
+    14855,
+    15121,
+    15377,
+    15509
+   ],
+   "all_pass": true,
+   "failures": 0
+  },
+  "16": {
+   "total_wall_ms": 25081,
+   "per_run_wall_ms": [
+    14977,
+    18078,
+    18958,
+    19577,
+    23189,
+    23408,
+    19711,
+    20001,
+    21590,
+    20328,
+    21869,
+    21377,
+    22779,
+    22296,
+    20065,
+    19508
+   ],
+   "all_pass": false,
+   "failures": 16
+  }
+ },
+ "docker_df_before": "Images=8.138GB Containers=150.1MB Local Volumes=1.318GB Build Cache=5.927GB",
+ "volumes_before": 24
+}

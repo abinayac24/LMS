@@ -1,0 +1,70 @@
+# Production gateway for https://lms.agnocon.com (separate from the development Caddyfile).
+#
+# Certificates: Caddy obtains and renews a publicly trusted certificate (Let's Encrypt, with ZeroSSL
+# as fallback) automatically; HTTP -> HTTPS redirects are created automatically. Requirements:
+# DNS A/AAAA for lms.agnocon.com pointing at this server, and inbound 80/tcp + 443/tcp(+udp) open.
+# The certificate store is the caddy_data volume: keep it across restarts (rate limits!).
+{
+    email {$ACME_EMAIL}
+    log {
+        output stdout
+        format filter {
+            wrap json
+            # Old invitation links carried the token in the query string: never log it.
+            fields {
+                request>uri query {
+                    replace token REDACTED
+                }
+            }
+        }
+        level INFO
+    }
+}
+
+lms.agnocon.com {
+    encode zstd gzip
+
+    # Applies to every response. HSTS: one year, NO includeSubDomains and NO preload (both are
+    # hard to undo; enable them deliberately once every subdomain is known to serve HTTPS).
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    # API -> FastAPI. Caddy overwrites any client-supplied X-Forwarded-* header and passes the
+    # original Host unchanged; the backend trusts those headers only from this container's
+    # fixed address. API responses keep the backend's own strict CSP.
+    # Upload parts are raw bodies of up to LMS_UPLOAD_PART_MB (8 MB by default): cap them at 16 MB so
+    # a client cannot stream unbounded data at the API (the backend also enforces the exact part size).
+    @uploadparts path_regexp ^/api/v1/courses/[^/]+/files/[^/]+/parts/[0-9]+$
+    handle @uploadparts {
+        request_body {
+            max_size 16MB
+        }
+        reverse_proxy backend:8000
+    }
+
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # Built single-page app (static files; no dev server in production).
+    handle {
+        header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        reverse_proxy frontend:80
+    }
+
+    # A stopped or restarting upstream must not show a bare "502": answer with a readable page.
+    handle_errors {
+        @upstream expression {err.status_code} in [502, 503, 504]
+        handle @upstream {
+            header Content-Type "text/html; charset=utf-8"
+            header Cache-Control "no-store"
+            respond `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temporarily unavailable</title><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#1f2937"><h1 style="font-size:1.4rem">The service is temporarily unavailable</h1><p>The application could not be reached just now. Nothing you entered was lost and your invitation link is still valid. Please wait a minute and reload this page. If it keeps happening, contact your administrator.</p></body></html>` 503
+        }
+    }
+}

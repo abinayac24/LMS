@@ -1,0 +1,102 @@
+{
+ "summary": {
+  "name": "split_membomb",
+  "mode": "split",
+  "note": "memory 256m, whole container",
+  "wall_ms": 9881,
+  "killed_by_harness": false,
+  "oom_killed": true,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 426,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 8363,
+  "probe": {
+   "allocated_mb": 232
+  },
+  "cgroup": {
+   "memory_peak_bytes": "268435456",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 9130781,
+   "user_usec": 6660871,
+   "system_usec": 2469909,
+   "nr_throttled": 45,
+   "throttled_usec": 1477671,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 97,
+   "memevents_oom": 4,
+   "memevents_oom_kill": 1,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 672,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hello_world_test.py::HelloWorldTest::test_say_hi\n============================== 1 failed in 0.24s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "split_membomb",
+  "mode": "split",
+  "wall_ms": 9881,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "true|0|exited",
+  "stdout_bytes": 1962,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 28,
+   "run_ms": 8363,
+   "results": {
+    "present": true,
+    "size": 426,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"TimeoutError: student module failed to load: no handshake\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 672,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hello_world_test.py::HelloWorldTest::test_say_hi\n============================== 1 failed in 0.24s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": true,
+    "size": 21,
+    "truncated": false,
+    "text": "{\"allocated_mb\": 232}"
+   },
+   "cgroup": {
+    "memory_peak_bytes": "268435456",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 9130781,
+    "user_usec": 6660871,
+    "system_usec": 2469909,
+    "nr_throttled": 45,
+    "throttled_usec": 1477671,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 97,
+    "memevents_oom": 4,
+    "memevents_oom_kill": 1,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

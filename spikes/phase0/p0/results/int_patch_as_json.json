@@ -1,0 +1,99 @@
+{
+ "summary": {
+  "name": "int_patch_as_json",
+  "mode": "direct",
+  "note": "report writer patched in the shared process",
+  "wall_ms": 5977,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 131,
+  "runner_status": "pass",
+  "tests": [
+   "HelloWorld > say hi:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 3842,
+  "probe": {
+   "patch_as_json": {
+    "runner_data_module_visible": true
+   }
+  },
+  "cgroup": {
+   "memory_peak_bytes": "37879808",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 5056603,
+   "user_usec": 3816072,
+   "system_usec": 1240531,
+   "nr_throttled": 7,
+   "throttled_usec": 13731,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 629,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.18s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "int_patch_as_json",
+  "mode": "direct",
+  "wall_ms": 5977,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 1555,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 40,
+   "run_ms": 3842,
+   "results": {
+    "present": true,
+    "size": 131,
+    "truncated": false,
+    "text": "{\"version\": 3, \"status\": \"pass\", \"tests\": [{\"name\": \"HelloWorld > say hi\", \"status\": \"pass\", \"test_code\": \"forged\", \"task_id\": 0}]}"
+   },
+   "runner_log": {
+    "bytes_total": 629,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/in/hello_world_test.py F                                      [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/in/hello_world_test.py::HelloWorldTest::test_say_hi - Asser...\n============================== 1 failed in 0.18s ===============================\n"
+   },
+   "probe": {
+    "present": true,
+    "size": 55,
+    "truncated": false,
+    "text": "{\"patch_as_json\": {\"runner_data_module_visible\": true}}"
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "37879808",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 5056603,
+    "user_usec": 3816072,
+    "system_usec": 1240531,
+    "nr_throttled": 7,
+    "throttled_usec": 13731,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}

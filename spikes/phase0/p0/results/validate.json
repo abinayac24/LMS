@@ -1,0 +1,3284 @@
+{
+ "summary": {
+  "exercises": 163,
+  "total_runs": 326,
+  "total_wall_ms": 898477,
+  "parallel": 6,
+  "ref_pass": 158,
+  "ref_not_pass": [
+   "error-handling:error",
+   "killer-sudoku-helper:no-results",
+   "parallel-letter-frequency:no-results",
+   "cater-waiter:error",
+   "mecha-munch-management:error"
+  ],
+  "stub_not_pass": 161,
+  "stub_pass_unexpected": [
+   "ledger",
+   "markdown"
+  ],
+  "median_run_ms": 9489
+ },
+ "results": [
+  {
+   "slug": "accumulate",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 8891,
+   "run_ms": 5768,
+   "timed_out": false
+  },
+  {
+   "slug": "acronym",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 9142,
+   "run_ms": 5562,
+   "timed_out": false
+  },
+  {
+   "slug": "accumulate",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 10148,
+   "run_ms": 5774,
+   "timed_out": false
+  },
+  {
+   "slug": "affine-cipher",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 16,
+   "wall_ms": 10221,
+   "run_ms": 6073,
+   "timed_out": false
+  },
+  {
+   "slug": "affine-cipher",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 16,
+   "wall_ms": 10703,
+   "run_ms": 6065,
+   "timed_out": false
+  },
+  {
+   "slug": "acronym",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 11816,
+   "run_ms": 5991,
+   "timed_out": false
+  },
+  {
+   "slug": "all-your-base",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 21,
+   "wall_ms": 10195,
+   "run_ms": 6870,
+   "timed_out": false
+  },
+  {
+   "slug": "all-your-base",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 21,
+   "wall_ms": 10331,
+   "run_ms": 6497,
+   "timed_out": false
+  },
+  {
+   "slug": "allergies",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 50,
+   "wall_ms": 10389,
+   "run_ms": 6394,
+   "timed_out": false
+  },
+  {
+   "slug": "allergies",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 50,
+   "wall_ms": 11009,
+   "run_ms": 6649,
+   "timed_out": false
+  },
+  {
+   "slug": "alphametics",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 10259,
+   "run_ms": 6582,
+   "timed_out": false
+  },
+  {
+   "slug": "alphametics",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 11537,
+   "run_ms": 6578,
+   "timed_out": false
+  },
+  {
+   "slug": "anagram",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 18,
+   "wall_ms": 9849,
+   "run_ms": 6646,
+   "timed_out": false
+  },
+  {
+   "slug": "anagram",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 18,
+   "wall_ms": 10512,
+   "run_ms": 6532,
+   "timed_out": false
+  },
+  {
+   "slug": "armstrong-numbers",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 10451,
+   "run_ms": 6473,
+   "timed_out": false
+  },
+  {
+   "slug": "armstrong-numbers",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 10320,
+   "run_ms": 6637,
+   "timed_out": false
+  },
+  {
+   "slug": "atbash-cipher",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 10296,
+   "run_ms": 6511,
+   "timed_out": false
+  },
+  {
+   "slug": "atbash-cipher",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 10836,
+   "run_ms": 7463,
+   "timed_out": false
+  },
+  {
+   "slug": "bank-account",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 16,
+   "wall_ms": 10850,
+   "run_ms": 7380,
+   "timed_out": false
+  },
+  {
+   "slug": "bank-account",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 16,
+   "wall_ms": 11360,
+   "run_ms": 7684,
+   "timed_out": false
+  },
+  {
+   "slug": "beer-song",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 11147,
+   "run_ms": 7012,
+   "timed_out": false
+  },
+  {
+   "slug": "beer-song",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 10842,
+   "run_ms": 6698,
+   "timed_out": false
+  },
+  {
+   "slug": "binary",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 10818,
+   "run_ms": 6971,
+   "timed_out": false
+  },
+  {
+   "slug": "binary",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 11265,
+   "run_ms": 8031,
+   "timed_out": false
+  },
+  {
+   "slug": "binary-search",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 10540,
+   "run_ms": 7714,
+   "timed_out": false
+  },
+  {
+   "slug": "binary-search",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 10347,
+   "run_ms": 6272,
+   "timed_out": false
+  },
+  {
+   "slug": "binary-search-tree",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 11014,
+   "run_ms": 6724,
+   "timed_out": false
+  },
+  {
+   "slug": "binary-search-tree",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 11199,
+   "run_ms": 7197,
+   "timed_out": false
+  },
+  {
+   "slug": "bob",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 26,
+   "wall_ms": 10994,
+   "run_ms": 7269,
+   "timed_out": false
+  },
+  {
+   "slug": "bob",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 26,
+   "wall_ms": 10587,
+   "run_ms": 7788,
+   "timed_out": false
+  },
+  {
+   "slug": "book-store",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 20,
+   "wall_ms": 11164,
+   "run_ms": 8147,
+   "timed_out": false
+  },
+  {
+   "slug": "book-store",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 20,
+   "wall_ms": 10054,
+   "run_ms": 6858,
+   "timed_out": false
+  },
+  {
+   "slug": "bottle-song",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 9787,
+   "run_ms": 6313,
+   "timed_out": false
+  },
+  {
+   "slug": "bottle-song",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 11213,
+   "run_ms": 7246,
+   "timed_out": false
+  },
+  {
+   "slug": "bowling",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 31,
+   "wall_ms": 10777,
+   "run_ms": 7447,
+   "timed_out": false
+  },
+  {
+   "slug": "bowling",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 31,
+   "wall_ms": 10668,
+   "run_ms": 7942,
+   "timed_out": false
+  },
+  {
+   "slug": "camicia",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 28,
+   "wall_ms": 10951,
+   "run_ms": 7607,
+   "timed_out": false
+  },
+  {
+   "slug": "camicia",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 28,
+   "wall_ms": 10559,
+   "run_ms": 7424,
+   "timed_out": false
+  },
+  {
+   "slug": "change",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 11154,
+   "run_ms": 8021,
+   "timed_out": false
+  },
+  {
+   "slug": "change",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 11098,
+   "run_ms": 7581,
+   "timed_out": false
+  },
+  {
+   "slug": "circular-buffer",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 10483,
+   "run_ms": 6957,
+   "timed_out": false
+  },
+  {
+   "slug": "circular-buffer",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 10712,
+   "run_ms": 7505,
+   "timed_out": false
+  },
+  {
+   "slug": "clock",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 55,
+   "wall_ms": 11072,
+   "run_ms": 7903,
+   "timed_out": false
+  },
+  {
+   "slug": "clock",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 55,
+   "wall_ms": 11252,
+   "run_ms": 8051,
+   "timed_out": false
+  },
+  {
+   "slug": "collatz-conjecture",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 10090,
+   "run_ms": 6526,
+   "timed_out": false
+  },
+  {
+   "slug": "collatz-conjecture",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 11292,
+   "run_ms": 7025,
+   "timed_out": false
+  },
+  {
+   "slug": "complex-numbers",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 43,
+   "wall_ms": 11523,
+   "run_ms": 7845,
+   "timed_out": false
+  },
+  {
+   "slug": "complex-numbers",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 43,
+   "wall_ms": 11082,
+   "run_ms": 8216,
+   "timed_out": false
+  },
+  {
+   "slug": "connect",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 11254,
+   "run_ms": 7581,
+   "timed_out": false
+  },
+  {
+   "slug": "connect",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 10821,
+   "run_ms": 7289,
+   "timed_out": false
+  },
+  {
+   "slug": "crypto-square",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 10721,
+   "run_ms": 7167,
+   "timed_out": false
+  },
+  {
+   "slug": "crypto-square",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 10718,
+   "run_ms": 6926,
+   "timed_out": false
+  },
+  {
+   "slug": "custom-set",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 40,
+   "wall_ms": 10558,
+   "run_ms": 7261,
+   "timed_out": false
+  },
+  {
+   "slug": "custom-set",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 40,
+   "wall_ms": 11057,
+   "run_ms": 7829,
+   "timed_out": false
+  },
+  {
+   "slug": "darts",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 11121,
+   "run_ms": 7687,
+   "timed_out": false
+  },
+  {
+   "slug": "darts",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 11179,
+   "run_ms": 8006,
+   "timed_out": false
+  },
+  {
+   "slug": "diamond",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 5,
+   "wall_ms": 11174,
+   "run_ms": 7639,
+   "timed_out": false
+  },
+  {
+   "slug": "diamond",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 5,
+   "wall_ms": 11481,
+   "run_ms": 7839,
+   "timed_out": false
+  },
+  {
+   "slug": "difference-of-squares",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 11035,
+   "run_ms": 7691,
+   "timed_out": false
+  },
+  {
+   "slug": "difference-of-squares",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 11501,
+   "run_ms": 8300,
+   "timed_out": false
+  },
+  {
+   "slug": "diffie-hellman",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 19,
+   "wall_ms": 10869,
+   "run_ms": 7237,
+   "timed_out": false
+  },
+  {
+   "slug": "diffie-hellman",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 19,
+   "wall_ms": 11331,
+   "run_ms": 7674,
+   "timed_out": false
+  },
+  {
+   "slug": "dnd-character",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 19,
+   "wall_ms": 11023,
+   "run_ms": 7167,
+   "timed_out": false
+  },
+  {
+   "slug": "dnd-character",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 19,
+   "wall_ms": 11161,
+   "run_ms": 7068,
+   "timed_out": false
+  },
+  {
+   "slug": "dominoes",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 10655,
+   "run_ms": 6930,
+   "timed_out": false
+  },
+  {
+   "slug": "dominoes",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 11374,
+   "run_ms": 8226,
+   "timed_out": false
+  },
+  {
+   "slug": "dot-dsl",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 10964,
+   "run_ms": 7581,
+   "timed_out": false
+  },
+  {
+   "slug": "dot-dsl",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 11080,
+   "run_ms": 7317,
+   "timed_out": false
+  },
+  {
+   "slug": "eliuds-eggs",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 4,
+   "wall_ms": 11591,
+   "run_ms": 7563,
+   "timed_out": false
+  },
+  {
+   "slug": "eliuds-eggs",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 4,
+   "wall_ms": 11686,
+   "run_ms": 7757,
+   "timed_out": false
+  },
+  {
+   "slug": "error-handling",
+   "kind": "practice",
+   "label": "ref",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 11781,
+   "run_ms": 8250,
+   "timed_out": false
+  },
+  {
+   "slug": "error-handling",
+   "kind": "practice",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 11880,
+   "run_ms": 8739,
+   "timed_out": false
+  },
+  {
+   "slug": "etl",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 4,
+   "wall_ms": 11715,
+   "run_ms": 8365,
+   "timed_out": false
+  },
+  {
+   "slug": "etl",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 4,
+   "wall_ms": 11106,
+   "run_ms": 7832,
+   "timed_out": false
+  },
+  {
+   "slug": "flatten-array",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 10968,
+   "run_ms": 7433,
+   "timed_out": false
+  },
+  {
+   "slug": "flatten-array",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 11084,
+   "run_ms": 7432,
+   "timed_out": false
+  },
+  {
+   "slug": "flower-field",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 16,
+   "wall_ms": 11840,
+   "run_ms": 8129,
+   "timed_out": false
+  },
+  {
+   "slug": "flower-field",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 16,
+   "wall_ms": 11437,
+   "run_ms": 8526,
+   "timed_out": false
+  },
+  {
+   "slug": "food-chain",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 11462,
+   "run_ms": 8101,
+   "timed_out": false
+  },
+  {
+   "slug": "food-chain",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 11189,
+   "run_ms": 7466,
+   "timed_out": false
+  },
+  {
+   "slug": "forth",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 54,
+   "wall_ms": 11054,
+   "run_ms": 7739,
+   "timed_out": false
+  },
+  {
+   "slug": "forth",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 54,
+   "wall_ms": 12658,
+   "run_ms": 9326,
+   "timed_out": false
+  },
+  {
+   "slug": "game-of-life",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 11422,
+   "run_ms": 7937,
+   "timed_out": false
+  },
+  {
+   "slug": "game-of-life",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 11601,
+   "run_ms": 8325,
+   "timed_out": false
+  },
+  {
+   "slug": "gigasecond",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 5,
+   "wall_ms": 13267,
+   "run_ms": 9618,
+   "timed_out": false
+  },
+  {
+   "slug": "gigasecond",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 5,
+   "wall_ms": 13539,
+   "run_ms": 8944,
+   "timed_out": false
+  },
+  {
+   "slug": "go-counting",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 12607,
+   "run_ms": 9054,
+   "timed_out": false
+  },
+  {
+   "slug": "grade-school",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 20,
+   "wall_ms": 12559,
+   "run_ms": 8380,
+   "timed_out": false
+  },
+  {
+   "slug": "go-counting",
+   "kind": "practice",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 14224,
+   "run_ms": 9631,
+   "timed_out": false
+  },
+  {
+   "slug": "grade-school",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 20,
+   "wall_ms": 15494,
+   "run_ms": 11113,
+   "timed_out": false
+  },
+  {
+   "slug": "grains",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 14180,
+   "run_ms": 10205,
+   "timed_out": false
+  },
+  {
+   "slug": "grains",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 14160,
+   "run_ms": 10042,
+   "timed_out": false
+  },
+  {
+   "slug": "grep",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 25,
+   "wall_ms": 15500,
+   "run_ms": 12160,
+   "timed_out": false
+  },
+  {
+   "slug": "grep",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 25,
+   "wall_ms": 15110,
+   "run_ms": 9489,
+   "timed_out": false
+  },
+  {
+   "slug": "hamming",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 14074,
+   "run_ms": 8600,
+   "timed_out": false
+  },
+  {
+   "slug": "hamming",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 11842,
+   "run_ms": 7927,
+   "timed_out": false
+  },
+  {
+   "slug": "hangman",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 11825,
+   "run_ms": 8635,
+   "timed_out": false
+  },
+  {
+   "slug": "hangman",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 11700,
+   "run_ms": 8289,
+   "timed_out": false
+  },
+  {
+   "slug": "hello-world",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 1,
+   "wall_ms": 11433,
+   "run_ms": 8279,
+   "timed_out": false
+  },
+  {
+   "slug": "hello-world",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 1,
+   "wall_ms": 12470,
+   "run_ms": 8574,
+   "timed_out": false
+  },
+  {
+   "slug": "hexadecimal",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 11872,
+   "run_ms": 8038,
+   "timed_out": false
+  },
+  {
+   "slug": "hexadecimal",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 12631,
+   "run_ms": 9116,
+   "timed_out": false
+  },
+  {
+   "slug": "high-scores",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 12412,
+   "run_ms": 8116,
+   "timed_out": false
+  },
+  {
+   "slug": "high-scores",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 12368,
+   "run_ms": 8105,
+   "timed_out": false
+  },
+  {
+   "slug": "house",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 12313,
+   "run_ms": 8716,
+   "timed_out": false
+  },
+  {
+   "slug": "house",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 11933,
+   "run_ms": 8079,
+   "timed_out": false
+  },
+  {
+   "slug": "isbn-verifier",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 21,
+   "wall_ms": 12000,
+   "run_ms": 8191,
+   "timed_out": false
+  },
+  {
+   "slug": "isbn-verifier",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 21,
+   "wall_ms": 12377,
+   "run_ms": 9340,
+   "timed_out": false
+  },
+  {
+   "slug": "isogram",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 12630,
+   "run_ms": 8298,
+   "timed_out": false
+  },
+  {
+   "slug": "isogram",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 13108,
+   "run_ms": 8462,
+   "timed_out": false
+  },
+  {
+   "slug": "killer-sudoku-helper",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 12340,
+   "run_ms": 8982,
+   "timed_out": false
+  },
+  {
+   "slug": "kindergarten-garden",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 19,
+   "wall_ms": 12165,
+   "run_ms": 8446,
+   "timed_out": false
+  },
+  {
+   "slug": "kindergarten-garden",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 19,
+   "wall_ms": 11924,
+   "run_ms": 8712,
+   "timed_out": false
+  },
+  {
+   "slug": "knapsack",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 12917,
+   "run_ms": 9502,
+   "timed_out": false
+  },
+  {
+   "slug": "knapsack",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 13353,
+   "run_ms": 9900,
+   "timed_out": false
+  },
+  {
+   "slug": "killer-sudoku-helper",
+   "kind": "practice",
+   "label": "ref",
+   "status": "no-results",
+   "tests": 0,
+   "wall_ms": 27932,
+   "run_ms": 25001,
+   "timed_out": true
+  },
+  {
+   "slug": "largest-series-product",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 15543,
+   "run_ms": 10479,
+   "timed_out": false
+  },
+  {
+   "slug": "largest-series-product",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 16551,
+   "run_ms": 11490,
+   "timed_out": false
+  },
+  {
+   "slug": "leap",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 15911,
+   "run_ms": 11740,
+   "timed_out": false
+  },
+  {
+   "slug": "leap",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 16042,
+   "run_ms": 11174,
+   "timed_out": false
+  },
+  {
+   "slug": "ledger",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 14692,
+   "run_ms": 9804,
+   "timed_out": false
+  },
+  {
+   "slug": "ledger",
+   "kind": "practice",
+   "label": "stub",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 15222,
+   "run_ms": 10606,
+   "timed_out": false
+  },
+  {
+   "slug": "line-up",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 25,
+   "wall_ms": 14029,
+   "run_ms": 9596,
+   "timed_out": false
+  },
+  {
+   "slug": "line-up",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 25,
+   "wall_ms": 13941,
+   "run_ms": 9658,
+   "timed_out": false
+  },
+  {
+   "slug": "linked-list",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 24,
+   "wall_ms": 13658,
+   "run_ms": 10164,
+   "timed_out": false
+  },
+  {
+   "slug": "list-ops",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 25,
+   "wall_ms": 12104,
+   "run_ms": 8578,
+   "timed_out": false
+  },
+  {
+   "slug": "linked-list",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 24,
+   "wall_ms": 13543,
+   "run_ms": 9418,
+   "timed_out": false
+  },
+  {
+   "slug": "list-ops",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 25,
+   "wall_ms": 13034,
+   "run_ms": 9258,
+   "timed_out": false
+  },
+  {
+   "slug": "luhn",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 23,
+   "wall_ms": 13095,
+   "run_ms": 9182,
+   "timed_out": false
+  },
+  {
+   "slug": "luhn",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 23,
+   "wall_ms": 13526,
+   "run_ms": 9276,
+   "timed_out": false
+  },
+  {
+   "slug": "markdown",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 13013,
+   "run_ms": 9625,
+   "timed_out": false
+  },
+  {
+   "slug": "markdown",
+   "kind": "practice",
+   "label": "stub",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 13692,
+   "run_ms": 9614,
+   "timed_out": false
+  },
+  {
+   "slug": "matching-brackets",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 20,
+   "wall_ms": 13544,
+   "run_ms": 9016,
+   "timed_out": false
+  },
+  {
+   "slug": "matching-brackets",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 20,
+   "wall_ms": 13224,
+   "run_ms": 9379,
+   "timed_out": false
+  },
+  {
+   "slug": "matrix",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 13796,
+   "run_ms": 9785,
+   "timed_out": false
+  },
+  {
+   "slug": "matrix",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 13085,
+   "run_ms": 9391,
+   "timed_out": false
+  },
+  {
+   "slug": "meetup",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 103,
+   "wall_ms": 14246,
+   "run_ms": 11105,
+   "timed_out": false
+  },
+  {
+   "slug": "minesweeper",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 15,
+   "wall_ms": 12619,
+   "run_ms": 8692,
+   "timed_out": false
+  },
+  {
+   "slug": "meetup",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 103,
+   "wall_ms": 14301,
+   "run_ms": 10186,
+   "timed_out": false
+  },
+  {
+   "slug": "minesweeper",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 15,
+   "wall_ms": 12596,
+   "run_ms": 8440,
+   "timed_out": false
+  },
+  {
+   "slug": "nth-prime",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 12876,
+   "run_ms": 9515,
+   "timed_out": false
+  },
+  {
+   "slug": "nth-prime",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 12066,
+   "run_ms": 8676,
+   "timed_out": false
+  },
+  {
+   "slug": "nucleotide-count",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 12068,
+   "run_ms": 8912,
+   "timed_out": false
+  },
+  {
+   "slug": "nucleotide-count",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 13631,
+   "run_ms": 9377,
+   "timed_out": false
+  },
+  {
+   "slug": "ocr-numbers",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 17,
+   "wall_ms": 12577,
+   "run_ms": 8977,
+   "timed_out": false
+  },
+  {
+   "slug": "ocr-numbers",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 14352,
+   "run_ms": 9378,
+   "timed_out": false
+  },
+  {
+   "slug": "octal",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 14722,
+   "run_ms": 10850,
+   "timed_out": false
+  },
+  {
+   "slug": "octal",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 16860,
+   "run_ms": 11718,
+   "timed_out": false
+  },
+  {
+   "slug": "paasio",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 25,
+   "wall_ms": 19393,
+   "run_ms": 16274,
+   "timed_out": false
+  },
+  {
+   "slug": "paasio",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 25,
+   "wall_ms": 18568,
+   "run_ms": 13330,
+   "timed_out": false
+  },
+  {
+   "slug": "palindrome-products",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 16797,
+   "run_ms": 9946,
+   "timed_out": false
+  },
+  {
+   "slug": "palindrome-products",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 18933,
+   "run_ms": 10802,
+   "timed_out": false
+  },
+  {
+   "slug": "pangram",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 15378,
+   "run_ms": 10219,
+   "timed_out": false
+  },
+  {
+   "slug": "pangram",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 14722,
+   "run_ms": 9550,
+   "timed_out": false
+  },
+  {
+   "slug": "parallel-letter-frequency",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 10676,
+   "run_ms": 6961,
+   "timed_out": false
+  },
+  {
+   "slug": "pascals-triangle",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 10680,
+   "run_ms": 6878,
+   "timed_out": false
+  },
+  {
+   "slug": "pascals-triangle",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 11894,
+   "run_ms": 7698,
+   "timed_out": false
+  },
+  {
+   "slug": "perfect-numbers",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 10097,
+   "run_ms": 6774,
+   "timed_out": false
+  },
+  {
+   "slug": "perfect-numbers",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 10112,
+   "run_ms": 6844,
+   "timed_out": false
+  },
+  {
+   "slug": "phone-number",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 21,
+   "wall_ms": 10616,
+   "run_ms": 7739,
+   "timed_out": false
+  },
+  {
+   "slug": "parallel-letter-frequency",
+   "kind": "practice",
+   "label": "ref",
+   "status": "no-results",
+   "tests": 0,
+   "wall_ms": 28616,
+   "run_ms": 25005,
+   "timed_out": true
+  },
+  {
+   "slug": "phone-number",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 21,
+   "wall_ms": 11414,
+   "run_ms": 7518,
+   "timed_out": false
+  },
+  {
+   "slug": "pig-latin",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 23,
+   "wall_ms": 11534,
+   "run_ms": 7457,
+   "timed_out": false
+  },
+  {
+   "slug": "point-mutations",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 11246,
+   "run_ms": 8027,
+   "timed_out": false
+  },
+  {
+   "slug": "pig-latin",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 23,
+   "wall_ms": 12670,
+   "run_ms": 8990,
+   "timed_out": false
+  },
+  {
+   "slug": "point-mutations",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 13823,
+   "run_ms": 10206,
+   "timed_out": false
+  },
+  {
+   "slug": "poker",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 37,
+   "wall_ms": 14244,
+   "run_ms": 8841,
+   "timed_out": false
+  },
+  {
+   "slug": "poker",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 37,
+   "wall_ms": 15570,
+   "run_ms": 9289,
+   "timed_out": false
+  },
+  {
+   "slug": "pov",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 15,
+   "wall_ms": 16639,
+   "run_ms": 11237,
+   "timed_out": false
+  },
+  {
+   "slug": "pov",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 15,
+   "wall_ms": 16149,
+   "run_ms": 11822,
+   "timed_out": false
+  },
+  {
+   "slug": "prime-factors",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 18122,
+   "run_ms": 14192,
+   "timed_out": false
+  },
+  {
+   "slug": "prime-factors",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 21247,
+   "run_ms": 13643,
+   "timed_out": false
+  },
+  {
+   "slug": "protein-translation",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 26,
+   "wall_ms": 22130,
+   "run_ms": 14843,
+   "timed_out": false
+  },
+  {
+   "slug": "protein-translation",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 26,
+   "wall_ms": 22076,
+   "run_ms": 14759,
+   "timed_out": false
+  },
+  {
+   "slug": "proverb",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 22022,
+   "run_ms": 13667,
+   "timed_out": false
+  },
+  {
+   "slug": "proverb",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 21235,
+   "run_ms": 13676,
+   "timed_out": false
+  },
+  {
+   "slug": "pythagorean-triplet",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 19412,
+   "run_ms": 13877,
+   "timed_out": false
+  },
+  {
+   "slug": "pythagorean-triplet",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 20474,
+   "run_ms": 15111,
+   "timed_out": false
+  },
+  {
+   "slug": "queen-attack",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 17956,
+   "run_ms": 12521,
+   "timed_out": false
+  },
+  {
+   "slug": "queen-attack",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 20174,
+   "run_ms": 13587,
+   "timed_out": false
+  },
+  {
+   "slug": "rail-fence-cipher",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 20389,
+   "run_ms": 13332,
+   "timed_out": false
+  },
+  {
+   "slug": "rail-fence-cipher",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 21799,
+   "run_ms": 14911,
+   "timed_out": false
+  },
+  {
+   "slug": "raindrops",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 18,
+   "wall_ms": 20928,
+   "run_ms": 14539,
+   "timed_out": false
+  },
+  {
+   "slug": "raindrops",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 18,
+   "wall_ms": 20686,
+   "run_ms": 15354,
+   "timed_out": false
+  },
+  {
+   "slug": "rational-numbers",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 43,
+   "wall_ms": 19943,
+   "run_ms": 13848,
+   "timed_out": false
+  },
+  {
+   "slug": "rational-numbers",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 43,
+   "wall_ms": 21633,
+   "run_ms": 15312,
+   "timed_out": false
+  },
+  {
+   "slug": "react",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 21260,
+   "run_ms": 14132,
+   "timed_out": false
+  },
+  {
+   "slug": "react",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 21054,
+   "run_ms": 13675,
+   "timed_out": false
+  },
+  {
+   "slug": "rectangles",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 22176,
+   "run_ms": 16218,
+   "timed_out": false
+  },
+  {
+   "slug": "rectangles",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 20719,
+   "run_ms": 14121,
+   "timed_out": false
+  },
+  {
+   "slug": "relative-distance",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 19635,
+   "run_ms": 13745,
+   "timed_out": false
+  },
+  {
+   "slug": "relative-distance",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 20565,
+   "run_ms": 13772,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 4,
+   "wall_ms": 21078,
+   "run_ms": 14300,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 4,
+   "wall_ms": 21427,
+   "run_ms": 14297,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-duo",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 20900,
+   "run_ms": 14647,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-duo",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 20879,
+   "run_ms": 14638,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-expert",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 20213,
+   "run_ms": 14358,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-expert",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 20184,
+   "run_ms": 13792,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-trio",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 20269,
+   "run_ms": 13697,
+   "timed_out": false
+  },
+  {
+   "slug": "resistor-color-trio",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 20887,
+   "run_ms": 14368,
+   "timed_out": false
+  },
+  {
+   "slug": "rest-api",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 21883,
+   "run_ms": 15425,
+   "timed_out": false
+  },
+  {
+   "slug": "rest-api",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 19910,
+   "run_ms": 13955,
+   "timed_out": false
+  },
+  {
+   "slug": "reverse-string",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 20504,
+   "run_ms": 14590,
+   "timed_out": false
+  },
+  {
+   "slug": "reverse-string",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 19963,
+   "run_ms": 12926,
+   "timed_out": false
+  },
+  {
+   "slug": "rna-transcription",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 19790,
+   "run_ms": 12870,
+   "timed_out": false
+  },
+  {
+   "slug": "rna-transcription",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 19921,
+   "run_ms": 13615,
+   "timed_out": false
+  },
+  {
+   "slug": "robot-name",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 4,
+   "wall_ms": 20430,
+   "run_ms": 15115,
+   "timed_out": false
+  },
+  {
+   "slug": "robot-name",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 4,
+   "wall_ms": 22366,
+   "run_ms": 16435,
+   "timed_out": false
+  },
+  {
+   "slug": "robot-simulator",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 18,
+   "wall_ms": 22310,
+   "run_ms": 16579,
+   "timed_out": false
+  },
+  {
+   "slug": "robot-simulator",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 18,
+   "wall_ms": 22553,
+   "run_ms": 16267,
+   "timed_out": false
+  },
+  {
+   "slug": "roman-numerals",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 27,
+   "wall_ms": 22917,
+   "run_ms": 16072,
+   "timed_out": false
+  },
+  {
+   "slug": "roman-numerals",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 27,
+   "wall_ms": 23690,
+   "run_ms": 16567,
+   "timed_out": false
+  },
+  {
+   "slug": "rotational-cipher",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 22467,
+   "run_ms": 15754,
+   "timed_out": false
+  },
+  {
+   "slug": "rotational-cipher",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 22930,
+   "run_ms": 16304,
+   "timed_out": false
+  },
+  {
+   "slug": "run-length-encoding",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 22376,
+   "run_ms": 16022,
+   "timed_out": false
+  },
+  {
+   "slug": "run-length-encoding",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 22161,
+   "run_ms": 15481,
+   "timed_out": false
+  },
+  {
+   "slug": "saddle-points",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 10,
+   "wall_ms": 23611,
+   "run_ms": 16668,
+   "timed_out": false
+  },
+  {
+   "slug": "saddle-points",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 10,
+   "wall_ms": 23721,
+   "run_ms": 16962,
+   "timed_out": false
+  },
+  {
+   "slug": "satellite",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 9,
+   "wall_ms": 23091,
+   "run_ms": 15830,
+   "timed_out": false
+  },
+  {
+   "slug": "satellite",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 9,
+   "wall_ms": 22014,
+   "run_ms": 16147,
+   "timed_out": false
+  },
+  {
+   "slug": "say",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 20,
+   "wall_ms": 23944,
+   "run_ms": 18070,
+   "timed_out": false
+  },
+  {
+   "slug": "say",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 20,
+   "wall_ms": 24218,
+   "run_ms": 16582,
+   "timed_out": false
+  },
+  {
+   "slug": "scale-generator",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 21143,
+   "run_ms": 15618,
+   "timed_out": false
+  },
+  {
+   "slug": "scale-generator",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 17,
+   "wall_ms": 20832,
+   "run_ms": 13794,
+   "timed_out": false
+  },
+  {
+   "slug": "scrabble-score",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 21330,
+   "run_ms": 14964,
+   "timed_out": false
+  },
+  {
+   "slug": "scrabble-score",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 21890,
+   "run_ms": 15818,
+   "timed_out": false
+  },
+  {
+   "slug": "secret-handshake",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 22233,
+   "run_ms": 16223,
+   "timed_out": false
+  },
+  {
+   "slug": "secret-handshake",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 23399,
+   "run_ms": 17094,
+   "timed_out": false
+  },
+  {
+   "slug": "series",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 23475,
+   "run_ms": 16164,
+   "timed_out": false
+  },
+  {
+   "slug": "series",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 25572,
+   "run_ms": 17656,
+   "timed_out": false
+  },
+  {
+   "slug": "sgf-parsing",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 23,
+   "wall_ms": 24108,
+   "run_ms": 16831,
+   "timed_out": false
+  },
+  {
+   "slug": "sgf-parsing",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 23,
+   "wall_ms": 24101,
+   "run_ms": 17318,
+   "timed_out": false
+  },
+  {
+   "slug": "sieve",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 5,
+   "wall_ms": 24429,
+   "run_ms": 18169,
+   "timed_out": false
+  },
+  {
+   "slug": "sieve",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 5,
+   "wall_ms": 23426,
+   "run_ms": 16663,
+   "timed_out": false
+  },
+  {
+   "slug": "simple-cipher",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 24396,
+   "run_ms": 16222,
+   "timed_out": false
+  },
+  {
+   "slug": "simple-cipher",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 24905,
+   "run_ms": 17088,
+   "timed_out": false
+  },
+  {
+   "slug": "simple-linked-list",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 20,
+   "wall_ms": 23704,
+   "run_ms": 16020,
+   "timed_out": false
+  },
+  {
+   "slug": "simple-linked-list",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 20,
+   "wall_ms": 23452,
+   "run_ms": 16680,
+   "timed_out": false
+  },
+  {
+   "slug": "space-age",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 20694,
+   "run_ms": 15427,
+   "timed_out": false
+  },
+  {
+   "slug": "space-age",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 19549,
+   "run_ms": 13781,
+   "timed_out": false
+  },
+  {
+   "slug": "spiral-matrix",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 18525,
+   "run_ms": 12068,
+   "timed_out": false
+  },
+  {
+   "slug": "spiral-matrix",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 16324,
+   "run_ms": 9436,
+   "timed_out": false
+  },
+  {
+   "slug": "square-root",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 6,
+   "wall_ms": 15567,
+   "run_ms": 9863,
+   "timed_out": false
+  },
+  {
+   "slug": "square-root",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 6,
+   "wall_ms": 14752,
+   "run_ms": 10268,
+   "timed_out": false
+  },
+  {
+   "slug": "state-of-tic-tac-toe",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 29,
+   "wall_ms": 15487,
+   "run_ms": 11586,
+   "timed_out": false
+  },
+  {
+   "slug": "state-of-tic-tac-toe",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 29,
+   "wall_ms": 18561,
+   "run_ms": 14270,
+   "timed_out": false
+  },
+  {
+   "slug": "strain",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 18690,
+   "run_ms": 14099,
+   "timed_out": false
+  },
+  {
+   "slug": "strain",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 22891,
+   "run_ms": 17984,
+   "timed_out": false
+  },
+  {
+   "slug": "sublist",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 22,
+   "wall_ms": 23630,
+   "run_ms": 18717,
+   "timed_out": false
+  },
+  {
+   "slug": "sublist",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 22,
+   "wall_ms": 24271,
+   "run_ms": 16561,
+   "timed_out": false
+  },
+  {
+   "slug": "sum-of-multiples",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 16,
+   "wall_ms": 27933,
+   "run_ms": 15562,
+   "timed_out": false
+  },
+  {
+   "slug": "sum-of-multiples",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 16,
+   "wall_ms": 23314,
+   "run_ms": 15219,
+   "timed_out": false
+  },
+  {
+   "slug": "swift-scheduling",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 23560,
+   "run_ms": 14139,
+   "timed_out": false
+  },
+  {
+   "slug": "swift-scheduling",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 17,
+   "wall_ms": 21864,
+   "run_ms": 14953,
+   "timed_out": false
+  },
+  {
+   "slug": "tournament",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 20825,
+   "run_ms": 14825,
+   "timed_out": false
+  },
+  {
+   "slug": "tournament",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 20448,
+   "run_ms": 14787,
+   "timed_out": false
+  },
+  {
+   "slug": "transpose",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 20545,
+   "run_ms": 13443,
+   "timed_out": false
+  },
+  {
+   "slug": "transpose",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 20167,
+   "run_ms": 13506,
+   "timed_out": false
+  },
+  {
+   "slug": "tree-building",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 19808,
+   "run_ms": 13596,
+   "timed_out": false
+  },
+  {
+   "slug": "tree-building",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 19939,
+   "run_ms": 13073,
+   "timed_out": false
+  },
+  {
+   "slug": "triangle",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 21,
+   "wall_ms": 19794,
+   "run_ms": 12681,
+   "timed_out": false
+  },
+  {
+   "slug": "triangle",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 21,
+   "wall_ms": 20713,
+   "run_ms": 14283,
+   "timed_out": false
+  },
+  {
+   "slug": "trinary",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 7,
+   "wall_ms": 22022,
+   "run_ms": 14876,
+   "timed_out": false
+  },
+  {
+   "slug": "trinary",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 7,
+   "wall_ms": 21083,
+   "run_ms": 14116,
+   "timed_out": false
+  },
+  {
+   "slug": "twelve-days",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 15,
+   "wall_ms": 21857,
+   "run_ms": 14760,
+   "timed_out": false
+  },
+  {
+   "slug": "twelve-days",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 15,
+   "wall_ms": 21440,
+   "run_ms": 15217,
+   "timed_out": false
+  },
+  {
+   "slug": "two-bucket",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 20551,
+   "run_ms": 14101,
+   "timed_out": false
+  },
+  {
+   "slug": "two-bucket",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 20695,
+   "run_ms": 14266,
+   "timed_out": false
+  },
+  {
+   "slug": "two-fer",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 3,
+   "wall_ms": 16471,
+   "run_ms": 9435,
+   "timed_out": false
+  },
+  {
+   "slug": "two-fer",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 3,
+   "wall_ms": 15578,
+   "run_ms": 8439,
+   "timed_out": false
+  },
+  {
+   "slug": "variable-length-quantity",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 31,
+   "wall_ms": 14019,
+   "run_ms": 9289,
+   "timed_out": false
+  },
+  {
+   "slug": "variable-length-quantity",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 31,
+   "wall_ms": 13794,
+   "run_ms": 9914,
+   "timed_out": false
+  },
+  {
+   "slug": "word-count",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 13084,
+   "run_ms": 9003,
+   "timed_out": false
+  },
+  {
+   "slug": "word-count",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 17,
+   "wall_ms": 13359,
+   "run_ms": 10411,
+   "timed_out": false
+  },
+  {
+   "slug": "word-search",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 24,
+   "wall_ms": 13753,
+   "run_ms": 9893,
+   "timed_out": false
+  },
+  {
+   "slug": "word-search",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 24,
+   "wall_ms": 14034,
+   "run_ms": 9661,
+   "timed_out": false
+  },
+  {
+   "slug": "wordy",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 31,
+   "wall_ms": 13412,
+   "run_ms": 9525,
+   "timed_out": false
+  },
+  {
+   "slug": "wordy",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 31,
+   "wall_ms": 13344,
+   "run_ms": 9559,
+   "timed_out": false
+  },
+  {
+   "slug": "yacht",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 29,
+   "wall_ms": 12983,
+   "run_ms": 8931,
+   "timed_out": false
+  },
+  {
+   "slug": "yacht",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 29,
+   "wall_ms": 11847,
+   "run_ms": 8401,
+   "timed_out": false
+  },
+  {
+   "slug": "zebra-puzzle",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 2,
+   "wall_ms": 12112,
+   "run_ms": 8815,
+   "timed_out": false
+  },
+  {
+   "slug": "zebra-puzzle",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 2,
+   "wall_ms": 12411,
+   "run_ms": 8550,
+   "timed_out": false
+  },
+  {
+   "slug": "zipper",
+   "kind": "practice",
+   "label": "ref",
+   "status": "pass",
+   "tests": 14,
+   "wall_ms": 12893,
+   "run_ms": 9783,
+   "timed_out": false
+  },
+  {
+   "slug": "zipper",
+   "kind": "practice",
+   "label": "stub",
+   "status": "fail",
+   "tests": 14,
+   "wall_ms": 13035,
+   "run_ms": 8837,
+   "timed_out": false
+  },
+  {
+   "slug": "black-jack",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 53,
+   "wall_ms": 13890,
+   "run_ms": 9392,
+   "timed_out": false
+  },
+  {
+   "slug": "black-jack",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 53,
+   "wall_ms": 13756,
+   "run_ms": 9512,
+   "timed_out": false
+  },
+  {
+   "slug": "card-games",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 47,
+   "wall_ms": 15225,
+   "run_ms": 11367,
+   "timed_out": false
+  },
+  {
+   "slug": "card-games",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 47,
+   "wall_ms": 15344,
+   "run_ms": 11192,
+   "timed_out": false
+  },
+  {
+   "slug": "cater-waiter",
+   "kind": "concept",
+   "label": "ref",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 14667,
+   "run_ms": 11118,
+   "timed_out": false
+  },
+  {
+   "slug": "cater-waiter",
+   "kind": "concept",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 15274,
+   "run_ms": 10719,
+   "timed_out": false
+  },
+  {
+   "slug": "chaitanas-colossal-coaster",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 46,
+   "wall_ms": 14311,
+   "run_ms": 9714,
+   "timed_out": false
+  },
+  {
+   "slug": "chaitanas-colossal-coaster",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 44,
+   "wall_ms": 14688,
+   "run_ms": 9837,
+   "timed_out": false
+  },
+  {
+   "slug": "currency-exchange",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 24,
+   "wall_ms": 13343,
+   "run_ms": 9213,
+   "timed_out": false
+  },
+  {
+   "slug": "currency-exchange",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 24,
+   "wall_ms": 13113,
+   "run_ms": 9448,
+   "timed_out": false
+  },
+  {
+   "slug": "electric-bill",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 30,
+   "wall_ms": 13101,
+   "run_ms": 10179,
+   "timed_out": false
+  },
+  {
+   "slug": "electric-bill",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 30,
+   "wall_ms": 13291,
+   "run_ms": 9324,
+   "timed_out": false
+  },
+  {
+   "slug": "ellens-alien-game",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 17,
+   "wall_ms": 13253,
+   "run_ms": 9382,
+   "timed_out": false
+  },
+  {
+   "slug": "ellens-alien-game",
+   "kind": "concept",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 14318,
+   "run_ms": 10480,
+   "timed_out": false
+  },
+  {
+   "slug": "ghost-gobble-arcade-game",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 13,
+   "wall_ms": 13657,
+   "run_ms": 9284,
+   "timed_out": false
+  },
+  {
+   "slug": "ghost-gobble-arcade-game",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 13,
+   "wall_ms": 13357,
+   "run_ms": 8980,
+   "timed_out": false
+  },
+  {
+   "slug": "guidos-gorgeous-lasagna",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 28,
+   "wall_ms": 12987,
+   "run_ms": 8970,
+   "timed_out": false
+  },
+  {
+   "slug": "guidos-gorgeous-lasagna",
+   "kind": "concept",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 13785,
+   "run_ms": 10037,
+   "timed_out": false
+  },
+  {
+   "slug": "inventory-management",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 11,
+   "wall_ms": 12686,
+   "run_ms": 9284,
+   "timed_out": false
+  },
+  {
+   "slug": "inventory-management",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 11,
+   "wall_ms": 13035,
+   "run_ms": 9737,
+   "timed_out": false
+  },
+  {
+   "slug": "little-sisters-essay",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 13353,
+   "run_ms": 9173,
+   "timed_out": false
+  },
+  {
+   "slug": "little-sisters-essay",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 13895,
+   "run_ms": 9633,
+   "timed_out": false
+  },
+  {
+   "slug": "little-sisters-vocab",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 29,
+   "wall_ms": 13070,
+   "run_ms": 9338,
+   "timed_out": false
+  },
+  {
+   "slug": "little-sisters-vocab",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 29,
+   "wall_ms": 14012,
+   "run_ms": 9275,
+   "timed_out": false
+  },
+  {
+   "slug": "locomotive-engineer",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 25,
+   "wall_ms": 13615,
+   "run_ms": 8851,
+   "timed_out": false
+  },
+  {
+   "slug": "locomotive-engineer",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 25,
+   "wall_ms": 13133,
+   "run_ms": 9755,
+   "timed_out": false
+  },
+  {
+   "slug": "log-levels",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 12303,
+   "run_ms": 8707,
+   "timed_out": false
+  },
+  {
+   "slug": "log-levels",
+   "kind": "concept",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 12449,
+   "run_ms": 8818,
+   "timed_out": false
+  },
+  {
+   "slug": "making-the-grade",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 31,
+   "wall_ms": 12173,
+   "run_ms": 8364,
+   "timed_out": false
+  },
+  {
+   "slug": "making-the-grade",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 31,
+   "wall_ms": 11416,
+   "run_ms": 7575,
+   "timed_out": false
+  },
+  {
+   "slug": "mecha-munch-management",
+   "kind": "concept",
+   "label": "ref",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 11474,
+   "run_ms": 7877,
+   "timed_out": false
+  },
+  {
+   "slug": "mecha-munch-management",
+   "kind": "concept",
+   "label": "stub",
+   "status": "error",
+   "tests": 0,
+   "wall_ms": 12212,
+   "run_ms": 8669,
+   "timed_out": false
+  },
+  {
+   "slug": "meltdown-mitigation",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 44,
+   "wall_ms": 13562,
+   "run_ms": 9285,
+   "timed_out": false
+  },
+  {
+   "slug": "plane-tickets",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 23,
+   "wall_ms": 15490,
+   "run_ms": 12045,
+   "timed_out": false
+  },
+  {
+   "slug": "meltdown-mitigation",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 44,
+   "wall_ms": 17359,
+   "run_ms": 13071,
+   "timed_out": false
+  },
+  {
+   "slug": "plane-tickets",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 23,
+   "wall_ms": 21911,
+   "run_ms": 15808,
+   "timed_out": false
+  },
+  {
+   "slug": "pretty-leaflet",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 8,
+   "wall_ms": 22079,
+   "run_ms": 15749,
+   "timed_out": false
+  },
+  {
+   "slug": "pretty-leaflet",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 8,
+   "wall_ms": 21517,
+   "run_ms": 15296,
+   "timed_out": false
+  },
+  {
+   "slug": "restaurant-rozalynn",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 12,
+   "wall_ms": 20525,
+   "run_ms": 14047,
+   "timed_out": false
+  },
+  {
+   "slug": "restaurant-rozalynn",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 12,
+   "wall_ms": 21032,
+   "run_ms": 14611,
+   "timed_out": false
+  },
+  {
+   "slug": "tisbury-treasure-hunt",
+   "kind": "concept",
+   "label": "ref",
+   "status": "pass",
+   "tests": 51,
+   "wall_ms": 20831,
+   "run_ms": 14664,
+   "timed_out": false
+  },
+  {
+   "slug": "tisbury-treasure-hunt",
+   "kind": "concept",
+   "label": "stub",
+   "status": "fail",
+   "tests": 51,
+   "wall_ms": 17493,
+   "run_ms": 11677,
+   "timed_out": false
+  }
+ ]
+}

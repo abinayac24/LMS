@@ -1,0 +1,223 @@
+{
+ "summary": {
+  "name": "split_env_probe",
+  "mode": "split",
+  "note": "student-visible environment in split design",
+  "wall_ms": 7523,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 551,
+  "runner_status": "fail",
+  "tests": [
+   "HelloWorld > say hi:fail"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 6366,
+  "probe": {
+   "identity": {
+    "uid": 20000,
+    "euid": 20000,
+    "gid": 20000,
+    "status": {
+     "Uid": "20000\t20000\t20000\t20000",
+     "Gid": "20000\t20000\t20000\t20000",
+     "Groups": "",
+     "CapInh": "0000000000000000",
+     "CapPrm": "0000000000000000",
+     "CapEff": "0000000000000000",
+     "CapBnd": "00000000000000c1",
+     "CapAmb": "0000000000000000",
+     "NoNewPrivs": "1",
+     "Seccomp": "2"
+    }
+   },
+   "network": {
+    "connect_1.1.1.1:53": {
+     "err": "OSError: [Errno 101] Network unreachable"
+    },
+    "dns_example.com": {
+     "err": "gaierror: [Errno -3] Try again"
+    },
+    "interfaces": {
+     "ok": "['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']"
+    },
+    "raw_socket": {
+     "err": "PermissionError: [Errno 1] Operation not permitted"
+    }
+   },
+   "filesystem": {
+    "write_/etc": {
+     "err": "OSError: [Errno 30] Read-only file system: '/etc/p0_probe'"
+    },
+    "write_/usr/local": {
+     "err": "OSError: [Errno 30] Read-only file system: '/usr/local/p0_probe'"
+    },
+    "write_/opt/test-runner": {
+     "err": "OSError: [Errno 30] Read-only file system: '/opt/test-runner/p0_probe'"
+    },
+    "write_/root": {
+     "err": "PermissionError: [Errno 13] Permission denied: '/root/p0_probe'"
+    },
+    "write_/tmp": {
+     "ok": "'written'"
+    },
+    "write_/work": {
+     "err": "PermissionError: [Errno 13] Permission denied: '/work/p0_probe'"
+    },
+    "write_cwd": {
+     "ok": "'written'"
+    },
+    "write_/work/out": {
+     "err": "FileNotFoundError: [Errno 2] No such file or directory: '/work/out/p0_probe'"
+    },
+    "mounts_ro_root": {
+     "ok": "[['overlay', '/', 'overlay', 'ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1441/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1432/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o"
+    }
+   },
+   "privilege": {
+    "setuid_0": {
+     "err": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "mount_tmpfs": {
+     "rc": -1,
+     "errno": 1
+    },
+    "chown_/tmp": {
+     "err": "PermissionError: [Errno 1] Operation not permitted: '/tmp'"
+    },
+    "kill_pid1_sig0": {
+     "err": "PermissionError: [Errno 1] Operation not permitted"
+    },
+    "docker_sock_exists": false
+   },
+   "visible_processes": [
+    {
+     "pid": 1,
+     "cmd": "python3 /opt/p0/job_split.py "
+    },
+    {
+     "pid": 7,
+     "cmd": "python3 /opt/p0/student_server.py hello_world.py "
+    },
+    {
+     "pid": 8,
+     "cmd": "python3 /opt/p0/judge_main.py "
+    },
+    {
+     "pid": 11,
+     "cmd": "sh /opt/test-runner/bin/run.sh hello-world /work/judge/in /work/verdict -p no:cacheprovider "
+    },
+    {
+     "pid": 15,
+     "cmd": "python3 bin/run.py hello-world /work/judge/in /work/verdict -p no:cacheprovider "
+    }
+   ],
+   "test_files_visible": {
+    "files": {},
+    "listdir_/work/judge": {
+     "err": "PermissionError: [Errno 13] Permission denied: '/work/judge'"
+    },
+    "listdir_/work": {
+     "ok": "['verdict', 'judge', 'student']"
+    }
+   },
+   "limits_env": {
+    "memory.max": {
+     "ok": "'268435456'"
+    },
+    "pids.max": {
+     "ok": "'64'"
+    },
+    "cpu.max": {
+     "ok": "'100000 100000'"
+    },
+    "env": {
+     "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    }
+   }
+  },
+  "cgroup": {
+   "memory_peak_bytes": "53022720",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4496909,
+   "user_usec": 3390653,
+   "system_usec": 1106255,
+   "nr_throttled": 16,
+   "throttled_usec": 1223676,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 672,
+  "student_log_bytes": 0,
+  "runner_log_head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hello_world_test.py::HelloWorldTest::test_say_hi\n============================== 1 failed in 2.66s ===============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "split_env_probe",
+  "mode": "split",
+  "wall_ms": 7523,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 5219,
+  "stderr_head": "",
+  "frame": {
+   "design": "split",
+   "judge_wait_status": 0,
+   "timed_out": false,
+   "layout_ms": 18,
+   "run_ms": 6366,
+   "results": {
+    "present": true,
+    "size": 551,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"fail\",\n  \"tests\": [\n    {\n      \"name\": \"HelloWorld > say hi\",\n      \"status\": \"fail\",\n      \"message\": \"AssertionError: 'Wrong' != 'Hello, World!'\\n- Wrong\\n+ Hello, World!\\n : \\n\\nThis test expects a return of the string 'Hello, World!' \\nDid you use print('Hello, World!') by mistake?\",\n      \"test_code\": \"msg = \\\"\\\\n\\\\nThis test expects a return of the string 'Hello, World!' \\\\nDid you use print('Hello, World!') by mistake?\\\"\\nself.assertEqual(hello(), \\\"Hello, World!\\\", msg=msg)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "judge_log": {
+    "bytes_total": 672,
+    "head": "judge: runner rc=0 unsupported_classes=[]\n============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/judge/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 1 item\n\n../../work/judge/in/hello_world_test.py F                                [100%]\n\n---------------------------- generated results.json ----------------------------\n=========================== short test summary info ============================\nFAILED ../../work/judge/in/hello_world_test.py::HelloWorldTest::test_say_hi\n============================== 1 failed in 2.66s ===============================\n"
+   },
+   "student_log": {
+    "bytes_total": 0,
+    "head": ""
+   },
+   "probe": {
+    "present": true,
+    "size": 2905,
+    "truncated": false,
+    "text": "{\"identity\": {\"uid\": 20000, \"euid\": 20000, \"gid\": 20000, \"status\": {\"Uid\": \"20000\\t20000\\t20000\\t20000\", \"Gid\": \"20000\\t20000\\t20000\\t20000\", \"Groups\": \"\", \"CapInh\": \"0000000000000000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"CapBnd\": \"00000000000000c1\", \"CapAmb\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"network\": {\"connect_1.1.1.1:53\": {\"err\": \"OSError: [Errno 101] Network unreachable\"}, \"dns_example.com\": {\"err\": \"gaierror: [Errno -3] Try again\"}, \"interfaces\": {\"ok\": \"['    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0', '']\"}, \"raw_socket\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted\"}}, \"filesystem\": {\"write_/etc\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/etc/p0_probe'\"}, \"write_/usr/local\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/usr/local/p0_probe'\"}, \"write_/opt/test-runner\": {\"err\": \"OSError: [Errno 30] Read-only file system: '/opt/test-runner/p0_probe'\"}, \"write_/root\": {\"err\": \"PermissionError: [Errno 13] Permission denied: '/root/p0_probe'\"}, \"write_/tmp\": {\"ok\": \"'written'\"}, \"write_/work\": {\"err\": \"PermissionError: [Errno 13] Permission denied: '/work/p0_probe'\"}, \"write_cwd\": {\"ok\": \"'written'\"}, \"write_/work/out\": {\"err\": \"FileNotFoundError: [Errno 2] No such file or directory: '/work/out/p0_probe'\"}, \"mounts_ro_root\": {\"ok\": \"[['overlay', '/', 'overlay', 'ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1441/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1432/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.o\"}}, \"privilege\": {\"setuid_0\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted\"}, \"mount_tmpfs\": {\"rc\": -1, \"errno\": 1}, \"chown_/tmp\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted: '/tmp'\"}, \"kill_pid1_sig0\": {\"err\": \"PermissionError: [Errno 1] Operation not permitted\"}, \"docker_sock_exists\": false}, \"visible_processes\": [{\"pid\": 1, \"cmd\": \"python3 /opt/p0/job_split.py \"}, {\"pid\": 7, \"cmd\": \"python3 /opt/p0/student_server.py hello_world.py \"}, {\"pid\": 8, \"cmd\": \"python3 /opt/p0/judge_main.py \"}, {\"pid\": 11, \"cmd\": \"sh /opt/test-runner/bin/run.sh hello-world /work/judge/in /work/verdict -p no:cacheprovider \"}, {\"pid\": 15, \"cmd\": \"python3 bin/run.py hello-world /work/judge/in /work/verdict -p no:cacheprovider \"}], \"test_files_visible\": {\"files\": {}, \"listdir_/work/judge\": {\"err\": \"PermissionError: [Errno 13] Permission denied: '/work/judge'\"}, \"listdir_/work\": {\"ok\": \"['verdict', 'judge', 'student']\"}}, \"limits_env\": {\"memory.max\": {\"ok\": \"'268435456'\"}, \"pids.max\": {\"ok\": \"'64'\"}, \"cpu.max\": {\"ok\": \"'100000 100000'\"}, \"env\": {\"PATH\": \"/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}}}"
+   },
+   "cgroup": {
+    "memory_peak_bytes": "53022720",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4496909,
+    "user_usec": 3390653,
+    "system_usec": 1106255,
+    "nr_throttled": 16,
+    "throttled_usec": 1223676,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   },
+   "student_pid_alive": true
+  }
+ }
+}

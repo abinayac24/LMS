@@ -1,0 +1,5 @@
+# P0 experiment image. Derived from the UNMODIFIED Exercism python-test-runner image built from
+# spikes/phase0/src/python-test-runner (tag phase0-python-test-runner). Only adds the spike harness
+# under /opt/p0; the runner at /opt/test-runner is untouched.
+FROM phase0-python-test-runner
+COPY --chmod=0755 harness/ /opt/p0/

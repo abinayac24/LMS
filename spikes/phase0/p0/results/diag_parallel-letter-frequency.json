@@ -1,0 +1,97 @@
+{
+ "summary": {
+  "name": "diag_parallel-letter-frequency",
+  "mode": "direct",
+  "note": "reference solution, alone (no contention)",
+  "wall_ms": 34173,
+  "killed_by_harness": false,
+  "oom_killed": false,
+  "container_exit": "0",
+  "container_state": "exited",
+  "frame_returned": true,
+  "results_present": true,
+  "results_valid_json": true,
+  "results_size": 2558,
+  "runner_status": "pass",
+  "tests": [
+   "ParallelLetterFrequency > one letter:pass",
+   "ParallelLetterFrequency > case insensitivity:pass",
+   "ParallelLetterFrequency > numbers:pass",
+   "ParallelLetterFrequency > punctuations:pass",
+   "ParallelLetterFrequency > whitespaces:pass",
+   "ParallelLetterFrequency > repeated string with known frequencies:pass",
+   "ParallelLetterFrequency > multiline text:pass"
+  ],
+  "wrapper_timed_out": false,
+  "run_ms": 32481,
+  "cgroup": {
+   "memory_peak_bytes": "38416384",
+   "memory_max": "268435456",
+   "pids_max": "64",
+   "cpu_max": "100000 100000",
+   "usage_usec": 4256506,
+   "user_usec": 3309724,
+   "system_usec": 946781,
+   "nr_throttled": 5,
+   "throttled_usec": 18722,
+   "memevents_low": 0,
+   "memevents_high": 0,
+   "memevents_max": 0,
+   "memevents_oom": 0,
+   "memevents_oom_kill": 0,
+   "memevents_oom_group_kill": 0
+  },
+  "runner_log_bytes": 468,
+  "runner_log_head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/in/parallel_letter_frequency_test.py .......                  [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 7 passed in 29.49s ==============================\n",
+  "host_stdout_cap_hit": false
+ },
+ "raw": {
+  "name": "diag_parallel-letter-frequency",
+  "mode": "direct",
+  "wall_ms": 34173,
+  "docker_rc": 0,
+  "killed_by_harness": false,
+  "host_stdout_cap_hit": false,
+  "inspect": "false|0|exited",
+  "stdout_bytes": 3994,
+  "stderr_head": "",
+  "frame": {
+   "design": "direct",
+   "runner_rc": 0,
+   "timed_out": false,
+   "prep_ms": 18,
+   "run_ms": 32481,
+   "results": {
+    "present": true,
+    "size": 2558,
+    "truncated": false,
+    "text": "{\n  \"version\": 3,\n  \"status\": \"pass\",\n  \"tests\": [\n    {\n      \"name\": \"ParallelLetterFrequency > one letter\",\n      \"status\": \"pass\",\n      \"test_code\": \"actual = calculate(['a'])\\nexpected = {'a': 1}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > case insensitivity\",\n      \"status\": \"pass\",\n      \"test_code\": \"actual = calculate(['aA'])\\nexpected = {'a': 2}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > numbers\",\n      \"status\": \"pass\",\n      \"test_code\": \"actual = calculate(['012', '345', '6789'])\\nexpected = {}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > punctuations\",\n      \"status\": \"pass\",\n      \"test_code\": \"actual = calculate([r'[]\\\\;,', './{}|', ':\\\"<>?'])\\nexpected = {}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > whitespaces\",\n      \"status\": \"pass\",\n      \"test_code\": \"actual = calculate(['  ', '\\\\t ', '\\\\n\\\\n'])\\nexpected = {}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > repeated string with known frequencies\",\n      \"status\": \"pass\",\n      \"test_code\": \"letter_frequency = 3\\ntext_input = 'abc\\\\n' * letter_frequency\\nactual = calculate(text_input.split('\\\\n'))\\nexpected = {'a': letter_frequency, 'b': letter_frequency,\\n            'c': letter_frequency}\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    },\n    {\n      \"name\": \"ParallelLetterFrequency > multiline text\",\n      \"status\": \"pass\",\n      \"test_code\": \"text_input = \\\"3 Quotes from Excerism Homepage:\\\\n\\\" + \\\\\\n             \\\"\\\\tOne moment you feel like you're\\\\n\\\" + \\\\\\n             \\\"getting it. The next moment you're\\\\n\\\" + \\\\\\n             \\\"stuck.\\\\n\\\" + \\\\\\n             \\\"\\\\tYou know what it\\u2019s like to be fluent.\\\\n\\\" + \\\\\\n             \\\"Suddenly you\\u2019re feeling incompetent\\\\n\\\" + \\\\\\n             \\\"and clumsy.\\\\n\\\" + \\\\\\n             \\\"\\\\tHaphazard, convoluted code is\\\\n\\\" + \\\\\\n             \\\"infuriating, not to mention costly. That\\\\n\\\" + \\\\\\n             \\\"slapdash explosion of complexity is an\\\\n\\\" + \\\\\\n             \\\"expensive yak shave waiting to\\\\n\\\" + \\\\\\n             \\\"happen.\\\"\\nactual = calculate(text_input.split('\\\\n'))\\nexpected = Counter([x for x in text_input.lower() if x.isalpha()])\\nself.assertDictEqual(actual, expected)\",\n      \"task_id\": 0\n    }\n  ]\n}"
+   },
+   "runner_log": {
+    "bytes_total": 468,
+    "head": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0\nrootdir: /work/in\nplugins: platformdirs-4.14.7, subtests-0.14.2\ncollected 7 items\n\n../../work/in/parallel_letter_frequency_test.py .......                  [100%]\n\n---------------------------- generated results.json ----------------------------\n============================== 7 passed in 29.49s ==============================\n"
+   },
+   "probe": {
+    "present": false
+   },
+   "uid": 10001,
+   "cgroup": {
+    "memory_peak_bytes": "38416384",
+    "memory_max": "268435456",
+    "pids_max": "64",
+    "cpu_max": "100000 100000",
+    "usage_usec": 4256506,
+    "user_usec": 3309724,
+    "system_usec": 946781,
+    "nr_throttled": 5,
+    "throttled_usec": 18722,
+    "memevents_low": 0,
+    "memevents_high": 0,
+    "memevents_max": 0,
+    "memevents_oom": 0,
+    "memevents_oom_kill": 0,
+    "memevents_oom_group_kill": 0
+   }
+  }
+ }
+}
