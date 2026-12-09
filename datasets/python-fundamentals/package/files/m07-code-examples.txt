@@ -1,0 +1,280 @@
+# Module 7: Lists, Tuples and Dictionaries - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Lists - example 1
+# ======================================================================
+scores = [72, 85, 90, 64]
+mixed = ["Asha", 21, True]
+empty = []
+matrix = [[1, 2], [3, 4]]
+print(scores, len(scores))
+print(matrix[1][0])
+
+# ======================================================================
+# Lists - example 2
+# ======================================================================
+colours = ["red", "green", "blue", "yellow", "purple"]
+print(colours[0], colours[-1])
+print(colours[1:3])
+print(colours[:2])
+print(colours[::2])
+print(colours[::-1])
+
+# ======================================================================
+# Lists - example 3
+# ======================================================================
+tasks = ["email", "report", "call"]
+tasks[1] = "presentation"
+tasks.append("lunch")
+tasks.insert(0, "plan")
+print(tasks)
+tasks.remove("call")
+last = tasks.pop()
+print(tasks, last)
+del tasks[0]
+print(tasks)
+
+# ======================================================================
+# Lists - example 4
+# ======================================================================
+nums = [5, 2, 9, 1, 7]
+print(sorted(nums))
+print(sorted(nums, reverse=True))
+print(nums)
+nums.sort()
+print(nums)
+print(len(nums), min(nums), max(nums), sum(nums))
+print(9 in nums)
+
+# ======================================================================
+# Lists - example 5
+# ======================================================================
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+
+c = a.copy()
+c.append(5)
+print(a, c)
+
+# ======================================================================
+# Lists - example 6
+# ======================================================================
+squares = [n * n for n in range(1, 6)]
+evens = [n for n in range(1, 11) if n % 2 == 0]
+lengths = [len(word) for word in ["tea", "coffee", "milk"]]
+print(squares)
+print(evens)
+print(lengths)
+
+# ======================================================================
+# Tuples and sets - example 1
+# ======================================================================
+point = (3, 4)
+colour = ("red", "green", "blue")
+single = (7,)
+print(point[0], colour[-1], len(colour))
+print(type(single))
+
+# ======================================================================
+# Tuples and sets - example 2
+# ======================================================================
+x, y = (3, 4)
+print(x + y)
+
+name, age, city = ("Asha", 21, "Chennai")
+print(name, city)
+
+first, *others = [10, 20, 30, 40]
+print(first, others)
+
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+
+# ======================================================================
+# Tuples and sets - example 3
+# ======================================================================
+letters = ("a", "b", "a", "c", "a")
+print(letters.count("a"))
+print(letters.index("c"))
+print(letters + ("d",))
+
+# ======================================================================
+# Tuples and sets - example 4
+# ======================================================================
+tags = {"python", "code", "python", "learn"}
+print(len(tags))
+print("code" in tags)
+
+numbers = [3, 1, 3, 2, 1, 2, 2]
+unique = set(numbers)
+print(sorted(unique))
+
+# ======================================================================
+# Tuples and sets - example 5
+# ======================================================================
+languages = {"python", "java"}
+languages.add("go")
+languages.add("python")
+languages.discard("java")
+print(sorted(languages))
+
+# ======================================================================
+# Tuples and sets - example 6
+# ======================================================================
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(sorted(a | b))
+print(sorted(a & b))
+print(sorted(a - b))
+print(sorted(a ^ b))
+
+# ======================================================================
+# Dictionaries - example 1
+# ======================================================================
+student = {"name": "Asha", "age": 21, "city": "Chennai"}
+print(student["name"])
+print(len(student))
+print("age" in student)
+
+# ======================================================================
+# Dictionaries - example 2
+# ======================================================================
+car = {"brand": "Tata", "year": 2020}
+car["colour"] = "blue"
+car["year"] = 2022
+print(car)
+removed = car.pop("colour")
+print(removed, car)
+del car["year"]
+print(car)
+
+# ======================================================================
+# Dictionaries - example 3
+# ======================================================================
+stock = {"pen": 40, "book": 12}
+print(stock.get("pen"))
+print(stock.get("bag"))
+print(stock.get("bag", 0))
+
+# ======================================================================
+# Dictionaries - example 4
+# ======================================================================
+prices = {"tea": 15, "coffee": 25, "milk": 30}
+for key in prices:
+    print(key)
+for value in prices.values():
+    print(value)
+for key, value in prices.items():
+    print(f"{key} -> {value}")
+print(list(prices.keys()))
+
+# ======================================================================
+# Dictionaries - example 5
+# ======================================================================
+text = "banana"
+counts = {}
+for letter in text:
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)
+
+# ======================================================================
+# Dictionaries - example 6
+# ======================================================================
+defaults = {"theme": "light", "font": 12}
+settings = {"font": 14}
+merged = defaults | settings
+print(merged)
+defaults.update(settings)
+print(defaults)
+
+# ======================================================================
+# Dictionaries - example 7
+# ======================================================================
+course = {
+    "title": "Python Fundamentals",
+    "modules": ["Intro", "Variables", "Loops"],
+    "instructor": {"name": "Dr. Rao", "city": "Chennai"},
+}
+print(course["modules"][1])
+print(course["instructor"]["name"])
+course["modules"].append("Functions")
+print(len(course["modules"]))
+
+# ======================================================================
+# Dictionaries - example 8
+# ======================================================================
+squares = {n: n * n for n in range(1, 6)}
+print(squares)
+marks = {"Asha": 88, "Ravi": 45, "Meena": 95}
+passed = {name: m for name, m in marks.items() if m >= 50}
+print(passed)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+nums = [10, 20, 30, 40, 50]
+print(nums[0], nums[-1], nums[1:4])
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+data = [3, 1, 3, 2, 1, 4]
+result = []
+for item in data:
+    if item not in result:
+        result.append(item)
+print(result)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+print([n * n for n in range(1, 11) if n % 2 == 1])
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+pair = ("left", "right")
+first, second = pair
+print(second, first)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+a = {"Asha", "Ravi", "Meena"}
+b = {"Ravi", "Kiran", "Meena"}
+print(sorted(a & b))
+print(sorted(a ^ b))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+text = "to be or not to be"
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+stock = {"pen": 40, "book": 12}
+print(stock.get("bag", 0))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 8
+# ======================================================================
+marks = {"Asha": 88, "Ravi": 45, "Meena": 95}
+print(max(marks, key=marks.get))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 9
+# ======================================================================
+original = {"a": 1, "b": 2, "c": 3}
+inverted = {value: key for key, value in original.items()}
+print(inverted)
+

@@ -3,11 +3,13 @@
 from fastapi import APIRouter
 
 from app.modules.lms.assignments import router as assignments_router
+from app.modules.lms.catalog_api import router as dataset_catalog_router
 from app.modules.lms.categories import router as categories_router
 from app.modules.lms.courses import router as courses_router
-from app.modules.lms.dashboard import router as dashboard_router
 from app.modules.lms.coursework import router as coursework_router
 from app.modules.lms.coursework_ops import router as coursework_ops_router
+from app.modules.lms.dashboard import router as dashboard_router
+from app.modules.lms.dataset_setup import router as dataset_setup_router
 from app.modules.lms.file_access import router as file_access_router
 from app.modules.lms.files import router as files_router
 from app.modules.lms.import_packages import router as import_packages_router
@@ -32,6 +34,8 @@ router.include_router(revisions_router)
 router.include_router(files_router)
 router.include_router(file_access_router)
 router.include_router(import_packages_router)
+router.include_router(dataset_setup_router)
+router.include_router(dataset_catalog_router)
 # static paths (/coursework/dashboard, /coursework/calendar) must precede /coursework/{assignment_id}
 router.include_router(dashboard_router)
 router.include_router(assignments_router)

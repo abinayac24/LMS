@@ -1,0 +1,268 @@
+# Module 9: Exception Handling - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Errors and try/except - example 1
+# ======================================================================
+try:
+    number = int("forty-two")
+    print("You entered", number)
+except ValueError:
+    print("That is not a whole number")
+print("The program continues")
+
+# ======================================================================
+# Errors and try/except - example 2
+# ======================================================================
+def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+
+
+print(safe_divide(10, 2))
+print(safe_divide(1, 0))
+
+# ======================================================================
+# Errors and try/except - example 3
+# ======================================================================
+def convert(value):
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return -1
+
+
+print(convert("12"), convert("x"), convert(None))
+
+# ======================================================================
+# Errors and try/except - example 4
+# ======================================================================
+data = {"name": "Asha"}
+try:
+    print(data["age"])
+except KeyError as error:
+    print("Missing key:", error)
+
+items = [1, 2, 3]
+try:
+    print(items[10])
+except IndexError as error:
+    print("Problem:", error)
+
+# ======================================================================
+# Errors and try/except - example 5
+# ======================================================================
+answers = ["abc", "-5", "42"]
+position = 0
+while True:
+    text = answers[position]
+    position += 1
+    try:
+        age = int(text)
+        if age < 0:
+            raise ValueError("age cannot be negative")
+        break
+    except ValueError as error:
+        print(f"Invalid ({error}). Try again.")
+print("Age accepted:", age)
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 1
+# ======================================================================
+def read_ratio(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError:
+        print("Cannot divide by zero")
+        return None
+    else:
+        print("Division worked")
+        return result
+    finally:
+        print("Done with", a, "and", b)
+
+
+print(read_ratio(8, 2))
+print(read_ratio(1, 0))
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 2
+# ======================================================================
+def set_age(age):
+    if not isinstance(age, int):
+        raise TypeError("age must be an integer")
+    if age < 0 or age > 150:
+        raise ValueError("age must be between 0 and 150")
+    return age
+
+
+for value in (30, -5, "ten"):
+    try:
+        print("OK:", set_age(value))
+    except (TypeError, ValueError) as error:
+        print("Rejected:", error)
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 3
+# ======================================================================
+def load_port(text):
+    try:
+        return int(text)
+    except ValueError as error:
+        raise RuntimeError(f"Invalid port setting: {text!r}") from error
+
+
+try:
+    load_port("eighty")
+except RuntimeError as error:
+    print(error)
+    print("Caused by:", type(error.__cause__).__name__)
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 4
+# ======================================================================
+class InsufficientFundsError(Exception):
+    """Raised when a withdrawal is larger than the balance."""
+
+    def __init__(self, balance, amount):
+        self.balance = balance
+        self.amount = amount
+        super().__init__(f"Cannot withdraw {amount}; balance is {balance}")
+
+
+class Account:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise InsufficientFundsError(self.balance, amount)
+        self.balance -= amount
+
+
+account = Account(100)
+try:
+    account.withdraw(250)
+except InsufficientFundsError as error:
+    print(error)
+    print("Short by", error.amount - error.balance)
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 5
+# ======================================================================
+try:
+    [1, 2, 3][5]
+except LookupError as error:
+    print(type(error).__name__)
+
+# ======================================================================
+# else, finally, raise and custom exceptions - example 6
+# ======================================================================
+def average(numbers):
+    assert len(numbers) > 0, "need at least one number"
+    return sum(numbers) / len(numbers)
+
+
+print(average([2, 4, 6]))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+def to_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+print(to_int("42"), to_int("4.5"), to_int("abc"))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "undefined"
+
+
+print(divide(10, 4), divide(1, 0))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+items = ["a", "b", "c"]
+
+
+def get_item(index):
+    try:
+        return items[index]
+    except IndexError:
+        return "no such position"
+
+
+print(get_item(1), get_item(7))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+ages = {"Asha": 21, "Ravi": 22}
+try:
+    print(ages["Meena"])
+except KeyError:
+    print("Meena not found")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+def check_float(text):
+    try:
+        value = float(text)
+    except ValueError:
+        print("bad value")
+    else:
+        print("ok", value)
+    finally:
+        print("checked")
+
+
+check_float("3.5")
+check_float("x")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+def set_percentage(p):
+    if not 0 <= p <= 100:
+        raise ValueError("percentage must be between 0 and 100")
+    return p
+
+
+print(set_percentage(85))
+try:
+    set_percentage(140)
+except ValueError as error:
+    print("Error:", error)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+class OutOfStockError(Exception):
+    pass
+
+
+def buy(stock, item):
+    if stock.get(item, 0) == 0:
+        raise OutOfStockError(item)
+    stock[item] -= 1
+
+
+try:
+    buy({"pen": 0}, "pen")
+except OutOfStockError as error:
+    print(f"Sorry, {error} is out of stock")
+

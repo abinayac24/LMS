@@ -1,0 +1,55 @@
+Java Basics, module 6: Loops
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+int count = 1;
+while (count <= 3) {
+    System.out.println("Round " + count);
+    count++;
+}
+
+// ---- Example 2 ----
+int n = 10;
+do {
+    System.out.println("n is " + n);
+    n++;
+} while (n < 5);
+
+// ---- Example 3 ----
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i * i);
+}
+
+// ---- Example 4 ----
+int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    sum += i;
+}
+System.out.println("Sum = " + sum);
+
+// ---- Example 5 ----
+for (int i = 1; i <= 10; i++) {
+    if (i % 2 == 0) {
+        continue;       // skip even numbers
+    }
+    if (i > 7) {
+        break;          // stop after 7
+    }
+    System.out.println(i);
+}
+
+// ---- Example 6 ----
+for (int row = 1; row <= 3; row++) {
+    for (int col = 1; col <= row; col++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}
+
+// ---- Example 7 ----
+int number = 5;
+long factorial = 1;
+for (int i = 2; i <= number; i++) {
+    factorial *= i;
+}
+System.out.println(number + "! = " + factorial);

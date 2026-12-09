@@ -1,0 +1,97 @@
+# Module 1: Introduction to Python - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# What is Python? - example 1
+# ======================================================================
+print("Hello, Python!")
+
+# ======================================================================
+# Installing Python and running your first program - example 1
+# ======================================================================
+name = "Asha"
+print("Hello,", name)
+print("Welcome to Python Fundamentals.")
+
+# ======================================================================
+# Python syntax basics: statements, indentation and comments - example 1
+# ======================================================================
+greeting = "Good morning"
+print(greeting)
+
+# ======================================================================
+# Python syntax basics: statements, indentation and comments - example 2
+# ======================================================================
+temperature = 31
+if temperature > 30:
+    print("It is hot")
+    print("Drink water")
+print("Done")
+
+# ======================================================================
+# Python syntax basics: statements, indentation and comments - example 3
+# ======================================================================
+# Convert minutes to seconds
+minutes = 5
+seconds = minutes * 60  # 60 seconds in a minute
+print(seconds)
+
+# ======================================================================
+# Python syntax basics: statements, indentation and comments - example 4
+# ======================================================================
+print("2026", "12", "01", sep="-")
+print("Loading", end="...")
+print("done")
+print("Tab\tseparated")
+print("Line one\nLine two")
+
+# ======================================================================
+# Python syntax basics: statements, indentation and comments - example 5
+# ======================================================================
+total = (10 + 20 +
+         30 + 40)
+print(total)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+name = "Asha"
+print("Hello,", name + "! Welcome to Python.")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+print("Receipt")
+print("----------")
+print("Total: 250")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+print(31, 12, 2026, sep="/")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+print("Python is", end=" ")
+print("fun")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+number = 8
+if number > 0:
+    print("Positive")
+print("Finished")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+# The circle's radius in centimetres
+radius = 5
+# Area formula: pi times radius squared, using 3.14159 as an approximation of pi
+area = 3.14159 * radius * radius
+# Show the result so the user can read it
+print(area)
+

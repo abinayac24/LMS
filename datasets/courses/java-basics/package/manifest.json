@@ -1,0 +1,1371 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "Java Basics",
+    "description": "A beginner course covering core Java: syntax, control flow, methods, object-oriented programming, exceptions, collections and files, ending in a practical project.",
+    "generator": "agnohire-dataset-builder 1.0 (java-basics)",
+    "exportedAt": "2026-12-04T00:00:00Z"
+  },
+  "course": {
+    "code": "JAV-101",
+    "title": "Java Basics",
+    "summary": "A complete beginner course in Java. Seventeen modules take you from installing the JDK and your first program to classes, inheritance, interfaces, exceptions, collections and files, with worked examples, exercises with solutions, a knowledge check in every module and a final project.",
+    "description": "Java Basics teaches programming with Java from the ground up. No previous programming experience is needed. Every module follows the same rhythm: short explanations with complete, runnable examples and their expected output, hands-on exercises with worked solutions, and a knowledge check with an answer key.\n\nYou will install the JDK and write your first program, then learn variables, data types, operators, decisions and loops. You will group data in arrays and strings, organise code into methods, and model real things with classes and objects, constructors and encapsulation, inheritance and polymorphism, abstraction and interfaces. You will handle errors with exceptions, store data in the collections framework, and read and write files. A module of problem-solving exercises and a final practical project, a console grade tracker, bring everything together.\n\nEverything in the course was written for this course. Code examples target Java 17 or newer (Java 21 is recommended) and use only the standard library, so a plain JDK and any text editor are enough.",
+    "learningObjectives": [
+      "Explain what the JDK, JRE and JVM are and compile and run a Java program",
+      "Use variables, primitive types, operators, conditions and loops to write working programs",
+      "Work with arrays, strings and methods to organise and reuse code",
+      "Model real-world things with classes, objects, constructors and encapsulation",
+      "Apply inheritance, polymorphism, abstract classes and interfaces",
+      "Handle errors safely with exceptions and try/catch/finally",
+      "Store and process data with ArrayList, HashSet, HashMap and other collections",
+      "Read and write text files with java.nio.file",
+      "Break a problem into steps and solve it with a tested Java program",
+      "Build and extend a complete console application from a written brief"
+    ],
+    "duration": "About 27 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "1. Introduction to Java and the JDK, JRE and JVM",
+        "description": "What Java is, where it is used, and how the JDK, JRE and JVM fit together from source code to a running program.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "What is Java?",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-what-is-java.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=7WiJGTPuVeU",
+                    "title": "Video: Java Beginner Course, JDK, JVM, javac and installation (freeCodeCamp.org, Matt Speake)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "JDK, JRE and JVM: how a Java program runs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-jdk-jre-and-jvm-how-a-java-program-runs.md",
+                "durationMinutes": 20,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/jvm-layers.png",
+                    "title": "Diagram: jvm layers"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/img/compile-run.png",
+                    "title": "Diagram: compile run"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=7WiJGTPuVeU",
+                    "title": "Video: Java Beginner Course, JDK, JVM, javac and installation (freeCodeCamp.org, Matt Speake)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m01-l03",
+                "title": "Hands-on exercises: Java and its tools",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-hands-on-exercises-java-and-its-tools.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-code-examples.txt",
+                    "title": "Module 1 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Knowledge check: Introduction to Java",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-knowledge-check-introduction-to-java.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "2. Installing Java and writing the first program",
+        "description": "Install a JDK, compile and run Hello World, understand each part of the program and learn to read compiler errors.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Installing the JDK and running your first program",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-installing-the-jdk-and-running-your-first-progra.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=7WiJGTPuVeU",
+                    "title": "Video: Java Beginner Course, JDK, JVM, javac and installation (freeCodeCamp.org, Matt Speake)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m02-l02",
+                "title": "Hands-on exercises: first programs",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-hands-on-exercises-first-programs.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-code-examples.txt",
+                    "title": "Module 2 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m02-l03",
+                "title": "Knowledge check: first program",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-knowledge-check-first-program.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "3. Variables and data types",
+        "description": "Declare variables, choose among the primitive types, use strings, constants and var, convert types safely and read keyboard input.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Variables, primitive types and Strings",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-variables-primitive-types-and-strings.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=A74TOX803D0",
+                    "title": "Video: Java Programming for Beginners, full course (freeCodeCamp.org, Farhan Hasin Chowdhury)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+                    "title": "Video: Intro to Java Programming, course for absolute beginners (freeCodeCamp.org, Tim Ruscica)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Reading input with Scanner",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-reading-input-with-scanner.md",
+                "durationMinutes": 20
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m03-l03",
+                "title": "Hands-on exercises: variables and types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-hands-on-exercises-variables-and-types.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-code-examples.txt",
+                    "title": "Module 3 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Knowledge check: variables and data types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-knowledge-check-variables-and-data-types.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "4. Operators and expressions",
+        "description": "Arithmetic, assignment, comparison and logical operators, operator precedence and the Math class.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Operators, precedence and the Math class",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-operators-precedence-and-the-math-class.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+                    "title": "Video: Intro to Java Programming, course for absolute beginners (freeCodeCamp.org, Tim Ruscica)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m04-l02",
+                "title": "Hands-on exercises: operators",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-hands-on-exercises-operators.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-code-examples.txt",
+                    "title": "Module 4 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Knowledge check: operators and expressions",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-knowledge-check-operators-and-expressions.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "5. Conditional statements",
+        "description": "Make decisions with if, else if, else, switch and the ternary operator, and compare strings correctly.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Decisions with if, switch and the ternary operator",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-decisions-with-if-switch-and-the-ternary-operato.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=A74TOX803D0",
+                    "title": "Video: Java Programming for Beginners, full course (freeCodeCamp.org, Farhan Hasin Chowdhury)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+                    "title": "Video: Intro to Java Programming, course for absolute beginners (freeCodeCamp.org, Tim Ruscica)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m05-l02",
+                "title": "Hands-on exercises: conditions",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-hands-on-exercises-conditions.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-code-examples.txt",
+                    "title": "Module 5 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m05-l03",
+                "title": "Knowledge check: conditional statements",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-knowledge-check-conditional-statements.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "6. Loops",
+        "description": "Repeat work with while, do-while and for loops, control them with break and continue and build nested loop patterns.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "while, do-while and for loops",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-while-do-while-and-for-loops.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=A74TOX803D0",
+                    "title": "Video: Java Programming for Beginners, full course (freeCodeCamp.org, Farhan Hasin Chowdhury)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+                    "title": "Video: Intro to Java Programming, course for absolute beginners (freeCodeCamp.org, Tim Ruscica)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m06-l02",
+                "title": "Hands-on exercises: loops",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-hands-on-exercises-loops.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-code-examples.txt",
+                    "title": "Module 6 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m06-l03",
+                "title": "Knowledge check: loops",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-knowledge-check-loops.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "7. Arrays and strings",
+        "description": "Store groups of values in arrays, work with text using String and StringBuilder and use the Arrays helper class.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Arrays and the Arrays class",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-arrays-and-the-arrays-class.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=A74TOX803D0",
+                    "title": "Video: Java Programming for Beginners, full course (freeCodeCamp.org, Farhan Hasin Chowdhury)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "Working with Strings",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-working-with-strings.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Hands-on exercises: arrays and strings",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-hands-on-exercises-arrays-and-strings.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-code-examples.txt",
+                    "title": "Module 7 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Knowledge check: arrays and strings",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-knowledge-check-arrays-and-strings.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "8. Methods",
+        "description": "Organise code into reusable methods with parameters and return values, overloading, varargs and recursion.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Writing and calling methods",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-writing-and-calling-methods.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m08-l02",
+                "title": "Hands-on exercises: methods",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-hands-on-exercises-methods.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-code-examples.txt",
+                    "title": "Module 8 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m08-l03",
+                "title": "Knowledge check: methods",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-knowledge-check-methods.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "9. Classes and objects",
+        "description": "Model real things with classes, fields and methods, create objects, understand references and null, and use this and toString.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Classes, objects and references",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-classes-objects-and-references.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/stack-heap.png",
+                    "title": "Diagram: stack heap"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=DYbi93vuSaU",
+                    "title": "Video: Learn Java object-oriented programming in 10 minutes (Bro Code)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=Znmz_WxMxp4",
+                    "title": "Video: Class and object theory in Java (Telusko)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m09-l02",
+                "title": "Hands-on exercises: classes and objects",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-hands-on-exercises-classes-and-objects.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-code-examples.txt",
+                    "title": "Module 9 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Knowledge check: classes and objects",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-knowledge-check-classes-and-objects.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "10. Constructors and encapsulation",
+        "description": "Create objects safely with constructors, protect data with private fields, getters and setters, and share state with static and final members.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "Constructors, encapsulation and static members",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-constructors-encapsulation-and-static-members.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m10-l02",
+                "title": "Hands-on exercises: constructors and encapsulation",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-hands-on-exercises-constructors-and-encapsulatio.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-code-examples.txt",
+                    "title": "Module 10 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Knowledge check: constructors and encapsulation",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-knowledge-check-constructors-and-encapsulation.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "11. Inheritance and polymorphism",
+        "description": "Reuse and extend classes with inheritance, override methods, call super and let polymorphism choose behaviour at run time.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "Inheritance, overriding and polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-inheritance-overriding-and-polymorphism.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/inheritance.png",
+                    "title": "Diagram: inheritance"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=GTP5lVEKXaU",
+                    "title": "Video: Learn Java inheritance in 9 minutes (Bro Code)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=6U-0aUBiO5A",
+                    "title": "Video: Polymorphism in Java (Telusko)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m11-l02",
+                "title": "Hands-on exercises: inheritance and polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-hands-on-exercises-inheritance-and-polymorphism.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-code-examples.txt",
+                    "title": "Module 11 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Knowledge check: inheritance and polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-knowledge-check-inheritance-and-polymorphism.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "12. Abstraction and interfaces",
+        "description": "Define contracts with abstract classes and interfaces, use default methods, and sort objects with Comparable and Comparator.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Abstract classes and interfaces",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-abstract-classes-and-interfaces.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=HvPlEJ3LHgE",
+                    "title": "Video: Abstract classes and methods in Java explained in 7 minutes (Coding with John)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=A1uqgEz3hB0",
+                    "title": "Video: What is an interface in Java (Telusko)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m12-l02",
+                "title": "Hands-on exercises: abstraction and interfaces",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-hands-on-exercises-abstraction-and-interfaces.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-code-examples.txt",
+                    "title": "Module 12 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m12-l03",
+                "title": "Knowledge check: abstraction and interfaces",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-knowledge-check-abstraction-and-interfaces.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "13. Exception handling",
+        "description": "Handle runtime errors with try, catch and finally, understand checked and unchecked exceptions and create custom exceptions.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Exceptions: try, catch, finally and throw",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-exceptions-try-catch-finally-and-throw.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/exception-flow.png",
+                    "title": "Diagram: exception flow"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=1XAfapkBQjk",
+                    "title": "Video: Exception handling in Java tutorial (Coding with John)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m13-l02",
+                "title": "Hands-on exercises: exception handling",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-hands-on-exercises-exception-handling.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-code-examples.txt",
+                    "title": "Module 13 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Knowledge check: exception handling",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-knowledge-check-exception-handling.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "14. Collections framework",
+        "description": "Store and process groups of objects with ArrayList, HashSet, HashMap, queues and stacks, and choose the right collection.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "Lists, sets, maps and queues",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-lists-sets-maps-and-queues.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/collections-tree.png",
+                    "title": "Diagram: collections tree"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=BqQ0qR8kmw8",
+                    "title": "Video: ArrayList in Java (Telusko)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=XLbvmMz8Fr8",
+                    "title": "Video: Introduction to HashMap in Java (Kunal Kushwaha)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m14-l02",
+                "title": "Hands-on exercises: collections",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-hands-on-exercises-collections.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-code-examples.txt",
+                    "title": "Module 14 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Knowledge check: collections",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-knowledge-check-collections.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "15. File handling",
+        "description": "Read and write text files with java.nio.file, handle IOException, use try-with-resources and parse simple CSV data.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Reading and writing text files",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-reading-and-writing-text-files.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m15-l02",
+                "title": "Hands-on exercises: file handling",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-hands-on-exercises-file-handling.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-code-examples.txt",
+                    "title": "Module 15 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Knowledge check: file handling",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-knowledge-check-file-handling.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "16. Basic problem-solving exercises",
+        "description": "Learn a repeatable method for solving problems and apply it to six classic beginner problems, then practise on six more.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with runnable examples and expected output.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Solving problems step by step",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-solving-problems-step-by-step.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, run and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m16-l02",
+                "title": "Hands-on exercises: problem solving",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-hands-on-exercises-problem-solving.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-code-examples.txt",
+                    "title": "Module 16 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Knowledge check: problem solving",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-knowledge-check-problem-solving.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "17. Final practical project",
+        "description": "Build a complete console application, a Student Grade Tracker, using classes, collections, exceptions and file handling.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Plan and build",
+            "description": "Understand the brief, design the classes and implement the project in stages.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Project brief and design",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-project-brief-and-design.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dev.java/learn/",
+                    "title": "Dev.java: learn Java (official)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+                    "title": "Java SE 21 API documentation"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "Build the Student Grade Tracker",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-build-the-student-grade-tracker.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=49bIIa6id08",
+                    "title": "Video: Code a simple banking program with Java, a similar console project built end to end (Bro Code)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Extend",
+            "description": "Extension tasks that add features and practise new skills.",
+            "lessons": [
+              {
+                "key": "m17-l03",
+                "title": "Extension tasks",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-extension-tasks.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-code-examples.txt",
+                    "title": "Module 17 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Review",
+            "description": "Check your work against a checklist and reflect on what you learned.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Project review checklist",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-project-review-checklist.md",
+                "durationMinutes": 20
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

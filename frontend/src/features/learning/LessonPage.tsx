@@ -14,7 +14,7 @@ import {
 } from "@/features/learning/learningShared";
 import { LESSON_TYPE_LABEL, type FileAccess, type Resource } from "@/features/lms/builder/builderTypes";
 import { FileResourceView } from "@/features/lms/builder/FileResourceView";
-import { MarkdownView } from "@/features/lms/builder/MarkdownView";
+import { MarkdownView, embeddedImageIds } from "@/features/lms/builder/MarkdownView";
 import { api, errorMessage } from "@/lib/api";
 
 /** One resource as a learner gets it: files through the signed-URL API, links as external links. */
@@ -85,7 +85,16 @@ export function LessonPage() {
   const error = course.error ?? lesson.error;
   const l = lesson.data;
   const done = l?.completed ?? false;
-  const resources = [...(l?.resources ?? [])].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+  // images embedded in the text are shown there, not repeated in the materials list
+  const embedded = React.useMemo(() => embeddedImageIds(l?.bodyMarkdown ?? ""), [l?.bodyMarkdown]);
+  const resources = [...(l?.resources ?? [])]
+    .filter((r) => r.isPrimary || r.kind !== "file" || !r.fileId || !embedded.has(r.fileId.toLowerCase()))
+    .sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+  const imageSource = React.useCallback(
+    async (fileId: string) =>
+      (await api.post<FileAccess>(`/learn/files/${fileId}/access`, { purpose: "view" })).data.url,
+    [],
+  );
 
   return (
     <div className="space-y-4">
@@ -155,7 +164,7 @@ export function LessonPage() {
 
                 {l.bodyMarkdown.trim() && (
                   <section className="rounded-lg border border-border bg-card p-5">
-                    <MarkdownView source={l.bodyMarkdown} />
+                    <MarkdownView source={l.bodyMarkdown} imageSource={imageSource} />
                   </section>
                 )}
 

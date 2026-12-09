@@ -1,0 +1,18 @@
+import { chromium } from "./node_modules/.pnpm/playwright-core@1.49.1/node_modules/playwright-core/index.mjs";
+const b = await chromium.launch({ channel: "chrome" });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await ctx.newPage();
+await p.goto("http://127.0.0.1:5180/login");
+await p.getByLabel("Email").fill("admin@synthetic-uni.test");
+await p.getByLabel("Password", { exact: true }).fill("Test@12345");
+await p.getByRole("button", { name: "Sign in" }).click();
+await p.waitForURL(/\/app/);
+await p.evaluate(()=>{window.history.pushState({}, "", "/app/institution/dataset-setup"); window.dispatchEvent(new PopStateEvent("popstate"));});
+await p.getByText(/\d+ of \d+ datasets/).waitFor({ timeout: 60000 });
+await p.waitForTimeout(1500);
+await p.screenshot({ path: "explore-failed-mobile.png", fullPage: true });
+const lis = await p.locator("li").allInnerTexts();
+for (const t of lis.filter(t => /Retry Lab/.test(t))) console.log("LI>>", t.replace(/\n+/g, " | "));
+console.log("overflow", await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
+console.log("buttons", JSON.stringify(await p.getByRole("button").evaluateAll(els => els.map(e => e.getAttribute("aria-label") || e.textContent.trim()).filter(t => /Retry|Select|Review|Start/.test(t)))));
+await b.close();

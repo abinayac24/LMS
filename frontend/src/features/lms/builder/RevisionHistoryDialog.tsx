@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  LESSON_TYPE_LABEL, type LessonDetail, type Revision, type RevisionSummary,
+  LESSON_TYPE_LABEL, type FileAccess, type LessonDetail, type Revision, type RevisionSummary,
 } from "@/features/lms/builder/builderTypes";
 import { MarkdownView } from "@/features/lms/builder/MarkdownView";
 import { api, ApiError, errorMessage } from "@/lib/api";
@@ -136,7 +136,11 @@ export function RevisionHistoryDialog({
                       </ul>
                     )}
                     <div className="max-h-64 overflow-y-auto rounded-md border border-border p-3">
-                      <MarkdownView source={detail.data.bodyMarkdown} />
+                      <MarkdownView
+                        source={detail.data.bodyMarkdown}
+                        imageSource={async (fileId) =>
+                          (await api.post<FileAccess>(`/courses/${courseId}/files/${fileId}/access`, { purpose: "view" })).data.url}
+                      />
                     </div>
                   </>
                 )}

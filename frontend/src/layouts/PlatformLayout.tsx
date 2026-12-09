@@ -1,4 +1,4 @@
-import { Building, History, Mail, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from "lucide-react";
+import { Building, History, Mail, LayoutDashboard, LogOut, Menu, ShieldAlert, ShieldCheck, X } from "lucide-react";
 import * as React from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ const NAV = [
   { label: "Dashboard", to: "/platform", icon: LayoutDashboard, end: true },
   { label: "Institutions", to: "/platform/institutions", icon: Building },
   { label: "Email settings", to: "/platform/email", icon: Mail },
+  { label: "Quarantine", to: "/platform/quarantine", icon: ShieldAlert },
   { label: "Platform audit", to: "/platform/audit", icon: History },
 ];
 

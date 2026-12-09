@@ -1,0 +1,75 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Conditional Statements - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2031 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Conditional Statements - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 4) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (if / elif / else) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (if marks >= 90:) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (    grade = "A") Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (elif marks >= 60:) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (    grade = "C") Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm (else:) Tj
+/F2 9 Tf 1 0 0 1 64.00 646.00 Tm (    grade = "F") Tj
+/F1 10 Tf 1 0 0 1 56.00 629.50 Tm (- Only the first true branch runs. Each header ends with a colon; the body is indented.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 603.50 Tm (Combining conditions) Tj
+/F2 9 Tf 1 0 0 1 64.00 589.00 Tm (if age >= 18 and has_id: ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 577.50 Tm (if day in \("Sat", "Sun"\): ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 566.00 Tm (if not username: ...      # empty string is false) Tj
+/F2 9 Tf 1 0 0 1 64.00 554.50 Tm (if x == 1 or x == 2: ...  # NOT: x == 1 or 2) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 525.50 Tm (Conditional expression) Tj
+/F2 9 Tf 1 0 0 1 64.00 511.00 Tm (label = "adult" if age >= 18 else "minor") Tj
+/F3 12.5 Tf 1 0 0 1 56.00 482.00 Tm (match \(Python 3.10+\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 467.50 Tm (match command:) Tj
+/F2 9 Tf 1 0 0 1 64.00 456.00 Tm (    case "start": ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 444.50 Tm (    case "pause" | "wait": ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 433.00 Tm (    case \(x, 0\): ...      # sequence pattern) Tj
+/F2 9 Tf 1 0 0 1 64.00 421.50 Tm (    case _: ...           # anything else) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 392.50 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 379.00 Tm (- Using = instead of == in a condition.) Tj
+/F1 10 Tf 1 0 0 1 56.00 365.50 Tm (- Forgetting the colon or the indentation.) Tj
+/F1 10 Tf 1 0 0 1 56.00 352.00 Tm (- Putting a loose test first in an elif chain.) Tj
+/F1 10 Tf 1 0 0 1 56.00 338.50 Tm (- Using separate ifs when only one outcome should run.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000536 00000 n 
+0000002619 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+2765
+%%EOF

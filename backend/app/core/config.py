@@ -25,6 +25,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        hide_input_in_errors=True,  # a bad value must never be echoed (the input holds every secret)
     )
 
     # --- Application ---
@@ -98,11 +99,29 @@ class Settings(BaseSettings):
     lms_max_video_mb: int = Field(default=500, ge=1, le=4096)
     lms_upload_part_mb: int = Field(default=8, ge=1, le=64)
     import_max_package_mb: int = Field(default=200, ge=1, le=4096)  # content-import ZIP packages
+    # Centrally managed DEFAULT datasets (read-only; any institution's admin can request them). Layout: <dir>/<dataset-key>/dist/*.zip with a
+    # ``.sha256`` sidecar and <dir>/<dataset-key>/package/manifest.json. Compose mounts ./datasets here.
+    default_dataset_dir: str = "/srv/datasets"
     # ZIP safety limits applied when a package is inspected and extracted (Phase 2 step 2).
     import_max_entries: int = Field(default=2000, ge=1, le=20000)
     import_max_file_mb: int = Field(default=100, ge=1, le=2048)
     import_max_total_mb: int = Field(default=1024, ge=1, le=16384)
     import_max_ratio: int = Field(default=100, ge=1, le=1000)  # uncompressed : compressed
+    # package policy (see datasets/PACKAGE_STANDARD.md): bundled video files and plain-http links
+    import_max_video_mb: int = Field(default=50, ge=1, le=2048)
+    import_allow_http_links: bool = False
+    # Dataset governance (services/dataset_governance.py, dataset_trust.py, malware_scanner.py).
+    # Strict mode: a catalogue package that is neither registered (native pin / external source) nor
+    # marked external is BLOCKED instead of assumed native. Off by default so existing native datasets
+    # keep working until each one is registered.
+    dataset_classification_strict: bool = False
+    # Offline malware scanner executed by the SERVER on the package contents ("clamav" or "disabled").
+    # "disabled" and any scanner problem fail closed: nothing external can be approved without a clean scan.
+    malware_scanner: str = Field(default="clamav", pattern="^(clamav|clamd|disabled)$")
+    malware_scanner_bin: str = "clamscan"
+    malware_clamd_host: str = "clamav"
+    malware_clamd_port: int = Field(default=3310, ge=1, le=65535)
+    malware_scan_timeout_seconds: int = Field(default=600, ge=10, le=7200)
     # Lifetime of the signed URL used by <video>/<img>/download links (re-authorised on every use).
     lms_file_url_ttl_seconds: int = Field(default=300, ge=30, le=600)
 
@@ -151,6 +170,17 @@ class Settings(BaseSettings):
     def _validate_environment(self) -> "Settings":
         if self.jwt_access_secret.get_secret_value() == self.jwt_refresh_secret.get_secret_value():
             raise ValueError("JWT access and refresh secrets must differ")
+
+        if self.settings_encryption_key is not None:
+            # fail at start-up, never at the first request, and never echo the value
+            from cryptography.fernet import Fernet
+
+            try:
+                Fernet(self.settings_encryption_key.get_secret_value().encode())
+            except (ValueError, TypeError):
+                raise ValueError(
+                    "SETTINGS_ENCRYPTION_KEY is not a valid Fernet key (32 url-safe base64-encoded bytes)"
+                ) from None
 
         if self.env == "production":
             problems: list[str] = []

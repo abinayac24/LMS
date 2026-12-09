@@ -1,0 +1,73 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Variables and Data Types - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2101 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Variables and Data Types - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 2) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Core types) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (int     42, -7          float   3.14, 2.0) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (bool    True, False     str     "text", 'text') Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (NoneType  None   \(the value that means "nothing"\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 651.50 Tm (Naming) Tj
+/F1 10 Tf 1 0 0 1 56.00 638.00 Tm (- snake_case for variables, CAPITALS for constants, no leading digit, no keywords.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 612.00 Tm (Strings) Tj
+/F2 9 Tf 1 0 0 1 64.00 597.50 Tm (s = "Programming") Tj
+/F2 9 Tf 1 0 0 1 64.00 586.00 Tm (s[0]  s[-1]  s[0:7]  s[3:]  s[::-1]  len\(s\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 574.50 Tm (s.strip\(\)  s.lower\(\)  s.upper\(\)  s.replace\("a", "b"\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 563.00 Tm ("a,b".split\(","\)   "-".join\(["a", "b"]\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 551.50 Tm (f"{value:.2f}"   f"{big:,}") Tj
+/F1 10 Tf 1 0 0 1 56.00 535.00 Tm (- Strings are immutable: methods return new strings.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 509.00 Tm (Conversion) Tj
+/F2 9 Tf 1 0 0 1 64.00 494.50 Tm (int\("42"\)   float\("3.5"\)   str\(100\)   bool\(0\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 483.00 Tm (int\(7.9\) -> 7 \(truncates\)   round\(7.9\) -> 8) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 454.00 Tm (Falsy values) Tj
+/F1 10 Tf 1 0 0 1 56.00 440.50 Tm (False, None, 0, 0.0, empty string, empty list/tuple/dict/set. Everything else is true.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 414.50 Tm (Input) Tj
+/F2 9 Tf 1 0 0 1 64.00 400.00 Tm (age = int\(input\("Age: "\)\)   # input\(\) returns text; convert it) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 371.00 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 357.50 Tm (- Adding a string and a number: "5" + 3 is a TypeError.) Tj
+/F1 10 Tf 1 0 0 1 56.00 344.00 Tm (- int\('abc'\) raises ValueError.) Tj
+/F1 10 Tf 1 0 0 1 56.00 330.50 Tm (- Using a variable before assigning it raises NameError.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000538 00000 n 
+0000002691 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+2837
+%%EOF

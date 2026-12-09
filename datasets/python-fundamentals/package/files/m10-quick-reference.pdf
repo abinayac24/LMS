@@ -1,0 +1,76 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (File Handling - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2379 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (File Handling - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 10) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Modes) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm ("r" read \(default\)   "w" write, erases   "a" append   "x" create only) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 674.50 Tm (Reading and writing) Tj
+/F2 9 Tf 1 0 0 1 64.00 660.00 Tm (with open\("notes.txt", "w", encoding="utf-8"\) as f:) Tj
+/F2 9 Tf 1 0 0 1 64.00 648.50 Tm (    f.write\("line\\n"\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 637.00 Tm (with open\("notes.txt", encoding="utf-8"\) as f:) Tj
+/F2 9 Tf 1 0 0 1 64.00 625.50 Tm (    text = f.read\(\)          # whole file) Tj
+/F2 9 Tf 1 0 0 1 64.00 614.00 Tm (    # f.readline\(\)  f.readlines\(\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 602.50 Tm (    # for line in f: ...     # one line at a time) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 573.50 Tm (pathlib) Tj
+/F2 9 Tf 1 0 0 1 64.00 559.00 Tm (from pathlib import Path) Tj
+/F2 9 Tf 1 0 0 1 64.00 547.50 Tm (p = Path\("data"\) / "report.txt") Tj
+/F2 9 Tf 1 0 0 1 64.00 536.00 Tm (p.exists\(\)  p.is_file\(\)  p.name  p.suffix  p.parent) Tj
+/F2 9 Tf 1 0 0 1 64.00 524.50 Tm (p.write_text\("hi", encoding="utf-8"\)   p.read_text\(encoding="utf-8"\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 513.00 Tm (Path\("data"\).mkdir\(exist_ok=True\)   p.unlink\(missing_ok=True\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 484.00 Tm (CSV and JSON) Tj
+/F2 9 Tf 1 0 0 1 64.00 469.50 Tm (import csv, json) Tj
+/F2 9 Tf 1 0 0 1 64.00 458.00 Tm (csv.writer\(f\).writerows\(rows\)     csv.DictReader\(f\)   # open with newline="") Tj
+/F2 9 Tf 1 0 0 1 64.00 446.50 Tm (json.dump\(obj, f, indent=2\)       json.load\(f\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 435.00 Tm (json.dumps\(obj\)                   json.loads\(text\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 406.00 Tm (Errors) Tj
+/F2 9 Tf 1 0 0 1 64.00 391.50 Tm (FileNotFoundError  PermissionError  FileExistsError  UnicodeDecodeError) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 362.50 Tm (Good practice) Tj
+/F1 10 Tf 1 0 0 1 56.00 349.00 Tm (- Always use with open\(...\) and encoding="utf-8".) Tj
+/F1 10 Tf 1 0 0 1 56.00 335.50 Tm (- Use w only to replace a file, a to add to it.) Tj
+/F1 10 Tf 1 0 0 1 56.00 322.00 Tm (- Try the operation and handle the exception.) Tj
+/F1 10 Tf 1 0 0 1 56.00 308.50 Tm (- Never trust file names that come from user input.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000527 00000 n 
+0000002958 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+3104
+%%EOF

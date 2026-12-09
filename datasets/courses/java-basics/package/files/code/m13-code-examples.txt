@@ -1,0 +1,86 @@
+Java Basics, module 13: Exception handling
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class Crash {
+    public static void main(String[] args) {
+        int[] data = {1, 2, 3};
+        System.out.println(data[5]);
+    }
+}
+
+// ---- Example 2 ----
+public class SafeParse {
+    public static void main(String[] args) {
+        String text = "abc";
+        try {
+            int n = Integer.parseInt(text);
+            System.out.println("Number: " + n);
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number: " + text);
+        }
+        System.out.println("Program continues");
+    }
+}
+
+// ---- Example 3 ----
+try {
+    int result = 10 / divisor;
+    System.out.println(result);
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+} catch (Exception e) {
+    System.out.println("Something else went wrong: " + e.getMessage());
+} finally {
+    System.out.println("Done");
+}
+
+// ---- Example 4 ----
+try (Scanner in = new Scanner("5 6")) {
+    System.out.println(in.nextInt() + in.nextInt());
+}
+
+// ---- Example 5 ----
+public class Age {
+    static void check(int age) {
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative: " + age);
+        }
+        System.out.println("Valid age " + age);
+    }
+
+    public static void main(String[] args) {
+        check(20);
+        try {
+            check(-3);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+
+// ---- Example 6 ----
+public class InsufficientFundsException extends Exception {
+    public InsufficientFundsException(String message) {
+        super(message);
+    }
+}
+
+public class Wallet {
+    private int balance = 50;
+
+    public void spend(int amount) throws InsufficientFundsException {
+        if (amount > balance) {
+            throw new InsufficientFundsException("Need " + (amount - balance) + " more");
+        }
+        balance -= amount;
+    }
+}
+
+// ---- Example 7 ----
+Wallet w = new Wallet();
+try {
+    w.spend(80);
+} catch (InsufficientFundsException e) {
+    System.out.println(e.getMessage());
+}

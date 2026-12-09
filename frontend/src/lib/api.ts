@@ -203,6 +203,35 @@ export async function putBinary<T>(
   return parse<T>(response);
 }
 
+/** POST raw bytes (import package ZIPs). Same auth, tenant header and silent refresh as `request`. */
+export async function postBinary<T>(
+  path: string,
+  body: Blob,
+  params?: Query,
+  opts: { signal?: AbortSignal } = {},
+): Promise<{ data: T; meta: Meta }> {
+  const send = () => {
+    const token = hooks.getToken();
+    return fetch(buildUrl(path, params), {
+      method: "POST",
+      signal: opts.signal,
+      credentials: "include",
+      headers: baseHeaders({
+        "Content-Type": "application/octet-stream",
+        "X-Requested-With": "XMLHttpRequest",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      }),
+      body,
+    });
+  };
+  let response = await send();
+  if (response.status === 401) {
+    if (await refreshSession()) response = await send();
+    else hooks.setSession(null);
+  }
+  return parse<T>(response);
+}
+
 export const api = {
   get: <T>(path: string, params?: Query) => request<T>(path, { params }),
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: "POST", body: body ?? {} }),

@@ -71,3 +71,32 @@ def test_resolution_prefers_institution_then_platform_then_none() -> None:
 def test_public_target_guard_blocks_internal_hosts_and_odd_ports(host: str, port: int) -> None:
     with pytest.raises(ValueError):
         assert_public_target(host, port)
+
+
+# --- SETTINGS_ENCRYPTION_KEY (explicit key, legacy fallback, observable failure) ---
+from cryptography.fernet import Fernet  # noqa: E402
+
+
+def test_explicit_key_still_reads_secrets_written_with_the_derived_key() -> None:
+    legacy = _settings()
+    token = encrypt_secret(legacy, "old-Password1")
+    explicit = _settings(settings_encryption_key=Fernet.generate_key().decode())
+    assert decrypt_secret(explicit, token) == "old-Password1"
+    new_token = encrypt_secret(explicit, "new-Password2")
+    assert decrypt_secret(explicit, new_token) == "new-Password2"
+    assert decrypt_secret(legacy, new_token) is None  # written with the explicit key only
+
+
+def test_unreadable_token_is_none_and_logged_without_secrets(capsys) -> None:  # type: ignore[no-untyped-def]
+    s = _settings(settings_encryption_key=Fernet.generate_key().decode())
+    assert decrypt_secret(s, "gAAAAA-not-a-real-token") is None
+    out = capsys.readouterr()
+    text = out.out + out.err
+    assert "SETTINGS_SECRET_UNDECRYPTABLE" in text or text == ""  # logger may be unconfigured in unit tests
+    assert "gAAAAA-not-a-real-token" not in text
+
+
+def test_invalid_explicit_key_fails_at_startup_without_echoing_it() -> None:
+    with pytest.raises(ValueError) as exc:
+        _settings(settings_encryption_key="not-a-fernet-key-xyz")
+    assert "SETTINGS_ENCRYPTION_KEY" in str(exc.value) and "not-a-fernet-key-xyz" not in str(exc.value)

@@ -1,0 +1,76 @@
+Java Basics, module 15: File handling
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+public class WriteDemo {
+    public static void main(String[] args) {
+        Path file = Path.of("notes.txt");
+        List<String> lines = List.of("first line", "second line", "third line");
+        try {
+            Files.write(file, lines);
+            System.out.println("Saved " + lines.size() + " lines");
+        } catch (IOException e) {
+            System.out.println("Could not write: " + e.getMessage());
+        }
+    }
+}
+
+// ---- Example 2 ----
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+public class ReadDemo {
+    public static void main(String[] args) {
+        Path file = Path.of("notes.txt");
+        try {
+            List<String> lines = Files.readAllLines(file);
+            for (String line : lines) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not read: " + e.getMessage());
+        }
+    }
+}
+
+// ---- Example 3 ----
+Files.writeString(file, "fourth line\n", StandardOpenOption.APPEND);   // needs import java.nio.file.StandardOpenOption
+System.out.println(Files.exists(file));
+System.out.println(Files.size(file) > 0);
+
+// ---- Example 4 ----
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class LineByLine {
+    public static void main(String[] args) {
+        try (BufferedReader reader = Files.newBufferedReader(Path.of("notes.txt"))) {
+            String line;
+            int count = 0;
+            while ((line = reader.readLine()) != null) {
+                count++;
+            }
+            System.out.println("Lines: " + count);
+        } catch (IOException e) {
+            System.out.println("Problem: " + e.getMessage());
+        }
+    }
+}
+
+// ---- Example 5 ----
+List<String> rows = List.of("Ana,82", "Ravi,75", "Mia,90");
+int total = 0;
+for (String row : rows) {
+    String[] parts = row.split(",");
+    total += Integer.parseInt(parts[1]);
+}
+System.out.println("Average: " + total / rows.size());

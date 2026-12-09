@@ -1,0 +1,97 @@
+Java Basics, module 7: Arrays and strings
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+import java.util.Arrays;
+
+public class ArrayDemo {
+    public static void main(String[] args) {
+        int[] scores = {70, 85, 90};
+        System.out.println(scores.length);
+        System.out.println(scores[1]);
+        scores[1] = 88;
+        System.out.println(Arrays.toString(scores));
+    }
+}
+
+// ---- Example 2 ----
+int[] a = new int[3];           // three ints, all 0
+String[] names = new String[2]; // two Strings, both null
+double[] prices = {9.5, 12.0};
+System.out.println(Arrays.toString(a));
+System.out.println(Arrays.toString(names));
+
+// ---- Example 3 ----
+int[] scores = {70, 88, 90};
+int sum = 0;
+for (int i = 0; i < scores.length; i++) {
+    sum += scores[i];
+}
+System.out.println("Sum = " + sum);
+
+for (int s : scores) {          // enhanced for: read every element
+    System.out.println(s);
+}
+
+// ---- Example 4 ----
+int[] data = {5, 2, 9, 1};
+Arrays.sort(data);
+System.out.println(Arrays.toString(data));
+System.out.println(Arrays.binarySearch(data, 5));
+int[] copy = Arrays.copyOf(data, 6);
+System.out.println(Arrays.toString(copy));
+
+// ---- Example 5 ----
+int[][] grid = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+System.out.println(grid[1][2]);
+for (int[] row : grid) {
+    System.out.println(Arrays.toString(row));
+}
+
+// ---- Example 6 ----
+String text = "Java Basics";
+System.out.println(text.length());
+System.out.println(text.charAt(0));
+System.out.println(text.substring(0, 4));
+System.out.println(text.substring(5));
+System.out.println(text.indexOf("Basics"));
+System.out.println(text.toUpperCase());
+System.out.println(text.replace("a", "A"));
+System.out.println(text.contains("Java"));
+
+// ---- Example 7 ----
+String s = "hello";
+s.toUpperCase();                 // result thrown away
+System.out.println(s);
+s = s.toUpperCase();             // keep the result
+System.out.println(s);
+
+// ---- Example 8 ----
+String raw = "  red,green,blue  ";
+String[] parts = raw.trim().split(",");
+System.out.println(parts.length);
+System.out.println(parts[1]);
+System.out.println(String.join("-", parts));
+
+// ---- Example 9 ----
+System.out.println("apple".equals("apple"));
+System.out.println("apple".compareTo("banana"));
+System.out.println("Apple".equalsIgnoreCase("apple"));
+
+// ---- Example 10 ----
+int n = Integer.parseInt("42");
+String back = String.valueOf(n + 1);
+System.out.println(n + 1);
+System.out.println(back + "!");
+
+// ---- Example 11 ----
+StringBuilder sb = new StringBuilder();
+for (int i = 1; i <= 3; i++) {
+    sb.append(i).append(' ');
+}
+sb.append("go");
+System.out.println(sb);
+System.out.println(sb.reverse());

@@ -27,6 +27,7 @@ from app.workers.coursework_notifications import (
     cleanup_orphan_uploads,
     remind_due_soon,
 )
+from app.workers.dataset_setup import process_item, process_run
 from app.workers.imports import import_course_package, validate_package
 from app.workers.inapp_notifications import notify_due_soon, purge_notifications
 from app.workers.invitations import deliver_all
@@ -91,6 +92,20 @@ async def import_course_job(ctx: dict[str, Any], tenant_id: str, import_id: str)
     )
 
 
+async def run_dataset_setup_item(ctx: dict[str, Any], tenant_id: str, item_id: str) -> str:
+    """Process one default dataset of one institution (see ``app.workers.dataset_setup``)."""
+    return await process_item(
+        ctx["factory"], ctx["settings"], uuid.UUID(tenant_id), uuid.UUID(item_id)
+    )
+
+
+async def run_dataset_update_run(ctx: dict[str, Any], tenant_id: str, run_id: str) -> str:
+    """Import a newer dataset version as a separate draft course (an ``update_copy`` run)."""
+    return await process_run(
+        ctx["factory"], ctx["settings"], uuid.UUID(tenant_id), uuid.UUID(run_id)
+    )
+
+
 async def coursework_activate_scheduled(ctx: dict[str, Any]) -> int:
     return await activate_scheduled(ctx["factory"])
 
@@ -124,6 +139,8 @@ class WorkerSettings:
         # long-running, never retried automatically (the job records its own failures)
         func(validate_import_package, timeout=1800, max_tries=1, keep_result=3600),
         func(import_course_job, timeout=3600, max_tries=1, keep_result=3600),
+        func(run_dataset_setup_item, timeout=5400, max_tries=1, keep_result=3600),
+        func(run_dataset_update_run, timeout=5400, max_tries=1, keep_result=3600),
     ]
     cron_jobs = [
         cron(dispatch_outbox, second={0, 10, 20, 30, 40, 50}, run_at_startup=True),

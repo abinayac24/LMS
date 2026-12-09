@@ -1,0 +1,117 @@
+Java Basics, module 16: Basic problem-solving exercises
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class FizzBuzz {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 15; i++) {
+            if (i % 15 == 0) {
+                System.out.println("FizzBuzz");
+            } else if (i % 3 == 0) {
+                System.out.println("Fizz");
+            } else if (i % 5 == 0) {
+                System.out.println("Buzz");
+            } else {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+// ---- Example 2 ----
+public class PalindromeCheck {
+    static boolean isPalindrome(String text) {
+        String s = text.toLowerCase();
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalindrome("Level"));
+        System.out.println(isPalindrome("Java"));
+        System.out.println(isPalindrome("a"));
+    }
+}
+
+// ---- Example 3 ----
+public class Primes {
+    static boolean isPrime(int n) {
+        if (n < 2) {
+            return false;
+        }
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        for (int n = 1; n <= 20; n++) {
+            if (isPrime(n)) {
+                sb.append(n).append(' ');
+            }
+        }
+        System.out.println(sb.toString().trim());
+    }
+}
+
+// ---- Example 4 ----
+public class ReverseWords {
+    static String reverseWords(String sentence) {
+        String[] words = sentence.trim().split(" ");
+        StringBuilder sb = new StringBuilder();
+        for (int i = words.length - 1; i >= 0; i--) {
+            sb.append(words[i]);
+            if (i > 0) {
+                sb.append(' ');
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reverseWords("java is fun"));
+    }
+}
+
+// ---- Example 5 ----
+public class DigitSum {
+    static int digitSum(int n) {
+        int sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(digitSum(2749));
+    }
+}
+
+// ---- Example 6 ----
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Frequency {
+    public static void main(String[] args) {
+        String word = "banana";
+        Map<Character, Integer> count = new TreeMap<>();
+        for (char c : word.toCharArray()) {
+            count.put(c, count.getOrDefault(c, 0) + 1);
+        }
+        System.out.println(count);
+    }
+}

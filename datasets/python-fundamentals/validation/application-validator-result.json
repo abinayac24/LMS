@@ -1,0 +1,62 @@
+{
+  "limits": {
+    "max_entries": 2000,
+    "max_file_bytes": 104857600,
+    "max_total_bytes": 1073741824,
+    "max_ratio": 100,
+    "max_depth": 8,
+    "max_path_chars": 240,
+    "max_central_directory_bytes": 4194304,
+    "max_manifest_bytes": 1048576
+  },
+  "stages": {
+    "inspect_archive": {
+      "ok": true,
+      "entries": 88,
+      "files": 88,
+      "uncompressedBytes": 303651,
+      "issues": [],
+      "truncated": false
+    },
+    "manifest_at_root": {
+      "ok": true
+    },
+    "parse_manifest": {
+      "ok": true,
+      "issues": []
+    },
+    "check_manifest": {
+      "ok": true,
+      "issues": [],
+      "summary": {
+        "format": "agnohire-course-package",
+        "formatVersion": "1.0",
+        "course": {
+          "code": "PYF-101",
+          "title": "Python Fundamentals"
+        },
+        "counts": {
+          "modules": 10,
+          "sections": 30,
+          "lessons": 67,
+          "fileResources": 20,
+          "linkResources": 10
+        }
+      }
+    },
+    "extract_and_content_checks": {
+      "ok": true,
+      "extracted": 88,
+      "total": 88,
+      "failures": [],
+      "budgetBytes": 303651
+    }
+  },
+  "archiveBytes": 112838,
+  "archiveSha256": "6018675c5bd8db525ff3479df0f788f9b8dfb8ec042ba5e5b26b4f7db56d5cfd",
+  "manifestSha256": "896b24a4454946e3b37e1c0069815e71ccf43f7f4c963444ca6efd5730a99a0f",
+  "roles": {
+    "resourceFiles": 20,
+    "bodyFiles": 67
+  }
+}

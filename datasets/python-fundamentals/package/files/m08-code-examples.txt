@@ -1,0 +1,441 @@
+# Module 8: Object-Oriented Programming - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Classes and objects - example 1
+# ======================================================================
+class Student:
+    def __init__(self, name, roll_no):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = []
+
+    def add_mark(self, mark):
+        self.marks.append(mark)
+
+    def average(self):
+        if not self.marks:
+            return 0
+        return sum(self.marks) / len(self.marks)
+
+
+asha = Student("Asha", 101)
+asha.add_mark(88)
+asha.add_mark(92)
+print(asha.name, asha.roll_no)
+print(asha.average())
+
+ravi = Student("Ravi", 102)
+print(ravi.average())
+
+# ======================================================================
+# Classes and objects - example 2
+# ======================================================================
+asha = Student("Asha", 101)
+asha.name = "Asha K"
+asha.city = "Chennai"
+print(asha.name, asha.city)
+print(hasattr(asha, "city"), hasattr(asha, "phone"))
+
+# ======================================================================
+# Classes and objects - example 3
+# ======================================================================
+class Circle:
+    pi = 3.14159
+
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return Circle.pi * self.radius ** 2
+
+
+c1 = Circle(2)
+c2 = Circle(5)
+print(round(c1.area(), 2), round(c2.area(), 2))
+print(c1.pi == c2.pi)
+
+# ======================================================================
+# Classes and objects - example 4
+# ======================================================================
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def increment(self):
+        self.value += 1
+
+
+a = Counter()
+b = a
+b.increment()
+print(a.value)
+c = Counter()
+print(c.value)
+
+# ======================================================================
+# Classes and objects - example 5
+# ======================================================================
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            return False
+        self.balance -= amount
+        return True
+
+
+account = BankAccount("Meena", 500)
+account.deposit(250)
+print(account.withdraw(1000))
+print(account.withdraw(300))
+print(account.balance)
+
+# ======================================================================
+# Inheritance and polymorphism - example 1
+# ======================================================================
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        return f"Hi, I am {self.name}"
+
+
+class Teacher(Person):
+    def __init__(self, name, subject):
+        super().__init__(name)
+        self.subject = subject
+
+    def teach(self):
+        return f"{self.name} teaches {self.subject}"
+
+
+t = Teacher("Dr. Rao", "Physics")
+print(t.introduce())
+print(t.teach())
+print(isinstance(t, Teacher), isinstance(t, Person))
+
+# ======================================================================
+# Inheritance and polymorphism - example 2
+# ======================================================================
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"
+
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+
+
+print(Animal("Generic").speak())
+print(Dog("Rex").speak())
+print(Cat("Tom").speak())
+
+# ======================================================================
+# Inheritance and polymorphism - example 3
+# ======================================================================
+animals = [Dog("Rex"), Cat("Tom"), Animal("Generic")]
+for animal in animals:
+    print(f"{animal.name}: {animal.speak()}")
+
+# ======================================================================
+# Inheritance and polymorphism - example 4
+# ======================================================================
+class Shape:
+    def area(self):
+        raise NotImplementedError("Subclasses must implement area()")
+
+    def describe(self):
+        return f"{type(self).__name__} with area {self.area():.2f}"
+
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+
+for shape in [Rectangle(3, 4), Circle(2)]:
+    print(shape.describe())
+
+# ======================================================================
+# Inheritance and polymorphism - example 5
+# ======================================================================
+class Engine:
+    def start(self):
+        return "Engine started"
+
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        return self.engine.start()
+
+
+print(Car().start())
+
+# ======================================================================
+# Encapsulation, properties and special methods - example 1
+# ======================================================================
+class Account:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self._balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("Deposit must be positive")
+        self._balance += amount
+
+    def get_balance(self):
+        return self._balance
+
+
+acct = Account("Asha", 100)
+acct.deposit(50)
+print(acct.get_balance())
+
+# ======================================================================
+# Encapsulation, properties and special methods - example 2
+# ======================================================================
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value < -273.15:
+            raise ValueError("Below absolute zero")
+        self._celsius = value
+
+    @property
+    def fahrenheit(self):
+        return self._celsius * 9 / 5 + 32
+
+
+t = Temperature(25)
+print(t.celsius, t.fahrenheit)
+t.celsius = 100
+print(t.fahrenheit)
+
+# ======================================================================
+# Encapsulation, properties and special methods - example 3
+# ======================================================================
+class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def __str__(self):
+        return f"{self.title} ({self.pages} pages)"
+
+    def __repr__(self):
+        return f"Book({self.title!r}, {self.pages!r})"
+
+    def __len__(self):
+        return self.pages
+
+    def __eq__(self, other):
+        return isinstance(other, Book) and self.title == other.title
+
+    def __lt__(self, other):
+        return self.pages < other.pages
+
+
+a = Book("Python Basics", 320)
+b = Book("Algorithms", 540)
+print(a)
+print(repr(a))
+print(len(a))
+print(a == Book("Python Basics", 100))
+print(a < b)
+print([str(x) for x in sorted([b, a])])
+
+# ======================================================================
+# Encapsulation, properties and special methods - example 4
+# ======================================================================
+class Student:
+    school = "Greenfield College"
+
+    def __init__(self, name):
+        self.name = name
+
+    @classmethod
+    def from_full_name(cls, full_name):
+        first = full_name.split()[0]
+        return cls(first)
+
+    @staticmethod
+    def is_valid_name(name):
+        return name.isalpha()
+
+
+s = Student.from_full_name("Asha Kumar")
+print(s.name)
+print(Student.is_valid_name("Asha"), Student.is_valid_name("A5ha"))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+
+r = Rectangle(4, 6)
+print(r.area(), r.perimeter())
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def increment(self):
+        self.value += 1
+
+    def decrement(self):
+        self.value -= 1
+
+
+c = Counter()
+c.increment()
+c.increment()
+c.increment()
+c.decrement()
+print(c.value)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def describe(self):
+        return f"Vehicle by {self.brand}"
+
+
+class Car(Vehicle):
+    def __init__(self, brand, doors):
+        super().__init__(brand)
+        self.doors = doors
+
+    def describe(self):
+        return f"Car by {self.brand} with {self.doors} doors"
+
+
+print(Car("Tata", 4).describe())
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+class Dog:
+    def sound(self):
+        return "Woof"
+
+
+class Cat:
+    def sound(self):
+        return "Meow"
+
+
+for pet in [Dog(), Cat()]:
+    print(pet.sound())
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+    def __eq__(self, other):
+        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)
+
+
+p = Point(2, 3)
+print(p)
+print(p == Point(2, 3), p == Point(3, 2))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+class BankAccount:
+    def __init__(self, balance):
+        self._balance = balance
+
+    def withdraw(self, amount):
+        if amount > self._balance:
+            raise ValueError("Insufficient funds")
+        self._balance -= amount
+        return self._balance
+
+
+acct = BankAccount(500)
+print(acct.withdraw(200))
+try:
+    acct.withdraw(1000)
+except ValueError as error:
+    print("Error:", error)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+
+print(round(Circle(3).area, 2))
+

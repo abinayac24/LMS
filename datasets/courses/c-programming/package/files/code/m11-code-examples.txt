@@ -1,0 +1,106 @@
+C Programming (C-101), module 11: Strings
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char word[] = "Hello";
+
+    printf("%s has %zu characters but occupies %zu bytes\n", word, strlen(word), sizeof word);
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <ctype.h>
+#include <stdio.h>
+
+int main(void) {
+    char text[] = "Learn C in 2026";
+    int letters = 0, digits = 0, spaces = 0;
+
+    for (size_t i = 0; text[i] != '\0'; i++) {
+        unsigned char ch = (unsigned char)text[i];
+        if (isalpha(ch)) {
+            letters++;
+        } else if (isdigit(ch)) {
+            digits++;
+        } else if (isspace(ch)) {
+            spaces++;
+        }
+    }
+    printf("letters=%d digits=%d spaces=%d\n", letters, digits, spaces);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <ctype.h>
+#include <stdio.h>
+
+int main(void) {
+    char name[] = "asha verma";
+    for (size_t i = 0; name[i] != '\0'; i++) {
+        name[i] = (char)toupper((unsigned char)name[i]);
+    }
+    printf("%s\n", name);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    const char *a = "apple";
+    const char *b = "banana";
+
+    printf("equal: %d\n", strcmp(a, "apple") == 0);
+    printf("apple before banana: %d\n", strcmp(a, b) < 0);
+
+    const char *sentence = "the quick brown fox";
+    const char *hit = strstr(sentence, "quick");
+    if (hit != NULL) {
+        printf("found at position %td\n", hit - sentence);
+    }
+    const char *comma = strchr(sentence, ',');
+    printf("comma found: %s\n", comma != NULL ? "yes" : "no");
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+static void store_label(const char *source) {
+    char dest[8];
+    int needed = snprintf(dest, sizeof dest, "%s", source);
+
+    printf("%s (needed %d)\n", dest, needed);
+    if (needed >= (int)sizeof dest) {
+        printf("The text was truncated.\n");
+    }
+}
+
+int main(void) {
+    store_label("Programming");
+    return 0;
+}
+
+/* ---- Example 6 ---- */
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char path[32] = "reports/";
+    const char *file = "march.txt";
+
+    if (strlen(path) + strlen(file) + 1 <= sizeof path) {
+        strcat(path, file);
+        printf("%s\n", path);
+    } else {
+        printf("Too long\n");
+    }
+    return 0;
+}

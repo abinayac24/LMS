@@ -1,0 +1,149 @@
+C Programming (C-101), module 14: Dynamic Memory Allocation
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    size_t n = 5;
+    int *squares = malloc(n * sizeof *squares);
+    if (squares == NULL) {
+        fprintf(stderr, "Out of memory\n");
+        return 1;
+    }
+
+    for (size_t i = 0; i < n; i++) {
+        squares[i] = (int)(i * i);
+    }
+    for (size_t i = 0; i < n; i++) {
+        printf("%d ", squares[i]);
+    }
+    printf("\n");
+
+    free(squares);
+    squares = NULL;
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *counts = calloc(4, sizeof *counts);
+    if (counts == NULL) {
+        return 1;
+    }
+    printf("%d %d %d %d\n", counts[0], counts[1], counts[2], counts[3]);
+    free(counts);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char *name;
+    int age;
+} Person;
+
+Person *person_create(const char *name, int age) {
+    Person *p = malloc(sizeof *p);
+    if (p == NULL) {
+        return NULL;
+    }
+    p->name = malloc(strlen(name) + 1);        // +1 for the terminator
+    if (p->name == NULL) {
+        free(p);
+        return NULL;
+    }
+    memcpy(p->name, name, strlen(name) + 1);
+    p->age = age;
+    return p;
+}
+
+void person_destroy(Person *p) {
+    if (p != NULL) {
+        free(p->name);
+        free(p);
+    }
+}
+
+int main(void) {
+    Person *p = person_create("Asha", 21);
+    if (p == NULL) {
+        return 1;
+    }
+    printf("%s is %d\n", p->name, p->age);
+    person_destroy(p);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int *data;
+    size_t size;
+    size_t capacity;
+} IntList;
+
+int list_push(IntList *list, int value) {
+    if (list->size == list->capacity) {
+        size_t new_capacity = (list->capacity == 0) ? 2 : list->capacity * 2;
+        int *bigger = realloc(list->data, new_capacity * sizeof *bigger);
+        if (bigger == NULL) {
+            return 0;                       // list->data is still valid
+        }
+        list->data = bigger;
+        list->capacity = new_capacity;
+    }
+    list->data[list->size] = value;
+    list->size++;
+    return 1;
+}
+
+int main(void) {
+    IntList list = {NULL, 0, 0};
+    long sum = 0;
+
+    for (int i = 1; i <= 10; i++) {
+        if (!list_push(&list, i)) {
+            free(list.data);
+            return 1;
+        }
+    }
+    for (size_t i = 0; i < list.size; i++) {
+        sum += list.data[i];
+    }
+    printf("size=%zu capacity=%zu sum=%ld\n", list.size, list.capacity, sum);
+    free(list.data);
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *a = malloc(100 * sizeof *a);
+    int *b = malloc(100 * sizeof *b);
+    if (a == NULL || b == NULL) {
+        free(a);                    // free(NULL) is allowed
+        free(b);
+        fprintf(stderr, "Out of memory\n");
+        return 1;
+    }
+    a[0] = 1;
+    b[0] = 2;
+    printf("%d\n", a[0] + b[0]);
+    free(a);
+    free(b);
+    return 0;
+}

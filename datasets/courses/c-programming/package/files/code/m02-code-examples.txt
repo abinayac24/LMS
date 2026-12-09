@@ -1,0 +1,12 @@
+C Programming (C-101), module 2: Setting Up the C Environment
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int main(void) {
+    printf("It works!\n");
+    return 0;
+}

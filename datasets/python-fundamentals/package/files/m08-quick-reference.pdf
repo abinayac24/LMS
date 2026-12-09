@@ -1,0 +1,84 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Object-Oriented Programming - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2786 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Object-Oriented Programming - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 8) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Class basics) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (class Student:) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (    school = "Greenfield"       # class attribute \(shared\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (    def __init__\(self, name\):      # initializer) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (        self.name = name           # instance attribute) Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm (    def greet\(self\):               # method) Tj
+/F2 9 Tf 1 0 0 1 64.00 646.00 Tm (        return f"Hi, {self.name}") Tj
+/F2 9 Tf 1 0 0 1 64.00 634.50 Tm () Tj
+/F2 9 Tf 1 0 0 1 64.00 623.00 Tm (s = Student\("Asha"\)   s.greet\(\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 594.00 Tm (Inheritance) Tj
+/F2 9 Tf 1 0 0 1 64.00 579.50 Tm (class Teacher\(Person\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 568.00 Tm (    def __init__\(self, name, subject\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 556.50 Tm (        super\(\).__init__\(name\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 545.00 Tm (        self.subject = subject) Tj
+/F2 9 Tf 1 0 0 1 64.00 533.50 Tm (isinstance\(t, Person\)   # True) Tj
+/F1 10 Tf 1 0 0 1 56.00 517.00 Tm (- Override by redefining a method; call the parent with super\(\).) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 491.00 Tm (Encapsulation) Tj
+/F2 9 Tf 1 0 0 1 64.00 476.50 Tm (self._internal = 1      # convention: internal) Tj
+/F2 9 Tf 1 0 0 1 64.00 465.00 Tm (@property) Tj
+/F2 9 Tf 1 0 0 1 64.00 453.50 Tm (def area\(self\): ...      # read as obj.area) Tj
+/F2 9 Tf 1 0 0 1 64.00 442.00 Tm (@area.setter) Tj
+/F2 9 Tf 1 0 0 1 64.00 430.50 Tm (def area\(self, v\): ...   # validate on write) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 401.50 Tm (Special methods) Tj
+/F2 9 Tf 1 0 0 1 64.00 387.00 Tm (__init__  __str__  __repr__  __len__) Tj
+/F2 9 Tf 1 0 0 1 64.00 375.50 Tm (__eq__  __lt__  __add__  __getitem__  __contains__) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 346.50 Tm (classmethod and staticmethod) Tj
+/F2 9 Tf 1 0 0 1 64.00 332.00 Tm (@classmethod) Tj
+/F2 9 Tf 1 0 0 1 64.00 320.50 Tm (def from_text\(cls, text\): return cls\(...\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 309.00 Tm (@staticmethod) Tj
+/F2 9 Tf 1 0 0 1 64.00 297.50 Tm (def is_valid\(x\): ...) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 268.50 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 255.00 Tm (- Forgetting self in a method definition or when using an attribute.) Tj
+/F1 10 Tf 1 0 0 1 56.00 241.50 Tm (- Thinking b = a copies an object.) Tj
+/F1 10 Tf 1 0 0 1 56.00 228.00 Tm (- Forgetting super\(\).__init__\(\) in a subclass initializer.) Tj
+/F1 10 Tf 1 0 0 1 56.00 214.50 Tm (- Using a mutable class attribute \(list\) when each object needs its own.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000541 00000 n 
+0000003379 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+3525
+%%EOF

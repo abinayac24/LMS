@@ -1,0 +1,77 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Lists, Tuples and Dictionaries - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2324 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Lists, Tuples and Dictionaries - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 7) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Lists  [ ]  ordered, mutable) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (a = [3, 1, 2]) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (a.append\(4\)   a.insert\(0, 9\)   a.remove\(1\)   a.pop\(\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (a.sort\(\)   sorted\(a\)   a.reverse\(\)   a.copy\(\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (a[0]  a[-1]  a[1:3]  a[::-1]) Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm ([n * n for n in range\(5\) if n % 2 == 0]) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 628.50 Tm (Tuples  \( \)  ordered, immutable) Tj
+/F2 9 Tf 1 0 0 1 64.00 614.00 Tm (t = \(3, 4\)      single = \(7,\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 602.50 Tm (x, y = t       first, *rest = [1, 2, 3]) Tj
+/F2 9 Tf 1 0 0 1 64.00 591.00 Tm (t.count\(3\)   t.index\(4\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 562.00 Tm (Sets  { }  unique, unordered) Tj
+/F2 9 Tf 1 0 0 1 64.00 547.50 Tm (s = {1, 2, 3}     empty = set\(\)    # {} is a dict!) Tj
+/F2 9 Tf 1 0 0 1 64.00 536.00 Tm (s.add\(4\)   s.discard\(1\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 524.50 Tm (a | b   a & b   a - b   a ^ b) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 495.50 Tm (Dictionaries  { key: value }) Tj
+/F2 9 Tf 1 0 0 1 64.00 481.00 Tm (d = {"name": "Asha", "age": 21}) Tj
+/F2 9 Tf 1 0 0 1 64.00 469.50 Tm (d["city"] = "Chennai"     d.get\("zip", 0\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 458.00 Tm (d.pop\("age"\)   del d["name"]) Tj
+/F2 9 Tf 1 0 0 1 64.00 446.50 Tm (for k, v in d.items\(\): ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 435.00 Tm ({n: n * n for n in range\(5\)}) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 406.00 Tm (Choosing) Tj
+/F1 10 Tf 1 0 0 1 56.00 392.50 Tm (- List: ordered and changing. Tuple: a fixed record. Set: unique items. Dict: lookup by) Tj
+/F1 10 Tf 1 0 0 1 68.00 379.00 Tm (key.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 353.00 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 339.50 Tm (- b = a does not copy a list; use a.copy\(\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 326.00 Tm (- KeyError when reading a missing key; use get\(\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 312.50 Tm (- Using a list as a dictionary key \(keys must be immutable\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 299.00 Tm (- Changing a list while looping over it.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000544 00000 n 
+0000002920 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+3066
+%%EOF

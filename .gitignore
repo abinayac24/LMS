@@ -39,3 +39,6 @@ Thumbs.db
 # Stray artifacts
 backend;C/
 *.log
+
+# Original Moodle backups must never enter the repository (owner decision D6; see docs/OWNER_DECISION_PACKAGE.md)
+*.mbz

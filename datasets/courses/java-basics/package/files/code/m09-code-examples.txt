@@ -1,0 +1,69 @@
+Java Basics, module 9: Classes and objects
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class Student {
+    String name;
+    int marks;
+
+    void describe() {
+        System.out.println(name + " scored " + marks);
+    }
+}
+
+// ---- Example 2 ----
+public class School {
+    public static void main(String[] args) {
+        Student first = new Student();
+        first.name = "Ana";
+        first.marks = 82;
+
+        Student second = new Student();
+        second.name = "Ravi";
+        second.marks = 75;
+
+        first.describe();
+        second.describe();
+    }
+}
+
+// ---- Example 3 ----
+Student a = new Student();
+a.name = "Ana";
+Student b = a;          // b refers to the SAME object
+b.name = "Ravi";
+System.out.println(a.name);
+
+// ---- Example 4 ----
+Student nobody = null;
+System.out.println(nobody == null);
+
+// ---- Example 5 ----
+public class Account {
+    double balance;
+
+    void deposit(double amount) {
+        balance = balance + amount;
+    }
+
+    double getBalance() {
+        return balance;
+    }
+}
+
+// ---- Example 6 ----
+Account account = new Account();
+account.deposit(500);
+account.deposit(250);
+System.out.println(account.getBalance());
+
+// ---- Example 7 ----
+void setMarks(int marks) {
+    this.marks = marks;     // the field on the left, the parameter on the right
+}
+
+// ---- Example 8 ----
+@Override
+public String toString() {
+    return name + " (" + marks + ")";
+}

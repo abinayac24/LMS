@@ -29,12 +29,14 @@ from app.modules.platform.email_settings import (
     PlatformEmailTest,
     PlatformEmailUpdate,
 )
+from app.modules.platform.governance import router as dataset_governance_router
 from app.modules.platform.models import PlatformAdmin, PlatformAuditEvent, UserInvitation
 from app.modules.platform.security import hash_invitation_token
 from app.modules.tenants.models import Tenant
 from app.modules.tenants.resolver import TenantInfo
 
 router = APIRouter(prefix="/platform", tags=["platform"])
+router.include_router(dataset_governance_router)
 onboarding_router = APIRouter(prefix="/auth", tags=["auth"])
 
 Ctx = Depends(require_platform_admin)

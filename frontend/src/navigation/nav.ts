@@ -1,7 +1,7 @@
 import {
   BarChart3, BookOpen, ClipboardCheck, Briefcase, Building2, CalendarDays, ClipboardList, Code2, GraduationCap, KeyRound, Landmark,
   Layers, LayoutDashboard, type LucideIcon, Mail, MessagesSquare, School, Settings2, ShieldCheck, Upload, UserCog, UserRound,
-  Users, UsersRound, Dumbbell, Home, Network, ListChecks, History, Award, SlidersHorizontal,
+  Users, UsersRound, Database, Dumbbell, Home, Network, ListChecks, History, Award, SlidersHorizontal,
 } from "lucide-react";
 import { P } from "@/lib/permissions";
 import type { SessionRole } from "@/stores/authStore";
@@ -63,6 +63,7 @@ export const adminNav: NavGroup[] = [
           { label: "Staff users", to: "/app/people/users", icon: Users, anyOf: [P.USER_READ] },
           { label: "Faculty", to: "/app/people/faculty", icon: UsersRound, anyOf: [P.FACULTY_READ] },
           { label: "Trainers", to: "/app/people/trainers", icon: Dumbbell, anyOf: [P.TRAINER_READ] },
+          { label: "Dataset setup", to: "/app/institution/dataset-setup", icon: Database, anyOf: [P.COURSE_CREATE] },
           { label: "Email settings", to: "/app/institution/email-settings", icon: Mail, anyOf: [P.INSTITUTION_EMAIL_MANAGE] },
           { label: "Settings", to: "/app/institution/settings", icon: SlidersHorizontal, anyOf: [P.SETTINGS_VIEW] },
           { label: "Audit history", to: "/app/institution/audit", icon: History, anyOf: [P.AUDIT_READ] },

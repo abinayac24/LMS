@@ -1,0 +1,81 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Functions - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2495 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Functions - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 6) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Define and call) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (def area\(width, height=1\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (    """Return the area of a rectangle.""") Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (    return width * height) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm () Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm (area\(4, 5\)         # positional) Tj
+/F2 9 Tf 1 0 0 1 64.00 646.00 Tm (area\(height=5, width=4\)   # keyword) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 617.00 Tm (return) Tj
+/F1 10 Tf 1 0 0 1 56.00 603.50 Tm (- return sends a value back and ends the function. No return means None.) Tj
+/F1 10 Tf 1 0 0 1 56.00 590.00 Tm (- return a, b returns a tuple; unpack with x, y = func\(\).) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 564.00 Tm (Flexible arguments) Tj
+/F2 9 Tf 1 0 0 1 64.00 549.50 Tm (def f\(*args\): ...        # args is a tuple) Tj
+/F2 9 Tf 1 0 0 1 64.00 538.00 Tm (def g\(**kwargs\): ...      # kwargs is a dict) Tj
+/F2 9 Tf 1 0 0 1 64.00 526.50 Tm (def h\(a, *, key=1\): ...   # key must be named) Tj
+/F2 9 Tf 1 0 0 1 64.00 515.00 Tm (f\(*my_list\)   g\(**my_dict\)   # unpack when calling) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 486.00 Tm (Defaults) Tj
+/F2 9 Tf 1 0 0 1 64.00 471.50 Tm (def add\(item, basket=None\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 460.00 Tm (    if basket is None:) Tj
+/F2 9 Tf 1 0 0 1 64.00 448.50 Tm (        basket = []) Tj
+/F1 10 Tf 1 0 0 1 56.00 432.00 Tm (- Never use [] or {} as a default value: it is shared between calls.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 406.00 Tm (Scope and lambda) Tj
+/F2 9 Tf 1 0 0 1 64.00 391.50 Tm (# LEGB: Local, Enclosing, Global, Built-in) Tj
+/F2 9 Tf 1 0 0 1 64.00 380.00 Tm (sorted\(items, key=lambda x: x[1]\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 351.00 Tm (Recursion) Tj
+/F2 9 Tf 1 0 0 1 64.00 336.50 Tm (def factorial\(n\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 325.00 Tm (    if n <= 1:          # base case) Tj
+/F2 9 Tf 1 0 0 1 64.00 313.50 Tm (        return 1) Tj
+/F2 9 Tf 1 0 0 1 64.00 302.00 Tm (    return n * factorial\(n - 1\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 273.00 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 259.50 Tm (- Printing instead of returning a result.) Tj
+/F1 10 Tf 1 0 0 1 56.00 246.00 Tm (- Forgetting parentheses when calling: greet vs greet\(\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 232.50 Tm (- Missing base case: RecursionError.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000523 00000 n 
+0000003070 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+3216
+%%EOF

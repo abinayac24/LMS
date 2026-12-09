@@ -1,0 +1,76 @@
+Java Basics, module 3: Variables and data types
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+int age = 20;
+double price = 19.99;
+boolean active = true;
+char grade = 'A';
+String name = "Ana";
+System.out.println(name + " is " + age + " years old.");
+
+// ---- Example 2 ----
+String first = "Java";
+String second = "Basics";
+String title = first + " " + second;
+System.out.println(title);
+System.out.println(title.length());
+
+// ---- Example 3 ----
+final double TAX_RATE = 0.18;     // cannot be changed after assignment
+var message = "Hello";            // the compiler infers String
+var count = 10;                   // inferred as int
+
+// ---- Example 4 ----
+int whole = 7;
+double wide = whole;          // widening: 7.0
+double pi = 9.7;
+int narrow = (int) pi;        // narrowing: decimals are cut off, not rounded
+System.out.println(wide);
+System.out.println(narrow);
+
+// ---- Example 5 ----
+System.out.println(7 / 2);
+System.out.println(7 / 2.0);
+System.out.println(7 % 2);
+int max = Integer.MAX_VALUE;
+System.out.println(max + 1);
+
+// ---- Example 6 ----
+char letter = 'A';
+System.out.println(letter + 1);
+System.out.println((char) (letter + 1));
+
+// ---- Example 7 ----
+import java.util.Scanner;
+
+public class Greeting {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Your name: ");
+        String name = in.nextLine();
+        System.out.print("Your age: ");
+        int age = in.nextInt();
+        System.out.println("Hello " + name + ", next year you will be " + (age + 1) + ".");
+        in.close();
+    }
+}
+
+// ---- Example 8 ----
+int age = in.nextInt();
+in.nextLine();                 // consume the leftover new line
+String city = in.nextLine();
+
+// ---- Example 9 ----
+import java.util.Scanner;
+
+public class AddTwo {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("First number: ");
+        double a = in.nextDouble();
+        System.out.print("Second number: ");
+        double b = in.nextDouble();
+        System.out.println("Sum = " + (a + b));
+    }
+}

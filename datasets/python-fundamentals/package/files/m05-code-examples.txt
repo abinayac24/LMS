@@ -1,0 +1,245 @@
+# Module 5: Loops - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# while loops - example 1
+# ======================================================================
+count = 1
+while count <= 5:
+    print("Count is", count)
+    count += 1
+print("Finished")
+
+# ======================================================================
+# while loops - example 2
+# ======================================================================
+total = 0
+number = 1
+while number <= 100:
+    total += number
+    number += 1
+print(total)
+
+# ======================================================================
+# while loops - example 3
+# ======================================================================
+n = 10
+while n > 0:
+    print(n, end=" ")
+    n -= 3
+print()
+
+value = 1000
+steps = 0
+while value > 1:
+    value //= 2
+    steps += 1
+print(steps)
+
+# ======================================================================
+# while loops - example 4
+# ======================================================================
+entries = [12, 7, 30, 0, 99]
+position = 0
+total = 0
+while entries[position] != 0:
+    total += entries[position]
+    position += 1
+print("Total before the zero:", total)
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 1
+# ======================================================================
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit.upper())
+
+for letter in "Hi!":
+    print(letter)
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 2
+# ======================================================================
+for i in range(1, 6):
+    print(i, "squared is", i * i)
+
+total = 0
+for n in range(1, 101):
+    total += n
+print(total)
+
+print(list(range(10, 0, -3)))
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 3
+# ======================================================================
+names = ["Asha", "Ravi", "Meena"]
+for position, name in enumerate(names, start=1):
+    print(f"{position}. {name}")
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 4
+# ======================================================================
+names = ["Asha", "Ravi", "Meena"]
+marks = [88, 72, 95]
+for name, mark in zip(names, marks):
+    print(f"{name}: {mark}")
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 5
+# ======================================================================
+numbers = [3, 8, 5, 12, 7]
+evens = []
+for n in numbers:
+    if n % 2 == 0:
+        evens.append(n)
+print(evens)
+
+word = "banana"
+vowels = 0
+for ch in word:
+    if ch in "aeiou":
+        vowels += 1
+print(vowels)
+
+# ======================================================================
+# for loops, range, enumerate and zip - example 6
+# ======================================================================
+prices = {"pen": 10, "book": 120}
+for item in prices:
+    print(item)
+for item, price in prices.items():
+    print(item, "costs", price)
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 1
+# ======================================================================
+numbers = [4, 9, 15, 22, 30]
+for n in numbers:
+    if n % 5 == 0:
+        print("First multiple of 5:", n)
+        break
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 2
+# ======================================================================
+attempts = 0
+while True:
+    attempts += 1
+    if attempts * attempts > 50:
+        break
+print(attempts)
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 3
+# ======================================================================
+for n in range(1, 11):
+    if n % 3 == 0:
+        continue
+    print(n, end=" ")
+print()
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 4
+# ======================================================================
+number = 29
+for divisor in range(2, number):
+    if number % divisor == 0:
+        print(number, "is not prime")
+        break
+else:
+    print(number, "is prime")
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 5
+# ======================================================================
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end="\t")
+    print()
+
+# ======================================================================
+# break, continue, loop else and nested loops - example 6
+# ======================================================================
+for i in range(1, 5):
+    print("*" * i)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+n = 5
+while n >= 1:
+    print(n, end=" ")
+    n -= 1
+print()
+print("Liftoff!")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+total = 0
+for n in range(2, 51, 2):
+    total += n
+print(total)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+result = 1
+for n in range(1, 7):
+    result *= n
+print(result)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+for i in range(1, 11):
+    print(f"7 x {i} = {7 * i}")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+text = "Python Fundamentals"
+count = 0
+for ch in text.lower():
+    if ch in "aeiou":
+        count += 1
+print(count)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+data = [8, 3, 5, -2, 9, -7]
+for index, value in enumerate(data):
+    if value < 0:
+        print(value, "at position", index)
+        break
+else:
+    print("none found")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+for n in range(1, 16):
+    if n % 4 == 0:
+        continue
+    print(n, end=" ")
+print()
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 8
+# ======================================================================
+for i in range(1, 5):
+    line = ""
+    for j in range(1, i + 1):
+        line += str(j)
+    print(line)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 9
+# ======================================================================
+names = ["Asha", "Ravi", "Meena"]
+for rank, name in enumerate(names, start=1):
+    print(f"{rank}. {name}")
+

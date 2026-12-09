@@ -1,0 +1,17 @@
+import { chromium } from "./node_modules/.pnpm/playwright-core@1.49.1/node_modules/playwright-core/index.mjs";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await (await b.newContext({ viewport: { width: 1360, height: 1000 } })).newPage();
+await p.goto("http://127.0.0.1:5180/login");
+await p.getByLabel("Email").fill("admin@synthetic-uni.test");
+await p.getByLabel("Password", { exact: true }).fill("Test@12345");
+await p.getByRole("button", { name: "Sign in" }).click();
+await p.waitForURL(/\/app/);
+await p.evaluate(()=>{window.history.pushState({}, "", "/app/lms/courses"); window.dispatchEvent(new PopStateEvent("popstate"));});
+await p.getByRole("button", { name: "Actions for Synthetic Systems 101" }).click();
+await p.getByRole("menuitem", { name: "Open content builder" }).click();
+await p.waitForTimeout(3000);
+await p.screenshot({ path: "explore-b1.png", fullPage: true });
+console.log((await p.locator("main").innerText()).slice(0, 1500));
+const btns = await p.getByRole("button").evaluateAll(els => els.map(e => e.getAttribute("aria-label") || e.textContent.trim()).filter(Boolean));
+console.log(JSON.stringify(btns));
+await b.close();

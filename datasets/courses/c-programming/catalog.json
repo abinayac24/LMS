@@ -1,0 +1,12 @@
+{
+  "title": "C Programming",
+  "courseCode": "C-101",
+  "subject": "Computer Science",
+  "level": "Beginner",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": ["c", "programming", "pointers", "memory", "beginner"],
+  "description": "A complete beginner course in C in 17 modules, from installing a compiler to pointers, structures, dynamic memory, files, debugging and a final project, with safe coding practice throughout, exercises, knowledge checks and compilable code examples.",
+  "package": "c-programming-agnohire-course-package-v1.0.zip"
+}

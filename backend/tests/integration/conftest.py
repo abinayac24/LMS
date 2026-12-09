@@ -91,6 +91,7 @@ def make_settings(**overrides: object) -> Settings:
         "cors_origins": ["http://localhost:5173"],
         "refresh_reuse_grace_seconds": 10,
         "smtp_host": None,  # never send real mail from tests, whatever the container env says
+        "malware_scanner": "clamav",  # tests pick their scanner explicitly; never inherit the container's clamd setting
     }
     base.update(overrides)
     return Settings(**base)  # type: ignore[arg-type]

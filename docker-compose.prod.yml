@@ -7,6 +7,7 @@ x-backend-env: &backend-env
   REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
   JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required}
   JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
+  SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY:-}   # Fernet key for DB-stored secrets; see GO_LIVE.md
   ACCESS_TTL_MIN: ${ACCESS_TTL_MIN:-15}
   REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
   COOKIE_SECURE: "true"
@@ -16,6 +17,11 @@ x-backend-env: &backend-env
   BASE_DOMAIN: ${BASE_DOMAIN:-agnocon.com}
   DEV_TENANT_HEADER_ENABLED: "false"
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  MALWARE_SCANNER: ${MALWARE_SCANNER:-clamd}   # dataset governance; unreachable scanner = fail closed
+  MALWARE_CLAMD_HOST: ${MALWARE_CLAMD_HOST:-clamav}
+  MALWARE_CLAMD_PORT: ${MALWARE_CLAMD_PORT:-3310}
+  # Strict source classification (OFF unless the owner approves it; see docs/MOODLE_INTEGRATION_READINESS.md 19.3).
+  DATASET_CLASSIFICATION_STRICT: ${DATASET_CLASSIFICATION_STRICT:-false}
   SMTP_HOST: ${SMTP_HOST:-}
   SMTP_PORT: ${SMTP_PORT:-587}
   SMTP_USERNAME: ${SMTP_USERNAME:-}
@@ -60,6 +66,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: ${POSTGRES_DB:-lms}
+      LMS_OWNER_PASSWORD: ${LMS_OWNER_PASSWORD:?LMS_OWNER_PASSWORD is required}
+      LMS_APP_PASSWORD: ${LMS_APP_PASSWORD:?LMS_APP_PASSWORD is required}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
@@ -84,6 +92,26 @@ services:
       timeout: 3s
       retries: 10
 
+  clamav:
+    image: clamav/clamav:${CLAMAV_TAG:-1.4}
+    restart: always
+    environment:
+      CLAMAV_NO_FRESHCLAMD: "false"
+      CLAMD_CONF_StreamMaxLength: 256M
+      CLAMD_CONF_MaxFileSize: 256M
+      CLAMD_CONF_MaxScanSize: 512M
+      CLAMD_CONF_ReadTimeout: "120"
+      FRESHCLAM_CONF_Checks: "12"
+    volumes:
+      - clamav_db:/var/lib/clamav   # virus definitions persist across restarts; no host port is published
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
   backend:
     build:
       context: ./backend
@@ -95,6 +123,7 @@ services:
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4 --proxy-headers --forwarded-allow-ips=${CADDY_IP:-172.30.251.2}"
     environment: *backend-env
     volumes:
+      - ./datasets:/srv/datasets:ro   # centrally managed DEFAULT datasets (Dataset Setup; DEFAULT_DATASET_DIR=/srv/datasets), read-only
       - lms_files:/srv/var/storage   # uploaded files + cached previews: BACK THIS UP with the database (see GO_LIVE.md)
     expose:
       - "8000"
@@ -139,5 +168,6 @@ networks:
 volumes:
   pgdata:
   lms_files:
+  clamav_db:
   caddy_data:
   caddy_config:

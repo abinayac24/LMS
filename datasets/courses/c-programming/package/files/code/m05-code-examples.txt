@@ -1,0 +1,80 @@
+C Programming (C-101), module 5: Operators and Expressions
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int a = 7;
+    int b = 2;
+    printf("%d / %d = %d\n", a, b, a / b);
+    printf("%d %% %d = %d\n", a, b, a % b);
+    printf("%d / %.1f = %.2f\n", a, 2.0, a / 2.0);
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int x = 10;
+    x += 5;     // x = x + 5, now 15
+    x *= 2;     // x = x * 2, now 30
+    x -= 4;     // now 26
+    x /= 5;     // now 5
+    x++;        // now 6
+    x--;        // now 5
+    printf("%d\n", x);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int marks = 55;
+    printf("%d\n", marks >= 40);
+    printf("%d\n", marks == 100);
+    printf("%d\n", marks != 0);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int result = 2 + 3 * 4;          // 14, multiplication first
+    int bracketed = (2 + 3) * 4;     // 20
+    int ok = (5 > 3) && (2 + 2 == 4);
+    printf("%d %d %d\n", result, bracketed, ok);
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int total = 17;
+    int count = 4;
+    double wrong = total / count;           // 4.00, integer division first
+    double right = (double)total / count;   // 4.25
+    int truncated = (int)8.99;              // 8
+    printf("%.2f %.2f %d\n", wrong, right, truncated);
+    return 0;
+}
+
+/* ---- Example 6 ---- */
+#include <stdio.h>
+
+int main(void) {
+    unsigned int flags = 0;
+    flags |= 1u << 0;            // switch bit 0 on
+    flags |= 1u << 2;            // switch bit 2 on
+    printf("flags = %u\n", flags);
+    printf("bit 2 is %s\n", (flags & (1u << 2)) ? "on" : "off");
+    flags &= ~(1u << 2);         // switch bit 2 off
+    printf("flags = %u\n", flags);
+    return 0;
+}

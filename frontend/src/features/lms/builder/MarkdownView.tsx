@@ -1,15 +1,82 @@
-import ReactMarkdown from "react-markdown";
-import rehypeSanitize from "rehype-sanitize";
+import * as React from "react";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 
 /**
  * Safe Markdown rendering: raw HTML is NOT parsed (react-markdown never uses innerHTML), the
  * result is additionally filtered by rehype-sanitize, link protocols are restricted by
- * react-markdown's default URL transform, links open in a new tab without referrer, and images
- * are shown as text (no external fetches from lesson content).
+ * react-markdown's default URL transform and links open in a new tab without referrer.
+ *
+ * Images: external images are never fetched (shown as text). The only image form that renders is
+ * `lms-file:<file id>`, written by the course importer, and only when the screen supplies
+ * `imageSource`, which exchanges the id for a short-lived signed URL through the API (so the
+ * server re-checks tenant, membership and visibility on every request).
  */
-export function MarkdownView({ source, className }: { source: string; className?: string }) {
+const FILE_IMAGE = /^lms-file:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const FILE_IMAGE_GLOBAL = /lms-file:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/gi;
+
+const SCHEMA = {
+  ...defaultSchema,
+  protocols: {
+    ...defaultSchema.protocols,
+    src: [...(defaultSchema.protocols?.src ?? []), "lms-file"],
+  },
+};
+
+/** File ids of the images a lesson body embeds (the viewer hides them from the materials list). */
+export function embeddedImageIds(source: string): Set<string> {
+  return new Set([...source.matchAll(FILE_IMAGE_GLOBAL)].map((m) => m[1]!.toLowerCase()));
+}
+
+function ImagePlaceholder({ alt }: { alt?: string }) {
+  return <span className="italic text-muted-foreground">[image{alt ? `: ${alt}` : ""}]</span>;
+}
+
+function LessonImage({
+  fileId, alt, imageSource,
+}: { fileId: string; alt?: string; imageSource: (fileId: string) => Promise<string> }) {
+  const [url, setUrl] = React.useState<string | null>(null);
+  const [failed, setFailed] = React.useState(false);
+  const retried = React.useRef(false);
+  const sourceRef = React.useRef(imageSource); // a new function identity must not refetch
+  sourceRef.current = imageSource;
+  const load = React.useCallback(() => {
+    sourceRef.current(fileId).then(setUrl, () => setFailed(true));
+  }, [fileId]);
+  React.useEffect(() => {
+    retried.current = false;
+    setUrl(null);
+    setFailed(false);
+    load();
+  }, [load]);
+  if (failed) return <ImagePlaceholder alt={alt} />;
+  if (!url) return <span className="my-3 block h-24 animate-pulse rounded-md bg-muted" aria-busy />;
+  return (
+    <img
+      src={url}
+      alt={alt ?? ""}
+      loading="lazy"
+      className="my-3 h-auto max-w-full rounded-md border border-border"
+      onError={() => {
+        // the signed URL is short-lived: ask for a fresh one once (e.g. after a long pause)
+        if (retried.current) return setFailed(true);
+        retried.current = true;
+        load();
+      }}
+    />
+  );
+}
+
+export function MarkdownView({
+  source, className, imageSource,
+}: {
+  source: string;
+  className?: string;
+  /** Exchanges a file id for a signed URL; without it, images stay text placeholders. */
+  imageSource?: (fileId: string) => Promise<string>;
+}) {
   if (!source.trim()) {
     return <p className={cn("text-sm text-muted-foreground", className)}>Nothing to show yet.</p>;
   }
@@ -34,14 +101,21 @@ export function MarkdownView({ source, className }: { source: string; className?
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSanitize]}
+        rehypePlugins={[[rehypeSanitize, SCHEMA]]}
+        // `lms-file:` survives only for images (the anchor component below drops any other use)
+        urlTransform={(url, key) => (key === "src" && FILE_IMAGE.test(url) ? url : defaultUrlTransform(url))}
         components={{
           a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer nofollow">
+            <a href={href?.startsWith("lms-file:") ? undefined : href} target="_blank" rel="noopener noreferrer nofollow">
               {children}
             </a>
           ),
-          img: ({ alt }) => <span className="italic text-muted-foreground">[image{alt ? `: ${alt}` : ""}]</span>,
+          img: ({ src, alt }) => {
+            const match = typeof src === "string" ? FILE_IMAGE.exec(src) : null;
+            return match && imageSource
+              ? <LessonImage fileId={match[1]!.toLowerCase()} alt={alt} imageSource={imageSource} />
+              : <ImagePlaceholder alt={alt} />;
+          },
         }}
       >
         {source}

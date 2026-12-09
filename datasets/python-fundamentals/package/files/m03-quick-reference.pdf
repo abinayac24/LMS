@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Operators and Expressions - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2153 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Operators and Expressions - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 3) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Arithmetic) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (+  -  *      add, subtract, multiply) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (/            true division \(always float\)   7 / 2 -> 3.5) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (//           floor division                 7 // 2 -> 3, -7 // 2 -> -4) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (%            remainder                      7 % 2 -> 1) Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm (**           power                          2 ** 3 -> 8) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 628.50 Tm (Precedence \(high to low\)) Tj
+/F1 10 Tf 1 0 0 1 56.00 615.00 Tm (\( \)   then   **   then   unary -   then   * / // %   then   + -   then   comparisons   then) Tj
+/F1 10 Tf 1 0 0 1 56.00 601.50 Tm (not   then   and   then   or) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 575.50 Tm (Augmented assignment) Tj
+/F2 9 Tf 1 0 0 1 64.00 561.00 Tm (x += 1   x -= 1   x *= 2   x //= 3   x %= 4   x **= 2) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 532.00 Tm (Comparison and logic) Tj
+/F2 9 Tf 1 0 0 1 64.00 517.50 Tm (==  !=  <  >  <=  >=        18 <= age < 30   \(chained\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 506.00 Tm (and  or  not                  short-circuit, return an operand) Tj
+/F2 9 Tf 1 0 0 1 64.00 494.50 Tm (in  not in                    membership \(dict: keys\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 483.00 Tm (is  is not                    identity; use for None) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 454.00 Tm (Handy built-ins) Tj
+/F2 9 Tf 1 0 0 1 64.00 439.50 Tm (abs\(-9\)  round\(3.14159, 2\)  pow\(2, 10\)  divmod\(17, 5\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 428.00 Tm (min\(...\)  max\(...\)  sum\([...]\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 399.00 Tm (Tips) Tj
+/F1 10 Tf 1 0 0 1 56.00 385.50 Tm (- = assigns, == compares.) Tj
+/F1 10 Tf 1 0 0 1 56.00 372.00 Tm (- Even test: n % 2 == 0. Use parentheses when mixing and/or.) Tj
+/F1 10 Tf 1 0 0 1 56.00 358.50 Tm (- Do not compare computed floats with ==; use a tolerance or math.isclose.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000539 00000 n 
+0000002744 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+2890
+%%EOF

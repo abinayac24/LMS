@@ -17,6 +17,7 @@ import { StaffCalendarPage, StudentCalendarPage } from "@/features/lms/coursewor
 import { CourseAssignmentsPage } from "@/features/lms/coursework/CourseAssignmentsPage";
 import { CourseProgressPage } from "@/features/lms/progress/CourseProgressPage";
 import { CoursesPage } from "@/features/lms/CoursesPage";
+import { DatasetSetupPage } from "@/features/lms/DatasetSetupPage";
 import { AuditPage } from "@/features/institution/AuditPage";
 import { SettingsPage } from "@/features/institution/SettingsPage";
 import { EmailSettingsPage } from "@/features/institution/EmailSettingsPage";
@@ -29,6 +30,7 @@ import {
   InstitutionDetailPage, InstitutionsPage, PlatformAuditPage, PlatformDashboard, PlatformGuard, PlatformLoginPage,
 } from "@/features/platform/PlatformPages";
 import { PlatformEmailPage } from "@/features/platform/PlatformEmailPage";
+import { PlatformQuarantinePage } from "@/features/platform/PlatformQuarantinePage";
 import { PlatformLayout } from "@/layouts/PlatformLayout";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
@@ -82,6 +84,7 @@ export const router = createBrowserRouter([
       { path: "institutions", element: <InstitutionsPage /> },
       { path: "institutions/:id", element: <InstitutionDetailPage /> },
       { path: "email", element: <PlatformEmailPage /> },
+      { path: "quarantine", element: <PlatformQuarantinePage /> },
       { path: "audit", element: <PlatformAuditPage /> },
       { path: "*", element: <NotFound /> },
     ],
@@ -96,6 +99,7 @@ export const router = createBrowserRouter([
           { index: true, element: <StaffDashboard /> },
           guarded([P.INSTITUTION_VIEW], <InstitutionProfilePage />, "institution/profile"),
           guarded([P.INSTITUTION_EMAIL_MANAGE], <EmailSettingsPage />, "institution/email-settings"),
+          guarded([P.COURSE_CREATE], <DatasetSetupPage />, "institution/dataset-setup"),
           guarded([P.CAMPUS_VIEW], <CampusesPage />, "institution/campuses"),
           guarded([P.CAMPUS_VIEW], <DetailPage config={campusDetail} />, "institution/campuses/:id"),
           guarded([P.DEPARTMENT_VIEW], <DepartmentsPage />, "institution/departments"),

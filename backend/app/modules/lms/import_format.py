@@ -37,6 +37,7 @@ from app.modules.lms.content_rules import (
     clean_markdown,
 )
 from app.modules.lms.filetypes import file_type_for
+from app.modules.lms.markdown_images import check_body_images
 from app.modules.lms.services.zip_reader import (
     Issue,
     ZipEntry,
@@ -272,6 +273,18 @@ def all_lessons(manifest: Manifest) -> list[tuple[str, LessonM]]:
     return out
 
 
+def declared_file_paths(lesson: LessonM, limits: ZipLimits) -> set[str]:
+    """Casefolded package paths of a lesson's file resources (the images it may embed)."""
+    out: set[str] = set()
+    for resource in lesson.resources:
+        if resource.kind == "file" and resource.path:
+            try:
+                out.add(normalize_entry_path(resource.path, is_dir=False, limits=limits).casefold())
+            except ValueError:
+                continue  # reported by check_manifest as an invalid path
+    return out
+
+
 def check_manifest(
     manifest: Manifest, files: dict[str, ZipEntry], limits: ZipLimits
 ) -> tuple[list[Issue], dict[str, Any]]:
@@ -333,11 +346,29 @@ def check_manifest(
                     issues.append(
                         Issue("ENTRY_TOO_LARGE", "The lesson body file is too large.", entry.path)
                     )
+        if lesson.body_markdown:
+            issues.extend(
+                check_body_images(
+                    lesson.body_markdown, "", declared_file_paths(lesson, limits), limits, where
+                )
+            )
         used: set[str] = set()
         for ri, resource in enumerate(lesson.resources):
             at = f"{where}.resources[{ri}]"
             if resource.kind == "link":
                 link_resources += 1
+                if (
+                    not limits.allow_http_links
+                    and resource.url is not None
+                    and resource.url.lower().startswith("http://")
+                ):
+                    issues.append(
+                        Issue(
+                            "INSECURE_LINK",
+                            "Package links must use https:// (plain http:// is not allowed).",
+                            f"{at}.url",
+                        )
+                    )
                 continue
             file_resources += 1
             assert resource.path is not None
@@ -352,6 +383,15 @@ def check_manifest(
             except ValueError as exc:
                 issues.append(Issue("TYPE_NOT_ALLOWED", str(exc)[:200], display(entry.path)))
                 continue
+            if file_type.category == "video" and entry.size > limits.max_video_bytes:
+                issues.append(
+                    Issue(
+                        "VIDEO_TOO_LARGE",
+                        f"A bundled video can be at most {limits.max_video_bytes // (1024 * 1024)} MB; "
+                        "host larger videos externally and add an https link.",
+                        display(entry.path),
+                    )
+                )
             if resource.primary and lesson.type in ("document", "video"):
                 if file_type.category != lesson.type:
                     issues.append(
