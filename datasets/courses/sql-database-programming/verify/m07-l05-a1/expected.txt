@@ -1,0 +1,25 @@
+ region | total_orders | paid_orders | paid_revenue | avg_disc_all 
+--------+--------------+-------------+--------------+--------------
+ North  |            3 |           2 |        20000 |        333.3
+ South  |            2 |           2 |        24000 |       1000.0
+ West   |            2 |           1 |        11000 |          0.0
+(3 rows)
+
+  rep  | paid_count | paid_revenue |   regions    
+-------+------------+--------------+--------------
+ Asha  |          3 |        29000 | North, South
+ Bilal |          2 |        26000 | South, West
+(2 rows)
+
+ region |  status   | gross_cents 
+--------+-----------+-------------
+ North  | cancelled |        5000
+ North  | paid      |       20000
+ North  | SUBTOTAL  |       25000
+ South  | paid      |       24000
+ South  | SUBTOTAL  |       24000
+ West   | paid      |       11000
+ West   | pending   |        7000
+ West   | SUBTOTAL  |       18000
+ ALL    | SUBTOTAL  |       67000
+(9 rows)

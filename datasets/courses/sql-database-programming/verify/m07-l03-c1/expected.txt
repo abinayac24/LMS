@@ -1,0 +1,12 @@
+ course_code | total_students | passed | failed | avg_score 
+-------------+----------------+--------+--------+-----------
+ JS-101      |              2 |      1 |      1 |      68.5
+ SQL-101     |              3 |      2 |      1 |      75.7
+(2 rows)
+
+   course    | enrolments | sum_scores 
+-------------+------------+------------
+ JS-101      |          2 |        137
+ SQL-101     |          3 |        227
+ ALL COURSES |          5 |        364
+(3 rows)

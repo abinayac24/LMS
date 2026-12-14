@@ -1,0 +1,6 @@
+Ada starts at level 1
+Ada reached level 2
+Ada reached level 3
+Points after bonus: 150
+In the block: inner
+After the block: outer

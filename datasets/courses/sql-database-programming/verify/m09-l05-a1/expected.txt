@@ -1,0 +1,32 @@
+ cid | name 
+-----+------
+   4 | Dev
+(1 row)
+
+ name  | oid | amount_cents 
+-------+-----+--------------
+ Asha  |   2 |        12000
+ Bilal |   3 |         2200
+ Cara  |   5 |         9500
+ Dev   |     |             
+(4 rows)
+
+ cid | name  | order_count | spend_cents 
+-----+-------+-------------+-------------
+   1 | Asha  |           2 |       15500
+   2 | Bilal |           1 |        2200
+   3 | Cara  |           2 |       17500
+   4 | Dev   |           1 |        4000
+(4 rows)
+
+ category | total_cents 
+----------+-------------
+ Books    |        5700
+ Tech     |       29500
+(2 rows)
+
+ category | total_cents 
+----------+-------------
+ Books    |        9700
+ Tech     |       29500
+(2 rows)

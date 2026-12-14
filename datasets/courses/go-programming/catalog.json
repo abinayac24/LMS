@@ -1,0 +1,20 @@
+{
+  "title": "Go Programming",
+  "courseCode": "GO-101",
+  "subject": "Go",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "go",
+    "golang",
+    "concurrency",
+    "backend",
+    "rest-api",
+    "testing"
+  ],
+  "description": "A complete, hands-on Go course from the first program to a tested, concurrent REST API. You learn the language (types, control flow, functions, slices, maps, structs, methods, interfaces, pointers, errors), the toolchain (modules, packages, go test), concurrency with goroutines, channels, select and context, and practical work with files, JSON and HTTP servers. Every example is a complete program whose output is shown and was checked by running it. The course ends with a capstone URL-shortener API and a final assessment.",
+  "package": "go-programming-agnohire-course-package-v1.0.zip"
+}

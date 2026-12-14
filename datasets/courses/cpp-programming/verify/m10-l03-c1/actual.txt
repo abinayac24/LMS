@@ -1,0 +1,3 @@
+cpp appears on lines: 1 2
+Top 3: 88 91 99
+Events in [100, 250]: auth sync

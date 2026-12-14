@@ -1,0 +1,159 @@
+CPP-101 C++ Programming - Module 10: STL Containers and Iterators
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Frequency counter with map, unordered_set and priority_queue [m10-l01-c1]  ===
+#include <iostream>
+#include <map>
+#include <queue>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+int main() {
+    std::vector<std::string> words{"cpp", "stl", "cpp", "map", "stl", "cpp", "vector"};
+    std::unordered_set<std::string> stopwords{"stl"};
+    std::map<std::string, int> freq;
+
+    for (const auto& w : words) {
+        if (!stopwords.contains(w)) {
+            ++freq[w];
+        }
+    }
+
+    for (const auto& [word, count] : freq) {
+        std::cout << word << ": " << count << '\n';
+    }
+    std::cout << "contains 'rust': " << std::boolalpha << freq.contains("rust") << '\n';
+
+    // Max-heap by default; use std::greater<> for a min-heap
+    std::priority_queue<int, std::vector<int>, std::greater<int>> min_pq;
+    for (int x : {40, 10, 30, 20}) min_pq.push(x);
+    std::cout << "min-heap order:";
+    while (!min_pq.empty()) {
+        std::cout << ' ' << min_pq.top();
+        min_pq.pop();
+    }
+    std::cout << '\n';
+}
+
+=== Iterator navigation, reverse iterators and safe C++20 erase_if [m10-l02-c1]  ===
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<int> v{10, 15, 20, 25, 30};
+    // Manual erase loop returning next valid iterator
+    for (auto it = v.begin(); it != v.end();) {
+        if (*it % 10 != 0) it = v.erase(it);
+        else ++it;
+    }
+    std::cout << "After manual erase:";
+    for (auto rit = v.rbegin(); rit != v.rend(); ++rit) {
+        std::cout << ' ' << *rit;
+    }
+    std::cout << '\n';
+
+    std::map<std::string, int> scores{{"Ana", 92}, {"Ben", 45}, {"Cara", 81}, {"Dan", 50}};
+    std::erase_if(scores, [](const auto& kv) { return kv.second < 60; });
+    std::cout << "Passing students:";
+    for (const auto& [name, sc] : scores) {
+        std::cout << ' ' << name << '(' << sc << ')';
+    }
+    std::cout << '\n';
+}
+
+=== I1/I2/A1 solutions: inverted index, top-K min-heap, lower_bound range [m10-l03-c1]  ===
+#include <iostream>
+#include <map>
+#include <queue>
+#include <sstream>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<std::string> lines{
+        "cpp templates speed",
+        "stl containers cpp",
+        "speed and safety",
+    };
+    std::map<std::string, std::vector<int>> index;
+    for (std::size_t i = 0; i < lines.size(); ++i) {
+        std::istringstream iss(lines[i]);
+        std::string word;
+        while (iss >> word) index[word].push_back(static_cast<int>(i + 1));
+    }
+    std::cout << "cpp appears on lines:";
+    for (int ln : index["cpp"]) std::cout << ' ' << ln;
+    std::cout << '\n';
+
+    std::priority_queue<int, std::vector<int>, std::greater<int>> top3;
+    for (int x : {12, 99, 45, 7, 88, 63, 91}) {
+        top3.push(x);
+        if (top3.size() > 3) top3.pop();
+    }
+    std::cout << "Top 3:";
+    while (!top3.empty()) { std::cout << ' ' << top3.top(); top3.pop(); }
+    std::cout << '\n';
+
+    std::map<int, std::string> events{{50, "boot"}, {120, "auth"}, {210, "sync"}, {300, "idle"}};
+    std::cout << "Events in [100, 250]:";
+    for (auto it = events.lower_bound(100); it != events.end() && it->first <= 250; ++it) {
+        std::cout << ' ' << it->second;
+    }
+    std::cout << '\n';
+}
+
+=== Task scheduler reference solution [m10-l05-a1]  ===
+#include <iostream>
+#include <map>
+#include <queue>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+struct Task {
+    int priority;
+    std::string name;
+    std::string tag;
+};
+
+struct TaskOrder {
+    bool operator()(const Task& a, const Task& b) const {
+        if (a.priority != b.priority) return a.priority < b.priority; // higher priority first
+        return a.name > b.name; // smaller name first on tie
+    }
+};
+
+int main() {
+    std::vector<Task> incoming{
+        {2, "backup_db", "ops"},
+        {5, "fix_crash", "backend"},
+        {5, "alert_oncall", "ops"},
+        {3, "sync_metrics", "internal"},
+        {1, "cleanup_logs", "ops"},
+        {3, "patch_api", "backend"},
+    };
+
+    std::priority_queue<Task, std::vector<Task>, TaskOrder> pq(incoming.begin(), incoming.end());
+    std::unordered_map<std::string, int> tag_counts;
+    std::unordered_set<std::string> ignored{"internal"};
+
+    std::cout << "Execution order:\n";
+    while (!pq.empty()) {
+        Task t = pq.top();
+        pq.pop();
+        std::cout << "  [P" << t.priority << "] " << t.name << " (" << t.tag << ")\n";
+        if (!ignored.contains(t.tag)) {
+            ++tag_counts[t.tag];
+        }
+    }
+
+    std::map<std::string, int> sorted_counts(tag_counts.begin(), tag_counts.end());
+    std::cout << "Tag totals:\n";
+    for (const auto& [tag, cnt] : sorted_counts) {
+        std::cout << "  " << tag << ": " << cnt << '\n';
+    }
+}

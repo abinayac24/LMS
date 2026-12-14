@@ -1,0 +1,4 @@
+Pen           1.50
+Notebook      3.25
+Backpack     24.99
+Total        29.74

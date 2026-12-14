@@ -1,0 +1,5 @@
+ id | product_name | price | in_stock 
+----+--------------+-------+----------
+  1 | Pen          |  1.50 | t
+  2 | Lamp         | 19.99 | t
+(2 rows)

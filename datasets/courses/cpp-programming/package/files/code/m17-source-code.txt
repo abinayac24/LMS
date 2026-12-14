@@ -1,0 +1,257 @@
+CPP-101 C++ Programming - Module 17: Multi-File Projects, CMake and CLI Design
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Namespaces and simulated header/implementation separation [m17-l01-c1]  ===
+#include <iostream>
+#include <string>
+#include <string_view>
+
+namespace billing {
+    // Public API (would live in billing.hpp)
+    struct Invoice {
+        std::string customer;
+        long subtotal_cents;
+    };
+    long calculate_total_cents(const Invoice& inv, int tax_percent);
+}
+
+namespace {
+    // Internal helper with file-local linkage
+    long round_pct(long amount, int pct) {
+        return (amount * pct + 50) / 100;
+    }
+}
+
+namespace billing {
+    // Implementation (would live in billing.cpp)
+    long calculate_total_cents(const Invoice& inv, int tax_percent) {
+        return inv.subtotal_cents + round_pct(inv.subtotal_cents, tax_percent);
+    }
+}
+
+int main() {
+    billing::Invoice inv{"Acme Corp", 12500};
+    std::cout << inv.customer << " total cents: "
+              << billing::calculate_total_cents(inv, 18) << '\n';
+}
+
+=== Production CMakeLists.txt layout with library and test target [m17-l01-c2]  ===
+cmake_minimum_required(VERSION 3.20)
+project(expense_cli LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(ledger STATIC src/ledger.cpp)
+target_include_directories(ledger PUBLIC include)
+target_compile_options(ledger PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(expense_app src/main.cpp)
+target_link_libraries(expense_app PRIVATE ledger)
+
+enable_testing()
+add_executable(ledger_tests tests/ledger_tests.cpp)
+target_link_libraries(ledger_tests PRIVATE ledger)
+add_test(NAME LedgerUnitTests COMMAND ledger_tests)
+
+=== Testable CLI argument parser and mini test runner [m17-l02-c1]  ===
+#include <cassert>
+#include <iostream>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+struct CliOptions {
+    bool verbose = false;
+    int limit = 10;
+    std::string input_file;
+};
+
+std::optional<CliOptions> parse_args(const std::vector<std::string_view>& args, std::string& err) {
+    CliOptions opt;
+    for (std::size_t i = 1; i < args.size(); ++i) {
+        if (args[i] == "--verbose" || args[i] == "-v") {
+            opt.verbose = true;
+        } else if (args[i] == "--limit" && i + 1 < args.size()) {
+            opt.limit = std::stoi(std::string(args[++i]));
+        } else if (!args[i].empty() && args[i][0] == '-') {
+            err = "unknown option: " + std::string(args[i]);
+            return std::nullopt;
+        } else {
+            opt.input_file = std::string(args[i]);
+        }
+    }
+    if (opt.input_file.empty()) {
+        err = "missing input file";
+        return std::nullopt;
+    }
+    return opt;
+}
+
+int main(int argc, char* argv[]) {
+    std::vector<std::string_view> args(argv, argv + argc);
+    std::string err;
+    auto opt = parse_args(args, err);
+    if (!opt) {
+        std::cerr << "Error: " << err << '\n';
+        return 2;
+    }
+    std::cout << "file=" << opt->input_file << " limit=" << opt->limit
+              << " verbose=" << std::boolalpha << opt->verbose << '\n';
+}
+
+=== I1/A1 solutions: unit-test harness and namespace query parser [m17-l03-c1]  ===
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+#include <string_view>
+
+namespace net::http {
+std::map<std::string, std::string> parse_query(std::string_view qs) {
+    std::map<std::string, std::string> params;
+    std::istringstream iss{std::string(qs)};
+    std::string pair;
+    while (std::getline(iss, pair, '&')) {
+        if (pair.empty()) continue;
+        auto eq = pair.find('=');
+        if (eq == std::string::npos) params[pair] = "";
+        else params[pair.substr(0, eq)] = pair.substr(eq + 1);
+    }
+    return params;
+}
+} // namespace net::http
+
+int main() {
+    int passed = 0, failed = 0;
+    auto check = [&](bool cond, const char* name) {
+        if (cond) ++passed;
+        else { ++failed; std::cout << "FAIL: " << name << '\n'; }
+    };
+
+    auto q1 = net::http::parse_query("page=2&sort=asc&tag=cpp");
+    check(q1.size() == 3, "size is 3");
+    check(q1["page"] == "2", "page == 2");
+    check(q1["sort"] == "asc", "sort == asc");
+
+    auto q2 = net::http::parse_query("flagonly&&k=v");
+    check(q2.size() == 2 && q2["flagonly"] == "" && q2["k"] == "v", "empty segment & bare flag");
+
+    std::cout << "Passed: " << passed << ", Failed: " << failed << '\n';
+    return failed == 0 ? 0 : 1;
+}
+
+=== CLI expense analyzer reference solution [m17-l05-a1]  ===
+#include <cassert>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace ledger {
+
+struct Transaction {
+    int id;
+    std::string category;
+    double amount;
+};
+
+struct FilterOptions {
+    std::string file;
+    std::optional<std::string> category;
+    double min_amount = 0.0;
+};
+
+struct Summary {
+    std::size_t count = 0;
+    double total = 0.0;
+    double max_amount = 0.0;
+};
+
+std::vector<Transaction> filter_tx(const std::vector<Transaction>& all,
+                                   const std::optional<std::string>& cat,
+                                   double min_amount) {
+    std::vector<Transaction> out;
+    for (const auto& t : all) {
+        if (cat && t.category != *cat) continue;
+        if (t.amount < min_amount) continue;
+        out.push_back(t);
+    }
+    return out;
+}
+
+Summary summarize(const std::vector<Transaction>& items) {
+    Summary s;
+    for (const auto& t : items) {
+        ++s.count;
+        s.total += t.amount;
+        if (t.amount > s.max_amount) s.max_amount = t.amount;
+    }
+    return s;
+}
+
+std::vector<Transaction> load_csv(const std::string& path) {
+    std::ifstream in(path);
+    std::vector<Transaction> out;
+    std::string line;
+    std::getline(in, line); // header
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        std::istringstream row(line);
+        std::string id_s, cat, amt_s;
+        if (std::getline(row, id_s, ',') && std::getline(row, cat, ',') && std::getline(row, amt_s)) {
+            out.push_back({std::stoi(id_s), cat, std::stod(amt_s)});
+        }
+    }
+    return out;
+}
+
+} // namespace ledger
+
+void run_unit_tests() {
+    std::vector<ledger::Transaction> sample{{1, "Cloud", 40.0}, {2, "Cloud", 120.0}, {3, "Food", 25.0}};
+    auto f = ledger::filter_tx(sample, std::string("Cloud"), 50.0);
+    assert(f.size() == 1 && f[0].id == 2);
+    auto s = ledger::summarize(f);
+    assert(s.count == 1 && s.total == 120.0 && s.max_amount == 120.0);
+    auto empty_sum = ledger::summarize({});
+    assert(empty_sum.count == 0 && empty_sum.total == 0.0);
+}
+
+int main(int argc, char* argv[]) {
+    run_unit_tests();
+    ledger::FilterOptions opt;
+    for (int i = 1; i < argc; ++i) {
+        std::string_view arg = argv[i];
+        if (arg == "--category" && i + 1 < argc) opt.category = argv[++i];
+        else if (arg == "--min" && i + 1 < argc) opt.min_amount = std::stod(argv[++i]);
+        else opt.file = std::string(arg);
+    }
+    if (opt.file.empty()) {
+        std::cerr << "Usage: analyzer [--category CAT] [--min AMT] <file.csv>\n";
+        return 2;
+    }
+
+    auto all = ledger::load_csv(opt.file);
+    auto matched = ledger::filter_tx(all, opt.category, opt.min_amount);
+    auto sum = ledger::summarize(matched);
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Unit tests: OK\n";
+    std::cout << "Matched: " << sum.count << ", Total: " << sum.total
+              << ", Max: " << sum.max_amount << '\n';
+}
+
+=== supporting file transactions.csv [m17-l05-a1] ===
+id,category,amount
+1,Cloud,35.00
+2,Food,18.50
+3,Cloud,145.25
+4,Cloud,89.75
+5,Travel,210.00

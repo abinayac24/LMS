@@ -1,0 +1,206 @@
+CPP-101 C++ Programming - Module 12: Error Handling, Exceptions and Debugging
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Custom exception class and stack unwinding [m12-l01-c1]  ===
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+class ValidationError : public std::runtime_error {
+public:
+    ValidationError(int line, const std::string& msg)
+        : std::runtime_error("line " + std::to_string(line) + ": " + msg), line_(line) {}
+    int line() const noexcept { return line_; }
+private:
+    int line_;
+};
+
+struct ScopeTrace {
+    std::string name;
+    explicit ScopeTrace(std::string n) : name(std::move(n)) {
+        std::cout << "enter " << name << '\n';
+    }
+    ~ScopeTrace() { std::cout << "exit " << name << '\n'; }
+};
+
+int parse_port(const std::string& s, int line) {
+    ScopeTrace trace("parse_port");
+    std::size_t pos = 0;
+    int port = std::stoi(s, &pos);
+    if (pos != s.size()) throw ValidationError(line, "trailing characters");
+    if (port < 1 || port > 65535) throw ValidationError(line, "port out of range 1..65535");
+    return port;
+}
+
+int main() {
+    for (const char* raw : {"8080", "99999", "80abc"}) {
+        try {
+            int p = parse_port(raw, 12);
+            std::cout << "valid port: " << p << '\n';
+        } catch (const ValidationError& e) {
+            std::cout << "ValidationError (line " << e.line() << "): " << e.what() << '\n';
+        } catch (const std::exception& e) {
+            std::cout << "Error: " << e.what() << '\n';
+        }
+    }
+}
+
+=== static_assert, runtime validation and strong exception guarantee [m12-l02-c1]  ===
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+static_assert(sizeof(std::int64_t) == 8, "int64_t must be 64 bits");
+
+// Strong exception guarantee: either all items are added or vector is unchanged
+void append_positive(std::vector<int>& target, const std::vector<int>& batch) {
+    std::vector<int> staging = target;
+    for (int x : batch) {
+        if (x <= 0) throw std::invalid_argument("batch contains non-positive value");
+        staging.push_back(x);
+    }
+    target.swap(staging); // swap is noexcept!
+}
+
+int main() {
+    std::vector<int> nums{10, 20};
+    try {
+        append_positive(nums, {30, -5});
+    } catch (const std::exception& e) {
+        std::cout << "Caught: " << e.what() << '\n';
+    }
+    assert(nums.size() == 2);
+    std::cout << "nums unchanged, size=" << nums.size() << ": " << nums[0] << ' ' << nums[1] << '\n';
+}
+
+=== I2/A1 solutions: exception order and transactional rollback [m12-l03-c1]  ===
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+struct AppError : std::runtime_error { using std::runtime_error::runtime_error; };
+struct ConfigError : AppError { using AppError::AppError; };
+
+class LedgerAccount {
+public:
+    LedgerAccount(std::string id, long balance, bool fail_deposit = false)
+        : id_(std::move(id)), balance_(balance), fail_deposit_(fail_deposit) {}
+
+    void withdraw(long cents) {
+        if (cents <= 0 || cents > balance_) throw std::runtime_error("insufficient funds");
+        balance_ -= cents;
+    }
+    void deposit(long cents) {
+        if (fail_deposit_) throw std::runtime_error("account frozen");
+        balance_ += cents;
+    }
+    long balance() const noexcept { return balance_; }
+private:
+    std::string id_;
+    long balance_;
+    bool fail_deposit_;
+};
+
+void transfer(LedgerAccount& from, LedgerAccount& to, long cents) {
+    from.withdraw(cents);
+    try {
+        to.deposit(cents);
+    } catch (...) {
+        from.deposit(cents); // rollback
+        throw;
+    }
+}
+
+int main() {
+    LedgerAccount a("A", 1000), b("B", 500, true);
+    try {
+        transfer(a, b, 300);
+    } catch (const ConfigError& e) {
+        std::cout << "Config: " << e.what() << '\n';
+    } catch (const std::exception& e) {
+        std::cout << "Transfer failed: " << e.what() << '\n';
+    }
+    std::cout << "Balances after rollback: A=" << a.balance() << " B=" << b.balance() << '\n';
+}
+
+=== INI config parser reference solution [m12-l05-a1]  ===
+#include <cctype>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+
+class ConfigParseError : public std::runtime_error {
+public:
+    ConfigParseError(int line, const std::string& msg)
+        : std::runtime_error("line " + std::to_string(line) + ": " + msg), line_(line) {}
+    int line() const noexcept { return line_; }
+private:
+    int line_;
+};
+
+std::string trim(std::string_view s) {
+    std::size_t a = 0;
+    while (a < s.size() && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
+    std::size_t b = s.size();
+    while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
+    return std::string(s.substr(a, b - a));
+}
+
+void reload_config(std::map<std::string, std::string>& target, const std::string& text) {
+    std::map<std::string, std::string> fresh;
+    std::istringstream iss(text);
+    std::string raw;
+    int line_no = 0;
+    while (std::getline(iss, raw)) {
+        ++line_no;
+        std::string line = trim(raw);
+        if (line.empty() || line[0] == '#') continue;
+        auto eq = line.find('=');
+        if (eq == std::string::npos) throw ConfigParseError(line_no, "missing '='");
+        std::string key = trim(std::string_view(line).substr(0, eq));
+        std::string val = trim(std::string_view(line).substr(eq + 1));
+        if (key.empty()) throw ConfigParseError(line_no, "empty key");
+        if (!fresh.emplace(std::move(key), std::move(val)).second) {
+            throw ConfigParseError(line_no, "duplicate key");
+        }
+    }
+    target.swap(fresh);
+}
+
+int get_int(const std::map<std::string, std::string>& cfg, const std::string& key, int lo, int hi) {
+    auto it = cfg.find(key);
+    if (it == cfg.end()) throw std::out_of_range("missing key: " + key);
+    std::size_t pos = 0;
+    int v = std::stoi(it->second, &pos);
+    if (pos != it->second.size() || v < lo || v > hi) {
+        throw std::invalid_argument("invalid int for " + key);
+    }
+    return v;
+}
+
+int main() {
+    std::map<std::string, std::string> cfg;
+    const std::string good = "# Server config\nhost = 127.0.0.1\nport = 8080\n";
+    reload_config(cfg, good);
+    std::cout << "Loaded host=" << cfg["host"] << " port=" << get_int(cfg, "port", 1, 65535) << '\n';
+
+    const std::string bad_syntax = "host = localhost\nbad_line_without_equals\n";
+    try {
+        reload_config(cfg, bad_syntax);
+    } catch (const ConfigParseError& e) {
+        std::cout << "Caught parse error at line " << e.line() << ": " << e.what() << '\n';
+    }
+    std::cout << "Existing config preserved? host=" << cfg["host"] << '\n';
+
+    const std::string bad_dup = "port = 80\nport = 443\n";
+    try {
+        reload_config(cfg, bad_dup);
+    } catch (const ConfigParseError& e) {
+        std::cout << "Caught duplicate at line " << e.line() << ": " << e.what() << '\n';
+    }
+}

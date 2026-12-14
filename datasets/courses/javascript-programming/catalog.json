@@ -1,0 +1,22 @@
+{
+  "title": "JavaScript Programming",
+  "courseCode": "JS-101",
+  "subject": "JavaScript",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "javascript",
+    "node.js",
+    "web development",
+    "es6",
+    "async",
+    "dom",
+    "rest api",
+    "testing"
+  ],
+  "description": "A complete, practical JavaScript course from first program to a tested capstone project: variables, types, control flow, functions, arrays, objects, strings and regular expressions, modern ES2015+ syntax, modules, closures, prototypes and classes, error handling and debugging, asynchronous code with promises and async/await, the browser DOM, events and local storage, Node.js, HTTP and REST APIs with fetch, and testing with node:test. Every runnable example is shown with its exact output.",
+  "package": "javascript-programming-agnohire-course-package-v1.0.zip"
+}

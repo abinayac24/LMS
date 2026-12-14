@@ -1,0 +1,8 @@
+ books_left 
+------------
+          0
+(1 row)
+
+psql:/w/m02-l03-c2/main.sql:14: ERROR:  cannot drop table authors because other objects depend on it
+DETAIL:  constraint books_author_id_fkey on table books depends on table authors
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.

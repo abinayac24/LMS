@@ -1,0 +1,6 @@
+[create #1] Write tests
+[create #2] Update docs
+t2 priority=1
+[destroy #2] Update docs
+Total created so far: 2
+[destroy #1] Write tests

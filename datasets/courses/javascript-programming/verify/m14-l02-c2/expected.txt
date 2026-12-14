@@ -1,0 +1,1 @@
+Stored JSON: [{"id":1,"text":"Study DOM delegation","done":true},{"id":2,"text":"Test localStorage JSON","done":false}]

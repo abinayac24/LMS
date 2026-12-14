@@ -1,0 +1,8 @@
+0 1 2 
+first power of 3 >= 100: 243
+count: 4
+r0 r1 r2 
+0=Go 1=Rust 2=Zig 
+amit 25
+li 40
+zoe 31

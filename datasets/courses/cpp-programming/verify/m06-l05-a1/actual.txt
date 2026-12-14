@@ -1,0 +1,5 @@
+grew capacity -> 4
+grew capacity -> 8
+oob null: true
+size=6 cap=8: 10 20 30 999 50 60
+destroyed: data==null? true

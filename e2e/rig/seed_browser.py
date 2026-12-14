@@ -79,6 +79,11 @@ async def main():
     rj = json.loads((ROOT / (MAIN + "-unapproved") / "review.json").read_text(encoding="utf-8"))
     rj.setdefault("review", {})["status"] = "pending"
     (ROOT / (MAIN + "-unapproved") / "review.json").write_text(json.dumps(rj), encoding="utf-8")
+    # display-only: a catalog.json title tells the two fixtures apart on screen. The package, its key and its
+    # SHA-256 are untouched, and no governance field (source, rights, review) is declared here.
+    (ROOT / (MAIN + "-unapproved") / "catalog.json").write_text(
+        json.dumps({"title": "Synthetic Systems 101 (unapproved copy)"}), encoding="utf-8"
+    )
     print(json.dumps({"main": MAIN, "retry": RETRY, "modules": len(manifest["course"]["modules"])}))
     await engine.dispose()
 

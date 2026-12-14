@@ -16,8 +16,6 @@ from app.modules.lms.router import router as lms_router
 from app.modules.notifications.inbox import router as inbox_router
 from app.modules.notifications.router import router as notifications_router
 from app.modules.people.router import router as people_router
-from app.modules.platform.router import onboarding_router
-from app.modules.platform.router import router as platform_router
 
 # ABAC: teach the authorization engine how institution resources nest (once per process).
 register_hierarchy_authz()
@@ -31,5 +29,3 @@ api_v1_router.include_router(lms_router)
 api_v1_router.include_router(notifications_router)
 api_v1_router.include_router(inbox_router)
 api_v1_router.include_router(audit_router)
-api_v1_router.include_router(onboarding_router)
-api_v1_router.include_router(platform_router)

@@ -1,0 +1,2 @@
+Info=2 Warn=1 Error=4 Malformed=1
+Critical 5xx codes: 500 503

@@ -1,0 +1,14 @@
+      author       |           title           | published_year 
+-------------------+---------------------------+----------------
+ Chinua Achebe     | Things Fall Apart         |           1958
+ Jane Austen       | Emma                      |           1815
+ Jane Austen       | Pride and Prejudice       |           1813
+ Ursula K. Le Guin | The Left Hand of Darkness |           1969
+(4 rows)
+
+ friend |           title           
+--------+---------------------------
+ Daniel | The Left Hand of Darkness
+ Priya  | Pride and Prejudice
+ Priya  | Things Fall Apart
+(3 rows)

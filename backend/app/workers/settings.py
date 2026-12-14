@@ -20,6 +20,7 @@ from app.core.logging import configure_logging, get_logger
 from app.db.session import create_engine, create_session_factory
 from app.db.tenant_context import bind_tenant
 from app.modules.crud.idempotency import TTL
+from app.modules.lms.services.moodle_submissions import process as process_moodle
 from app.modules.outbox.models import IdempotencyKey
 from app.modules.tenants.models import Tenant
 from app.workers.coursework_notifications import (
@@ -31,6 +32,7 @@ from app.workers.dataset_setup import process_item, process_run
 from app.workers.imports import import_course_package, validate_package
 from app.workers.inapp_notifications import notify_due_soon, purge_notifications
 from app.workers.invitations import deliver_all
+from app.workers.moodle_import import process_import as process_moodle_import
 from app.workers.outbox import dispatch_all
 
 logger = get_logger(__name__)
@@ -92,6 +94,22 @@ async def import_course_job(ctx: dict[str, Any], tenant_id: str, import_id: str)
     )
 
 
+async def process_moodle_submission(ctx: dict[str, Any], tenant_id: str, submission_id: str) -> str:
+    """Scan, convert and validate one uploaded Moodle backup (see `services/moodle_submissions`)."""
+    return await process_moodle(
+        ctx["factory"], ctx["settings"], uuid.UUID(tenant_id), uuid.UUID(submission_id)
+    )
+
+
+async def run_moodle_submission_import(
+    ctx: dict[str, Any], tenant_id: str, submission_id: str
+) -> str:
+    """Import one platform-approved Moodle submission as a draft course (see ``app.workers.moodle_import``)."""
+    return await process_moodle_import(
+        ctx["factory"], ctx["settings"], uuid.UUID(tenant_id), uuid.UUID(submission_id)
+    )
+
+
 async def run_dataset_setup_item(ctx: dict[str, Any], tenant_id: str, item_id: str) -> str:
     """Process one default dataset of one institution (see ``app.workers.dataset_setup``)."""
     return await process_item(
@@ -138,6 +156,8 @@ class WorkerSettings:
         inapp_purge,
         # long-running, never retried automatically (the job records its own failures)
         func(validate_import_package, timeout=1800, max_tries=1, keep_result=3600),
+        func(process_moodle_submission, timeout=3600, max_tries=1, keep_result=3600),
+        func(run_moodle_submission_import, timeout=5400, max_tries=1, keep_result=3600),
         func(import_course_job, timeout=3600, max_tries=1, keep_result=3600),
         func(run_dataset_setup_item, timeout=5400, max_tries=1, keep_result=3600),
         func(run_dataset_update_run, timeout=5400, max_tries=1, keep_result=3600),

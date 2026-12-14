@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: applyCheckout
+    # Subtest: computes subtotal without coupon
+    ok 1 - computes subtotal without coupon
+      ---
+      duration_ms: 15.858268
+      type: 'test'
+      ...
+    # Subtest: applies valid percentage coupon
+    ok 2 - applies valid percentage coupon
+      ---
+      duration_ms: 12.111338
+      type: 'test'
+      ...
+    # Subtest: rejects expired coupon and minimum spend shortfall
+    ok 3 - rejects expired coupon and minimum spend shortfall
+      ---
+      duration_ms: 2.664148
+      type: 'test'
+      ...
+    # Subtest: rejects empty cart and invalid item qty
+    ok 4 - rejects empty cart and invalid item qty
+      ---
+      duration_ms: 1.06848
+      type: 'test'
+      ...
+    # Subtest: invokes injected logger once with final totals
+    ok 5 - invokes injected logger once with final totals
+      ---
+      duration_ms: 3.072517
+      type: 'test'
+      ...
+    1..5
+ok 1 - applyCheckout
+  ---
+  duration_ms: 41.889348
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154.087224

@@ -1,0 +1,4 @@
+Ex1: 25 C = 77 F
+Ex2 total cents: 1350 items: 2
+Ex3 std: 11 exp: 27
+Ex5: null null a b

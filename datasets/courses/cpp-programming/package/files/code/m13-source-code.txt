@@ -1,0 +1,213 @@
+CPP-101 C++ Programming - Module 13: File I/O, Streams and Text Processing
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Writing, reading and inspecting a text file with fstream and filesystem [m13-l01-c1]  ===
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <string>
+
+namespace fs = std::filesystem;
+
+int main() {
+    const fs::path p = fs::temp_directory_path() / "cpp101_notes.txt";
+    {
+        std::ofstream out(p);
+        if (!out) {
+            std::cerr << "Cannot open for writing\n";
+            return 1;
+        }
+        out << "C++20 File I/O\nLine two\nLine three\n";
+    } // out closes automatically here
+
+    std::ifstream in(p);
+    std::string line;
+    int count = 0;
+    while (std::getline(in, line)) {
+        ++count;
+        std::cout << count << ": " << line << '\n';
+    }
+    in.close();
+
+    std::cout << "File size bytes: " << fs::file_size(p) << '\n';
+    fs::remove(p);
+}
+
+=== Line-oriented CSV parsing and binary record round-trip [m13-l02-c1]  ===
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+struct SensorReading {
+    std::int32_t id;
+    double celsius;
+};
+
+int main() {
+    std::string csv = "101,22.5\n102,24.75\n103,19.25\n";
+    std::istringstream in_csv(csv);
+    std::vector<SensorReading> readings;
+    std::string line;
+
+    while (std::getline(in_csv, line)) {
+        std::istringstream row(line);
+        std::string id_str, temp_str;
+        if (std::getline(row, id_str, ',') && std::getline(row, temp_str)) {
+            readings.push_back({std::stoi(id_str), std::stod(temp_str)});
+        }
+    }
+
+    auto bin_path = std::filesystem::temp_directory_path() / "cpp101_sensors.bin";
+    {
+        std::ofstream bout(bin_path, std::ios::binary);
+        for (const auto& r : readings) {
+            bout.write(reinterpret_cast<const char*>(&r), sizeof(r));
+        }
+    }
+
+    std::ifstream bin(bin_path, std::ios::binary);
+    SensorReading rec{};
+    std::cout << std::fixed << std::setprecision(2);
+    while (bin.read(reinterpret_cast<char*>(&rec), sizeof(rec))) {
+        std::cout << "Sensor #" << rec.id << " -> " << std::setw(6) << rec.celsius << " C\n";
+    }
+    bin.close();
+    std::filesystem::remove(bin_path);
+}
+
+=== A1 solution: reading bundled expenses.csv and printing aligned summary [m13-l03-c1]  ===
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+
+int main() {
+    std::ifstream in("expenses.csv");
+    if (!in) {
+        std::cerr << "Cannot open expenses.csv\n";
+        return 1;
+    }
+    std::map<std::string, double> totals;
+    std::string line;
+    std::getline(in, line); // skip header
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        std::istringstream row(line);
+        std::string cat, amt_str;
+        if (std::getline(row, cat, ',') && std::getline(row, amt_str)) {
+            totals[cat] += std::stod(amt_str);
+        }
+    }
+
+    std::cout << std::fixed << std::setprecision(2);
+    double grand = 0.0;
+    for (const auto& [cat, amt] : totals) {
+        std::cout << std::left << std::setw(12) << cat << std::right << std::setw(8) << amt << '\n';
+        grand += amt;
+    }
+    std::cout << std::left << std::setw(12) << "TOTAL" << std::right << std::setw(8) << grand << '\n';
+}
+
+=== supporting file expenses.csv [m13-l03-c1] ===
+category,amount
+Cloud,120.50
+Travel,45.00
+Cloud,79.50
+Meals,32.25
+Travel,18.75
+
+=== CSV report exporter reference solution [m13-l05-a1]  ===
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+namespace fs = std::filesystem;
+
+struct StudentResult {
+    std::string name;
+    double avg;
+    bool passed;
+};
+
+int main() {
+    std::ifstream in("students.csv");
+    if (!in) {
+        std::cerr << "Failed to open students.csv\n";
+        return 1;
+    }
+
+    std::vector<StudentResult> results;
+    std::string line;
+    std::getline(in, line); // header
+    int line_no = 1;
+    int skipped = 0;
+
+    while (std::getline(in, line)) {
+        ++line_no;
+        if (line.empty()) continue;
+        std::istringstream row(line);
+        std::string col;
+        std::vector<std::string> cols;
+        while (std::getline(row, col, ',')) cols.push_back(col);
+        if (cols.size() != 4) {
+            std::cout << "Skipping line " << line_no << ": expected 4 columns\n";
+            ++skipped;
+            continue;
+        }
+        try {
+            int sum = 0;
+            bool ok = true;
+            for (std::size_t i = 1; i <= 3; ++i) {
+                int s = std::stoi(cols[i]);
+                if (s < 0 || s > 100) ok = false;
+                sum += s;
+            }
+            if (!ok) {
+                std::cout << "Skipping line " << line_no << ": score out of range\n";
+                ++skipped;
+                continue;
+            }
+            double avg = sum / 3.0;
+            results.push_back({cols[0], avg, avg >= 60.0});
+        } catch (const std::exception&) {
+            std::cout << "Skipping line " << line_no << ": invalid number\n";
+            ++skipped;
+        }
+    }
+
+    fs::path report_path = fs::temp_directory_path() / "cpp101_grade_report.txt";
+    {
+        std::ofstream out(report_path);
+        out << std::fixed << std::setprecision(2);
+        for (const auto& r : results) {
+            out << std::left << std::setw(10) << r.name
+                << std::right << std::setw(7) << r.avg
+                << "  " << (r.passed ? "PASS" : "FAIL") << '\n';
+        }
+        out << "Valid: " << results.size() << ", Skipped: " << skipped << '\n';
+    }
+
+    std::cout << "Report non-empty: " << std::boolalpha << (fs::file_size(report_path) > 0) << '\n';
+    std::ifstream rep(report_path);
+    std::cout << rep.rdbuf();
+    rep.close();
+    fs::remove(report_path);
+}
+
+=== supporting file students.csv [m13-l05-a1] ===
+name,s1,s2,s3
+Asha,88,92,85
+Bilal,52,58,55
+BadRow,90,120,80
+Clara,74,80,78

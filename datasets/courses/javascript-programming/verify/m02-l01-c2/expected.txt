@@ -1,0 +1,5 @@
+inside block: inner
+outside block: outer
+var ignores blocks
+undefined
+ReferenceError: Cannot access 'early' before initialization

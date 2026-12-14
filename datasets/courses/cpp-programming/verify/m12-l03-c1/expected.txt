@@ -1,0 +1,2 @@
+Transfer failed: account frozen
+Balances after rollback: A=1000 B=500

@@ -1,0 +1,5 @@
+ seat_no | holder 
+---------+--------
+ 1A      | Bilal
+ 1B      | Cara
+(2 rows)

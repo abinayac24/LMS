@@ -1,0 +1,207 @@
+{
+ "course": "RUST-101",
+ "ext": "rs",
+ "stats": {
+  "modules": 3,
+  "sections": 9,
+  "lessons": 18,
+  "code_blocks": 27,
+  "runnable": 26,
+  "not_runnable": 1,
+  "links": 30,
+  "quiz_questions": 30,
+  "assignments": 3,
+  "files": 3
+ },
+ "examples": [
+  {
+   "id": "m01-l01-c1",
+   "name": "Adding up prices",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c1",
+   "name": "Checking that the tool chain works",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c1",
+   "name": "Formatting a small report",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c2",
+   "name": "Captured identifiers, print! and format!",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Solution: a table of squares",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "name": "Solution: a receipt",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c3",
+   "name": "Solution: number bases",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l06-a1",
+   "name": "Course banner",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Which build profile am I?",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Reading command-line arguments",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Rolling dice with the rand crate",
+   "lang": "rust",
+   "runnable": false,
+   "reason": "needs crates from crates.io: create with cargo new and add the dependency (cargo add rand@0.8)"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "A deterministic pseudo-random generator with the standard library",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Checking functions with assertions from main",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution: greeting every argument",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution: a tested word counter",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution: caret requirement checker",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Unit converter",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Mutability, constants and shadowing",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "name": "Assigning twice to an immutable variable",
+   "lang": "rust",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "Integer types, overflow handling and conversions",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "Floats, booleans and characters",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "Tuples and destructuring",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "Arrays, safe access and iteration",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "Solution: seconds to days, hours, minutes and seconds",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "Solution: safe percentage and byte statistics",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "Solution: tax on integer cents",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "Weather station summary",
+   "lang": "rust",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

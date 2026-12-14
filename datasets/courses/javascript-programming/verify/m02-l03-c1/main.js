@@ -1,0 +1,14 @@
+let a = 7;
+const b = 2;
+console.log(a + b, a - b, a * b, a / b, a % b, a ** b);
+a += 3;
+a *= 2;
+console.log("a is now", a);
+let i = 5;
+const before = i++;
+const after = ++i;
+console.log(before, after, i);
+let options = { port: undefined, retries: 0 };
+options.port ??= 8080;
+options.retries ||= 3;
+console.log(options.port, options.retries);

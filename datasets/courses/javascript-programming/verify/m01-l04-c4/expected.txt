@@ -1,0 +1,7 @@
+Coffee      x2    5.60
+Sandwich    x1    5.45
+Cookie      x3    3.60
+----------------------
+Subtotal         14.65
+Tax 8%            1.17
+Total            15.82

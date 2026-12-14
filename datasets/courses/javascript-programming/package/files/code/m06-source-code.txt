@@ -1,0 +1,235 @@
+JS-101 JavaScript Programming - Module 6: Objects and JSON
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Creating, reading and changing an object [m06-l01-c1]  ===
+const book = {
+  title: "Dune",
+  author: "Frank Herbert",
+  year: 1965,
+  tags: ["sci-fi", "classic"],
+  "page count": 412,
+};
+console.log(book.title, book["page count"], book.publisher);
+book.rating = 4.5;
+book.year = 1966;
+delete book.tags;
+console.log(book);
+
+const field = "author";
+console.log(book[field], book.field);
+
+const name = "Ana";
+const age = 30;
+const key = "email";
+const person = { name, age, [key]: "ana@example.com" };
+console.log(person);
+console.log("age" in person, Object.hasOwn(person, "toString"), "toString" in person);
+
+=== Methods, iteration and transformation [m06-l01-c2]  ===
+const account = {
+  owner: "Ravi",
+  balance: 100,
+  deposit(amount) {
+    this.balance += amount;
+    return this.balance;
+  },
+  describe() {
+    return `${this.owner} has ${this.balance}`;
+  },
+};
+account.deposit(50);
+console.log(account.describe());
+
+const prices = { tea: 2, coffee: 3, cake: 4.5 };
+for (const [item, price] of Object.entries(prices)) {
+  console.log(`${item}: ${price.toFixed(2)}`);
+}
+console.log(Object.keys(prices), Object.values(prices));
+const raised = Object.fromEntries(Object.entries(prices).map(([k, v]) => [k, Math.round(v * 110) / 100]));
+console.log(raised);
+
+const order = { z: 1, 10: "ten", a: 2, 2: "two" };
+console.log(Object.keys(order));
+
+const frozen = Object.freeze({ level: 1 });
+frozen.level = 2;
+console.log(frozen.level);
+
+=== Spread, merge and nested updates [m06-l02-c1]  ===
+const defaults = { theme: "light", fontSize: 14, plugins: ["spell"] };
+const prefs = { fontSize: 16 };
+const settings = { ...defaults, ...prefs };
+console.log(settings);
+
+settings.plugins.push("grammar");
+console.log(defaults.plugins);
+
+const user = { name: "Ana", address: { city: "Paris", zip: "75001" } };
+const moved = { ...user, address: { ...user.address, city: "Lyon" } };
+console.log(user.address.city, moved.address.city, user.address === moved.address);
+
+const deep = structuredClone(defaults);
+deep.plugins.push("lint");
+console.log(defaults.plugins.length, deep.plugins.length);
+
+const target = { a: 1 };
+const result = Object.assign(target, { b: 2 }, { a: 3 });
+console.log(target, result === target);
+
+=== Optional chaining and lookup tables [m06-l02-c2]  ===
+const users = [
+  { id: 7, name: "Ana", address: { city: "Paris" }, getTitle() { return "Dr"; } },
+  { id: 9, name: "Ben" },
+];
+for (const u of users) {
+  const city = u.address?.city ?? "unknown";
+  const title = u.getTitle?.() ?? "-";
+  console.log(`${u.name}: ${city}, title ${title}`);
+}
+const byId = Object.fromEntries(users.map((u) => [u.id, u]));
+console.log(Object.keys(byId), byId[9].name, byId[3]?.name);
+
+try {
+  console.log(users[1].address.city);
+} catch (err) {
+  console.log(err.constructor.name, "-", err.message);
+}
+
+=== stringify: compact, pretty and filtered [m06-l03-c1]  ===
+const order = {
+  id: 1001,
+  customer: "Ana",
+  items: [{ sku: "A1", qty: 2 }, { sku: "B7", qty: 1 }],
+  paid: true,
+  note: undefined,
+  total: NaN,
+  createdAt: new Date(Date.UTC(2026, 0, 15, 9, 30)),
+  format() { return "order"; },
+};
+console.log(JSON.stringify(order));
+console.log(JSON.stringify({ id: order.id, items: order.items }, null, 2));
+console.log(JSON.stringify(order, ["id", "customer"]));
+console.log(JSON.stringify(order, (key, value) => (key === "customer" ? value.toUpperCase() : value), 0).slice(0, 27));
+console.log(JSON.stringify([1, undefined, () => 1]));
+console.log(JSON.stringify(new Map([["a", 1]])), JSON.stringify(Object.fromEntries(new Map([["a", 1]]))));
+
+=== parse: reviver and safe parsing [m06-l03-c2]  ===
+const text = '{"name":"Ana","joined":"2026-03-01T00:00:00.000Z","scores":[7,9]}';
+const plain = JSON.parse(text);
+console.log(typeof plain.joined, plain.scores[1]);
+
+const revived = JSON.parse(text, (key, value) => (key === "joined" ? new Date(value) : value));
+console.log(revived.joined instanceof Date, revived.joined.getUTCFullYear());
+
+function safeParse(input) {
+  try {
+    return { ok: true, value: JSON.parse(input) };
+  } catch (err) {
+    return { ok: false, error: err.name };
+  }
+}
+console.log(safeParse('{"a": 1}'));
+console.log(safeParse("{'a': 1}"));
+console.log(safeParse('[1, 2,]'));
+console.log(safeParse("null"));
+
+=== Solution 1: contact card [m06-l04-c1]  ===
+const contact = { name: "Mei", phone: "555-0101", emails: ["mei@example.com"] };
+contact.company = "Northwind";
+delete contact.phone;
+for (const [key, value] of Object.entries(contact)) {
+  console.log(`${key}: ${Array.isArray(value) ? value.join(", ") : value}`);
+}
+
+=== Solution 2: invert a dictionary [m06-l04-c2]  ===
+const greetings = { en: "hello", fr: "bonjour", es: "hola" };
+const inverted = Object.fromEntries(Object.entries(greetings).map(([lang, word]) => [word, lang]));
+console.log(inverted);
+
+=== Solution 3: groupBy [m06-l04-c3]  ===
+function groupBy(list, keyFn) {
+  const groups = {};
+  for (const item of list) {
+    const key = keyFn(item);
+    (groups[key] ??= []).push(item);
+  }
+  return groups;
+}
+const fruits = ["apple", "avocado", "banana", "blueberry", "cherry"];
+console.log(groupBy(fruits, (f) => f[0]));
+console.log(groupBy([1, 2, 3, 4, 5, 6], (n) => (n % 2 === 0 ? "even" : "odd")));
+
+=== Solution 4: fixed settings [m06-l04-c4]  ===
+const settings = JSON.parse('{"theme": "dark"}');
+const key = "theme";
+console.log(settings[key]);
+
+=== Solution 5: merging configuration [m06-l04-c5]  ===
+const defaults = { port: 8080, debug: false, database: { host: "localhost", port: 5432, pool: 5 } };
+
+function loadFile(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    console.log("warning: invalid settings file, using defaults");
+    return {};
+  }
+}
+function merge(base, extra) {
+  return {
+    ...base,
+    ...extra,
+    database: { ...base.database, ...(extra.database ?? {}) },
+  };
+}
+const fileText = '{"debug": true, "database": {"host": "db.internal", "pool": 20}}';
+const cliOverrides = { port: 9000 };
+const config = merge(merge(defaults, loadFile(fileText)), cliOverrides);
+console.log(JSON.stringify(config, null, 2));
+const fallback = merge(defaults, loadFile("{not json"));
+console.log(fallback.database.host);
+
+=== Library catalogue reference solution [m06-l06-a1]  ===
+const text = `[
+  {"id": 1, "title": "Clean Code", "author": "Robert Martin", "year": 2008, "genres": ["software"], "available": true},
+  {"id": 2, "title": "Dune", "author": "Frank Herbert", "year": 1965, "genres": ["sci-fi", "classic"], "available": true},
+  {"id": 3, "title": "Emma", "author": "Jane Austen", "year": 1815, "genres": ["classic", "romance"], "available": false},
+  {"id": 4, "title": "Neuromancer", "author": "William Gibson", "year": 1984, "genres": ["sci-fi"], "available": true}
+]`;
+
+function parseBooks(json) {
+  try {
+    return JSON.parse(json);
+  } catch (err) {
+    console.log("Could not read catalogue:", err.message);
+    return [];
+  }
+}
+
+const books = parseBooks(text);
+const byId = Object.fromEntries(books.map((b) => [b.id, b]));
+console.log("Book 3:", byId[3].title);
+
+console.log("Available:");
+books
+  .filter((b) => b.available)
+  .toSorted((a, b) => a.year - b.year)
+  .forEach((b) => console.log(`  ${b.year} - ${b.title} (${b.author})`));
+
+const genres = {};
+for (const genre of books.flatMap((b) => b.genres)) {
+  genres[genre] = (genres[genre] ?? 0) + 1;
+}
+const sortedGenres = Object.fromEntries(Object.entries(genres).sort((a, b) => a[0].localeCompare(b[0])));
+console.log("Genres:", sortedGenres);
+
+const updated = books.map((b) => (b.id === 2 ? { ...b, available: false } : b));
+console.log("Dune available (original/updated):", byId[2].available, updated.find((b) => b.id === 2).available);
+
+const summary = {
+  total: updated.length,
+  available: updated.filter((b) => b.available).length,
+  genres: sortedGenres,
+};
+console.log(JSON.stringify(summary, null, 2));
+parseBooks("[{bad json}]");

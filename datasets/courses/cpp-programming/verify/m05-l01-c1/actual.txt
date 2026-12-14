@@ -1,0 +1,3 @@
+RGB channels: 255, 128, 64 (size 3)
+Count: 5, front: 82, back: 88
+Mean score: 86.4

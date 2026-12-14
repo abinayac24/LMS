@@ -1,0 +1,10 @@
+[ 1, 10, 100, 25, 9 ]
+[ 1, 9, 10, 25, 100 ]
+[ 100, 25, 10, 9, 1 ]
+[ 10, 9, 1, 100, 25 ]
+[ 'Apple', 'apple', 'banana', 'cherry' ]
+[ 'apple', 'Apple', 'banana', 'cherry' ]
+Delhi 25 Ben
+Delhi 25 Dee
+Pune 40 Cy
+Pune 31 Ana

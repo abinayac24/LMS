@@ -1,0 +1,7 @@
+int division: 3
+with static_cast: 3.5
+9.99 as int: 9
+code of A: 65, next letter: B
+0u - 1 = 4294967295
+int max: 2147483647
+true + true = 2

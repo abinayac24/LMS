@@ -1,0 +1,8 @@
+Expected error: duplicate SKU
+Expected error: insufficient stock for SKU-201
+  SKU-101 | Mechanical Keybd | qty=  4 | val=$340.00
+  SKU-102 | USB-C Dock       | qty=  7 | val=$903.00
+  SKU-201 | 27in Monitor     | qty=  7 | val=$2093.00
+Total inventory valuation: $3336.00
+Low stock alerts: SKU-101(4)
+CSV round-trip verified (3 SKUs)

@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: slugify normalizes punctuation and whitespace
+ok 1 - slugify normalizes punctuation and whitespace
+  ---
+  duration_ms: 5.147166
+  type: 'test'
+  ...
+# Subtest: async cache calls loader once per key
+ok 2 - async cache calls loader once per key
+  ---
+  duration_ms: 2.629642
+  type: 'test'
+  ...
+# Subtest: isolated cart
+    # Subtest: adds item
+    ok 1 - adds item
+      ---
+      duration_ms: 3.840746
+      type: 'test'
+      ...
+    # Subtest: starts empty
+    ok 2 - starts empty
+      ---
+      duration_ms: 0.936357
+      type: 'test'
+      ...
+    1..2
+ok 3 - isolated cart
+  ---
+  duration_ms: 5.838683
+  type: 'suite'
+  ...
+# Subtest: HTTP endpoint integration check
+ok 4 - HTTP endpoint integration check
+  ---
+  duration_ms: 336.330684
+  type: 'test'
+  ...
+1..4
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 384.618908

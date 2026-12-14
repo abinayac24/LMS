@@ -1,0 +1,156 @@
+JS-101 JavaScript Programming - Module 17: Automated Testing with node:test and node:assert
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Unit tests with node:test and node:assert/strict [m17-l01-c1]  ===
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+function splitTotal(cents, people) {
+  if (!Number.isInteger(people) || people <= 0) throw new RangeError("people must be > 0");
+  const base = Math.floor(cents / people);
+  const rem = cents % people;
+  return Array.from({ length: people }, (_, i) => base + (i < rem ? 1 : 0));
+}
+
+test.describe("splitTotal", () => {
+  test("splits evenly when divisible", () => {
+    assert.deepEqual(splitTotal(1000, 4), [250, 250, 250, 250]);
+  });
+
+  test("distributes remainder cents to first shares", () => {
+    assert.deepEqual(splitTotal(100, 3), [34, 33, 33]);
+  });
+
+  test("throws RangeError on zero people", () => {
+    assert.throws(() => splitTotal(100, 0), RangeError);
+  });
+});
+
+=== Mocking callbacks and testing async rejections with node:test [m17-l02-c1]  ===
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+async function notifyOrder(order, mailer) {
+  if (order.total <= 0) throw new Error("empty order");
+  await mailer.send(order.email, `Confirmed #${order.id}`);
+  return { notified: true };
+}
+
+test("notifyOrder calls mailer with expected args", async (t) => {
+  const send = t.mock.fn(async () => {});
+  const res = await notifyOrder({ id: 9, email: "a@b.test", total: 40 }, { send });
+  assert.deepEqual(res, { notified: true });
+  assert.equal(send.mock.callCount(), 1);
+  assert.deepEqual(send.mock.calls[0].arguments, ["a@b.test", "Confirmed #9"]);
+});
+
+test("notifyOrder rejects on zero total", async () => {
+  const send = async () => {};
+  await assert.rejects(() => notifyOrder({ id: 1, total: 0 }, { send }), /empty order/);
+});
+
+=== Solutions 1-3 & 5: slugify, mock cache, beforeEach isolation and HTTP test [m17-l03-c1]  ===
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const http = require("node:http");
+
+const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+test("slugify normalizes punctuation and whitespace", () => {
+  assert.equal(slugify("  Hello, World! 2026 "), "hello-world-2026");
+  assert.equal(slugify("---JS---"), "js");
+});
+
+test("async cache calls loader once per key", async (t) => {
+  const loader = t.mock.fn(async (k) => `val:${k}`);
+  const cache = new Map();
+  async function get(k) {
+    if (!cache.has(k)) cache.set(k, await loader(k));
+    return cache.get(k);
+  }
+  assert.equal(await get("x"), "val:x");
+  assert.equal(await get("x"), "val:x");
+  assert.equal(loader.mock.callCount(), 1);
+});
+
+test.describe("isolated cart", () => {
+  let cart;
+  test.beforeEach(() => { cart = []; });
+  test("adds item", () => { cart.push("pen"); assert.equal(cart.length, 1); });
+  test("starts empty", () => { assert.equal(cart.length, 0); });
+});
+
+test("HTTP endpoint integration check", async (t) => {
+  const srv = http.createServer((req, res) => {
+    res.writeHead(req.url === "/ok" ? 200 : 404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ok: req.url === "/ok" }));
+  });
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  t.after(() => srv.close());
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const r1 = await fetch(`${base}/ok`);
+  assert.equal(r1.status, 200);
+  assert.deepEqual(await r1.json(), { ok: true });
+});
+
+=== Tested checkout suite reference solution [m17-l05-a1]  ===
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+const COUPONS = {
+  SAVE10: { pct: 10, minCents: 1000, expiresAt: 2000000 },
+  VIP25: { pct: 25, minCents: 5000, expiresAt: 2000000 },
+};
+
+function applyCheckout(items, { coupon = null, nowMs = 1000000, logger = null } = {}) {
+  if (!Array.isArray(items) || items.length === 0) throw new Error("cart is empty");
+  let subtotalCents = 0;
+  for (const it of items) {
+    if (!Number.isInteger(it.qty) || it.qty <= 0 || !Number.isInteger(it.unitCents) || it.unitCents < 0) {
+      throw new RangeError("invalid line item");
+    }
+    subtotalCents += it.qty * it.unitCents;
+  }
+
+  let discountCents = 0;
+  if (coupon) {
+    const rule = COUPONS[coupon];
+    if (!rule) throw new Error(`unknown coupon: ${coupon}`);
+    if (nowMs > rule.expiresAt) throw new Error(`coupon expired: ${coupon}`);
+    if (subtotalCents < rule.minCents) throw new Error(`minimum spend not met for ${coupon}`);
+    discountCents = Math.round((subtotalCents * rule.pct) / 100);
+  }
+
+  const result = { subtotalCents, discountCents, totalCents: subtotalCents - discountCents };
+  if (logger) logger(result);
+  return result;
+}
+
+test.describe("applyCheckout", () => {
+  test("computes subtotal without coupon", () => {
+    const out = applyCheckout([{ qty: 2, unitCents: 750 }]);
+    assert.deepEqual(out, { subtotalCents: 1500, discountCents: 0, totalCents: 1500 });
+  });
+
+  test("applies valid percentage coupon", () => {
+    const out = applyCheckout([{ qty: 1, unitCents: 2000 }], { coupon: "SAVE10", nowMs: 1500000 });
+    assert.deepEqual(out, { subtotalCents: 2000, discountCents: 200, totalCents: 1800 });
+  });
+
+  test("rejects expired coupon and minimum spend shortfall", () => {
+    assert.throws(() => applyCheckout([{ qty: 1, unitCents: 2000 }], { coupon: "SAVE10", nowMs: 3000000 }), /expired/);
+    assert.throws(() => applyCheckout([{ qty: 1, unitCents: 500 }], { coupon: "SAVE10", nowMs: 1000 }), /minimum spend/);
+  });
+
+  test("rejects empty cart and invalid item qty", () => {
+    assert.throws(() => applyCheckout([]), /empty/);
+    assert.throws(() => applyCheckout([{ qty: -1, unitCents: 100 }]), RangeError);
+  });
+
+  test("invokes injected logger once with final totals", (t) => {
+    const log = t.mock.fn();
+    applyCheckout([{ qty: 2, unitCents: 3000 }], { coupon: "VIP25", nowMs: 1000, logger: log });
+    assert.equal(log.mock.callCount(), 1);
+    assert.deepEqual(log.mock.calls[0].arguments[0], { subtotalCents: 6000, discountCents: 1500, totalCents: 4500 });
+  });
+});

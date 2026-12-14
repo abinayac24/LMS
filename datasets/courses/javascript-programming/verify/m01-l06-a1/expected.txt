@@ -1,0 +1,7 @@
+==============================
+Name        : Ravi Kumar
+City        : Chennai
+Age in 2026 : 22
+Hours/week  : 6
+Course hours: 72
+==============================

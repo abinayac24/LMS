@@ -1,0 +1,5 @@
+ student_id | name  |   title   |    dept_name     | grade 
+------------+-------+-----------+------------------+-------
+          1 | Asha  | Databases | Computer Science | A
+          2 | Bilal | Databases | Computer Science | B+
+(2 rows)

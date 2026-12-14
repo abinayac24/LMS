@@ -1,0 +1,4 @@
+Request 1: { id: 1, log: [ 'req:1', 'handled' ], status: 200 }
+Request 2: { id: 2, log: [ 'req:2', 'handled' ], status: 200 }
+Request 3: { id: 3, log: [ 'req:3' ], status: 429, blocked: true }
+Pipeline stats: { totalRuns: 3, completedRuns: 2, middlewareCount: 3 }

@@ -1,0 +1,5 @@
+Blank rejected: null
+Reloaded stats: { total: 2, active: 1, done: 1 }
+Active: [ 'Write unit tests' ]
+Done: [ 'Read DOM docs' ]
+Next ID after reload: 4

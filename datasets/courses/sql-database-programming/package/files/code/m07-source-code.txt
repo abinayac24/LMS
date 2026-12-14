@@ -1,0 +1,135 @@
+SQL-101 SQL and Database Programming - Module 7: Aggregation, Grouping and Having
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Aggregates, COUNT(*) vs COUNT(col), STRING_AGG and FILTER [m07-l01-c1]  ===
+CREATE TABLE sales (
+    sale_id   integer PRIMARY KEY,
+    region    text    NOT NULL,
+    rep       text,
+    amount    integer NOT NULL,
+    channel   text    NOT NULL
+);
+
+INSERT INTO sales VALUES
+    (1, 'North', 'Asha', 200, 'web'),
+    (2, 'North', NULL,   100, 'store'),
+    (3, 'South', 'Bilal', 350, 'web'),
+    (4, 'South', 'Bilal', 150, 'web');
+
+SELECT
+    COUNT(*) AS all_rows,
+    COUNT(rep) AS with_rep,
+    COUNT(DISTINCT rep) AS unique_reps,
+    SUM(amount) AS total_amount,
+    COUNT(*) FILTER (WHERE channel = 'web') AS web_sales,
+    STRING_AGG(DISTINCT region, ', ' ORDER BY region) AS regions
+FROM sales;
+
+=== GROUP BY, HAVING and ROLLUP subtotals [m07-l02-c1]  ===
+CREATE TABLE expenses (
+    id       integer PRIMARY KEY,
+    dept     text NOT NULL,
+    category text NOT NULL,
+    cents    integer NOT NULL
+);
+
+INSERT INTO expenses VALUES
+    (1, 'Eng', 'Cloud', 12000),
+    (2, 'Eng', 'Cloud', 8000),
+    (3, 'Eng', 'Tools', 3000),
+    (4, 'Sales', 'Travel', 9500),
+    (5, 'Sales', 'Tools', 1500);
+
+-- Departments with total spend >= 12000
+SELECT dept, COUNT(*) AS entries, SUM(cents) AS total_cents
+FROM expenses
+GROUP BY dept
+HAVING SUM(cents) >= 12000
+ORDER BY dept;
+
+-- Subtotals and grand total via ROLLUP
+SELECT COALESCE(dept, 'ALL DEPTS') AS dept,
+       COALESCE(category, 'SUBTOTAL') AS category,
+       SUM(cents) AS total_cents
+FROM expenses
+GROUP BY ROLLUP (dept, category)
+ORDER BY dept NULLS LAST, category NULLS LAST;
+
+=== Solutions 2, 3 & 5: HAVING, FILTER pivot and GROUPING/ROLLUP [m07-l03-c1]  ===
+CREATE TABLE enrolments (
+    course_code text NOT NULL,
+    student     text NOT NULL,
+    score       integer NOT NULL
+);
+
+INSERT INTO enrolments VALUES
+    ('SQL-101', 'Asha', 92),
+    ('SQL-101', 'Bilal', 54),
+    ('SQL-101', 'Cara', 81),
+    ('JS-101', 'Asha', 88),
+    ('JS-101', 'Dev', 49);
+
+SELECT course_code,
+       COUNT(*) AS total_students,
+       COUNT(*) FILTER (WHERE score >= 60) AS passed,
+       COUNT(*) FILTER (WHERE score < 60) AS failed,
+       ROUND(AVG(score), 1) AS avg_score
+FROM enrolments
+GROUP BY course_code
+HAVING COUNT(*) >= 2
+ORDER BY course_code;
+
+SELECT CASE WHEN GROUPING(course_code) = 1 THEN 'ALL COURSES' ELSE course_code END AS course,
+       COUNT(*) AS enrolments,
+       SUM(score) AS sum_scores
+FROM enrolments
+GROUP BY ROLLUP (course_code)
+ORDER BY GROUPING(course_code), course_code;
+
+=== Sales analytics reference solution [m07-l05-a1]  ===
+CREATE TABLE orders (
+    order_id       integer PRIMARY KEY,
+    region         text    NOT NULL,
+    rep            text    NOT NULL,
+    status         text    NOT NULL CHECK (status IN ('paid', 'pending', 'cancelled')),
+    amount_cents   integer NOT NULL,
+    discount_cents integer
+);
+
+INSERT INTO orders VALUES
+    (1, 'North', 'Asha', 'paid', 12000, 1000),
+    (2, 'North', 'Asha', 'paid', 8000, NULL),
+    (3, 'North', 'Cara', 'cancelled', 5000, NULL),
+    (4, 'South', 'Bilal', 'paid', 15000, 1500),
+    (5, 'South', 'Asha', 'paid', 9000, 500),
+    (6, 'West', 'Bilal', 'paid', 11000, NULL),
+    (7, 'West', 'Cara', 'pending', 7000, 0);
+
+-- Query 1: per-region summary
+SELECT region,
+       COUNT(*) AS total_orders,
+       COUNT(*) FILTER (WHERE status = 'paid') AS paid_orders,
+       COALESCE(SUM(amount_cents) FILTER (WHERE status = 'paid'), 0) AS paid_revenue,
+       ROUND(AVG(COALESCE(discount_cents, 0)), 1) AS avg_disc_all
+FROM orders
+GROUP BY region
+ORDER BY region;
+
+-- Query 2: reps with >= 2 paid orders
+SELECT rep,
+       COUNT(*) AS paid_count,
+       SUM(amount_cents) AS paid_revenue,
+       STRING_AGG(DISTINCT region, ', ' ORDER BY region) AS regions
+FROM orders
+WHERE status = 'paid'
+GROUP BY rep
+HAVING COUNT(*) >= 2
+ORDER BY paid_revenue DESC, rep;
+
+-- Query 3: ROLLUP breakdown
+SELECT CASE WHEN GROUPING(region) = 1 THEN 'ALL' ELSE region END AS region,
+       CASE WHEN GROUPING(status) = 1 THEN 'SUBTOTAL' ELSE status END AS status,
+       SUM(amount_cents) AS gross_cents
+FROM orders
+GROUP BY ROLLUP (region, status)
+ORDER BY GROUPING(region), region, GROUPING(status), status;

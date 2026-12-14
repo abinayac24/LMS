@@ -1,0 +1,8 @@
+ok 1 - slugify normalizes punctuation and whitespace
+ok 2 - async cache calls loader once per key
+    ok 1 - adds item
+    ok 2 - starts empty
+ok 4 - HTTP endpoint integration check
+# tests 5
+# pass 5
+# fail 0

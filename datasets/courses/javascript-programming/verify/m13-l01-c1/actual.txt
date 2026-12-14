@@ -1,0 +1,6 @@
+{
+  ok: true,
+  profile: { id: 7, name: 'Asha' },
+  badges: [ 'early-bird', 'user-7' ]
+}
+{ ok: false, error: 'id must be positive' }

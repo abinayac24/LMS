@@ -1,0 +1,9 @@
+1. Chen   97.7
+2. Asha   86.3
+3. Emil   73.3
+4. Bilal  64.3
+5. Dana   52.7
+Class average: 74.9
+Below 60: Dana
+Everyone has a mark >= 60: true
+Best mark: 100 by Chen

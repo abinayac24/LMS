@@ -1,0 +1,6 @@
+login: 3
+view: 2
+purchase: 1
+Common: [ 'node', 'docker' ]
+Backend only: [ 'sql' ]
+All unique: [ 'node', 'sql', 'docker', 'react' ]

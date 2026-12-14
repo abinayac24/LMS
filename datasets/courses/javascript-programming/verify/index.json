@@ -1,0 +1,921 @@
+{
+ "course": "JS-101",
+ "ext": "js",
+ "stats": {
+  "modules": 18,
+  "sections": 53,
+  "lessons": 96,
+  "code_blocks": 129,
+  "runnable": 126,
+  "not_runnable": 3,
+  "links": 100,
+  "quiz_questions": 155,
+  "assignments": 18,
+  "files": 18
+ },
+ "examples": [
+  {
+   "id": "m01-l02-c1",
+   "name": "Environment check",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c1",
+   "name": "Hello world with values",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c2",
+   "name": "A small receipt with template literals",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c3",
+   "name": "Seeing a runtime error",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Solution 2: arithmetic table",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "name": "Solution 3: unit converter",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c3",
+   "name": "Solution 4: fixed welcome message",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c4",
+   "name": "Solution 5: till slip",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l06-a1",
+   "name": "Profile printer reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "let, const and reassignment",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Block scope, shadowing and the temporal dead zone",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "typeof for every kind of value",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "Numbers: precision, NaN and Infinity",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c3",
+   "name": "Explicit conversions and truthiness",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Arithmetic, assignment and increments",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "name": "Equality, coercion and short-circuit operators",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution 1: temperature converter",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution 2: predict first",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution 3: time breakdown",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "name": "Solution 4: fixed shopping total",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c5",
+   "name": "Solution 5: defaults with ??",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Electricity bill reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Grade calculator with else if",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "name": "switch with grouped cases and default",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c3",
+   "name": "Guard clauses for a ticket check",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "Counting, summing and a multiplication row",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "while, do...while and digit processing",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c3",
+   "name": "break, continue and a labelled break",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "for...of over arrays and strings",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "for...in on an object versus an array",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c3",
+   "name": "Nested loops: a right triangle and a times table",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "Solution 1: FizzBuzz",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "Solution 2: leap years",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "Solution 3: primes below 30",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c4",
+   "name": "Solution 4: fixed average",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c5",
+   "name": "Solution 5: parking fee",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "Guessing referee reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "name": "Declarations, expressions, defaults and missing arguments",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c2",
+   "name": "Primitives are copied, objects are shared",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "name": "Arrow function forms",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c2",
+   "name": "Rest parameters and higher-order functions",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "name": "Scope chain and shadowing",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c2",
+   "name": "Pure versus impure and a recursive function",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l04-c1",
+   "name": "Solution 1: BMI helper",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l04-c2",
+   "name": "Solution 2: statistics with rest parameters",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l04-c3",
+   "name": "Solution 3: formatter factory",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l04-c4",
+   "name": "Solution 4: fixed area label",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l04-c5",
+   "name": "Solution 5: discount engine",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l06-a1",
+   "name": "Password checker reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "name": "Creating, reading and changing arrays",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c2",
+   "name": "Searching and copying",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "name": "map, filter, reduce, some and every",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c2",
+   "name": "A data pipeline: orders report",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "name": "Sorting numbers, strings and objects",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c2",
+   "name": "Working with a grid",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c1",
+   "name": "Solution 1: shopping list",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c2",
+   "name": "Solution 2: exam statistics",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c3",
+   "name": "Solution 3: word frequency",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c4",
+   "name": "Solution 4: fixed marks",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c5",
+   "name": "Solution 5: restock list",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l06-a1",
+   "name": "Grade book reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "name": "Creating, reading and changing an object",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c2",
+   "name": "Methods, iteration and transformation",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "name": "Spread, merge and nested updates",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c2",
+   "name": "Optional chaining and lookup tables",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "name": "stringify: compact, pretty and filtered",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c2",
+   "name": "parse: reviver and safe parsing",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c1",
+   "name": "Solution 1: contact card",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c2",
+   "name": "Solution 2: invert a dictionary",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c3",
+   "name": "Solution 3: groupBy",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c4",
+   "name": "Solution 4: fixed settings",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c5",
+   "name": "Solution 5: merging configuration",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l06-a1",
+   "name": "Library catalogue reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "name": "Searching and transforming strings",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c2",
+   "name": "Escapes, multi-line text and Unicode",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "name": "Testing, matching and extracting",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c2",
+   "name": "Replacing and validating",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "name": "Solution 1: initials and slug",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c2",
+   "name": "Solution 2: palindromes",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c3",
+   "name": "Solution 3: log parser",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c4",
+   "name": "Solution 4: fixed phone check",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c5",
+   "name": "Solution 5: template engine",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l05-a1",
+   "name": "Text analyser reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "name": "Destructuring, spread/rest, optional chaining and ??",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "name": "Frequency counting with Map and set algebra with Set",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "name": "Simulated module boundary pattern and dynamic export inspection",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c2",
+   "name": "ES Module import/export syntax reference (multi-file)",
+   "lang": "js",
+   "runnable": false,
+   "reason": "Multi-file ESM snippet across math.mjs and main.mjs; single-file runner executes module pattern above."
+  },
+  {
+   "id": "m08-l04-c1",
+   "name": "Solutions 1-5: spread, Map grouping, Set overlap, structuredClone and flag resolver",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l06-a1",
+   "name": "Inventory & tag index reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "name": "Closure counter, once() wrapper and memoize()",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "name": "this binding rules, bind() and prototype chain inspection",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "name": "Solutions 1-5: closures, partial, bind, let fix and TTL cache",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l05-a1",
+   "name": "Closure middleware pipeline reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "name": "Class with #private fields, getter, static method and invariants",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "name": "extends/super polymorphism and composition-based service",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "name": "Solutions 1-3 & 5: Temperature, ShoppingCart, Strategy and BoundedQueue",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l05-a1",
+   "name": "Enrolment system reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "name": "Custom Error hierarchy, error cause and finally cleanup",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "name": "Structured debugging logs, assertions and defensive guards",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "name": "Solutions 1-5: safe JSON, cause chains, finally guard and batch validator",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l05-a1",
+   "name": "CSV importer reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "name": "Event loop order: sync vs microtasks vs setTimeout",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "name": "Promise chaining and Promise.all / Promise.allSettled",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "name": "Solutions 1-3 & 5: delay, withTimeout, retry and allSettled health check",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l05-a1",
+   "name": "Concurrent Promise job runner reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "name": "async/await, try/catch and parallel Promise.all",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "name": "Live fetch GET/POST against a local in-process HTTP server",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "name": "Solutions 2, 3, 4 & 5: fetchJson, parallel batch, forEach fix and retry client",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l05-a1",
+   "name": "API aggregator reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "name": "Browser DOM: rendering a safe task list",
+   "lang": "js",
+   "runnable": false,
+   "reason": "Browser DOM API (`document`); verified visually in browser DevTools, not Node CLI."
+  },
+  {
+   "id": "m14-l02-c1",
+   "name": "Browser event delegation and localStorage state helper",
+   "lang": "js",
+   "runnable": false,
+   "reason": "Browser DOM & localStorage snippet; pure storage logic tested below in Node."
+  },
+  {
+   "id": "m14-l02-c2",
+   "name": "Testable state + storage helper running in Node",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: escapeHtml, filter controller, safe storage and EventBus",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-a1",
+   "name": "Todo engine reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "name": "Async file I/O, directory scan and cleanup with node:fs/promises",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "name": "EventEmitter job tracker and process.argv parsing",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c1",
+   "name": "Solutions 1, 2 & 5: argv flags, recursive scan and JSONL aggregator",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l05-a1",
+   "name": "Directory auditor reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "name": "node:http server with URL parsing and JSON body helper",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "name": "In-memory REST CRUD router tested end-to-end with fetch",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-c1",
+   "name": "Solutions 2, 3 & 5: query filter, PATCH validation and size guard",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l05-a1",
+   "name": "Notes REST API reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c1",
+   "name": "Unit tests with node:test and node:assert/strict",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m17-l02-c1",
+   "name": "Mocking callbacks and testing async rejections with node:test",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m17-l03-c1",
+   "name": "Solutions 1-3 & 5: slugify, mock cache, beforeEach isolation and HTTP test",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m17-l05-a1",
+   "name": "Tested checkout suite reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m18-l01-c1",
+   "name": "Interview mini-drill: closures, event loop order and immutable updates",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l02-c1",
+   "name": "Refactored async service with injected clock and strict checks",
+   "lang": "js",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l03-a1",
+   "name": "Capstone Expense Tracker reference solution",
+   "lang": "js",
+   "runnable": true,
+   "check": "lines"
+  }
+ ]
+}

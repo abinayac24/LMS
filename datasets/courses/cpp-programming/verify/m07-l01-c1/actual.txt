@@ -1,0 +1,3 @@
+withdraw 900 ok? false
+withdraw 120 ok? true
+Meera: 630.00

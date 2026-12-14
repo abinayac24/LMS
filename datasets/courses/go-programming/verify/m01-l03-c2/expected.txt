@@ -1,0 +1,7 @@
+Name: Asha, age: 21
+GPA (2 decimals): 3.46
+Padded: [    21] [Asha  ] [   3.456]
+Types: string int float64
+Quoted: "Asha", any value: [1 2 3]
+Print adds no newline
+Println adds spaces 3 and a newline

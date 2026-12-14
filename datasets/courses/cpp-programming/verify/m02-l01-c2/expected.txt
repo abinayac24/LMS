@@ -1,0 +1,4 @@
+7 8 9 0
+e * f = 25
+Area of a circle with r = 2: 12.5664
+Hours per week: 168

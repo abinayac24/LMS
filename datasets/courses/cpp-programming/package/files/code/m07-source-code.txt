@@ -1,0 +1,248 @@
+CPP-101 C++ Programming - Module 7: Object-Oriented Programming: Classes and Encapsulation
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Encapsulated BankAccount with invariants [m07-l01-c1]  ===
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+class BankAccount {
+public:
+    BankAccount(std::string owner, double initial_balance)
+        : owner_(std::move(owner)),
+          balance_(initial_balance >= 0.0 ? initial_balance : 0.0) {}
+
+    bool deposit(double amount) {
+        if (amount <= 0.0) return false;
+        balance_ += amount;
+        return true;
+    }
+
+    bool withdraw(double amount) {
+        if (amount <= 0.0 || amount > balance_) return false;
+        balance_ -= amount;
+        return true;
+    }
+
+    const std::string& owner() const { return owner_; }
+    double balance() const { return balance_; }
+
+private:
+    std::string owner_;
+    double balance_;
+};
+
+void print_summary(const BankAccount& acc) {
+    std::cout << std::fixed << std::setprecision(2)
+              << acc.owner() << ": " << acc.balance() << '\n';
+}
+
+int main() {
+    BankAccount acct("Meera", 500.0);
+    acct.deposit(250.0);
+    std::cout << "withdraw 900 ok? " << std::boolalpha << acct.withdraw(900.0) << '\n';
+    std::cout << "withdraw 120 ok? " << acct.withdraw(120.0) << '\n';
+    print_summary(acct);
+}
+
+=== Initializer lists, delegating constructors, destructors and static ID [m07-l02-c1]  ===
+#include <iostream>
+#include <string>
+
+class Task {
+public:
+    Task(std::string title, int priority)
+        : id_(++next_id_), title_(std::move(title)), priority_(priority) {
+        std::cout << "[create #" << id_ << "] " << title_ << '\n';
+    }
+
+    explicit Task(std::string title) : Task(std::move(title), 1) {}
+
+    ~Task() {
+        std::cout << "[destroy #" << id_ << "] " << title_ << '\n';
+    }
+
+    static int total_created() { return next_id_; }
+    int id() const { return id_; }
+    int priority() const { return priority_; }
+
+private:
+    inline static int next_id_ = 0;
+    int id_;
+    std::string title_;
+    int priority_;
+};
+
+int main() {
+    Task t1("Write tests", 3);
+    {
+        Task t2("Update docs");
+        std::cout << "t2 priority=" << t2.priority() << '\n';
+    }
+    std::cout << "Total created so far: " << Task::total_created() << '\n';
+}
+
+=== B1/I1 solutions: Rectangle and reduced Rational [m07-l03-c1]  ===
+#include <iostream>
+#include <numeric>
+
+class Rectangle {
+public:
+    Rectangle(double w, double h) : w_(w > 0 ? w : 0), h_(h > 0 ? h : 0) {}
+    double area() const { return w_ * h_; }
+    double perimeter() const { return 2.0 * (w_ + h_); }
+    void scale(double f) {
+        if (f > 0) { w_ *= f; h_ *= f; }
+    }
+private:
+    double w_, h_;
+};
+
+class Rational {
+public:
+    Rational(int num, int den) {
+        if (den == 0) den = 1;
+        if (den < 0) { num = -num; den = -den; }
+        int g = std::gcd(num < 0 ? -num : num, den);
+        num_ = num / g;
+        den_ = den / g;
+    }
+    void print() const { std::cout << num_ << '/' << den_; }
+private:
+    int num_, den_;
+};
+
+int main() {
+    Rectangle r(3.0, 4.0);
+    r.scale(2.0);
+    std::cout << "area=" << r.area() << " perim=" << r.perimeter() << '\n';
+
+    Rational q(18, -24);
+    q.print();
+    std::cout << '\n';
+}
+
+=== A1 solution: fixed-capacity RingBuffer [m07-l03-c2]  ===
+#include <array>
+#include <iostream>
+
+class RingBuffer4 {
+public:
+    void push(int v) {
+        data_[head_] = v;
+        head_ = (head_ + 1) % 4;
+        if (count_ < 4) ++count_;
+    }
+    int sum() const {
+        int s = 0;
+        for (std::size_t i = 0; i < count_; ++i) s += data_[i];
+        return s;
+    }
+    std::size_t size() const { return count_; }
+private:
+    std::array<int, 4> data_{};
+    std::size_t head_ = 0;
+    std::size_t count_ = 0;
+};
+
+int main() {
+    RingBuffer4 rb;
+    for (int x : {10, 20, 30, 40, 50}) rb.push(x);
+    std::cout << "size=" << rb.size() << " sum=" << rb.sum() << '\n';
+}
+
+=== Library tracker reference solution [m07-l05-a1]  ===
+#include <iostream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+class Book {
+public:
+    Book(std::string isbn, std::string title)
+        : id_(++next_id_), isbn_(std::move(isbn)), title_(std::move(title)) {}
+
+    int id() const { return id_; }
+    const std::string& isbn() const { return isbn_; }
+    const std::string& title() const { return title_; }
+    bool is_available() const { return available_; }
+
+    bool checkout() {
+        if (!available_) return false;
+        available_ = false;
+        return true;
+    }
+
+    bool return_book() {
+        if (available_) return false;
+        available_ = true;
+        return true;
+    }
+
+private:
+    inline static int next_id_ = 0;
+    int id_;
+    std::string isbn_;
+    std::string title_;
+    bool available_ = true;
+};
+
+class LibraryCatalog {
+public:
+    bool add_book(std::string isbn, std::string title) {
+        if (find_mut(isbn) != nullptr) return false;
+        books_.emplace_back(std::move(isbn), std::move(title));
+        return true;
+    }
+
+    bool checkout_isbn(std::string_view isbn) {
+        Book* b = find_mut(isbn);
+        return b != nullptr && b->checkout();
+    }
+
+    bool return_isbn(std::string_view isbn) {
+        Book* b = find_mut(isbn);
+        return b != nullptr && b->return_book();
+    }
+
+    std::size_t available_count() const {
+        std::size_t n = 0;
+        for (const Book& b : books_) {
+            if (b.is_available()) ++n;
+        }
+        return n;
+    }
+
+    void print_report() const {
+        for (const Book& b : books_) {
+            std::cout << "#" << b.id() << " [" << b.isbn() << "] " << b.title()
+                      << " -> " << (b.is_available() ? "available" : "checked out") << '\n';
+        }
+        std::cout << "Available: " << available_count() << '/' << books_.size() << '\n';
+    }
+
+private:
+    Book* find_mut(std::string_view isbn) {
+        for (Book& b : books_) {
+            if (b.isbn() == isbn) return &b;
+        }
+        return nullptr;
+    }
+
+    std::vector<Book> books_;
+};
+
+int main() {
+    LibraryCatalog lib;
+    std::cout << std::boolalpha;
+    std::cout << "add 1: " << lib.add_book("978-01", "Effective Modern C++") << '\n';
+    std::cout << "add 2: " << lib.add_book("978-02", "C++ Concurrency in Action") << '\n';
+    std::cout << "dup 1: " << lib.add_book("978-01", "Duplicate") << '\n';
+
+    std::cout << "checkout 978-01: " << lib.checkout_isbn("978-01") << '\n';
+    std::cout << "checkout 978-01 again: " << lib.checkout_isbn("978-01") << '\n';
+    lib.print_report();
+
+    std::cout << "return 978-01: " << lib.return_isbn("978-01") << '\n';
+    lib.print_report();
+}

@@ -1,0 +1,4 @@
+1 3 5 7 
+negative at row 1 col 1
+unchanged: [1 2 3]
+changed: [10 20 30]

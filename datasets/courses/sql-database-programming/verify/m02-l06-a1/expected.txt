@@ -1,0 +1,16 @@
+   patient    | date_of_birth |   doctor   |    specialty     
+--------------+---------------+------------+------------------
+ Anna Novak   | 1978-12-05    | Dr. Mensah | General Practice
+ Kofi Boateng | 2015-09-30    | Dr. Iyer   | Paediatrics
+ Rosa Lima    | 1990-02-11    | Dr. Mensah | General Practice
+(3 rows)
+
+  column_name  | data_type | is_nullable 
+---------------+-----------+-------------
+ patient_id    | integer   | NO
+ name          | text      | NO
+ date_of_birth | date      | YES
+ doctor_id     | integer   | YES
+ phone         | text      | YES
+ registered    | boolean   | NO
+(6 rows)

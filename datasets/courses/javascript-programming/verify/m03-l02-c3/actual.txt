@@ -1,0 +1,6 @@
+i = 1
+i = 2
+i = 4
+i = 5
+i = 7
+first product of 2 at row 1, col 2

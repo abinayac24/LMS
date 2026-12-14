@@ -1,0 +1,5 @@
+attempt 1: wait 100 ms
+attempt 2: wait 200 ms
+attempt 3: wait 400 ms
+attempt 4: wait 800 ms
+attempt 5: wait 1000 ms

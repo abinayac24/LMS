@@ -1,0 +1,358 @@
+CPP-101 C++ Programming - Module 3: Control Flow: Decisions and Loops
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Ticket price with if / else if [m03-l01-c1]  ===
+#include <iostream>
+
+int main() {
+    int ages[] = {4, 12, 35, 70};
+    for (int age : ages) {
+        double price;
+        if (age < 5) {
+            price = 0.0;
+        } else if (age <= 17) {
+            price = 6.5;
+        } else if (age >= 65) {
+            price = 7.0;
+        } else {
+            price = 12.0;
+        }
+        std::cout << "Age " << age << " pays " << price << '\n';
+    }
+}
+
+=== switch with fall-through and default [m03-l01-c2]  ===
+#include <iostream>
+
+int days_in(int month, bool leap) {
+    switch (month) {
+        case 2:
+            return leap ? 29 : 28;
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            return 30;
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            return 31;
+        default:
+            return -1;
+    }
+}
+
+int main() {
+    std::cout << days_in(2, false) << ' ' << days_in(2, true) << ' ' << days_in(6, false)
+              << ' ' << days_in(12, false) << ' ' << days_in(13, false) << '\n';
+}
+
+=== Short-circuit evaluation guards a risky test [m03-l01-c3]  ===
+#include <iostream>
+#include <vector>
+
+bool first_is_positive(const std::vector<int>& v) {
+    return !v.empty() && v[0] > 0;   // v[0] is only read when the vector is not empty
+}
+
+int main() {
+    std::cout << std::boolalpha;
+    std::cout << first_is_positive({}) << ' ' << first_is_positive({5}) << ' ' << first_is_positive({-1}) << '\n';
+}
+
+=== if with an initialiser [m03-l01-c4]  ===
+#include <iostream>
+#include <string>
+
+int main() {
+    for (std::string email : {"maya@example.com", "invalid-address"}) {
+        if (auto at = email.find('@'); at != std::string::npos) {
+            std::cout << email.substr(0, at) << " at " << email.substr(at + 1) << '\n';
+        } else {
+            std::cout << email << " has no @ (find returned npos)\n";
+        }
+    }
+}
+
+=== Collatz sequence with while [m03-l02-c1]  ===
+#include <iostream>
+
+int main() {
+    int n = 27;
+    int steps = 0;
+    int peak = n;
+    while (n != 1) {
+        n = (n % 2 == 0) ? n / 2 : 3 * n + 1;
+        ++steps;
+        if (n > peak) peak = n;
+    }
+    std::cout << "27 reaches 1 after " << steps << " steps, peak " << peak << '\n';
+}
+
+=== do-while: validate input at least once [m03-l02-c2]  ===
+#include <iostream>
+
+int main() {
+    int value;
+    do {
+        std::cout << "Enter a number from 1 to 10: ";
+        std::cin >> value;
+    } while (value < 1 || value > 10);
+    std::cout << "\nAccepted " << value << '\n';
+}
+
+=== for, range-for, break and continue [m03-l02-c3]  ===
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> data{4, -2, 9, 0, 15, 7};
+
+    int sum = 0;
+    for (int i = 0; i < static_cast<int>(data.size()); ++i) {
+        if (data[i] < 0) continue;        // skip negatives
+        if (data[i] == 0) break;          // a zero ends the data
+        sum += data[i];
+    }
+    std::cout << "sum before the zero (negatives skipped): " << sum << '\n';
+
+    int total = 0;
+    for (const auto& x : data) total += x;
+    std::cout << "sum of everything: " << total << '\n';
+}
+
+=== Nested loops: multiplication table [m03-l02-c4]  ===
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    for (int row = 1; row <= 4; ++row) {
+        for (int col = 1; col <= 5; ++col) {
+            std::cout << std::setw(4) << row * col;
+        }
+        std::cout << '\n';
+    }
+}
+
+=== Statistics of numbers read from input [m03-l03-c1]  ===
+#include <iostream>
+
+int main() {
+    int value;
+    int count = 0, sum = 0, evens = 0;
+    int largest = 0, smallest = 0;
+    while (std::cin >> value) {
+        if (count == 0) {
+            largest = smallest = value;
+        } else {
+            if (value > largest) largest = value;
+            if (value < smallest) smallest = value;
+        }
+        sum += value;
+        if (value % 2 == 0) ++evens;
+        ++count;
+    }
+    if (count == 0) {
+        std::cout << "no data\n";
+        return 0;
+    }
+    std::cout << "count=" << count << " sum=" << sum << " evens=" << evens
+              << " min=" << smallest << " max=" << largest
+              << " mean=" << static_cast<double>(sum) / count << '\n';
+}
+
+=== Primes up to 50 and a primality test [m03-l03-c2]  ===
+#include <iostream>
+
+bool is_prime(int n) {
+    if (n < 2) return false;
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    int found = 0;
+    for (int n = 1; n <= 50; ++n) {
+        if (is_prime(n)) {
+            std::cout << n << ' ';
+            ++found;
+        }
+    }
+    std::cout << "\n" << found << " primes\n";
+}
+
+=== Menu loop with switch [m03-l03-c3]  ===
+#include <iostream>
+
+int main() {
+    double balance = 100.0;
+    int choice;
+    do {
+        std::cout << "1) deposit  2) withdraw  3) show  0) quit\n";
+        std::cin >> choice;
+        switch (choice) {
+            case 1: {
+                double amount;
+                std::cin >> amount;
+                balance += amount;
+                break;
+            }
+            case 2: {
+                double amount;
+                std::cin >> amount;
+                if (amount > balance) {
+                    std::cout << "insufficient funds\n";
+                } else {
+                    balance -= amount;
+                }
+                break;
+            }
+            case 3:
+                std::cout << "balance " << balance << '\n';
+                break;
+            case 0:
+                std::cout << "bye\n";
+                break;
+            default:
+                std::cout << "unknown option\n";
+        }
+    } while (choice != 0);
+}
+
+=== B2 solution: sum of digits [m03-l04-c1]  ===
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    int sum = 0;
+    while (n > 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    std::cout << sum << '\n';
+}
+
+=== I1 solution: FizzBuzz [m03-l04-c2]  ===
+#include <iostream>
+
+int main() {
+    for (int i = 1; i <= 15; ++i) {
+        if (i % 15 == 0)      std::cout << "FizzBuzz";
+        else if (i % 3 == 0)  std::cout << "Fizz";
+        else if (i % 5 == 0)  std::cout << "Buzz";
+        else                  std::cout << i;
+        std::cout << (i < 15 ? " " : "\n");
+    }
+}
+
+=== I2 solution: Euclid's algorithm [m03-l04-c3]  ===
+#include <iostream>
+
+int gcd(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    std::cout << gcd(84, 36) << ' ' << gcd(17, 5) << ' ' << gcd(0, 9) << '\n';
+}
+
+=== A1 solution: guessing feedback [m03-l04-c4]  ===
+#include <iostream>
+#include <vector>
+
+int main() {
+    const int secret = 42;
+    std::vector<int> guesses{50, 25, 40, 42, 7};
+    int attempts = 0;
+    for (int g : guesses) {
+        ++attempts;
+        if (g == secret) {
+            std::cout << g << ": correct\n";
+            break;
+        }
+        std::cout << g << ": " << (g > secret ? "high" : "low") << '\n';
+    }
+    std::cout << "attempts: " << attempts << '\n';
+}
+
+=== Scenario solution: tiered electricity bill [m03-l04-c5]  ===
+#include <iomanip>
+#include <iostream>
+
+double bill(int units) {
+    double total = 0.0;
+    if (units > 200) {
+        total += (units - 200) * 8.50;
+        units = 200;
+    }
+    if (units > 100) {
+        total += (units - 100) * 6.00;
+        units = 100;
+    }
+    total += units * 4.00;
+    return total;
+}
+
+int main() {
+    std::cout << std::fixed << std::setprecision(2);
+    for (int u : {80, 100, 150, 260}) {
+        std::cout << std::setw(4) << u << " units: " << std::setw(8) << bill(u) << '\n';
+    }
+}
+
+=== Number analyser reference solution [m03-l06-a1]  ===
+#include <iostream>
+#include <vector>
+
+bool is_prime(int n) {
+    if (n < 2) return false;
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    int n;
+    std::cin >> n;
+    std::vector<int> v;
+    for (int i = 0; i < n; ++i) {
+        int x;
+        std::cin >> x;
+        v.push_back(x);
+    }
+    if (v.empty()) {
+        std::cout << "no data\n";
+        return 0;
+    }
+    long long sum = 0;
+    int lo = v[0], hi = v[0], evens = 0;
+    bool sorted = true;
+    for (std::size_t i = 0; i < v.size(); ++i) {
+        sum += v[i];
+        if (v[i] < lo) lo = v[i];
+        if (v[i] > hi) hi = v[i];
+        if (v[i] % 2 == 0) ++evens;
+        if (i > 0 && v[i] < v[i - 1]) sorted = false;
+    }
+    std::cout << "count " << v.size() << ", sum " << sum << ", min " << lo << ", max " << hi
+              << ", evens " << evens << '\n';
+    int primes = 0;
+    std::vector<int> found;
+    for (int x : v) {
+        if (is_prime(x)) {
+            ++primes;
+            found.push_back(x);
+        }
+    }
+    std::cout << primes << " primes:";
+    for (int p : found) std::cout << ' ' << p;
+    std::cout << '\n';
+    std::cout << "Sorted: " << (sorted ? "yes" : "no") << '\n';
+}

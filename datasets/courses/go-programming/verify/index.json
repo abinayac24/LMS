@@ -1,0 +1,193 @@
+{
+ "course": "GO-101",
+ "ext": "go",
+ "stats": {
+  "modules": 3,
+  "sections": 9,
+  "lessons": 18,
+  "code_blocks": 25,
+  "runnable": 25,
+  "not_runnable": 0,
+  "links": 28,
+  "quiz_questions": 30,
+  "assignments": 3,
+  "files": 3
+ },
+ "examples": [
+  {
+   "id": "m01-l03-c1",
+   "name": "Hello, Go",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c2",
+   "name": "Formatted output with Printf",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Solution: aligned receipt with total",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "name": "Solution: deployment banner",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l06-a1",
+   "name": "Profile printer",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Declarations and zero values",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Shadowing pitfall",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Integers, floats and conversions",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "Strings, bytes and runes",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Constants and iota",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution: temperature table",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution: parse and sum",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution: rune report",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "name": "Solution: tax in integer cents",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Storage converter",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Operators in action",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "if chains and initialisers",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "switch forms",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "All loop forms",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "break, continue and labels",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "Solution: FizzBuzz",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "Solution: primes with a labelled continue",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "Solution: Collatz lengths",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c4",
+   "name": "Solution: retry backoff plan",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "Grade report",
+   "lang": "go",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

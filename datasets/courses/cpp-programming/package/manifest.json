@@ -1,0 +1,2012 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "C++ Programming",
+    "description": "A complete, hands-on C++20 course from your first program to modern production C++: data types, control flow, functions, vectors and strings, references and pointers, OOP, inheritance, operator overloading, templates, STL containers, algorithms, lambdas, exceptions, file I/O, smart pointers, move semantics, concurrency, data structures, CLI design, and a capstone inventory system verified with GCC 13.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "CPP-101",
+    "title": "C++ Programming",
+    "summary": "A complete, hands-on C++20 course from your first program to modern production C++: data types, control flow, functions, vectors and strings, references and pointers, OOP, inheritance, operator overloading, templates, STL containers, algorithms, lambdas, exceptions, file I/O, smart pointers, move semantics, concurrency, data structures, CLI design, and a capstone inventory system verified with GCC 13.",
+    "description": "\n## About this course\n\nC++ powers game engines, browsers, databases, trading systems, embedded devices and the cores of machine-learning\nframeworks. This course teaches **modern C++ (C++20)** using only the standard library, starting from zero and\nending with a multi-part capstone project.\n\n## Prerequisites\n\n- No previous programming experience is required.\n- A computer running Windows 10/11, macOS or Linux, and permission to install a compiler.\n- Basic comfort with files, folders and a terminal.\n\n## Installation (summary)\n\nModule 1 walks you through it step by step, using official installers only:\n\n- **Windows**: Visual Studio Community with the \"Desktop development with C++\" workload (MSVC), or GCC via MSYS2.\n- **macOS**: `xcode-select --install` for Apple Clang.\n- **Linux**: `build-essential` (Debian/Ubuntu), `gcc-c++` (Fedora) or `base-devel` (Arch).\n- **Editor**: Visual Studio Code with Microsoft's C/C++ extension (or any IDE you prefer).\n\nAll examples compile with `g++ -std=c++20 -Wall -Wextra -pthread` without warnings.\n\n## How the course is organised\n\n18 modules in five stages: **Beginner** (1-5), **Intermediate** (6-9), **Advanced** (10-15),\n**Practical projects** (16-17) and **Industry readiness** (18: capstone and final assessment).\nEvery module has three sections:\n\n1. **Concepts**: explanations, tables and complete runnable examples with their exact output and a line-by-line explanation.\n2. **Practice**: graded exercises (beginner, intermediate, advanced), a debugging task and a real-world scenario with solutions.\n3. **Assessment**: a quiz with an answer key and a graded assignment with a rubric and reference solution.\n\nEach module ends with a downloadable text file containing the source code of all its examples.\n",
+    "learningObjectives": [
+      "Install a C++ toolchain on Windows, macOS or Linux and build single- and multi-file programs, including with CMake.",
+      "Use fundamental types, operators, control flow and functions to solve problems correctly.",
+      "Work with std::vector, std::array, std::string and std::string_view instead of raw arrays and C strings.",
+      "Explain references, pointers, object lifetime and dynamic memory, and avoid leaks and dangling references.",
+      "Design classes with constructors, destructors, encapsulation, inheritance, polymorphism and abstract interfaces.",
+      "Overload operators and write function and class templates, constrained with C++20 concepts.",
+      "Choose and use STL containers, iterators, algorithms and lambda expressions.",
+      "Handle errors with exceptions and read and write files with fstream.",
+      "Manage resources with RAII, smart pointers and move semantics following the rule of zero/five.",
+      "Apply modern C++11-C++20 features (auto, structured bindings, optional, variant, ranges, concepts).",
+      "Write simple, correct concurrent code with std::thread, std::mutex and std::async.",
+      "Implement classic data structures and algorithms and reason about their complexity.",
+      "Build, test and debug a complete multi-component C++ application."
+    ],
+    "duration": "64 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with C++",
+        "description": "What C++ is, installing a toolchain on Windows, macOS and Linux, the first program, building multi-file projects and CMake basics.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Getting started",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Course Overview and Prerequisites",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-course-overview-and-prerequisites.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://isocpp.org/get-started",
+                    "title": "Get Started! (Standard C++ Foundation, isocpp.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+                    "title": "C++ Core Guidelines (isocpp.github.io)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+                    "title": "Video: C++ Tutorial for Beginners - Full Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing a C++ Toolchain on Windows, macOS and Linux",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-installing-a-c-toolchain-on-windows-macos-and-li.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://visualstudio.microsoft.com/vs/community/",
+                    "title": "Visual Studio Community (visualstudio.microsoft.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation",
+                    "title": "Install C and C++ support in Visual Studio (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.msys2.org/",
+                    "title": "MSYS2 (msys2.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/languages/cpp",
+                    "title": "C/C++ for Visual Studio Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/cpp/config-mingw",
+                    "title": "Using GCC with MinGW in VS Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/cpp/config-clang-mac",
+                    "title": "Using Clang in VS Code on macOS (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/cpp/config-linux",
+                    "title": "Using C++ on Linux in VS Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://gcc.gnu.org/",
+                    "title": "GCC, the GNU Compiler Collection (gcc.gnu.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://clang.llvm.org/",
+                    "title": "Clang: a C language family frontend for LLVM (llvm.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.apple.com/xcode/",
+                    "title": "Xcode (Apple Developer)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Your First C++ Program",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-your-first-c-program.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/main_function",
+                    "title": "Main function (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/cout",
+                    "title": "std::cout (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/namespace",
+                    "title": "Namespaces (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=ZzaPdXTrSb8",
+                    "title": "Video: C++ Tutorial for Beginners - Learn C++ in 1 Hour (Programming with Mosh)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l04",
+                "title": "Running the Course Examples and CMake Basics",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-running-the-course-examples-and-cmake-basics.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html",
+                    "title": "CMake Tutorial (cmake.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/languages/cpp",
+                    "title": "C/C++ for Visual Studio Code (code.visualstudio.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Practice: First Programs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-practice-first-programs.md",
+                "durationMinutes": 40,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m01-l06",
+                "title": "Quiz: Getting Started with C++",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-quiz-getting-started-with-c.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l07",
+                "title": "Assignment: Course Welcome Card",
+                "type": "text",
+                "bodyFile": "lessons/m01/l07-assignment-course-welcome-card.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Variables, Data Types and Operators",
+        "description": "Fundamental types, initialisation, constants, operators and precedence, keyboard input, formatted output and type conversions.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables, Constants and Fundamental Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-constants-and-fundamental-types.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/types",
+                    "title": "Fundamental types (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/auto",
+                    "title": "Placeholder type specifiers (auto) (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/implicit_conversion",
+                    "title": "Implicit conversions (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Operators and Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-operators-and-expressions.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/operator_arithmetic",
+                    "title": "Arithmetic operators (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/operator_precedence",
+                    "title": "C++ operator precedence (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Input, Formatted Output and Type Conversions",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-input-formatted-output-and-type-conversions.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/manip",
+                    "title": "Input/output manipulators (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/implicit_conversion",
+                    "title": "Implicit conversions (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/types",
+                    "title": "Fundamental types (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Practice: Types, Operators and Input",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-practice-types-operators-and-input.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: Types, Operators and Conversions",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-types-operators-and-conversions.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Fuel Efficiency Report",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-fuel-efficiency-report.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Control Flow: Decisions and Loops",
+        "description": "Conditions, switch, the four loop forms, break and continue, loop patterns, primality and menu-driven programs.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Decisions: if, else and switch",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-decisions-if-else-and-switch.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/if",
+                    "title": "if statement (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/switch",
+                    "title": "switch statement (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+                    "title": "Video: C++ Tutorial for Beginners - Full Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Repetition: while, do-while and for",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-repetition-while-do-while-and-for.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/for",
+                    "title": "for loop (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/while",
+                    "title": "while loop (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/range-for",
+                    "title": "Range-based for loop (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Loop Patterns: Accumulators, Search, Primes and Menus",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-loop-patterns-accumulators-search-primes-and-men.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/while",
+                    "title": "while loop (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/switch",
+                    "title": "switch statement (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Practice: Control Flow Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-practice-control-flow-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-control-flow.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: Number Analyser with Menu",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-number-analyser-with-menu.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "Functions, Scope and Recursion",
+        "description": "Declaring and calling functions, parameters, overloading, scope and lifetime, recursion, memoisation and designing with small functions.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Functions: Declaring, Calling and Returning",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-functions-declaring-calling-and-returning.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/functions",
+                    "title": "Functions (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/overload_resolution",
+                    "title": "Overload resolution (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/default_arguments",
+                    "title": "Default arguments (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+                    "title": "Video: C++ Tutorial for Beginners - Full Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l02",
+                "title": "Scope, Lifetime and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-scope-lifetime-and-recursion.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/functions",
+                    "title": "Functions (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=-TkoO8Z07hI",
+                    "title": "Video: C++ Full Course for free (Bro Code)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Practice: Function Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-practice-function-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Quiz: Functions and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-quiz-functions-and-recursion.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m04-l05",
+                "title": "Assignment: Statistics Library",
+                "type": "text",
+                "bodyFile": "lessons/m04/l05-assignment-statistics-library.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-source-code.txt",
+                    "title": "Module 4 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "Arrays, Vectors and Strings",
+        "description": "std::array, std::vector, capacity vs size, 2D grids, std::string, zero-copy std::string_view and text parsing.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Fixed and Dynamic Arrays: std::array and std::vector",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-fixed-and-dynamic-arrays-std-array-and-std-vecto.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/vector",
+                    "title": "std::vector (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/array",
+                    "title": "std::array (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Text in C++: std::string and std::string_view",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-text-in-c-std-string-and-std-string-view.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/string/basic_string",
+                    "title": "std::basic_string (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/string/basic_string_view",
+                    "title": "std::basic_string_view (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m05-l03",
+                "title": "Practice: Vector and String Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-practice-vector-and-string-exercises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Quiz: Arrays, Vectors and Strings",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-quiz-arrays-vectors-and-strings.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m05-l05",
+                "title": "Assignment: Gradebook Matrix Processor",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-assignment-gradebook-matrix-processor.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-source-code.txt",
+                    "title": "Module 5 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "References, Pointers and Dynamic Memory",
+        "description": "Memory addresses, references, pointers and nullptr, const correctness, stack vs heap and manual new/delete.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "References and Pointers",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-references-and-pointers.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/reference",
+                    "title": "Reference declaration (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/pointer",
+                    "title": "Pointer declaration (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Stack, Heap and Dynamic Memory",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-stack-heap-and-dynamic-memory.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/new",
+                    "title": "new expression (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/pointer",
+                    "title": "Pointer declaration (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m06-l03",
+                "title": "Practice: Pointers, References and Memory",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-practice-pointers-references-and-memory.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Quiz: References, Pointers and Dynamic Memory",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-quiz-references-pointers-and-dynamic-memory.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m06-l05",
+                "title": "Assignment: Dynamic IntBuffer",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-assignment-dynamic-intbuffer.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-source-code.txt",
+                    "title": "Module 6 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "Object-Oriented Programming: Classes and Encapsulation",
+        "description": "Classes vs structs, access control, invariants, const methods, constructors, destructors and static members.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Classes, Encapsulation and Invariants",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-classes-encapsulation-and-invariants.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/classes",
+                    "title": "Classes (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/access",
+                    "title": "Access specifiers (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "Constructors, Destructors and Static Members",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-constructors-destructors-and-static-members.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/constructor",
+                    "title": "Constructors and member initializer lists (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/destructor",
+                    "title": "Destructors (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Practice: Class Design Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-practice-class-design-exercises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Quiz: Classes and Encapsulation",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-quiz-classes-and-encapsulation.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m07-l05",
+                "title": "Assignment: Library Book & Loan Tracker",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-assignment-library-book-loan-tracker.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-source-code.txt",
+                    "title": "Module 7 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "Inheritance, Polymorphism and Abstract Interfaces",
+        "description": "Public inheritance, virtual dispatch, override and final, virtual destructors, pure virtual interfaces, slicing and composition.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Inheritance and Virtual Functions",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-inheritance-and-virtual-functions.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/derived_class",
+                    "title": "Derived classes (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/virtual",
+                    "title": "virtual function specifier (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l02",
+                "title": "Abstract Interfaces, Object Slicing and Composition",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-abstract-interfaces-object-slicing-and-compositi.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/abstract_class",
+                    "title": "Abstract class (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/virtual",
+                    "title": "virtual function specifier (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m08-l03",
+                "title": "Practice: Inheritance and Polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-practice-inheritance-and-polymorphism.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Quiz: Inheritance and Polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-quiz-inheritance-and-polymorphism.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m08-l05",
+                "title": "Assignment: Plugin Text Formatter Pipeline",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-assignment-plugin-text-formatter-pipeline.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-source-code.txt",
+                    "title": "Module 8 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "Operator Overloading and Templates",
+        "description": "Operator overloading rules, C++20 spaceship <=>, function and class templates, and C++20 concepts.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Operator Overloading and C++20 Comparisons",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-operator-overloading-and-c-20-comparisons.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/operators",
+                    "title": "Operator overloading (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/operator_comparison",
+                    "title": "Comparison operators (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l02",
+                "title": "Function Templates, Class Templates and C++20 Concepts",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-function-templates-class-templates-and-c-20-conc.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/templates",
+                    "title": "Templates (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/function_template",
+                    "title": "Function template (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/class_template",
+                    "title": "Class template (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/constraints",
+                    "title": "Constraints and concepts (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=HqsEHG0QJXU",
+                    "title": "Video: Back to Basics: Templates in C++ - Nicolai Josuttis - CppCon 2022 (CppCon)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Practice: Operators and Generic Templates",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-practice-operators-and-generic-templates.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Quiz: Operator Overloading and Templates",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-quiz-operator-overloading-and-templates.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m09-l05",
+                "title": "Assignment: Generic RingQueue<T, N> with Operators",
+                "type": "text",
+                "bodyFile": "lessons/m09/l05-assignment-generic-ringqueue-t-n-with-operators.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-source-code.txt",
+                    "title": "Module 9 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "STL Containers and Iterators",
+        "description": "Sequence, associative and unordered STL containers, priority queues, iterators and invalidation rules.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "STL Containers: Associative Maps, Sets and Adapters",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-stl-containers-associative-maps-sets-and-adapter.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container",
+                    "title": "Containers library (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/map",
+                    "title": "std::map (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/unordered_map",
+                    "title": "std::unordered_map (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/set",
+                    "title": "std::set (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/priority_queue",
+                    "title": "std::priority_queue (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Iterators and Iterator Invalidation",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-iterators-and-iterator-invalidation.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/iterator",
+                    "title": "Iterator library (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/list",
+                    "title": "std::list (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Practice: STL Containers and Iterators",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-practice-stl-containers-and-iterators.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Quiz: STL Containers and Iterators",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-quiz-stl-containers-and-iterators.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m10-l05",
+                "title": "Assignment: Task Scheduler & Word Analytics",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-assignment-task-scheduler-word-analytics.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-source-code.txt",
+                    "title": "Module 10 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "STL Algorithms and Lambda Expressions",
+        "description": "Standard algorithms in <algorithm> and <numeric>, lambda captures, generic lambdas and std::function.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "STL Algorithms and Numeric Operations",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-stl-algorithms-and-numeric-operations.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/algorithm",
+                    "title": "Algorithms library (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "Lambda Expressions, Captures and std::function",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-lambda-expressions-captures-and-std-function.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/lambda",
+                    "title": "Lambda expressions (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=ZIPNFcw6V9o",
+                    "title": "Video: Back To Basics: Lambda Expressions - Barbara Geller & Ansel Sermersheim - CppCon 2020 (CppCon)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Practice: Algorithms and Lambdas",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-practice-algorithms-and-lambdas.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Quiz: STL Algorithms and Lambdas",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-quiz-stl-algorithms-and-lambdas.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m11-l05",
+                "title": "Assignment: Sales Analytics Pipeline with Algorithms & Lambdas",
+                "type": "text",
+                "bodyFile": "lessons/m11/l05-assignment-sales-analytics-pipeline-with-algorit.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-source-code.txt",
+                    "title": "Module 11 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "Error Handling, Exceptions and Debugging",
+        "description": "Exceptions, stack unwinding, noexcept, strong exception guarantee, assertions, warnings and sanitizers.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Exceptions and Error Handling Strategies",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-exceptions-and-error-handling-strategies.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/exceptions",
+                    "title": "Exceptions (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/error/exception",
+                    "title": "std::exception (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Assertions, Compiler Warnings and Debugging Tools",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-assertions-compiler-warnings-and-debugging-tools.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/error/assert",
+                    "title": "assert (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://sourceware.org/gdb/",
+                    "title": "GDB: The GNU Project Debugger (sourceware.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m12-l03",
+                "title": "Practice: Error Handling and Debugging",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-practice-error-handling-and-debugging.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Quiz: Exceptions and Debugging",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-quiz-exceptions-and-debugging.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m12-l05",
+                "title": "Assignment: Robust INI Config Parser",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-assignment-robust-ini-config-parser.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-source-code.txt",
+                    "title": "Module 12 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "File I/O, Streams and Text Processing",
+        "description": "ifstream, ofstream, binary mode, std::filesystem, istringstream/ostringstream and formatted reporting.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "File Handling with <fstream> and <filesystem>",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-file-handling-with-fstream-and-filesystem.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/basic_fstream",
+                    "title": "std::basic_fstream (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/manip",
+                    "title": "Input/output manipulators (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "String Streams, Formatting and Structured File Parsing",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-string-streams-formatting-and-structured-file-pa.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/basic_stringstream",
+                    "title": "std::basic_stringstream (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/io/basic_fstream",
+                    "title": "std::basic_fstream (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Practice: File I/O and Stream Parsing",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-practice-file-i-o-and-stream-parsing.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Quiz: File I/O and Streams",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-quiz-file-i-o-and-streams.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m13-l05",
+                "title": "Assignment: CSV Grade & Report Exporter",
+                "type": "text",
+                "bodyFile": "lessons/m13/l05-assignment-csv-grade-report-exporter.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-source-code.txt",
+                    "title": "Module 13 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "RAII, Smart Pointers and Move Semantics",
+        "description": "RAII resource safety, unique_ptr, shared_ptr, weak_ptr, lvalues/rvalues, std::move and Rule of Zero/Five.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "RAII and Smart Pointers: unique_ptr, shared_ptr and weak_ptr",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-raii-and-smart-pointers-unique-ptr-shared-ptr-an.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/raii",
+                    "title": "RAII (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr",
+                    "title": "std::unique_ptr (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr",
+                    "title": "std::shared_ptr (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=YokY6HzLkXs",
+                    "title": "Video: Back to Basics: C++ Smart Pointers - David Olsen - CppCon 2022 (CppCon)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=07rJOzFRs6M",
+                    "title": "Video: Back to Basics: Smart Pointers and RAII - Inbal Levi - CppCon 2021 (CppCon)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "Move Semantics and the Rule of Zero / Five",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-move-semantics-and-the-rule-of-zero-five.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/move_constructor",
+                    "title": "Move constructors (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/utility/move",
+                    "title": "std::move (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/rule_of_three",
+                    "title": "The rule of three/five/zero (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=Bt3zcJZIalk",
+                    "title": "Video: Back to Basics: Move Semantics - Nicolai Josuttis - CppCon 2021 (CppCon)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Practice: RAII, Smart Pointers and Moves",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-practice-raii-smart-pointers-and-moves.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m14-l04",
+                "title": "Quiz: RAII, Smart Pointers and Move Semantics",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-quiz-raii-smart-pointers-and-move-semantics.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m14-l05",
+                "title": "Assignment: RAII Document Tree with Smart Pointers",
+                "type": "text",
+                "bodyFile": "lessons/m14/l05-assignment-raii-document-tree-with-smart-pointer.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-source-code.txt",
+                    "title": "Module 14 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "Modern C++ (C++17/20) and Concurrency",
+        "description": "Structured bindings, optional, variant, C++20 ranges, jthread, mutexes, atomics and std::async.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Modern C++17/20: structured bindings, optional, variant and ranges",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-modern-c-17-20-structured-bindings-optional-vari.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/auto",
+                    "title": "Placeholder type specifiers (auto) (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/structured_binding",
+                    "title": "Structured binding declaration (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/utility/optional",
+                    "title": "std::optional (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/utility/variant",
+                    "title": "std::variant (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/ranges",
+                    "title": "Ranges library (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/20",
+                    "title": "C++20 (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "Concurrency: Threads, Mutexes, Atomics and Async",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-concurrency-threads-mutexes-atomics-and-async.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/thread/thread",
+                    "title": "std::thread (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/thread/mutex",
+                    "title": "std::mutex (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/thread/async",
+                    "title": "std::async (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=8rEGu20Uw4g",
+                    "title": "Video: Back to Basics: C++ Concurrency - David Olsen - CppCon 2023 (CppCon)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Practice: Modern C++ and Concurrency",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-practice-modern-c-and-concurrency.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Quiz: Modern C++ and Concurrency",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-quiz-modern-c-and-concurrency.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m15-l05",
+                "title": "Assignment: Concurrent Log Analyzer with Modern C++",
+                "type": "text",
+                "bodyFile": "lessons/m15/l05-assignment-concurrent-log-analyzer-with-modern-c.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-source-code.txt",
+                    "title": "Module 15 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "Data Structures and Algorithms in C++",
+        "description": "Big-O analysis, linked lists, stacks, binary search trees, graph BFS/DFS, merge sort and Dijkstra.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Linked Lists, Stacks, Queues and Binary Search Trees",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-linked-lists-stacks-queues-and-binary-search-tre.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/list",
+                    "title": "std::list (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/algorithm",
+                    "title": "Algorithms library (cppreference.com)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "Graphs, BFS/DFS Traversals and Algorithm Complexity",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-graphs-bfs-dfs-traversals-and-algorithm-complexi.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/algorithm",
+                    "title": "Algorithms library (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/container/priority_queue",
+                    "title": "std::priority_queue (cppreference.com)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Practice: Data Structures and Algorithms",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-practice-data-structures-and-algorithms.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m16-l04",
+                "title": "Quiz: Data Structures and Algorithms",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-quiz-data-structures-and-algorithms.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m16-l05",
+                "title": "Assignment: Weighted Shortest-Path Router (Dijkstra)",
+                "type": "text",
+                "bodyFile": "lessons/m16/l05-assignment-weighted-shortest-path-router-dijkstr.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-source-code.txt",
+                    "title": "Module 16 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "Multi-File Projects, CMake and CLI Design",
+        "description": "Header/source separation, pragma once, ODR rules, namespaces, CMake builds, CLI flags and unit testing.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Concepts",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Headers, Namespaces, Multi-File Builds and CMake",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-headers-namespaces-multi-file-builds-and-cmake.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/language/namespace",
+                    "title": "Namespaces (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html",
+                    "title": "CMake Tutorial (cmake.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+                    "title": "GCC warning options (gcc.gnu.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "Building Real-World CLI Applications and Unit Tests",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-building-real-world-cli-applications-and-unit-te.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://clang.llvm.org/",
+                    "title": "Clang: a C language family frontend for LLVM (llvm.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html",
+                    "title": "CMake Tutorial (cmake.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m17-l03",
+                "title": "Practice: Modular C++ & Testing Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-practice-modular-c-testing-exercises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Quiz: Multi-File Projects and CLI Architecture",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-quiz-multi-file-projects-and-cli-architecture.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m17-l05",
+                "title": "Assignment: Modular CLI Budget & Expense Analyzer",
+                "type": "text",
+                "bodyFile": "lessons/m17/l05-assignment-modular-cli-budget-expense-analyzer.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-source-code.txt",
+                    "title": "Module 17 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m18",
+        "title": "Capstone Project, Revision and Final Assessment",
+        "description": "Course-wide synthesis, C++ interview preparation, code-review drills, capstone Inventory Management System and final assessment.",
+        "sections": [
+          {
+            "key": "m18-s1",
+            "title": "Revision & interview prep",
+            "description": "Core ideas of this module with runnable examples.",
+            "lessons": [
+              {
+                "key": "m18-l01",
+                "title": "Course Revision and C++ Technical Interview Preparation",
+                "type": "text",
+                "bodyFile": "lessons/m18/l01-course-revision-and-c-technical-interview-prepar.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/cpp/20",
+                    "title": "C++20 (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+                    "title": "C++ Core Guidelines (isocpp.github.io)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://isocpp.org/get-started",
+                    "title": "Get Started! (Standard C++ Foundation, isocpp.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m18-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario.",
+            "lessons": [
+              {
+                "key": "m18-l02",
+                "title": "Practice: Code Review & Debugging Drills",
+                "type": "text",
+                "bodyFile": "lessons/m18/l02-practice-code-review-debugging-drills.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m18-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m18-l03",
+                "title": "Capstone Project: Inventory Management System",
+                "type": "text",
+                "bodyFile": "lessons/m18/l03-capstone-project-inventory-management-system.md",
+                "durationMinutes": 120,
+                "resources": []
+              },
+              {
+                "key": "m18-l04",
+                "title": "Final Assessment: Comprehensive C++20 Mastery",
+                "type": "text",
+                "bodyFile": "lessons/m18/l04-final-assessment-comprehensive-c-20-mastery.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m18-source-code.txt",
+                    "title": "Module 18 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

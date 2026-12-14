@@ -1,0 +1,19 @@
+Game 1
+  Guess 1: 50 -> too high
+  Guess 2: 25 -> too low
+  Guess 3: 37 -> correct!
+  Solved in 3 attempts
+Game 2
+  Guess 1: 10 -> too low
+  Guess 2: 90 -> too high
+  Guess 3: 45 -> too high
+  Guess 4: 30 -> too low
+  Guess 5: 40 -> too high
+  Guess 6: 35 -> too low
+  Guess 7: 36 -> too low
+  Out of attempts. The number was 37
+Game 3
+  Guess 1: 101 -> out of range
+  Guess 2: 37 -> correct!
+  Solved in 2 attempts
+Games solved: 2 of 3

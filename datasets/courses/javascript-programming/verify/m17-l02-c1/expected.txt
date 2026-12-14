@@ -1,0 +1,5 @@
+ok 1 - notifyOrder calls mailer with expected args
+ok 2 - notifyOrder rejects on zero total
+# tests 2
+# pass 2
+# fail 0

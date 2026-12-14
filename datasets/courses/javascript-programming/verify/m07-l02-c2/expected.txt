@@ -1,0 +1,12 @@
+[too many spaces]
+14.12.2026
+14/12/2026
+The Lord Of The Rings
+<b>bold</b> and <i>italic</i>
+[ '<b>', '</b>', '<i>', '</i>' ]
+ana@example.com true
+bad@ false
+two@@x.io false
+Ravi.K@Mail.Co true
+[ 'name', 'age', 'city' ]
+true false

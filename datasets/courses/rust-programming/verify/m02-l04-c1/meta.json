@@ -1,0 +1,1 @@
+{"file": "main.rs", "stdin": "", "check": "exact", "args": ["Ana", "Ben"], "expect_fail": false}

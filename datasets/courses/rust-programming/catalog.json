@@ -1,0 +1,20 @@
+{
+  "title": "Rust Programming",
+  "courseCode": "RUST-101",
+  "subject": "Rust",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "rust",
+    "systems-programming",
+    "ownership",
+    "memory-safety",
+    "concurrency",
+    "cargo"
+  ],
+  "description": "A complete, hands-on Rust course from the first program to a tested command-line application. You learn the toolchain (rustup, Cargo, rust-analyzer), the core language (variables, types, functions, control flow), the ideas that make Rust different (ownership, borrowing, references, slices and lifetimes), data modelling with structs, enums and pattern matching, collections, error handling with Result, Option and the ? operator, generics and traits, closures and iterators, smart pointers (Box, Rc, RefCell), safe concurrency with threads, channels, Arc and Mutex, modules and testing. Every runnable example is a complete program whose output is shown and was checked by compiling and running it. The course ends with a capstone inventory tool and a final assessment.",
+  "package": "rust-programming-agnohire-course-package-v1.0.zip"
+}

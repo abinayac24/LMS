@@ -1,0 +1,4 @@
+Item: Notebook
+Quantity: 4
+Total: 14.00
+Paid in full: true

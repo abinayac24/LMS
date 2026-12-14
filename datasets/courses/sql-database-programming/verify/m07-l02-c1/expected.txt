@@ -1,0 +1,15 @@
+ dept | entries | total_cents 
+------+---------+-------------
+ Eng  |       3 |       23000
+(1 row)
+
+   dept    | category | total_cents 
+-----------+----------+-------------
+ ALL DEPTS | SUBTOTAL |       34000
+ Eng       | Cloud    |       20000
+ Eng       | SUBTOTAL |       23000
+ Eng       | Tools    |        3000
+ Sales     | SUBTOTAL |       11000
+ Sales     | Tools    |        1500
+ Sales     | Travel   |        9500
+(7 rows)

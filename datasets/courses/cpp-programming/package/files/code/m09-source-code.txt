@@ -1,0 +1,231 @@
+CPP-101 C++ Programming - Module 9: Operator Overloading and Templates
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Vec2 operators and C++20 defaulted <=> [m09-l01-c1]  ===
+#include <compare>
+#include <iostream>
+
+struct Vec2 {
+    double x = 0.0;
+    double y = 0.0;
+
+    Vec2& operator+=(const Vec2& rhs) {
+        x += rhs.x;
+        y += rhs.y;
+        return *this;
+    }
+
+    friend Vec2 operator+(Vec2 lhs, const Vec2& rhs) {
+        lhs += rhs;
+        return lhs;
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const Vec2& v) {
+        return os << '(' << v.x << ", " << v.y << ')';
+    }
+};
+
+struct SemVer {
+    int major;
+    int minor;
+    int patch;
+    auto operator<=>(const SemVer&) const = default;
+};
+
+int main() {
+    Vec2 a{1.5, 2.0}, b{2.5, -0.5};
+    Vec2 c = a + b;
+    std::cout << a << " + " << b << " = " << c << '\n';
+
+    SemVer v1{2, 1, 0}, v2{2, 4, 1};
+    std::cout << std::boolalpha << "v1 < v2: " << (v1 < v2)
+              << ", v1 == v2: " << (v1 == v2) << '\n';
+}
+
+=== Generic FixedStack<T, N> and C++20 concept-constrained sum [m09-l02-c1]  ===
+#include <array>
+#include <concepts>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+template <typename T>
+concept Numeric = std::integral<T> || std::floating_point<T>;
+
+template <Numeric T>
+T sum_array(const T* data, std::size_t n) {
+    T acc{};
+    for (std::size_t i = 0; i < n; ++i) acc += data[i];
+    return acc;
+}
+
+template <typename T, std::size_t Cap>
+class FixedStack {
+public:
+    bool push(const T& item) {
+        if (top_ == Cap) return false;
+        buf_[top_++] = item;
+        return true;
+    }
+    T pop() {
+        if (top_ == 0) throw std::underflow_error("empty stack");
+        return buf_[--top_];
+    }
+    std::size_t size() const { return top_; }
+private:
+    std::array<T, Cap> buf_{};
+    std::size_t top_ = 0;
+};
+
+int main() {
+    int ints[]{2, 4, 6, 8};
+    double dbls[]{1.5, 2.5, 3.0};
+    std::cout << "int sum: " << sum_array(ints, 4) << '\n';
+    std::cout << "double sum: " << sum_array(dbls, 3) << '\n';
+
+    FixedStack<std::string, 3> st;
+    st.push("first");
+    st.push("second");
+    std::cout << "popped: " << st.pop() << ", remaining: " << st.size() << '\n';
+}
+
+=== I1/B1 solutions: Duration operators and constrained min_of [m09-l03-c1]  ===
+#include <compare>
+#include <concepts>
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+template <std::totally_ordered T>
+const T& min_of(const T& a, const T& b) {
+    return a < b ? a : b;
+}
+
+struct Duration {
+    int seconds = 0;
+    auto operator<=>(const Duration&) const = default;
+    friend Duration operator+(Duration a, Duration b) { return {a.seconds + b.seconds}; }
+    friend std::ostream& operator<<(std::ostream& os, Duration d) {
+        return os << (d.seconds / 60) << ':' << std::setw(2) << std::setfill('0') << (d.seconds % 60);
+    }
+};
+
+int main() {
+    std::cout << min_of(9, 4) << ' ' << min_of(std::string("pear"), std::string("apple")) << '\n';
+    Duration d1{95}, d2{140};
+    Duration sum = d1 + d2;
+    std::cout << d1 << " + " << d2 << " = " << sum << " (d1 < d2: "
+              << std::boolalpha << (d1 < d2) << ")\n";
+}
+
+=== A1 solution: Matrix2x2<T> template [m09-l03-c2]  ===
+#include <array>
+#include <concepts>
+#include <iostream>
+
+template <typename T>
+concept Numeric = std::integral<T> || std::floating_point<T>;
+
+template <Numeric T>
+struct Matrix2x2 {
+    std::array<T, 4> m{}; // row-major: [0,1; 2,3]
+
+    friend Matrix2x2 operator+(const Matrix2x2& a, const Matrix2x2& b) {
+        return {{a.m[0] + b.m[0], a.m[1] + b.m[1], a.m[2] + b.m[2], a.m[3] + b.m[3]}};
+    }
+
+    friend Matrix2x2 operator*(const Matrix2x2& a, const Matrix2x2& b) {
+        return {{
+            a.m[0] * b.m[0] + a.m[1] * b.m[2],
+            a.m[0] * b.m[1] + a.m[1] * b.m[3],
+            a.m[2] * b.m[0] + a.m[3] * b.m[2],
+            a.m[2] * b.m[1] + a.m[3] * b.m[3],
+        }};
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const Matrix2x2& x) {
+        return os << '[' << x.m[0] << ' ' << x.m[1] << "; " << x.m[2] << ' ' << x.m[3] << ']';
+    }
+};
+
+int main() {
+    Matrix2x2<int> a{{1, 2, 3, 4}};
+    Matrix2x2<int> b{{5, 6, 7, 8}};
+    std::cout << "a+b = " << (a + b) << '\n';
+    std::cout << "a*b = " << (a * b) << '\n';
+}
+
+=== RingQueue template reference solution [m09-l05-a1]  ===
+#include <array>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+template <typename T, std::size_t N>
+class RingQueue {
+public:
+    bool empty() const { return count_ == 0; }
+    bool full() const { return count_ == N; }
+    std::size_t size() const { return count_; }
+
+    bool enqueue(const T& item) {
+        if (full()) return false;
+        buf_[tail_] = item;
+        tail_ = (tail_ + 1) % N;
+        ++count_;
+        return true;
+    }
+
+    T dequeue() {
+        if (empty()) throw std::underflow_error("RingQueue is empty");
+        T item = buf_[head_];
+        head_ = (head_ + 1) % N;
+        --count_;
+        return item;
+    }
+
+    const T& operator[](std::size_t idx) const {
+        if (idx >= count_) throw std::out_of_range("index out of range");
+        return buf_[(head_ + idx) % N];
+    }
+
+    friend bool operator==(const RingQueue& a, const RingQueue& b) {
+        if (a.count_ != b.count_) return false;
+        for (std::size_t i = 0; i < a.count_; ++i) {
+            if (a[i] != b[i]) return false;
+        }
+        return true;
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const RingQueue& q) {
+        os << '[';
+        for (std::size_t i = 0; i < q.count_; ++i) {
+            if (i > 0) os << ", ";
+            os << q[i];
+        }
+        return os << ']';
+    }
+
+private:
+    std::array<T, N> buf_{};
+    std::size_t head_ = 0;
+    std::size_t tail_ = 0;
+    std::size_t count_ = 0;
+};
+
+int main() {
+    RingQueue<int, 4> q1, q2;
+    for (int x : {1, 2, 3, 4}) q1.enqueue(x);
+    std::cout << "full push 5: " << std::boolalpha << q1.enqueue(5) << '\n';
+    std::cout << "dequeued: " << q1.dequeue() << ", " << q1.dequeue() << '\n';
+    q1.enqueue(5);
+    q1.enqueue(6);
+
+    for (int x : {3, 4, 5, 6}) q2.enqueue(x);
+    std::cout << "q1 = " << q1 << ", q2 = " << q2 << ", equal? " << (q1 == q2) << '\n';
+
+    RingQueue<std::string, 3> jobs;
+    jobs.enqueue("build");
+    jobs.enqueue("test");
+    std::cout << "jobs = " << jobs << ", top = " << jobs[0] << '\n';
+}

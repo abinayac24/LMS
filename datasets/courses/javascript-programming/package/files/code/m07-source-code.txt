@@ -1,0 +1,157 @@
+JS-101 JavaScript Programming - Module 7: Strings and Regular Expressions
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Searching and transforming strings [m07-l01-c1]  ===
+const title = "  JavaScript: The Good Parts  ";
+const clean = title.trim();
+console.log(`[${clean}]`, clean.length);
+console.log(clean.toUpperCase(), clean.toLowerCase());
+console.log(clean.includes("Good"), clean.includes("good"), clean.startsWith("Java"), clean.endsWith("Parts"));
+console.log(clean.indexOf("a"), clean.lastIndexOf("a"), clean.indexOf("z"));
+console.log(clean.slice(0, 10), "|", clean.slice(-5), "|", clean.at(-1));
+console.log("a-b-c".replace("-", "+"), "a-b-c".replaceAll("-", "+"));
+console.log("red,green,,blue".split(","), "abc".split(""));
+console.log("7".padStart(3, "0"), "ab".repeat(3), ["x", "y"].join("/"));
+title.trim();
+console.log(title.length);
+
+=== Escapes, multi-line text and Unicode [m07-l01-c2]  ===
+const path = "C:\\Users\\dev";
+const quote = 'She said "hi" and it\'s fine';
+console.log(path);
+console.log(quote);
+console.log("Tab\tseparated\nnew line");
+const report = `Name:\t${"Ana"}
+Score:\t${9 * 10}`;
+console.log(report);
+console.log("caf\u00e9");
+const smile = "hi 😀";
+console.log(smile.length, [...smile].length);
+console.log("apple" < "Banana", "apple".localeCompare("Banana", "en"));
+const a = "Hello";
+const b = "hello";
+console.log(a === b, a.toLowerCase() === b.toLowerCase());
+
+=== Testing, matching and extracting [m07-l02-c1]  ===
+const text = "Order #A12 shipped on 2026-03-14, order #B7 on 2026-04-02.";
+
+console.log(/order/.test(text), /order/i.test("ORDER"), /^\d{4}$/.test("2026"), /^\d{4}$/.test("x2026"));
+
+const first = text.match(/#([A-Z])(\d+)/);
+console.log(first[0], first[1], first[2], first.index);
+
+console.log(text.match(/\d{4}-\d{2}-\d{2}/g));
+
+for (const m of text.matchAll(/(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/g)) {
+  const { year, month, day } = m.groups;
+  console.log(`${day}/${month}/${year}`);
+}
+console.log("no digits".match(/\d+/));
+console.log("1.5 125".match(/1.5/g), "1.5 125".match(/1\.5/g));
+
+=== Replacing and validating [m07-l02-c2]  ===
+const messy = "  too    many   spaces  ";
+console.log(`[${messy.trim().replace(/\s+/g, " ")}]`);
+
+const date = "2026-12-14";
+console.log(date.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3.$2.$1"));
+console.log(date.replace(/(?<y>\d{4})-(?<m>\d{2})-(?<d>\d{2})/, "$<d>/$<m>/$<y>"));
+
+const title = "the lord of the rings";
+console.log(title.replace(/\b\w/g, (ch) => ch.toUpperCase()));
+
+const html = "<b>bold</b> and <i>italic</i>";
+console.log(html.match(/<.+>/)[0]);
+console.log(html.match(/<.+?>/g));
+
+const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s);
+for (const e of ["ana@example.com", "bad@", "two@@x.io", "Ravi.K@Mail.Co"]) {
+  console.log(e, isEmail(e));
+}
+const csvLine = "name; age ;city";
+console.log(csvLine.split(/\s*;\s*/));
+
+const g = /a/g;
+console.log(g.test("a"), g.test("a"));
+
+=== Solution 1: initials and slug [m07-l03-c1]  ===
+const fullName = "  Grace Brewster Murray Hopper ";
+const words = fullName.trim().split(/\s+/);
+const initials = words.map((w) => w[0].toUpperCase()).join("");
+const slug = words.join("-").toLowerCase();
+console.log(initials, slug);
+
+=== Solution 2: palindromes [m07-l03-c2]  ===
+function isPalindrome(text) {
+  const letters = text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return letters === [...letters].reverse().join("");
+}
+for (const t of ["A man, a plan, a canal: Panama", "racecar", "JavaScript"]) {
+  console.log(`${t}: ${isPalindrome(t)}`);
+}
+
+=== Solution 3: log parser [m07-l03-c3]  ===
+const log = `2026-12-01 10:15:02 ERROR [db] Connection refused
+2026-12-01 10:15:07 INFO [api] Request served
+2026-12-01 10:16:00 WARN [cache] Miss rate high
+2026-12-01 10:16:30 ERROR [api] Timeout`;
+const pattern = /^\S+ \S+ (?<level>[A-Z]+) \[(?<component>\w+)\] (?<message>.*)$/;
+const counts = {};
+for (const line of log.split("\n")) {
+  const m = line.match(pattern);
+  if (!m) continue;
+  const { level, component, message } = m.groups;
+  counts[level] = (counts[level] ?? 0) + 1;
+  if (level === "ERROR") {
+    console.log(`${component}: ${message}`);
+  }
+}
+console.log(counts);
+
+=== Solution 4: fixed phone check [m07-l03-c4]  ===
+const phone = "Call 555-123-4567 now";
+const valid = /^\d{3}-\d{3}-\d{4}$/.test(phone);
+const masked = phone.replace(/\d/g, "#");
+console.log(valid, masked);
+console.log(/^\d{3}-\d{3}-\d{4}$/.test("555-123-4567"));
+
+=== Solution 5: template engine [m07-l03-c5]  ===
+function render(template, data) {
+  return template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (whole, path) => {
+    const value = path.split(".").reduce((obj, key) => obj?.[key], data);
+    return value === undefined ? `[missing: ${path}]` : String(value);
+  });
+}
+const data = { name: "Ana", user: { city: "Porto", visits: 3 } };
+console.log(render("Hi {{name}}, welcome back to {{ user.city }}!", data));
+console.log(render("Visit number {{user.visits}}; plan: {{ user.plan }}", data));
+
+=== Text analyser reference solution [m07-l05-a1]  ===
+const text = `  Our team ships often! Contact support@example.com or sales@example.org for help.
+Shipping updates are posted with #release and #shipping tags. Does the team test every release?
+Yes: the team tests every release before shipping.  `;
+
+const emailPattern = /[\w.+-]+@[\w-]+\.[a-z]{2,}/gi;
+const trimmed = text.trim();
+const prose = trimmed.replace(emailPattern, " ");
+const words = prose.match(/\b[a-z]+\b/gi) ?? [];
+const sentences = prose.match(/[.!?]+(?=\s|$)/g) ?? [];
+console.log(`Characters: ${trimmed.length}`);
+console.log(`Words: ${words.length}`);
+console.log(`Sentences: ${sentences.length}`);
+
+const freq = {};
+for (const w of words.map((x) => x.toLowerCase()).filter((x) => x.length >= 4)) {
+  freq[w] = (freq[w] ?? 0) + 1;
+}
+const top = Object.entries(freq)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 5);
+console.log("Top words:", top.map(([w, n]) => `${w}(${n})`).join(" "));
+
+console.log("E-mails:", trimmed.match(emailPattern));
+console.log("Hashtags:", trimmed.match(/#\w+/g));
+
+const longest = words.reduce((best, w) => (w.length > best.length ? w : best), "");
+console.log("Longest word:", longest);
+console.log(trimmed.replace(emailPattern, "[email hidden]").split("\n")[0]);

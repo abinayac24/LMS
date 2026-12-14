@@ -1,0 +1,242 @@
+CPP-101 C++ Programming - Module 2: Variables, Data Types and Operators
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Fundamental types in action [m02-l01-c1]  ===
+#include <iostream>
+
+int main() {
+    int age = 21;
+    double height = 1.75;
+    char grade = 'A';
+    bool enrolled = true;
+    long long population = 8'100'000'000LL;
+
+    std::cout << "age: " << age << '\n';
+    std::cout << "height: " << height << '\n';
+    std::cout << "grade: " << grade << '\n';
+    std::cout << "enrolled: " << enrolled << '\n';
+    std::cout << std::boolalpha << "enrolled (boolalpha): " << enrolled << '\n';
+    std::cout << "population: " << population << '\n';
+    std::cout << "sizeof(char) = " << sizeof(char)
+              << ", sizeof(int) = " << sizeof(int)
+              << ", sizeof(double) = " << sizeof(double)
+              << ", sizeof(long long) = " << sizeof(long long) << '\n';
+}
+
+=== Initialisation, constants and auto [m02-l01-c2]  ===
+#include <iostream>
+
+int main() {
+    int a = 7;
+    int b(8);
+    int c{9};
+    int d{};
+    auto e = 2.5;
+    auto f = 10;
+
+    const double pi = 3.14159;
+    constexpr int days_per_week = 7;
+    constexpr int hours_per_week = days_per_week * 24;
+
+    std::cout << a << ' ' << b << ' ' << c << ' ' << d << '\n';
+    std::cout << "e * f = " << e * f << '\n';
+    std::cout << "Area of a circle with r = 2: " << pi * 2 * 2 << '\n';
+    std::cout << "Hours per week: " << hours_per_week << '\n';
+}
+
+=== Arithmetic, increment and compound assignment [m02-l02-c1]  ===
+#include <iostream>
+
+int main() {
+    int a = 17;
+    int b = 5;
+    std::cout << "a + b = " << a + b << '\n';
+    std::cout << "a - b = " << a - b << '\n';
+    std::cout << "a * b = " << a * b << '\n';
+    std::cout << "a / b = " << a / b << '\n';
+    std::cout << "a % b = " << a % b << '\n';
+    std::cout << "17.0 / 5 = " << 17.0 / 5 << '\n';
+    std::cout << "-17 / 5 = " << -17 / 5 << ", -17 % 5 = " << -17 % 5 << '\n';
+
+    int x = 5;
+    int y = x++;            // y gets the old value
+    std::cout << "after y = x++: x = " << x << ", y = " << y << '\n';
+    int z = ++x;            // z gets the new value
+    std::cout << "after z = ++x: x = " << x << ", z = " << z << '\n';
+
+    x += 3;  std::cout << "x += 3 -> " << x << '\n';
+    x *= 2;  std::cout << "x *= 2 -> " << x << '\n';
+    x -= 4;  std::cout << "x -= 4 -> " << x << '\n';
+    x /= 3;  std::cout << "x /= 3 -> " << x << '\n';
+    x %= 3;  std::cout << "x %= 3 -> " << x << '\n';
+}
+
+=== Comparisons, logic and precedence [m02-l02-c2]  ===
+#include <iostream>
+
+int main() {
+    int age = 20;
+    bool member = false;
+    int count = 0;
+    int total = 50;
+
+    std::cout << std::boolalpha;
+    std::cout << "age >= 18: " << (age >= 18) << '\n';
+    std::cout << "age == 20: " << (age == 20) << '\n';
+    std::cout << "age != 20: " << (age != 20) << '\n';
+    std::cout << "adult and member: " << (age >= 18 && member) << '\n';
+    std::cout << "adult or member: " << (age >= 18 || member) << '\n';
+    std::cout << "not member: " << !member << '\n';
+
+    // Short-circuit: the division is never evaluated because count is 0
+    std::cout << "safe check: " << (count != 0 && total / count > 10) << '\n';
+
+    std::cout << "2 + 3 * 4 = " << 2 + 3 * 4 << '\n';
+    std::cout << "(2 + 3) * 4 = " << (2 + 3) * 4 << '\n';
+    std::cout << "10 - 4 - 3 = " << 10 - 4 - 3 << '\n';
+}
+
+=== Reading a line, an integer and a double [m02-l03-c1]  ===
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string name;
+    int age = 0;
+    double gpa = 0.0;
+
+    std::cout << "Name: ";
+    std::getline(std::cin, name);
+    std::cout << "Age: ";
+    std::cin >> age;
+    std::cout << "GPA: ";
+    std::cin >> gpa;
+
+    std::cout << '\n' << "Hello, " << name << "!\n";
+    std::cout << "Next year you will be " << age + 1 << ".\n";
+    std::cout << "GPA out of 10: " << gpa << '\n';
+}
+
+=== Formatting a price table [m02-l03-c2]  ===
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    double pen = 1.5;
+    double notebook = 12.75;
+    double bag = 899.0;
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << std::left << std::setw(10) << "Item" << std::right << std::setw(8) << "Cost" << '\n';
+    std::cout << std::left << std::setw(10) << "Pen" << std::right << std::setw(8) << pen << '\n';
+    std::cout << std::left << std::setw(10) << "Notebook" << std::right << std::setw(8) << notebook << '\n';
+    std::cout << std::left << std::setw(10) << "Bag" << std::right << std::setw(8) << bag << '\n';
+    std::cout << std::left << std::setw(10) << "Total" << std::right << std::setw(8) << pen + notebook + bag << '\n';
+
+    std::cout << "Order number: " << std::setfill('0') << std::setw(6) << 4217 << '\n';
+    std::cout << std::setfill(' ');
+    std::cout << std::setprecision(4) << "Pi to 4 places: " << 3.14159265 << '\n';
+}
+
+=== Explicit and implicit conversions [m02-l03-c3]  ===
+#include <iostream>
+#include <limits>
+
+int main() {
+    int total = 7;
+    int count = 2;
+    std::cout << "int division: " << total / count << '\n';
+    std::cout << "with static_cast: " << static_cast<double>(total) / count << '\n';
+
+    double price = 9.99;
+    int whole = static_cast<int>(price);
+    std::cout << "9.99 as int: " << whole << '\n';
+
+    char letter = 'A';
+    int code = letter;
+    char next = static_cast<char>(letter + 1);
+    std::cout << "code of A: " << code << ", next letter: " << next << '\n';
+
+    unsigned int u = 0;
+    u = u - 1;
+    std::cout << "0u - 1 = " << u << '\n';
+    std::cout << "int max: " << std::numeric_limits<int>::max() << '\n';
+    std::cout << "true + true = " << true + true << '\n';
+}
+
+=== Solution 1: Celsius to Fahrenheit [m02-l04-c1]  ===
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    double celsius = 0.0;
+    std::cin >> celsius;
+    double fahrenheit = celsius * 9 / 5 + 32;
+    std::cout << std::fixed << std::setprecision(1);
+    std::cout << celsius << " C = " << fahrenheit << " F\n";
+}
+
+=== Solution 4: seconds to hh:mm:ss [m02-l04-c2]  ===
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    int seconds = 0;
+    std::cin >> seconds;
+    int hours = seconds / 3600;
+    int minutes = seconds % 3600 / 60;
+    int secs = seconds % 60;
+    std::cout << std::setfill('0')
+              << std::setw(2) << hours << ':'
+              << std::setw(2) << minutes << ':'
+              << std::setw(2) << secs << '\n';
+}
+
+=== Scenario: bill splitter [m02-l04-c3]  ===
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    double bill = 0.0;
+    double tip_percent = 0.0;
+    int people = 1;
+    std::cin >> bill >> tip_percent >> people;
+
+    double tip = bill * tip_percent / 100.0;
+    double grand_total = bill + tip;
+    double share = grand_total / people;
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Bill:        " << std::setw(9) << bill << '\n';
+    std::cout << "Tip (" << static_cast<int>(tip_percent) << "%):   " << std::setw(9) << tip << '\n';
+    std::cout << "Grand total: " << std::setw(9) << grand_total << '\n';
+    std::cout << "Each of " << people << ":   " << std::setw(9) << share << '\n';
+}
+
+=== Fuel report reference solution [m02-l06-a1]  ===
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+int main() {
+    constexpr double price_per_litre = 102.50;
+
+    std::string driver;
+    double distance_km = 0.0;
+    double fuel_litres = 0.0;
+    std::cin >> driver >> distance_km >> fuel_litres;
+
+    double km_per_litre = distance_km / fuel_litres;
+    double litres_per_100 = fuel_litres / distance_km * 100.0;
+    double cost = fuel_litres * price_per_litre;
+    const char* rating = km_per_litre >= 15 ? "Efficient" : (km_per_litre >= 10 ? "Average" : "Poor");
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Driver:        " << driver << '\n';
+    std::cout << "Distance (km): " << std::setw(8) << distance_km << '\n';
+    std::cout << "Fuel (L):      " << std::setw(8) << fuel_litres << '\n';
+    std::cout << "km per litre:  " << std::setw(8) << km_per_litre << '\n';
+    std::cout << "L per 100 km:  " << std::setw(8) << litres_per_100 << '\n';
+    std::cout << "Fuel cost:     " << std::setw(8) << cost << '\n';
+    std::cout << "Rating:        " << rating << '\n';
+}

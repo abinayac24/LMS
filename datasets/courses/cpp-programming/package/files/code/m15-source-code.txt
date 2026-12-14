@@ -1,0 +1,223 @@
+CPP-101 C++ Programming - Module 15: Modern C++ (C++17/20) and Concurrency
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Structured bindings, optional, variant and C++20 ranges [m15-l01-c1]  ===
+#include <iostream>
+#include <optional>
+#include <ranges>
+#include <string>
+#include <variant>
+#include <vector>
+
+std::optional<int> parse_positive(const std::string& s) {
+    try {
+        std::size_t pos = 0;
+        int v = std::stoi(s, &pos);
+        if (pos == s.size() && v > 0) return v;
+    } catch (...) {}
+    return std::nullopt;
+}
+
+using Event = std::variant<int, std::string>;
+
+int main() {
+    for (const char* raw : {"42", "-5", "abc"}) {
+        auto res = parse_positive(raw);
+        std::cout << raw << " -> " << (res ? std::to_string(*res) : "none") << '\n';
+    }
+
+    std::vector<Event> events{200, std::string("connected"), 404};
+    for (const auto& ev : events) {
+        std::visit([](const auto& x) { std::cout << "event: " << x << '\n'; }, ev);
+    }
+
+    std::vector<int> nums{1, 2, 3, 4, 5, 6, 7, 8};
+    auto view = nums
+              | std::views::filter([](int n) { return n % 2 == 0; })
+              | std::views::transform([](int n) { return n * 10; })
+              | std::views::take(3);
+
+    std::cout << "Ranges pipeline:";
+    for (int v : view) std::cout << ' ' << v;
+    std::cout << '\n';
+}
+
+=== jthread, scoped_lock, atomic and std::async [m15-l02-c1]  ===
+#include <atomic>
+#include <future>
+#include <iostream>
+#include <mutex>
+#include <numeric>
+#include <thread>
+#include <vector>
+
+int main() {
+    std::mutex mtx;
+    int protected_sum = 0;
+    std::atomic<int> atomic_count{0};
+
+    {
+        std::vector<std::jthread> workers;
+        for (int t = 0; t < 4; ++t) {
+            workers.emplace_back([&, t]() {
+                for (int i = 0; i < 100; ++i) {
+                    atomic_count.fetch_add(1, std::memory_order_relaxed);
+                }
+                std::scoped_lock lock(mtx);
+                protected_sum += (t + 1) * 10;
+            });
+        }
+    } // all jthreads join automatically on scope exit!
+
+    std::cout << "atomic_count=" << atomic_count.load()
+              << " protected_sum=" << protected_sum << '\n';
+
+    auto f1 = std::async(std::launch::async, [] { return 6 * 7; });
+    auto f2 = std::async(std::launch::async, [] { return 100 + 23; });
+    std::cout << "async results: " << f1.get() << ", " << f2.get() << '\n';
+}
+
+=== B1/I1/A1 solutions: optional, variant visitor and parallel async sum [m15-l03-c1]  ===
+#include <future>
+#include <iostream>
+#include <numeric>
+#include <optional>
+#include <string_view>
+#include <variant>
+#include <vector>
+
+std::optional<double> find_rate(std::string_view code) {
+    if (code == "USD") return 1.0;
+    if (code == "EUR") return 0.92;
+    if (code == "INR") return 83.5;
+    return std::nullopt;
+}
+
+struct Add { int v; };
+struct Mul { int v; };
+using Cmd = std::variant<Add, Mul>;
+
+int main() {
+    std::cout << "EUR=" << find_rate("EUR").value_or(0.0)
+              << " XYZ=" << find_rate("XYZ").value_or(-1.0) << '\n';
+
+    int acc = 10;
+    for (const Cmd& c : {Cmd{Add{5}}, Cmd{Mul{3}}, Cmd{Add{2}}}) {
+        std::visit([&acc](const auto& op) {
+            using T = std::decay_t<decltype(op)>;
+            if constexpr (std::is_same_v<T, Add>) acc += op.v;
+            else acc *= op.v;
+        }, c);
+    }
+    std::cout << "Visitor result: " << acc << '\n';
+
+    std::vector<int> data(10000);
+    std::iota(data.begin(), data.end(), 1);
+    std::vector<std::future<long long>> futs;
+    std::size_t chunk = data.size() / 4;
+    for (std::size_t i = 0; i < 4; ++i) {
+        auto beg = data.begin() + static_cast<std::ptrdiff_t>(i * chunk);
+        auto end = (i == 3) ? data.end() : beg + static_cast<std::ptrdiff_t>(chunk);
+        futs.push_back(std::async(std::launch::async, [beg, end] {
+            return std::accumulate(beg, end, 0LL);
+        }));
+    }
+    long long total = 0;
+    for (auto& f : futs) total += f.get();
+    std::cout << "Parallel sum 1..10000 = " << total << '\n';
+}
+
+=== Concurrent log analyzer reference solution [m15-l05-a1]  ===
+#include <algorithm>
+#include <future>
+#include <iostream>
+#include <map>
+#include <optional>
+#include <ranges>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+enum class Level { Info, Warn, Error };
+
+struct LogEntry {
+    Level level;
+    int code;
+};
+
+struct WorkerStats {
+    int info = 0;
+    int warn = 0;
+    int error = 0;
+    int malformed = 0;
+    std::vector<int> error_codes;
+};
+
+std::optional<LogEntry> parse_log(std::string_view line) {
+    std::istringstream iss{std::string(line)};
+    std::string tag;
+    int code = 0;
+    if (!(iss >> tag >> code)) return std::nullopt;
+    if (tag == "[INFO]") return LogEntry{Level::Info, code};
+    if (tag == "[WARN]") return LogEntry{Level::Warn, code};
+    if (tag == "[ERROR]") return LogEntry{Level::Error, code};
+    return std::nullopt;
+}
+
+WorkerStats process_slice(const std::vector<std::string>& logs, std::size_t beg, std::size_t end) {
+    WorkerStats st;
+    for (std::size_t i = beg; i < end; ++i) {
+        auto parsed = parse_log(logs[i]);
+        if (!parsed) {
+            ++st.malformed;
+            continue;
+        }
+        switch (parsed->level) {
+            case Level::Info: ++st.info; break;
+            case Level::Warn: ++st.warn; break;
+            case Level::Error:
+                ++st.error;
+                st.error_codes.push_back(parsed->code);
+                break;
+        }
+    }
+    return st;
+}
+
+int main() {
+    std::vector<std::string> logs{
+        "[INFO] 200 ok",
+        "[WARN] 429 rate_limit",
+        "[ERROR] 503 db_down",
+        "corrupted_line",
+        "[ERROR] 404 not_found",
+        "[INFO] 201 created",
+        "[ERROR] 500 panic",
+        "[ERROR] 503 timeout",
+    };
+
+    std::size_t mid = logs.size() / 2;
+    auto f1 = std::async(std::launch::async, process_slice, std::cref(logs), 0, mid);
+    auto f2 = std::async(std::launch::async, process_slice, std::cref(logs), mid, logs.size());
+
+    WorkerStats s1 = f1.get();
+    WorkerStats s2 = f2.get();
+
+    int total_err = s1.error + s2.error;
+    std::vector<int> all_codes = std::move(s1.error_codes);
+    all_codes.insert(all_codes.end(), s2.error_codes.begin(), s2.error_codes.end());
+    std::sort(all_codes.begin(), all_codes.end());
+    all_codes.erase(std::unique(all_codes.begin(), all_codes.end()), all_codes.end());
+
+    std::cout << "Info=" << (s1.info + s2.info)
+              << " Warn=" << (s1.warn + s2.warn)
+              << " Error=" << total_err
+              << " Malformed=" << (s1.malformed + s2.malformed) << '\n';
+
+    std::cout << "Critical 5xx codes:";
+    for (int c : all_codes | std::views::filter([](int x) { return x >= 500; })) {
+        std::cout << ' ' << c;
+    }
+    std::cout << '\n';
+}

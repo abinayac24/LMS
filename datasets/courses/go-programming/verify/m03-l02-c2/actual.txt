@@ -1,0 +1,4 @@
+weekend weekday unknown
+underweight normal obese
+  write access
+  read access

@@ -1,0 +1,1966 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "JavaScript Programming",
+    "description": "A complete, practical JavaScript course from first program to a tested capstone project: variables, types, control flow, functions, arrays, objects, strings and regular expressions, modern ES2015+ syntax, modules, closures, prototypes and classes, error handling and debugging, asynchronous code with promises and async/await, the browser DOM, events and local storage, Node.js, HTTP and REST APIs with fetch, and testing with node:test. Every runnable example is shown with its exact output.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "JS-101",
+    "title": "JavaScript Programming",
+    "summary": "A complete, practical JavaScript course from first program to a tested capstone project: variables, types, control flow, functions, arrays, objects, strings and regular expressions, modern ES2015+ syntax, modules, closures, prototypes and classes, error handling and debugging, asynchronous code with promises and async/await, the browser DOM, events and local storage, Node.js, HTTP and REST APIs with fetch, and testing with node:test. Every runnable example is shown with its exact output.",
+    "description": "\n## About this course\n\nJavaScript Programming (JS-101) teaches modern JavaScript as it is written today, in the browser and in Node.js.\nIt starts from zero and ends with a multi-part capstone project and a final assessment. Every concept is shown in\ncomplete programs that you can run, each with the exact output it prints.\n\n## Prerequisites\n\n- Comfortable using a computer, files and folders, and a terminal (every command is shown).\n- No previous programming experience is required. Basic HTML helps for the browser module, which explains what it uses.\n\n## Installation\n\nModule 1 walks through installing **Node.js LTS** (22 or newer) from nodejs.org, **Visual Studio Code** from\ncode.visualstudio.com and using your browser's **developer tools**, on Windows, macOS and Linux. No other software\nor package is needed: all examples use only the language and Node.js built-in modules.\n\n## How the course is organised\n\n18 modules progress from Beginner (setup, variables, control flow, functions, arrays, objects) through Intermediate\n(strings and regular expressions, modern syntax and modules, closures, `this`, prototypes, classes) and Advanced\n(errors and debugging, asynchronous JavaScript) to Practical work (DOM and events, Node.js, HTTP and REST, testing)\nand Industry readiness (capstone project, final assessment).\n\nEach module has three sections: **Concepts** (explanations and runnable examples), **Practice** (graded exercises,\na debugging exercise and a real-world scenario, with solutions) and **Assessment** (a quiz with answer key and an\nassignment with a 100-point rubric and a reference solution). Each module also offers a downloadable text file with\nall of its example source code.\n",
+    "learningObjectives": [
+      "Install and use Node.js, VS Code and browser developer tools to write, run and debug JavaScript.",
+      "Use variables, data types, operators, conditionals and loops correctly, including type coercion rules.",
+      "Write functions, including arrow functions, default and rest parameters, and explain scope and closures.",
+      "Process data with arrays, objects, Map, Set, strings, JSON and regular expressions.",
+      "Apply modern ES2015+ features: destructuring, spread and rest, modules, optional chaining and classes.",
+      "Explain prototypes and the value of `this`, and design programs with classes and composition.",
+      "Handle errors with try/catch and custom errors, and debug programs systematically.",
+      "Write asynchronous code with callbacks, promises and async/await, and explain the event loop.",
+      "Manipulate the browser DOM, handle events and persist data with localStorage.",
+      "Build Node.js programs with files, events, an HTTP server and a REST API consumed with fetch.",
+      "Write automated tests with node:test and node:assert.",
+      "Plan, build and test a complete multi-part JavaScript application."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with JavaScript",
+        "description": "What JavaScript is, installing Node.js, VS Code and browser tools, and writing and running your first programs.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Concepts",
+            "description": "The language, its hosts, the toolchain and the first program.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Course Overview and What JavaScript Is",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-course-overview-and-what-javascript-is.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+                    "title": "JavaScript Guide: Introduction (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+                    "title": "JavaScript documentation (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://tc39.es/ecma262/",
+                    "title": "ECMAScript Language Specification (TC39)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+                    "title": "Video: Learn JavaScript - Full Course for Beginners (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing Node.js, VS Code and Browser DevTools",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-installing-node-js-vs-code-and-browser-devtools.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/en/download",
+                    "title": "Download Node.js (nodejs.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/download",
+                    "title": "Download Visual Studio Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/nodejs/nodejs-tutorial",
+                    "title": "Node.js tutorial in VS Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.chrome.com/docs/devtools/console",
+                    "title": "Chrome DevTools Console overview (Chrome for Developers)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+                    "title": "Introduction to Node.js (nodejs.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Your First Program and Running the Course Examples",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-your-first-program-and-running-the-course-exampl.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+                    "title": "Grammar and types (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=hdI2bqOjy3c",
+                    "title": "Video: JavaScript Crash Course For Beginners (Traversy Media)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Practice: First Programs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-practice-first-programs.md",
+                "durationMinutes": 40,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Quiz: Getting Started",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-quiz-getting-started.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l06",
+                "title": "Assignment: Personal Profile Printer",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-assignment-personal-profile-printer.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Variables, Data Types and Operators",
+        "description": "Declaring values with let and const, JavaScript's types, numbers and conversions, and operators including equality and coercion.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts",
+            "description": "Variables, types and operators.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables with let, const and var",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-with-let-const-and-var.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+                    "title": "let statement reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+                    "title": "const statement reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+                    "title": "Grammar and types (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Data Types and typeof",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-data-types-and-typeof.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures",
+                    "title": "JavaScript data types and data structures (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+                    "title": "Grammar and types (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=hdI2bqOjy3c",
+                    "title": "Video: JavaScript Crash Course For Beginners (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Operators and Type Coercion",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-operators-and-type-coercion.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+                    "title": "Expressions and operators (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Practice: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-practice-variables-types-and-operators.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-variables-types-and-operators.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Electricity Bill Calculator",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-electricity-bill-calculator.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Control Flow: Conditionals and Loops",
+        "description": "Making decisions with if and switch, repeating work with for, while and do...while, and iterating collections.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts",
+            "description": "Conditionals, loops and iteration.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Conditionals: if, else and switch",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-conditionals-if-else-and-switch.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+                    "title": "Control flow and error handling (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Loops: for, while and do...while",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-loops-for-while-and-do-while.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+                    "title": "Loops and iteration (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Iterating Collections with for...of and for...in",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-iterating-collections-with-for-of-and-for-in.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+                    "title": "Loops and iteration (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+                    "title": "Control flow and error handling (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Practice: Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-practice-control-flow.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-control-flow.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: Number Guessing Referee",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-number-guessing-referee.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "Functions and Scope",
+        "description": "Declaring and calling functions, arrow functions, default and rest parameters, callbacks, scope, hoisting, pure functions and recursion.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Concepts",
+            "description": "Functions, arrow functions and scope.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Declaring and Calling Functions",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-declaring-and-calling-functions.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+                    "title": "Functions guide (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l02",
+                "title": "Arrow Functions, Rest Parameters and Callbacks",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-arrow-functions-rest-parameters-and-callbacks.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+                    "title": "Arrow function expressions (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+                    "title": "Rest parameters (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+                    "title": "Functions guide (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l03",
+                "title": "Scope, Hoisting and Pure Functions",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-scope-hoisting-and-pure-functions.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope",
+                    "title": "Scope (MDN Web Docs glossary)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+                    "title": "Functions guide (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Practice: Functions",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-practice-functions.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m04-l05",
+                "title": "Quiz: Functions and Scope",
+                "type": "text",
+                "bodyFile": "lessons/m04/l05-quiz-functions-and-scope.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m04-l06",
+                "title": "Assignment: Password Strength Checker",
+                "type": "text",
+                "bodyFile": "lessons/m04/l06-assignment-password-strength-checker.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-source-code.txt",
+                    "title": "Module 4 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "Arrays",
+        "description": "Creating and changing arrays, searching, transforming with map/filter/reduce, sorting and working with grids.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Concepts",
+            "description": "Array basics, transformations and sorting.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Array Basics: Creating, Reading and Changing Arrays",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-array-basics-creating-reading-and-changing-array.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+                    "title": "Array reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+                    "title": "Indexed collections (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Transforming Arrays with map, filter and reduce",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-transforming-arrays-with-map-filter-and-reduce.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+                    "title": "Array reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+                    "title": "Arrow function expressions (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l03",
+                "title": "Sorting and Multidimensional Arrays",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-sorting-and-multidimensional-arrays.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+                    "title": "Array reference (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Practice: Arrays",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-practice-arrays.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m05-l05",
+                "title": "Quiz: Arrays",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-quiz-arrays.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m05-l06",
+                "title": "Assignment: Student Grade Book",
+                "type": "text",
+                "bodyFile": "lessons/m05/l06-assignment-student-grade-book.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-source-code.txt",
+                    "title": "Module 5 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "Objects and JSON",
+        "description": "Object literals, properties and methods, iteration, copying and merging, nested data, optional chaining and JSON.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Concepts",
+            "description": "Objects, nested data and JSON.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "Objects: Properties, Methods and Iteration",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-objects-properties-methods-and-iteration.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+                    "title": "Working with objects (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Copying, Merging and Nested Data",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-copying-merging-and-nested-data.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+                    "title": "Working with objects (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+                    "title": "Spread syntax (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l03",
+                "title": "JSON: Serialising and Parsing Data",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-json-serialising-and-parsing-data.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+                    "title": "JSON reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+                    "title": "Working with objects (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Practice: Objects and JSON",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-practice-objects-and-json.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m06-l05",
+                "title": "Quiz: Objects and JSON",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-quiz-objects-and-json.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m06-l06",
+                "title": "Assignment: Library Catalogue",
+                "type": "text",
+                "bodyFile": "lessons/m06/l06-assignment-library-catalogue.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-source-code.txt",
+                    "title": "Module 6 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "Strings and Regular Expressions",
+        "description": "String methods, template literals, Unicode, and pattern matching with regular expressions.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Concepts",
+            "description": "Strings and regular expressions.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Working with Strings",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-working-with-strings.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+                    "title": "String reference (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "Regular Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-regular-expressions.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+                    "title": "Regular expressions guide (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+                    "title": "String reference (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Practice: Strings and Regular Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-practice-strings-and-regular-expressions.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Quiz: Strings and Regular Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-quiz-strings-and-regular-expressions.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m07-l05",
+                "title": "Assignment: Text Analyser",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-assignment-text-analyser.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-source-code.txt",
+                    "title": "Module 7 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "Modern ES2015+ Syntax, Map, Set and Modules",
+        "description": "Destructuring, spread and rest syntax, optional chaining, nullish coalescing, Map, Set and ES modules.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Concepts",
+            "description": "Modern syntax, keyed collections and modules.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Destructuring, Spread, Rest and Modern Operators",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-destructuring-spread-rest-and-modern-operators.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+                    "title": "Destructuring reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+                    "title": "Spread syntax (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+                    "title": "Rest parameters (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l02",
+                "title": "Keyed Collections: Map and Set",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-keyed-collections-map-and-set.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
+                    "title": "Keyed collections: Map and Set (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+                    "title": "Array reference (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l03",
+                "title": "JavaScript Modules: ES Modules (ESM) vs CommonJS",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-javascript-modules-es-modules-esm-vs-commonjs.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+                    "title": "JavaScript modules guide (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/esm.html",
+                    "title": "ECMAScript modules (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/modules.html",
+                    "title": "CommonJS modules (Node.js docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Practice: Modern Syntax, Map and Set",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-practice-modern-syntax-map-and-set.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m08-l05",
+                "title": "Quiz: Modern ES2015+ Syntax, Map, Set and Modules",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-quiz-modern-es2015-syntax-map-set-and-modules.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m08-l06",
+                "title": "Assignment: Inventory & Tag Index with Map and Set",
+                "type": "text",
+                "bodyFile": "lessons/m08/l06-assignment-inventory-tag-index-with-map-and-set.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-source-code.txt",
+                    "title": "Module 8 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "Closures, `this` Binding and Prototypes",
+        "description": "Lexical closures, private state factories, this rules, bind/call/apply and JavaScript's prototype chain.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Concepts",
+            "description": "Closures, this and prototypes.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Closures and Lexical Scope in Practice",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-closures-and-lexical-scope-in-practice.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+                    "title": "Closures (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope",
+                    "title": "Scope (MDN Web Docs glossary)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l02",
+                "title": "The `this` Keyword, call/apply/bind and Prototypes",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-the-this-keyword-call-apply-bind-and-prototypes.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+                    "title": "The this keyword (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain",
+                    "title": "Inheritance and the prototype chain (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Practice: Closures, `this` and Prototypes",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-practice-closures-this-and-prototypes.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Quiz: Closures, `this` and Prototypes",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-quiz-closures-this-and-prototypes.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m09-l05",
+                "title": "Assignment: Configurable Event-Hook Middleware Pipeline",
+                "type": "text",
+                "bodyFile": "lessons/m09/l05-assignment-configurable-event-hook-middleware-pi.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-source-code.txt",
+                    "title": "Module 9 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "Object-Oriented JavaScript: Classes and Composition",
+        "description": "ES2015+ classes, #private fields, getters and setters, static methods, extends/super and composition.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Concepts",
+            "description": "Classes, encapsulation and composition.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "ES2015+ Classes, Private Fields and Getters/Setters",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-es2015-classes-private-fields-and-getters-setter.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes",
+                    "title": "Classes reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties",
+                    "title": "Private properties (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=PFmuCDHHpwk",
+                    "title": "Video: Object-oriented Programming in JavaScript: Made Super Simple | Mosh (Programming with Mosh)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Inheritance (`extends`/`super`) vs Composition",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-inheritance-extends-super-vs-composition.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes",
+                    "title": "Classes reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain",
+                    "title": "Inheritance and the prototype chain (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Practice: OOP, Classes and Composition",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-practice-oop-classes-and-composition.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Quiz: JavaScript Classes and OOP",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-quiz-javascript-classes-and-oop.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m10-l05",
+                "title": "Assignment: Classroom Course & Enrolment System",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-assignment-classroom-course-enrolment-system.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-source-code.txt",
+                    "title": "Module 10 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "Error Handling, Debugging and Code Quality",
+        "description": "try/catch/finally, custom Error subclasses, error cause chains, debugging tools and defensive validation.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Concepts",
+            "description": "Exceptions, custom errors and debugging.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "Error Handling with try/catch/finally and Custom Errors",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-error-handling-with-try-catch-finally-and-custom.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+                    "title": "try...catch reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error",
+                    "title": "Error reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+                    "title": "Control flow and error handling (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "Debugging JavaScript in Node.js, DevTools and ESLint",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-debugging-javascript-in-node-js-devtools-and-esl.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript",
+                    "title": "Debugging JavaScript (MDN Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/en/learn/getting-started/debugging",
+                    "title": "Debugging Node.js (nodejs.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.chrome.com/docs/devtools/javascript",
+                    "title": "Debug JavaScript in Chrome DevTools (Chrome for Developers)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://eslint.org/docs/latest/use/getting-started",
+                    "title": "Getting started with ESLint (eslint.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://prettier.io/docs/install",
+                    "title": "Prettier installation (prettier.io)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Practice: Error Handling and Debugging",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-practice-error-handling-and-debugging.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Quiz: Error Handling and Debugging",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-quiz-error-handling-and-debugging.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m11-l05",
+                "title": "Assignment: Resilient CSV Record Importer",
+                "type": "text",
+                "bodyFile": "lessons/m11/l05-assignment-resilient-csv-record-importer.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-source-code.txt",
+                    "title": "Module 11 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "Asynchronous JavaScript: Event Loop and Promises",
+        "description": "The event loop, microtasks vs macrotasks, callbacks, Promises, chaining and Promise combinators.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Concepts",
+            "description": "Event loop and Promises.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "The Event Loop, Callbacks and Timers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-the-event-loop-callbacks-and-timers.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+                    "title": "The event loop (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=PoRJizFvM7s",
+                    "title": "Video: Async JS Crash Course - Callbacks, Promises, Async Await (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Promises: Creation, Chaining and Combinators",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-promises-creation-chaining-and-combinators.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+                    "title": "Using promises (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=ZYb_ZU8LNxs",
+                    "title": "Video: Asynchronous JavaScript Course (Async/Await, Promises, Callbacks) (freeCodeCamp.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m12-l03",
+                "title": "Practice: Event Loop and Promises",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-practice-event-loop-and-promises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Quiz: Event Loop and Promises",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-quiz-event-loop-and-promises.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m12-l05",
+                "title": "Assignment: Concurrent Task Runner with Promise Combinators",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-assignment-concurrent-task-runner-with-promise-c.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-source-code.txt",
+                    "title": "Module 12 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "Async/Await, Concurrency Patterns and Fetch API",
+        "description": "async/await, error handling, parallel Promise.all, Fetch API, HTTP status checks and AbortSignal.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Concepts",
+            "description": "async/await and the Fetch API.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Async/Await and Sequential vs Parallel Execution",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-async-await-and-sequential-vs-parallel-execution.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+                    "title": "async function reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+                    "title": "Using promises (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=ZYb_ZU8LNxs",
+                    "title": "Video: Asynchronous JavaScript Course (Async/Await, Promises, Callbacks) (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "The Fetch API, HTTP Methods and Error Checking",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-the-fetch-api-http-methods-and-error-checking.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+                    "title": "Using the Fetch API (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+                    "title": "HTTP request methods (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Practice: Async/Await and Fetch",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-practice-async-await-and-fetch.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Quiz: Async/Await and Fetch API",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-quiz-async-await-and-fetch-api.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m13-l05",
+                "title": "Assignment: Concurrent API Aggregator Client",
+                "type": "text",
+                "bodyFile": "lessons/m13/l05-assignment-concurrent-api-aggregator-client.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-source-code.txt",
+                    "title": "Module 13 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "The Browser DOM, Events and Web Storage",
+        "description": "Querying and safely updating the DOM, event delegation, form handling, localStorage persistence and testable UI architecture.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Concepts",
+            "description": "Browser DOM, events and Web Storage.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "The Browser DOM: Querying, Creating and Updating Elements",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-the-browser-dom-querying-creating-and-updating-e.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=0ik6X4DJKCc",
+                    "title": "Video: JavaScript DOM Crash Course - Part 1 (Traversy Media)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.chrome.com/docs/devtools/console",
+                    "title": "Chrome DevTools Console overview (Chrome for Developers)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "Browser Events, Delegation and Web Storage (`localStorage`)",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-browser-events-delegation-and-web-storage-locals.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+                    "title": "addEventListener reference (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+                    "title": "Window.localStorage (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=0ik6X4DJKCc",
+                    "title": "Video: JavaScript DOM Crash Course - Part 1 (Traversy Media)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Practice: DOM, Events and Storage",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-practice-dom-events-and-storage.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m14-l04",
+                "title": "Quiz: Browser DOM, Events and Storage",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-quiz-browser-dom-events-and-storage.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m14-l05",
+                "title": "Assignment: Testable Todo State & Delegated UI Engine",
+                "type": "text",
+                "bodyFile": "lessons/m14/l05-assignment-testable-todo-state-delegated-ui-engi.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-source-code.txt",
+                    "title": "Module 14 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "Node.js Core: File System, Paths, Events and Processes",
+        "description": "node:fs/promises, node:path, EventEmitter, process.argv and cross-platform CLI utilities.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Concepts",
+            "description": "Files, paths, events and process.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Node.js File System (`node:fs/promises`) and `node:path`",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-node-js-file-system-node-fs-promises-and-node-pa.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/fs.html",
+                    "title": "File system module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/path.html",
+                    "title": "Path module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=TlB_eWDSMt4",
+                    "title": "Video: Node.js Tutorial for Beginners: Learn Node in 1 Hour (Programming with Mosh)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "Node.js Events (`EventEmitter`) and `process`",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-node-js-events-eventemitter-and-process.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/events.html",
+                    "title": "Events module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/process.html",
+                    "title": "Process object (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+                    "title": "Introduction to Node.js (nodejs.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Practice: Node.js Core Modules",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-practice-node-js-core-modules.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Quiz: Node.js Core Modules",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-quiz-node-js-core-modules.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m15-l05",
+                "title": "Assignment: Directory Indexer & Evented File Audit",
+                "type": "text",
+                "bodyFile": "lessons/m15/l05-assignment-directory-indexer-evented-file-audit.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-source-code.txt",
+                    "title": "Module 15 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "HTTP Servers and REST APIs in Node.js",
+        "description": "node:http server creation, URL routing and query parsing, JSON request bodies, REST CRUD and status codes.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Concepts",
+            "description": "HTTP servers and REST APIs.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Building HTTP Servers with `node:http`",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-building-http-servers-with-node-http.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/http.html",
+                    "title": "HTTP module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+                    "title": "HTTP request methods (MDN Web Docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "Designing REST APIs: Resources, Status Codes and CRUD",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-designing-rest-apis-resources-status-codes-and-c.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/http.html",
+                    "title": "HTTP module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+                    "title": "Using the Fetch API (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+                    "title": "HTTP request methods (MDN Web Docs)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Practice: HTTP Servers and REST APIs",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-practice-http-servers-and-rest-apis.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m16-l04",
+                "title": "Quiz: HTTP Servers and REST APIs",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-quiz-http-servers-and-rest-apis.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m16-l05",
+                "title": "Assignment: Notes & Tag REST API Server",
+                "type": "text",
+                "bodyFile": "lessons/m16/l05-assignment-notes-tag-rest-api-server.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-source-code.txt",
+                    "title": "Module 16 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "Automated Testing with node:test and node:assert",
+        "description": "Unit and integration testing in Node.js with node:test, node:assert/strict, mocks and hooks.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Concepts",
+            "description": "node:test and strict assertions.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Unit Testing with `node:test` and `node:assert/strict`",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-unit-testing-with-node-test-and-node-assert-stri.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/test.html",
+                    "title": "Test runner node:test (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/assert.html",
+                    "title": "Assert module (Node.js docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "Mocks, Setup/Teardown Hooks and Testing Async APIs",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-mocks-setup-teardown-hooks-and-testing-async-api.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/test.html",
+                    "title": "Test runner node:test (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/api/assert.html",
+                    "title": "Assert module (Node.js docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://nodejs.org/en/learn/getting-started/debugging",
+                    "title": "Debugging Node.js (nodejs.org)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Practice",
+            "description": "Graded exercises with solutions.",
+            "lessons": [
+              {
+                "key": "m17-l03",
+                "title": "Practice: Automated Testing Drills",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-practice-automated-testing-drills.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Quiz: Automated Testing with node:test",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-quiz-automated-testing-with-node-test.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m17-l05",
+                "title": "Assignment: Tested Discount & Coupon Engine Suite",
+                "type": "text",
+                "bodyFile": "lessons/m17/l05-assignment-tested-discount-coupon-engine-suite.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-source-code.txt",
+                    "title": "Module 17 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m18",
+        "title": "Capstone Project, Revision and Final Assessment",
+        "description": "Course-wide revision, interview prep, code-review drills, Expense Tracker REST capstone and final assessment.",
+        "sections": [
+          {
+            "key": "m18-s1",
+            "title": "Revision",
+            "description": "Course synthesis and review drills.",
+            "lessons": [
+              {
+                "key": "m18-l01",
+                "title": "Course Revision and JavaScript Technical Interview Prep",
+                "type": "text",
+                "bodyFile": "lessons/m18/l01-course-revision-and-javascript-technical-intervi.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+                    "title": "JavaScript documentation (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://tc39.es/ecma262/",
+                    "title": "ECMAScript Language Specification (TC39)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+                    "title": "The event loop (MDN Web Docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=3PHXvlpOkf4",
+                    "title": "Video: Build 15 JavaScript Projects - Vanilla JavaScript Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m18-l02",
+                "title": "Practice: Full-Stack JS Code Review Drills",
+                "type": "text",
+                "bodyFile": "lessons/m18/l02-practice-full-stack-js-code-review-drills.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m18-s2",
+            "title": "Assessment",
+            "description": "Capstone project and final assessment.",
+            "lessons": [
+              {
+                "key": "m18-l03",
+                "title": "Capstone Project: Personal Expense Tracker REST API & Test Suite",
+                "type": "text",
+                "bodyFile": "lessons/m18/l03-capstone-project-personal-expense-tracker-rest-a.md",
+                "durationMinutes": 120,
+                "resources": []
+              },
+              {
+                "key": "m18-l04",
+                "title": "Final Assessment: Comprehensive JavaScript Mastery",
+                "type": "text",
+                "bodyFile": "lessons/m18/l04-final-assessment-comprehensive-javascript-master.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m18-source-code.txt",
+                    "title": "Module 18 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

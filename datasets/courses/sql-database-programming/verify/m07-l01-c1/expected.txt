@@ -1,0 +1,4 @@
+ all_rows | with_rep | unique_reps | total_amount | web_sales |   regions    
+----------+----------+-------------+--------------+-----------+--------------
+        4 |        3 |           2 |          800 |         3 | North, South
+(1 row)

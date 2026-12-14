@@ -1,0 +1,589 @@
+{
+ "course": "JS-101",
+ "lessons": 96,
+ "words": 36437,
+ "minWords": 300,
+ "medianWords": 333,
+ "videos": 8,
+ "docLinks": 57,
+ "links": [],
+ "problems": [],
+ "lessonStats": [
+  {
+   "key": "m01-l01",
+   "title": "Course Overview and What JavaScript Is",
+   "words": 913,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l02",
+   "title": "Installing Node.js, VS Code and Browser DevTools",
+   "words": 798,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l03",
+   "title": "Your First Program and Running the Course Examples",
+   "words": 647,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m01-l04",
+   "title": "Practice: First Programs",
+   "words": 480,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m01-l05",
+   "title": "Quiz: Getting Started",
+   "words": 364,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l06",
+   "title": "Assignment: Personal Profile Printer",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m02-l01",
+   "title": "Variables with let, const and var",
+   "words": 650,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l02",
+   "title": "Data Types and typeof",
+   "words": 712,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l03",
+   "title": "Operators and Type Coercion",
+   "words": 538,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l04",
+   "title": "Practice: Variables, Types and Operators",
+   "words": 325,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m02-l05",
+   "title": "Quiz: Variables, Types and Operators",
+   "words": 365,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m02-l06",
+   "title": "Assignment: Electricity Bill Calculator",
+   "words": 343,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l01",
+   "title": "Conditionals: if, else and switch",
+   "words": 518,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l02",
+   "title": "Loops: for, while and do...while",
+   "words": 529,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l03",
+   "title": "Iterating Collections with for...of and for...in",
+   "words": 430,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l04",
+   "title": "Practice: Control Flow",
+   "words": 351,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m03-l05",
+   "title": "Quiz: Control Flow",
+   "words": 322,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m03-l06",
+   "title": "Assignment: Number Guessing Referee",
+   "words": 346,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l01",
+   "title": "Declaring and Calling Functions",
+   "words": 496,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m04-l02",
+   "title": "Arrow Functions, Rest Parameters and Callbacks",
+   "words": 413,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m04-l03",
+   "title": "Scope, Hoisting and Pure Functions",
+   "words": 519,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m04-l04",
+   "title": "Practice: Functions",
+   "words": 396,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m04-l05",
+   "title": "Quiz: Functions and Scope",
+   "words": 406,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m04-l06",
+   "title": "Assignment: Password Strength Checker",
+   "words": 333,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l01",
+   "title": "Array Basics: Creating, Reading and Changing Arrays",
+   "words": 537,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l02",
+   "title": "Transforming Arrays with map, filter and reduce",
+   "words": 509,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l03",
+   "title": "Sorting and Multidimensional Arrays",
+   "words": 387,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l04",
+   "title": "Practice: Arrays",
+   "words": 333,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m05-l05",
+   "title": "Quiz: Arrays",
+   "words": 338,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m05-l06",
+   "title": "Assignment: Student Grade Book",
+   "words": 323,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l01",
+   "title": "Objects: Properties, Methods and Iteration",
+   "words": 547,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l02",
+   "title": "Copying, Merging and Nested Data",
+   "words": 404,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l03",
+   "title": "JSON: Serialising and Parsing Data",
+   "words": 520,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l04",
+   "title": "Practice: Objects and JSON",
+   "words": 335,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m06-l05",
+   "title": "Quiz: Objects and JSON",
+   "words": 355,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m06-l06",
+   "title": "Assignment: Library Catalogue",
+   "words": 321,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l01",
+   "title": "Working with Strings",
+   "words": 506,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m07-l02",
+   "title": "Regular Expressions",
+   "words": 563,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m07-l03",
+   "title": "Practice: Strings and Regular Expressions",
+   "words": 301,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m07-l04",
+   "title": "Quiz: Strings and Regular Expressions",
+   "words": 336,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m07-l05",
+   "title": "Assignment: Text Analyser",
+   "words": 336,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l01",
+   "title": "Destructuring, Spread, Rest and Modern Operators",
+   "words": 321,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l02",
+   "title": "Keyed Collections: Map and Set",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l03",
+   "title": "JavaScript Modules: ES Modules (ESM) vs CommonJS",
+   "words": 319,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m08-l04",
+   "title": "Practice: Modern Syntax, Map and Set",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l05",
+   "title": "Quiz: Modern ES2015+ Syntax, Map, Set and Modules",
+   "words": 339,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m08-l06",
+   "title": "Assignment: Inventory & Tag Index with Map and Set",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l01",
+   "title": "Closures and Lexical Scope in Practice",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l02",
+   "title": "The `this` Keyword, call/apply/bind and Prototypes",
+   "words": 327,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l03",
+   "title": "Practice: Closures, `this` and Prototypes",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l04",
+   "title": "Quiz: Closures, `this` and Prototypes",
+   "words": 414,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m09-l05",
+   "title": "Assignment: Configurable Event-Hook Middleware Pipeline",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l01",
+   "title": "ES2015+ Classes, Private Fields and Getters/Setters",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l02",
+   "title": "Inheritance (`extends`/`super`) vs Composition",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l03",
+   "title": "Practice: OOP, Classes and Composition",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l04",
+   "title": "Quiz: JavaScript Classes and OOP",
+   "words": 367,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m10-l05",
+   "title": "Assignment: Classroom Course & Enrolment System",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l01",
+   "title": "Error Handling with try/catch/finally and Custom Errors",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l02",
+   "title": "Debugging JavaScript in Node.js, DevTools and ESLint",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l03",
+   "title": "Practice: Error Handling and Debugging",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l04",
+   "title": "Quiz: Error Handling and Debugging",
+   "words": 361,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m11-l05",
+   "title": "Assignment: Resilient CSV Record Importer",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l01",
+   "title": "The Event Loop, Callbacks and Timers",
+   "words": 329,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l02",
+   "title": "Promises: Creation, Chaining and Combinators",
+   "words": 315,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l03",
+   "title": "Practice: Event Loop and Promises",
+   "words": 300,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l04",
+   "title": "Quiz: Event Loop and Promises",
+   "words": 386,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m12-l05",
+   "title": "Assignment: Concurrent Task Runner with Promise Combinators",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l01",
+   "title": "Async/Await and Sequential vs Parallel Execution",
+   "words": 318,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l02",
+   "title": "The Fetch API, HTTP Methods and Error Checking",
+   "words": 309,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l03",
+   "title": "Practice: Async/Await and Fetch",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l04",
+   "title": "Quiz: Async/Await and Fetch API",
+   "words": 336,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m13-l05",
+   "title": "Assignment: Concurrent API Aggregator Client",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l01",
+   "title": "The Browser DOM: Querying, Creating and Updating Elements",
+   "words": 334,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l02",
+   "title": "Browser Events, Delegation and Web Storage (`localStorage`)",
+   "words": 310,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m14-l03",
+   "title": "Practice: DOM, Events and Storage",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l04",
+   "title": "Quiz: Browser DOM, Events and Storage",
+   "words": 453,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m14-l05",
+   "title": "Assignment: Testable Todo State & Delegated UI Engine",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l01",
+   "title": "Node.js File System (`node:fs/promises`) and `node:path`",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l02",
+   "title": "Node.js Events (`EventEmitter`) and `process`",
+   "words": 308,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l03",
+   "title": "Practice: Node.js Core Modules",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l04",
+   "title": "Quiz: Node.js Core Modules",
+   "words": 435,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m15-l05",
+   "title": "Assignment: Directory Indexer & Evented File Audit",
+   "words": 309,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l01",
+   "title": "Building HTTP Servers with `node:http`",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l02",
+   "title": "Designing REST APIs: Resources, Status Codes and CRUD",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l03",
+   "title": "Practice: HTTP Servers and REST APIs",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l04",
+   "title": "Quiz: HTTP Servers and REST APIs",
+   "words": 380,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m16-l05",
+   "title": "Assignment: Notes & Tag REST API Server",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l01",
+   "title": "Unit Testing with `node:test` and `node:assert/strict`",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l02",
+   "title": "Mocks, Setup/Teardown Hooks and Testing Async APIs",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l03",
+   "title": "Practice: Automated Testing Drills",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l04",
+   "title": "Quiz: Automated Testing with node:test",
+   "words": 419,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m17-l05",
+   "title": "Assignment: Tested Discount & Coupon Engine Suite",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l01",
+   "title": "Course Revision and JavaScript Technical Interview Prep",
+   "words": 300,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l02",
+   "title": "Practice: Full-Stack JS Code Review Drills",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l03",
+   "title": "Capstone Project: Personal Expense Tracker REST API & Test Suite",
+   "words": 393,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l04",
+   "title": "Final Assessment: Comprehensive JavaScript Mastery",
+   "words": 464,
+   "codeBlocks": 0
+  }
+ ]
+}

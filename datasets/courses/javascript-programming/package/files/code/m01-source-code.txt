@@ -1,0 +1,92 @@
+JS-101 JavaScript Programming - Module 1: Getting Started with JavaScript
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Environment check [m01-l02-c1]  ===
+const major = Number(process.versions.node.split(".")[0]);
+console.log("Node.js is installed:", typeof process.versions.node === "string");
+console.log("Major version at least 18:", major >= 18);
+console.log("typeof document:", typeof document);
+console.log("typeof require:", typeof require);
+
+=== Hello world with values [m01-l03-c1]  ===
+console.log("Hello, world!");
+console.log("The answer is", 42);
+console.log("2 + 3 =", 2 + 3);
+console.log("Hello" + ", " + "JavaScript");
+
+=== A small receipt with template literals [m01-l03-c2]  ===
+const item = "Notebook";
+const price = 3.5;
+const quantity = 4;
+const total = price * quantity;
+
+console.log(`Item: ${item}`);
+console.log(`Quantity: ${quantity}`);
+console.log(`Total: ${total.toFixed(2)}`);
+console.log(`Paid in full: ${total <= 20}`);
+
+=== Seeing a runtime error [m01-l03-c3]  ===
+console.log("Before the error");
+console.lgo("This line has a typo");
+console.log("Never printed");
+
+=== Solution 2: arithmetic table [m01-l04-c1]  ===
+const a = 17;
+const b = 5;
+console.log(`${a} + ${b} = ${a + b}`);
+console.log(`${a} - ${b} = ${a - b}`);
+console.log(`${a} * ${b} = ${a * b}`);
+console.log(`${a} / ${b} = ${(a / b).toFixed(2)}`);
+console.log(`${a} % ${b} = ${a % b}`);
+
+=== Solution 3: unit converter [m01-l04-c2]  ===
+const flourGrams = 250;
+const milkLitres = 0.4;
+const OZ_PER_GRAM = 0.035274;
+const CUPS_PER_LITRE = 4.22675;
+
+console.log(`Flour: ${flourGrams} g = ${(flourGrams * OZ_PER_GRAM).toFixed(1)} oz`);
+console.log(`Milk: ${milkLitres} l = ${(milkLitres * CUPS_PER_LITRE).toFixed(1)} cups`);
+
+=== Solution 4: fixed welcome message [m01-l04-c3]  ===
+const name = "Asha";
+const count = 3;
+console.log(`Welcome, ${name}! You have ${count} new messages.`);
+
+=== Solution 5: till slip [m01-l04-c4]  ===
+const tax = 0.08;
+const coffee = 2 * 2.8;
+const sandwich = 1 * 5.45;
+const cookies = 3 * 1.2;
+const subtotal = coffee + sandwich + cookies;
+const taxAmount = subtotal * tax;
+
+console.log("Coffee".padEnd(10) + "x2".padStart(4) + coffee.toFixed(2).padStart(8));
+console.log("Sandwich".padEnd(10) + "x1".padStart(4) + sandwich.toFixed(2).padStart(8));
+console.log("Cookie".padEnd(10) + "x3".padStart(4) + cookies.toFixed(2).padStart(8));
+console.log("-".repeat(22));
+console.log("Subtotal".padEnd(14) + subtotal.toFixed(2).padStart(8));
+console.log("Tax 8%".padEnd(14) + taxAmount.toFixed(2).padStart(8));
+console.log("Total".padEnd(14) + (subtotal + taxAmount).toFixed(2).padStart(8));
+
+=== Profile printer reference solution [m01-l06-a1]  ===
+// Profile printer: shows a learner's details and two derived values.
+const CURRENT_YEAR = 2026;
+const COURSE_WEEKS = 12;
+
+const name = "Ravi Kumar";
+const city = "Chennai";
+const birthYear = 2004;
+const hoursPerWeek = 6;
+
+const age = CURRENT_YEAR - birthYear;
+const totalHours = hoursPerWeek * COURSE_WEEKS;
+const border = "=".repeat(30);
+
+console.log(border);
+console.log(`${"Name".padEnd(12)}: ${name}`);
+console.log(`${"City".padEnd(12)}: ${city}`);
+console.log(`${"Age in 2026".padEnd(12)}: ${age}`);
+console.log(`${"Hours/week".padEnd(12)}: ${hoursPerWeek}`);
+console.log(`${"Course hours".padEnd(12)}: ${totalHours}`);
+console.log(border);

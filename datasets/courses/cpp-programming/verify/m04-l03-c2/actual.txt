@@ -1,0 +1,5 @@
+5 5 1
+121 palindrome
+1331 palindrome
+123 not a palindrome
+10 not a palindrome

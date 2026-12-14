@@ -1,0 +1,5 @@
+50: high
+25: low
+40: low
+42: correct
+attempts: 4

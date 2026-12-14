@@ -1,0 +1,6 @@
+host=api.example.com port=443 retries=0 tls=true
+Top 2: 98 85 Rest: [ 79, 74 ]
+Asha (Pune)
+Guest (Unknown)
+Zip: N/A
+Retries kept: 0

@@ -1,0 +1,12 @@
+add 1: true
+add 2: true
+dup 1: false
+checkout 978-01: true
+checkout 978-01 again: false
+#1 [978-01] Effective Modern C++ -> checked out
+#2 [978-02] C++ Concurrency in Action -> available
+Available: 1/2
+return 978-01: true
+#1 [978-01] Effective Modern C++ -> available
+#2 [978-02] C++ Concurrency in Action -> available
+Available: 2/2

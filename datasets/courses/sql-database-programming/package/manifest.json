@@ -1,0 +1,1575 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "SQL and Database Programming",
+    "description": "A complete, hands-on SQL and database programming course using PostgreSQL 16: relational concepts, tables, types, constraints, CRUD and upsert, filtering, grouping, joins, subqueries, views, CTEs, window functions, PL/pgSQL functions and procedures, triggers, transactions, ACID, normalisation, indexing, EXPLAIN ANALYZE, security, backup, and a capstone library database verified on PostgreSQL 16.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "SQL-101",
+    "title": "SQL and Database Programming",
+    "summary": "A complete, hands-on SQL and database programming course using PostgreSQL 16: relational concepts, tables, types, constraints, CRUD and upsert, filtering, grouping, joins, subqueries, views, CTEs, window functions, PL/pgSQL functions and procedures, triggers, transactions, ACID, normalisation, indexing, EXPLAIN ANALYZE, security, backup, and a capstone library database verified on PostgreSQL 16.",
+    "description": "## About this course\n\nThis course teaches SQL, the language used to define, change and query relational databases, together with\nthe database programming features that real applications rely on: functions, procedures, triggers and\ntransactions. It also teaches you how to **design** a database, keep it fast and keep it safe.\n\n**Dialect: PostgreSQL 16.** All examples are written for and tested on PostgreSQL 16. Most of what you learn\nis standard SQL and works in every relational database. Where MySQL, SQL Server or SQLite behave differently\n(for example auto-increment columns, string concatenation, `LIMIT` versus `TOP`, or procedural languages),\nthe lesson says so briefly. Those other systems are not run in this course.\n\n## Prerequisites\n\n- Comfortable using a computer, installing software and working with files and folders.\n- Basic use of a terminal (opening it, changing directory, running a command) helps; module 1 shows what you need.\n- No programming or database experience is required. Some experience with any programming language makes\n  the PL/pgSQL modules easier, but they start from the basics.\n\n## Installation\n\nModule 1 walks you through installing PostgreSQL 16 from the official sources on Windows, macOS and Linux,\nusing the `psql` command-line client and the pgAdmin graphical tool, and running your first query.\n\n## How the course is organised\n\nThe course has 16 modules that move from beginner to intermediate, advanced, practical projects and industry\nreadiness. Every module has three sections:\n\n1. **Concepts**: lessons with explanations, tables, complete example scripts, their exact output and a\n   line-by-line explanation, followed by common mistakes.\n2. **Practice**: graded exercises (beginner, intermediate, advanced), a debugging exercise and a real-world\n   scenario, with solutions.\n3. **Assessment**: a quiz with an answer key, and an assignment with requirements, a 100-point rubric and a\n   reference solution.\n\nModule 16 contains the capstone project (a library management database with reports) and the final\nassessment. Every example script creates its own tables, so you can run it in a new, empty database with\n`psql -X -v ON_ERROR_STOP=1 -f main.sql`. The last lesson of each module has a downloadable file with every\nscript of that module.\n",
+    "learningObjectives": [
+      "Explain what relational databases are and how tables, rows, keys and relationships model real data.",
+      "Install PostgreSQL 16 and work with databases using psql and pgAdmin.",
+      "Create databases and tables with suitable data types and constraints that protect data integrity.",
+      "Insert, update, delete and upsert data safely, using RETURNING and transactions.",
+      "Write SELECT queries with filtering, sorting, aggregation, grouping, joins, subqueries and set operations.",
+      "Use views, common table expressions (including recursive ones) and window functions for reporting.",
+      "Write PL/pgSQL functions, procedures and triggers that implement business rules in the database.",
+      "Control concurrency with transactions, isolation levels and locking.",
+      "Design normalised schemas from requirements and explain the trade-offs of denormalisation.",
+      "Read query plans with EXPLAIN and use indexes to make slow queries fast.",
+      "Secure a database with roles and privileges, prevent SQL injection, and plan backup and recovery.",
+      "Build a complete database project with a schema, business rules and reports."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with Databases and PostgreSQL",
+        "description": "What databases and SQL are, relational concepts, installing PostgreSQL 16 with psql and pgAdmin, and running your first scripts.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Concepts",
+            "description": "Database fundamentals, the relational model and setting up PostgreSQL 16.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Course Overview and Database Fundamentals",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-course-overview-and-database-fundamentals.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial.html",
+                    "title": "PostgreSQL 16 Tutorial (PostgreSQL documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Relational Database Concepts",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-relational-database-concepts.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-concepts.html",
+                    "title": "Concepts (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-fk.html",
+                    "title": "Foreign Keys tutorial (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Installing PostgreSQL 16, psql and pgAdmin",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-installing-postgresql-16-psql-and-pgadmin.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/download/",
+                    "title": "Downloads (PostgreSQL)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/download/windows/",
+                    "title": "Windows installers (PostgreSQL)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/download/macosx/",
+                    "title": "macOS packages (PostgreSQL)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/download/linux/",
+                    "title": "Linux downloads (PostgreSQL)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/app-psql.html",
+                    "title": "psql reference (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l04",
+                "title": "Your First SQL Script and Running the Course Examples",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-your-first-sql-script-and-running-the-course-exa.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-syntax-lexical.html",
+                    "title": "Lexical Structure of SQL (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Exercises on running scripts and modelling simple data.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Practice: Getting Started with SQL",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-practice-getting-started-with-sql.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 1.",
+            "lessons": [
+              {
+                "key": "m01-l06",
+                "title": "Quiz: Databases and PostgreSQL Basics",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-quiz-databases-and-postgresql-basics.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l07",
+                "title": "Assignment: A Personal Book Collection Database",
+                "type": "text",
+                "bodyFile": "lessons/m01/l07-assignment-a-personal-book-collection-database.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "SQL Syntax, Databases and Tables",
+        "description": "The building blocks of SQL statements, creating databases, schemas and tables, and changing table structure safely.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts",
+            "description": "Lexical rules, CREATE and ALTER.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "SQL Syntax: Statements, Identifiers, Literals and Comments",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-sql-syntax-statements-identifiers-literals-and-c.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-syntax-lexical.html",
+                    "title": "Lexical Structure (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Creating Databases, Schemas and Tables",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-creating-databases-schemas-and-tables.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/ddl.html",
+                    "title": "Data Definition (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Changing Table Structure with ALTER, DROP and TRUNCATE",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-changing-table-structure-with-alter-drop-and-tru.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/dml.html",
+                    "title": "Data Manipulation (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Exercises on syntax and table definition.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Practice: Syntax, Tables and Schema Changes",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-practice-syntax-tables-and-schema-changes.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 2.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: SQL Syntax and Table Definition",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-sql-syntax-and-table-definition.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Designing and Evolving a Clinic Schema",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-designing-and-evolving-a-clinic-schem.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Data Types",
+        "description": "Numbers, text, booleans, dates and times, enumerations, arrays and JSON, and how to choose the right type.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts",
+            "description": "PostgreSQL data types in depth.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Numeric, Text and Boolean Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-numeric-text-and-boolean-types.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/datatype.html",
+                    "title": "Data Types (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/datatype-numeric.html",
+                    "title": "Numeric Types (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Dates, Times, Time Zones and Intervals",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-dates-times-time-zones-and-intervals.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/functions-datetime.html",
+                    "title": "Date/Time Functions and Operators (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Casting, Enumerations, Arrays, JSON and Choosing Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-casting-enumerations-arrays-json-and-choosing-ty.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/datatype.html",
+                    "title": "Data Types overview (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Exercises on choosing and using types.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Practice: Choosing and Using Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-practice-choosing-and-using-data-types.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 3.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-data-types.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: A Typed Event Booking Table",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-a-typed-event-booking-table.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "Constraints and Keys",
+        "description": "NOT NULL, UNIQUE, CHECK, DEFAULT, primary keys, foreign keys and referential actions (CASCADE/RESTRICT/SET NULL).",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Concepts",
+            "description": "Constraints and referential integrity.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Column and Table Constraints: NOT NULL, UNIQUE, CHECK and DEFAULT",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-column-and-table-constraints-not-null-unique-che.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/ddl-constraints.html",
+                    "title": "Constraints (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l02",
+                "title": "Primary Keys, Foreign Keys and Referential Actions",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-primary-keys-foreign-keys-and-referential-action.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/ddl-constraints.html",
+                    "title": "Constraints (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Practice",
+            "description": "Exercises on constraints and keys.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Practice: Constraints and Referential Integrity",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-practice-constraints-and-referential-integrity.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 4.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Quiz: Constraints and Keys",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-quiz-constraints-and-keys.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m04-l05",
+                "title": "Assignment: E-Commerce Order & Inventory Constraints",
+                "type": "text",
+                "bodyFile": "lessons/m04/l05-assignment-e-commerce-order-inventory-constraint.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-source-code.txt",
+                    "title": "Module 4 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "CRUD Operations: INSERT, UPDATE, DELETE and Upsert",
+        "description": "Inserting rows, RETURNING, ON CONFLICT upserts, UPDATE FROM, DELETE RETURNING and TRUNCATE.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Concepts",
+            "description": "Inserting, updating, deleting and upserting.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "INSERT, RETURNING and Upsert (ON CONFLICT)",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-insert-returning-and-upsert-on-conflict.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-insert.html",
+                    "title": "INSERT reference (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/dml.html",
+                    "title": "Data Manipulation (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Safe UPDATE and DELETE Operations",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-safe-update-and-delete-operations.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-update.html",
+                    "title": "UPDATE reference (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-delete.html",
+                    "title": "DELETE reference (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/dml.html",
+                    "title": "Data Manipulation (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Practice",
+            "description": "Exercises on DML and upserts.",
+            "lessons": [
+              {
+                "key": "m05-l03",
+                "title": "Practice: CRUD and Upsert",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-practice-crud-and-upsert.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 5.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Quiz: CRUD Operations and Upsert",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-quiz-crud-operations-and-upsert.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m05-l05",
+                "title": "Assignment: Inventory Sync & Audit Pipeline",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-assignment-inventory-sync-audit-pipeline.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-source-code.txt",
+                    "title": "Module 5 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "Querying Data: SELECT, Filtering, Sorting and Pagination",
+        "description": "WHERE conditions, three-valued NULL logic, LIKE/ILIKE, COALESCE, ORDER BY NULLS and LIMIT/keyset pagination.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Concepts",
+            "description": "Filtering, NULL logic, sorting and pagination.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "SELECT, WHERE, Pattern Matching and Three-Valued Logic",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-select-where-pattern-matching-and-three-valued-l.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries.html",
+                    "title": "Queries (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-table-expressions.html",
+                    "title": "Table Expressions and WHERE (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Sorting (`ORDER BY`) and Pagination (`LIMIT` / `FETCH`)",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-sorting-order-by-and-pagination-limit-fetch.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries.html",
+                    "title": "Queries (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-table-expressions.html",
+                    "title": "Table Expressions and WHERE (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Practice",
+            "description": "Exercises on querying and filtering.",
+            "lessons": [
+              {
+                "key": "m06-l03",
+                "title": "Practice: Querying, Filtering and Sorting",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-practice-querying-filtering-and-sorting.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 6.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Quiz: Filtering, Sorting and Pagination",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-quiz-filtering-sorting-and-pagination.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m06-l05",
+                "title": "Assignment: Support Ticket Triage & Search Query",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-assignment-support-ticket-triage-search-query.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-source-code.txt",
+                    "title": "Module 6 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "Aggregation, Grouping and Having",
+        "description": "Aggregate functions, NULL behaviour, FILTER (WHERE ...), GROUP BY, HAVING and ROLLUP subtotals.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Concepts",
+            "description": "Aggregates, grouping and ROLLUP.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Aggregate Functions and NULL Behaviour",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-aggregate-functions-and-null-behaviour.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/functions-aggregate.html",
+                    "title": "Aggregate Functions (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "GROUP BY, HAVING and Multi-Level Grouping (ROLLUP)",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-group-by-having-and-multi-level-grouping-rollup.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP",
+                    "title": "GROUP BY and HAVING (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/functions-aggregate.html",
+                    "title": "Aggregate Functions (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Practice",
+            "description": "Exercises on grouped reporting.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Practice: Aggregation and Grouping",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-practice-aggregation-and-grouping.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 7.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Quiz: Aggregation and Grouping",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-quiz-aggregation-and-grouping.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m07-l05",
+                "title": "Assignment: Regional Sales & Cohort Analytics Report",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-assignment-regional-sales-cohort-analytics-repor.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-source-code.txt",
+                    "title": "Module 7 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "Joining Multiple Tables and Set Operations",
+        "description": "INNER, LEFT, RIGHT, FULL OUTER and self-joins, multi-table joins and UNION/INTERSECT/EXCEPT.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Concepts",
+            "description": "Joins and set operations.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "INNER, LEFT, RIGHT, FULL OUTER and Self Joins",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-inner-left-right-full-outer-and-self-joins.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-join.html",
+                    "title": "Joins tutorial (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l02",
+                "title": "Multi-Table Joins and Set Operations (UNION, INTERSECT, EXCEPT)",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-multi-table-joins-and-set-operations-union-inter.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-join.html",
+                    "title": "Joins tutorial (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-union.html",
+                    "title": "Combining Queries: UNION, INTERSECT, EXCEPT (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Practice",
+            "description": "Exercises on joins and set diffs.",
+            "lessons": [
+              {
+                "key": "m08-l03",
+                "title": "Practice: Joins and Set Operations",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-practice-joins-and-set-operations.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 8.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Quiz: Joins and Set Operations",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-quiz-joins-and-set-operations.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m08-l05",
+                "title": "Assignment: University Enrolment & Transcript Joins",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-assignment-university-enrolment-transcript-joins.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-source-code.txt",
+                    "title": "Module 8 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "Subqueries, Views and Materialized Views",
+        "description": "Scalar, correlated, EXISTS and LATERAL subqueries, standard views and refreshable materialized views.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Concepts",
+            "description": "Subqueries, views and materialized views.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Subqueries: Scalar, Correlated, EXISTS and LATERAL",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-subqueries-scalar-correlated-exists-and-lateral.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/functions-subquery.html",
+                    "title": "Subquery Expressions (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l02",
+                "title": "Views and Materialized Views",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-views-and-materialized-views.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-views.html",
+                    "title": "Views tutorial (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/rules-materializedviews.html",
+                    "title": "Materialized Views (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Practice",
+            "description": "Exercises on subqueries and views.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Practice: Subqueries and Views",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-practice-subqueries-and-views.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 9.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Quiz: Subqueries, Views and Materialized Views",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-quiz-subqueries-views-and-materialized-views.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m09-l05",
+                "title": "Assignment: Customer Cohort Subqueries & Reporting Views",
+                "type": "text",
+                "bodyFile": "lessons/m09/l05-assignment-customer-cohort-subqueries-reporting-.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-source-code.txt",
+                    "title": "Module 9 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "Common Table Expressions (CTEs) and Window Functions",
+        "description": "WITH CTEs, recursive hierarchy traversal, ROW_NUMBER, RANK, DENSE_RANK, LAG/LEAD and window frames.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Concepts",
+            "description": "CTEs, recursive queries and window functions.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "Common Table Expressions (CTEs) and Recursive Queries",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-common-table-expressions-ctes-and-recursive-quer.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-with.html",
+                    "title": "WITH Queries / Common Table Expressions (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Window Functions: OVER, PARTITION BY, Ranking and Running Totals",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-window-functions-over-partition-by-ranking-and-r.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-window.html",
+                    "title": "Window Functions tutorial (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries-with.html",
+                    "title": "WITH Queries / Common Table Expressions (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Practice",
+            "description": "Exercises on CTEs and analytics.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Practice: CTEs and Window Functions",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-practice-ctes-and-window-functions.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 10.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Quiz: CTEs and Window Functions",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-quiz-ctes-and-window-functions.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m10-l05",
+                "title": "Assignment: SaaS Subscription Cohort & Revenue Analytics",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-assignment-saas-subscription-cohort-revenue-anal.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-source-code.txt",
+                    "title": "Module 10 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "PL/pgSQL Functions and Stored Procedures",
+        "description": "SQL vs PL/pgSQL functions, RETURNS TABLE, EXCEPTION handling, CREATE PROCEDURE and volatility markers.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Concepts",
+            "description": "Functions and stored procedures.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "SQL Functions and PL/pgSQL Basics",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-sql-functions-and-pl-pgsql-basics.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/plpgsql.html",
+                    "title": "PL/pgSQL Procedural Language (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "Stored Procedures (`CREATE PROCEDURE`) and Volatility Categories",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-stored-procedures-create-procedure-and-volatilit.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/sql-createprocedure.html",
+                    "title": "CREATE PROCEDURE (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/plpgsql.html",
+                    "title": "PL/pgSQL Procedural Language (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Practice",
+            "description": "Exercises on PL/pgSQL.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Practice: PL/pgSQL Functions and Procedures",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-practice-pl-pgsql-functions-and-procedures.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 11.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Quiz: PL/pgSQL Functions and Procedures",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-quiz-pl-pgsql-functions-and-procedures.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m11-l05",
+                "title": "Assignment: Bank Account Functions & Transfer Procedure",
+                "type": "text",
+                "bodyFile": "lessons/m11/l05-assignment-bank-account-functions-transfer-proce.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-source-code.txt",
+                    "title": "Module 11 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "Triggers and Event-Driven Integrity",
+        "description": "PostgreSQL trigger functions, BEFORE vs AFTER timing, NEW/OLD/TG_OP, WHEN filters and audit trails.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Concepts",
+            "description": "Trigger functions and guardrails.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Triggers in PostgreSQL: BEFORE/AFTER, NEW/OLD and Audit Logs",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-triggers-in-postgresql-before-after-new-old-and-.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/triggers.html",
+                    "title": "Triggers (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Trigger Guardrails, Statement Triggers and When Not to Use Triggers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-trigger-guardrails-statement-triggers-and-when-n.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/triggers.html",
+                    "title": "Triggers (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Practice",
+            "description": "Exercises on triggers and audits.",
+            "lessons": [
+              {
+                "key": "m12-l03",
+                "title": "Practice: Triggers and Audit Design",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-practice-triggers-and-audit-design.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 12.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Quiz: Triggers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-quiz-triggers.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m12-l05",
+                "title": "Assignment: Inventory Audit & Price-Guard Triggers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-assignment-inventory-audit-price-guard-triggers.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-source-code.txt",
+                    "title": "Module 12 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "Transactions, ACID, Concurrency and Locking",
+        "description": "BEGIN/COMMIT/ROLLBACK, ACID, SAVEPOINT, MVCC, isolation levels, FOR UPDATE and SKIP LOCKED.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Concepts",
+            "description": "ACID, MVCC, isolation and locking.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Transactions, ACID Properties and SAVEPOINT",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-transactions-acid-properties-and-savepoint.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-transactions.html",
+                    "title": "Transactions tutorial (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "Concurrency, Isolation Levels and Row Locking (MVCC)",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-concurrency-isolation-levels-and-row-locking-mvc.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/mvcc.html",
+                    "title": "Concurrency Control (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-transactions.html",
+                    "title": "Transactions tutorial (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Practice",
+            "description": "Exercises on transactions and concurrency.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Practice: Transactions and Concurrency",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-practice-transactions-and-concurrency.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 13.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Quiz: Transactions, ACID and Concurrency",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-quiz-transactions-acid-and-concurrency.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m13-l05",
+                "title": "Assignment: Transactional Ticket Booking & Lock-Safe Workflow",
+                "type": "text",
+                "bodyFile": "lessons/m13/l05-assignment-transactional-ticket-booking-lock-saf.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-source-code.txt",
+                    "title": "Module 13 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "Database Design and Normalization",
+        "description": "1NF, 2NF, 3NF, BCNF, anomaly elimination, generated columns, partial unique indexes and jsonb.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Concepts",
+            "description": "Normalization, generated columns and schema design.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "Database Design and Normalization (1NF, 2NF, 3NF, BCNF)",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-database-design-and-normalization-1nf-2nf-3nf-bc.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/ddl-constraints.html",
+                    "title": "Constraints (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-join.html",
+                    "title": "Joins tutorial (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "Schema Patterns, Generated Columns and Intentional Denormalization",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-schema-patterns-generated-columns-and-intentiona.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/indexes.html",
+                    "title": "Indexes (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/ddl-constraints.html",
+                    "title": "Constraints (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Practice",
+            "description": "Exercises on schema refactoring.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Practice: Database Design and Normalization",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-practice-database-design-and-normalization.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 14.",
+            "lessons": [
+              {
+                "key": "m14-l04",
+                "title": "Quiz: Database Design and Normalization",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-quiz-database-design-and-normalization.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m14-l05",
+                "title": "Assignment: Refactoring a Messy Spreadsheet into 3NF",
+                "type": "text",
+                "bodyFile": "lessons/m14/l05-assignment-refactoring-a-messy-spreadsheet-into-.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-source-code.txt",
+                    "title": "Module 14 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "Indexes, Query Optimization and Security",
+        "description": "B-tree, partial, expression and GIN indexes, EXPLAIN ANALYZE, roles, SQL injection prevention and pg_dump.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Concepts",
+            "description": "Indexes, EXPLAIN, roles, SQLi and backups.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Indexes and Query Optimization with EXPLAIN ANALYZE",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-indexes-and-query-optimization-with-explain-anal.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/indexes.html",
+                    "title": "Indexes (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/using-explain.html",
+                    "title": "Using EXPLAIN (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "Database Security, Roles, SQL Injection Prevention and Backups",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-database-security-roles-sql-injection-prevention.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/user-manag.html",
+                    "title": "Database Roles (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/backup.html",
+                    "title": "Backup and Restore (PostgreSQL 16 documentation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Practice",
+            "description": "Exercises on query tuning and security.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Practice: Indexing, EXPLAIN and Security",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-practice-indexing-explain-and-security.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 15.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Quiz: Indexing, Performance and Security",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-quiz-indexing-performance-and-security.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m15-l05",
+                "title": "Assignment: Query Tuning, Safe Dynamic Search & Backup Plan",
+                "type": "text",
+                "bodyFile": "lessons/m15/l05-assignment-query-tuning-safe-dynamic-search-back.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-source-code.txt",
+                    "title": "Module 15 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "Capstone Project, Revision and Final Assessment",
+        "description": "Course revision, interview prep, query debugging drills, Library Management capstone and final assessment.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Revision",
+            "description": "Course synthesis and SQL review drills.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Course Revision and SQL Technical Interview Preparation",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-course-revision-and-sql-technical-interview-prep.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/queries.html",
+                    "title": "Queries (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/tutorial-window.html",
+                    "title": "Window Functions tutorial (PostgreSQL 16 documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.postgresql.org/docs/16/using-explain.html",
+                    "title": "Using EXPLAIN (PostgreSQL 16 documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "Practice: SQL Code Review and Query Debugging Drills",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-practice-sql-code-review-and-query-debugging-dri.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Assessment",
+            "description": "Capstone project and final assessment.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Capstone Project: Library Management & Lending Database",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-capstone-project-library-management-lending-data.md",
+                "durationMinutes": 120,
+                "resources": []
+              },
+              {
+                "key": "m16-l04",
+                "title": "Final Assessment: Comprehensive PostgreSQL and SQL Mastery",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-final-assessment-comprehensive-postgresql-and-sq.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-source-code.txt",
+                    "title": "Module 16 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

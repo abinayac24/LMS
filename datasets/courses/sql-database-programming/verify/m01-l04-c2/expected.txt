@@ -1,0 +1,3 @@
+psql:/w/m01-l04-c2/main.sql:5: ERROR:  syntax error at or near "courses"
+LINE 1: SELECT title FORM courses;
+                          ^

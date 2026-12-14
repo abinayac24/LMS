@@ -1,0 +1,11 @@
+ sku  |     name     | qty | unit_cents 
+------+--------------+-----+------------
+ S-01 | Desk Lamp    |  15 |       3200
+ S-03 | Laptop Stand |   4 |       4000
+ S-04 | Webcam HD    |   8 |       6000
+(3 rows)
+
+ sku  |    name     | unit_cents 
+------+-------------+------------
+ S-02 | VGA Adapter |       1200
+(1 row)

@@ -1,0 +1,2 @@
+This is a debug build: overflow checks are on.
+Compiled for the unix family (5 characters in the OS name).

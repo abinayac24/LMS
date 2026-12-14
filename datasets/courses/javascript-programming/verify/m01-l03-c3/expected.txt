@@ -1,0 +1,2 @@
+Before the error
+TypeError: console.lgo is not a function

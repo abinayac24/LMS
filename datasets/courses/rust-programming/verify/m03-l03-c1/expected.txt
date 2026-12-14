@@ -1,0 +1,4 @@
+Grace is 42 years old
+Grace earns 5150.75
+min = -3, max = 12, range = 15
+unit value: ()

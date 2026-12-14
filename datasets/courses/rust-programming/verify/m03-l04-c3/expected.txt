@@ -1,0 +1,3 @@
+subtotal 22.50 EUR
+tax      1.80 EUR
+total    24.30 EUR

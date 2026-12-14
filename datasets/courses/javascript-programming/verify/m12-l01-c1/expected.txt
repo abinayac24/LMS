@@ -1,0 +1,5 @@
+1. sync start
+2. sync end
+3a. microtask 1
+3b. microtask 2
+4. macrotask (setTimeout 0)

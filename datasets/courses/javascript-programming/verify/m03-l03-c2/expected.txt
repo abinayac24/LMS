@@ -1,0 +1,5 @@
+pens 12
+pads 0
+clips 40
+0 string
+1 string

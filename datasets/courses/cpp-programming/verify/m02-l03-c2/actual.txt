@@ -1,0 +1,7 @@
+Item          Cost
+Pen           1.50
+Notebook     12.75
+Bag         899.00
+Total       913.25
+Order number: 004217
+Pi to 4 places: 3.1416

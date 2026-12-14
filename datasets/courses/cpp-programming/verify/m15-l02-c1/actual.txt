@@ -1,0 +1,2 @@
+atomic_count=400 protected_sum=100
+async results: 42, 123

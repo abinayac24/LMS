@@ -1,0 +1,279 @@
+JS-101 JavaScript Programming - Module 3: Control Flow: Conditionals and Loops
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Grade calculator with else if [m03-l01-c1]  ===
+const scores = [95, 82, 74, 61, 40];
+for (const score of scores) {
+  let grade;
+  if (score >= 90) {
+    grade = "A";
+  } else if (score >= 80) {
+    grade = "B";
+  } else if (score >= 70) {
+    grade = "C";
+  } else if (score >= 60) {
+    grade = "D";
+  } else {
+    grade = "F";
+  }
+  const status = grade === "F" ? "retake" : "pass";
+  console.log(`${score}: ${grade} (${status})`);
+}
+
+=== switch with grouped cases and default [m03-l01-c2]  ===
+function describe(day) {
+  switch (day) {
+    case "sat":
+    case "sun":
+      return "weekend";
+    case "fri":
+      return "almost weekend";
+    case "mon":
+    case "tue":
+    case "wed":
+    case "thu":
+      return "weekday";
+    default:
+      return "unknown day";
+  }
+}
+for (const d of ["mon", "fri", "sun", "xyz"]) {
+  console.log(d, "->", describe(d));
+}
+let code = "1";
+switch (code) {
+  case 1:
+    console.log("matched the number 1");
+    break;
+  default:
+    console.log("no match: switch uses ===");
+}
+
+=== Guard clauses for a ticket check [m03-l01-c3]  ===
+function canEnter(person) {
+  if (!person) {
+    return "no person given";
+  }
+  if (person.age < 12) {
+    return `${person.name}: must be accompanied`;
+  }
+  if (!person.hasTicket) {
+    return `${person.name}: please buy a ticket`;
+  }
+  return `${person.name}: welcome`;
+}
+console.log(canEnter({ name: "Mia", age: 10, hasTicket: true }));
+console.log(canEnter({ name: "Leo", age: 30, hasTicket: false }));
+console.log(canEnter({ name: "Ada", age: 25, hasTicket: true }));
+console.log(canEnter(null));
+
+=== Counting, summing and a multiplication row [m03-l02-c1]  ===
+let sum = 0;
+for (let i = 1; i <= 10; i++) {
+  sum += i;
+}
+console.log("Sum 1..10 =", sum);
+
+let row = "";
+for (let i = 1; i <= 5; i++) {
+  row += String(7 * i).padStart(4);
+}
+console.log("7 times:" + row);
+
+for (let i = 10; i > 0; i -= 3) {
+  console.log("countdown", i);
+}
+
+=== while, do...while and digit processing [m03-l02-c2]  ===
+let n = 9045;
+let digits = 0;
+let digitSum = 0;
+while (n > 0) {
+  digitSum += n % 10;
+  n = Math.floor(n / 10);
+  digits++;
+}
+console.log(`digits: ${digits}, digit sum: ${digitSum}`);
+
+let balance = 1000;
+let years = 0;
+while (balance < 2000) {
+  balance *= 1.07;
+  years++;
+}
+console.log(`doubles after ${years} years: ${balance.toFixed(2)}`);
+
+let attempts = 0;
+do {
+  attempts++;
+  console.log("attempt", attempts);
+} while (attempts < 0);
+
+=== break, continue and a labelled break [m03-l02-c3]  ===
+for (let i = 1; i <= 10; i++) {
+  if (i % 3 === 0) {
+    continue;
+  }
+  if (i > 7) {
+    break;
+  }
+  console.log("i =", i);
+}
+
+let found = null;
+outer: for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 3; c++) {
+    if (r * c === 2) {
+      found = `row ${r}, col ${c}`;
+      break outer;
+    }
+  }
+}
+console.log("first product of 2 at", found);
+
+=== for...of over arrays and strings [m03-l03-c1]  ===
+const fruits = ["apple", "banana", "cherry"];
+for (const fruit of fruits) {
+  console.log(fruit.toUpperCase());
+}
+for (const [index, fruit] of fruits.entries()) {
+  console.log(`${index + 1}. ${fruit}`);
+}
+let vowels = 0;
+for (const ch of "JavaScript loops") {
+  if ("aeiou".includes(ch.toLowerCase())) {
+    vowels++;
+  }
+}
+console.log("vowels:", vowels);
+
+=== for...in on an object versus an array [m03-l03-c2]  ===
+const stock = { pens: 12, pads: 0, clips: 40 };
+for (const item in stock) {
+  console.log(item, stock[item]);
+}
+const arr = [10, 20];
+for (const k in arr) {
+  console.log(k, typeof k);
+}
+
+=== Nested loops: a right triangle and a times table [m03-l03-c3]  ===
+for (let row = 1; row <= 4; row++) {
+  let line = "";
+  for (let col = 1; col <= row; col++) {
+    line += "*";
+  }
+  console.log(line);
+}
+for (let r = 1; r <= 3; r++) {
+  let line = "";
+  for (let c = 1; c <= 4; c++) {
+    line += String(r * c).padStart(3);
+  }
+  console.log(line);
+}
+
+=== Solution 1: FizzBuzz [m03-l04-c1]  ===
+const out = [];
+for (let i = 1; i <= 15; i++) {
+  if (i % 15 === 0) {
+    out.push("FizzBuzz");
+  } else if (i % 3 === 0) {
+    out.push("Fizz");
+  } else if (i % 5 === 0) {
+    out.push("Buzz");
+  } else {
+    out.push(String(i));
+  }
+}
+console.log(out.join(" "));
+
+=== Solution 2: leap years [m03-l04-c2]  ===
+for (const year of [1900, 2000, 2024, 2026]) {
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  console.log(year, leap ? "is a leap year" : "is not a leap year");
+}
+
+=== Solution 3: primes below 30 [m03-l04-c3]  ===
+const primes = [];
+for (let n = 2; n < 30; n++) {
+  let isPrime = true;
+  for (let d = 2; d <= Math.sqrt(n); d++) {
+    if (n % d === 0) {
+      isPrime = false;
+      break;
+    }
+  }
+  if (isPrime) {
+    primes.push(n);
+  }
+}
+console.log(primes.join(", "));
+
+=== Solution 4: fixed average [m03-l04-c4]  ===
+const temps = [21, 23, 19, 25];
+let total = 0;
+for (const t of temps) {
+  total += t;
+}
+console.log(total / temps.length);
+
+=== Solution 5: parking fee [m03-l04-c5]  ===
+function parkingFee(minutes) {
+  const DAILY_MAX = 15;
+  if (minutes <= 30) {
+    return 0;
+  }
+  if (minutes > 24 * 60) {
+    return Math.ceil(minutes / (24 * 60)) * DAILY_MAX;
+  }
+  const fee = Math.ceil(minutes / 60) * 2;
+  return Math.min(fee, DAILY_MAX);
+}
+for (const m of [20, 31, 150, 600, 1500]) {
+  console.log(`${String(m).padStart(4)} min: ${parkingFee(m).toFixed(2)}`);
+}
+
+=== Guessing referee reference solution [m03-l06-a1]  ===
+const SECRET = 37;
+const MAX_ATTEMPTS = 7;
+const games = [
+  [50, 25, 37],
+  [10, 90, 45, 30, 40, 35, 36],
+  [101, 37],
+];
+let solvedGames = 0;
+
+for (const [g, guesses] of games.entries()) {
+  console.log(`Game ${g + 1}`);
+  let solved = false;
+  let attempts = 0;
+  for (const guess of guesses) {
+    if (attempts === MAX_ATTEMPTS) {
+      break;
+    }
+    attempts++;
+    let verdict;
+    if (guess < 1 || guess > 100) {
+      verdict = "out of range";
+    } else if (guess > SECRET) {
+      verdict = "too high";
+    } else if (guess < SECRET) {
+      verdict = "too low";
+    } else {
+      verdict = "correct!";
+      solved = true;
+    }
+    console.log(`  Guess ${attempts}: ${guess} -> ${verdict}`);
+    if (solved) {
+      break;
+    }
+  }
+  if (solved) {
+    solvedGames++;
+    console.log(`  Solved in ${attempts} attempts`);
+  } else {
+    console.log(`  Out of attempts. The number was ${SECRET}`);
+  }
+}
+console.log(`Games solved: ${solvedGames} of ${games.length}`);

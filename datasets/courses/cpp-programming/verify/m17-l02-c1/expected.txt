@@ -1,0 +1,1 @@
+file=server.log limit=25 verbose=true

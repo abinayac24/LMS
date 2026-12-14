@@ -1,0 +1,6 @@
+512          512 B
+2048         2.00 KB
+5242880      5.00 MB
+3221225472   3.00 GB
+ten          invalid
+valid: 4, invalid: 1

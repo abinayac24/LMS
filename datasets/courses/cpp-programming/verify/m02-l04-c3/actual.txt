@@ -1,0 +1,4 @@
+Bill:          1250.00
+Tip (10%):      125.00
+Grand total:   1375.00
+Each of 4:      343.75

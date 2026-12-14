@@ -1,0 +1,4 @@
+Ex1: { verbose: true, port: 3000, files: [ 'app.js' ] }
+Ex2 ext counts: { '.md': 1, '.js': 2 }
+Ex5 /api/a: avg 30ms
+Ex5 /api/b: avg 50ms

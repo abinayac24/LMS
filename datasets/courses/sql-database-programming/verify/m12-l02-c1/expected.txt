@@ -1,0 +1,10 @@
+ order_id | status  
+----------+---------
+        1 | paid
+        2 | shipped
+(2 rows)
+
+                    msg                     
+--------------------------------------------
+ cannot change shipped order 2 to cancelled
+(1 row)

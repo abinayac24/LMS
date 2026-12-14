@@ -1,0 +1,2 @@
+Tax rate: 0.08
+Price with tax: 27

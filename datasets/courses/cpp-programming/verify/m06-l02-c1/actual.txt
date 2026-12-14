@@ -1,0 +1,2 @@
+Heap int: 42
+Heap array sum: 1000

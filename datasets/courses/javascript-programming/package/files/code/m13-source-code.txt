@@ -1,0 +1,197 @@
+JS-101 JavaScript Programming - Module 13: Async/Await, Concurrency Patterns and Fetch API
+Every example of this module. Save each block under the file name shown and run it.
+
+=== async/await, try/catch and parallel Promise.all [m13-l01-c1]  ===
+const delay = (ms, val) => new Promise((r) => setTimeout(() => r(val), ms));
+
+async function fetchProfile(id) {
+  if (id <= 0) throw new RangeError("id must be positive");
+  return delay(10, { id, name: "Asha" });
+}
+
+async function fetchBadges(id) {
+  return delay(10, ["early-bird", `user-${id}`]);
+}
+
+async function loadDashboard(id) {
+  try {
+    const [profile, badges] = await Promise.all([fetchProfile(id), fetchBadges(id)]);
+    return { ok: true, profile, badges };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+async function main() {
+  console.log(await loadDashboard(7));
+  console.log(await loadDashboard(-1));
+}
+main();
+
+=== Live fetch GET/POST against a local in-process HTTP server [m13-l02-c1]  ===
+const http = require("node:http");
+
+const server = http.createServer(async (req, res) => {
+  if (req.method === "GET" && req.url === "/api/ping") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ok: true, service: "js-101" }));
+    return;
+  }
+  if (req.method === "POST" && req.url === "/api/echo") {
+    let raw = "";
+    for await (const chunk of req) raw += chunk;
+    const data = JSON.parse(raw);
+    res.writeHead(201, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ received: data.msg.toUpperCase() }));
+    return;
+  }
+  res.writeHead(404, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({ error: "Not found" }));
+});
+
+async function run() {
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    const r1 = await fetch(`${base}/api/ping`);
+    console.log("GET /api/ping:", r1.status, await r1.json());
+
+    const r2 = await fetch(`${base}/api/echo`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ msg: "hello fetch" }),
+    });
+    console.log("POST /api/echo:", r2.status, await r2.json());
+
+    const r3 = await fetch(`${base}/missing`);
+    if (!r3.ok) {
+      console.log("Handled HTTP error:", r3.status, await r3.json());
+    }
+  } finally {
+    server.close();
+  }
+}
+
+run();
+
+=== Solutions 2, 3, 4 & 5: fetchJson, parallel batch, forEach fix and retry client [m13-l03-c1]  ===
+const http = require("node:http");
+
+async function fetchJson(url, opts) {
+  const res = await fetch(url, opts);
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+async function fetchWithRetry(url, retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fetchJson(url);
+    } catch (err) {
+      if ((err.status && err.status < 500) || attempt === retries) throw err;
+    }
+  }
+}
+
+let flakyCalls = 0;
+const server = http.createServer((req, res) => {
+  if (req.url.startsWith("/users/")) {
+    const id = req.url.split("/")[2];
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ id: Number(id) }));
+  } else if (req.url === "/flaky") {
+    flakyCalls++;
+    if (flakyCalls < 2) {
+      res.writeHead(503);
+      res.end("busy");
+    } else {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ok: true, attempts: flakyCalls }));
+    }
+  } else {
+    res.writeHead(404);
+    res.end("not found");
+  }
+});
+
+async function main() {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const users = await Promise.all([1, 2, 3].map((id) => fetchJson(`${base}/users/${id}`)));
+    console.log("Ex3 parallel users:", users);
+
+    const doubled = await Promise.all([1, 2, 3].map(async (n) => n * 10));
+    console.log("Ex4 fixed:", doubled);
+
+    console.log("Ex5 retry 503->200:", await fetchWithRetry(`${base}/flaky`, 2));
+    try {
+      await fetchWithRetry(`${base}/nope`, 2);
+    } catch (err) {
+      console.log("Ex5 404 did not retry:", err.message);
+    }
+  } finally {
+    server.close();
+  }
+}
+main();
+
+=== API aggregator reference solution [m13-l05-a1]  ===
+const http = require("node:http");
+
+async function fetchJson(url, timeoutMs = 1000) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${new URL(url).pathname}`);
+  return res.json();
+}
+
+async function fetchDashboard(baseUrl, userId) {
+  const [prof, orders, recs] = await Promise.allSettled([
+    fetchJson(`${baseUrl}/users/${userId}`),
+    fetchJson(`${baseUrl}/orders?user=${userId}`),
+    fetchJson(`${baseUrl}/recs/${userId}`),
+  ]);
+
+  if (prof.status === "rejected") {
+    throw new Error(`Required profile failed: ${prof.reason.message}`);
+  }
+  const warnings = [];
+  const orderList = orders.status === "fulfilled" ? orders.value : (warnings.push(orders.reason.message), []);
+  const recList = recs.status === "fulfilled" ? recs.value : (warnings.push(recs.reason.message), []);
+  return { user: prof.value, orders: orderList, recommendations: recList, warnings };
+}
+
+const server = http.createServer((req, res) => {
+  if (req.url === "/users/1" || req.url === "/users/2") {
+    const id = Number(req.url.split("/")[2]);
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ id, name: id === 1 ? "Asha" : "Bilal" }));
+  } else if (req.url.startsWith("/orders")) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(["ORD-101", "ORD-102"]));
+  } else if (req.url === "/recs/1") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(["Book A", "Book B"]));
+  } else {
+    res.writeHead(500);
+    res.end("recs service down");
+  }
+});
+
+async function main() {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    console.log("User 1 (healthy):", await fetchDashboard(base, 1));
+    console.log("User 2 (degraded):", await fetchDashboard(base, 2));
+  } finally {
+    server.close();
+  }
+}
+main();

@@ -26,12 +26,7 @@ import { ImportPage } from "@/features/people/ImportPage";
 import { FacultyPage, HeadsPage, OfficersPage, TrainersPage, UsersPage } from "@/features/people/StaffPages";
 import { EnrollmentPage, StudentsPage } from "@/features/people/StudentPages";
 import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
-import {
-  InstitutionDetailPage, InstitutionsPage, PlatformAuditPage, PlatformDashboard, PlatformGuard, PlatformLoginPage,
-} from "@/features/platform/PlatformPages";
-import { PlatformEmailPage } from "@/features/platform/PlatformEmailPage";
-import { PlatformQuarantinePage } from "@/features/platform/PlatformQuarantinePage";
-import { PlatformLayout } from "@/layouts/PlatformLayout";
+import { LibraryPage } from "@/features/library/LibraryPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
 import { LessonPage } from "@/features/learning/LessonPage";
@@ -74,21 +69,6 @@ export const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
   { path: "/change-password", element: <ChangePasswordPage /> },
   { path: "/accept-invitation", element: <AcceptInvitationPage /> },
-  // Platform administration: a separate identity and token (see lib/platformApi.ts); the API enforces it.
-  { path: "/platform/login", element: <PlatformLoginPage /> },
-  {
-    path: "/platform",
-    element: <PlatformGuard><PlatformLayout /></PlatformGuard>,
-    children: [
-      { index: true, element: <PlatformDashboard /> },
-      { path: "institutions", element: <InstitutionsPage /> },
-      { path: "institutions/:id", element: <InstitutionDetailPage /> },
-      { path: "email", element: <PlatformEmailPage /> },
-      { path: "quarantine", element: <PlatformQuarantinePage /> },
-      { path: "audit", element: <PlatformAuditPage /> },
-      { path: "*", element: <NotFound /> },
-    ],
-  },
   {
     path: "/app",
     element: <Guard portal="staff" />,
@@ -100,6 +80,7 @@ export const router = createBrowserRouter([
           guarded([P.INSTITUTION_VIEW], <InstitutionProfilePage />, "institution/profile"),
           guarded([P.INSTITUTION_EMAIL_MANAGE], <EmailSettingsPage />, "institution/email-settings"),
           guarded([P.COURSE_CREATE], <DatasetSetupPage />, "institution/dataset-setup"),
+          guarded([P.COURSE_CREATE], <LibraryPage />, "institution/course-library"),
           guarded([P.CAMPUS_VIEW], <CampusesPage />, "institution/campuses"),
           guarded([P.CAMPUS_VIEW], <DetailPage config={campusDetail} />, "institution/campuses/:id"),
           guarded([P.DEPARTMENT_VIEW], <DepartmentsPage />, "institution/departments"),

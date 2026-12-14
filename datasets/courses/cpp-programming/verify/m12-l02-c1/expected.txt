@@ -1,0 +1,2 @@
+Caught: batch contains non-positive value
+nums unchanged, size=2: 10 20

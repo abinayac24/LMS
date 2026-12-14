@@ -1,0 +1,7 @@
+Leaf path: /workspace/src/main.cpp
+root use_count: 1
+Resetting root now:
+~DocNode(workspace)
+~DocNode(src)
+~DocNode(main.cpp)
+Done.

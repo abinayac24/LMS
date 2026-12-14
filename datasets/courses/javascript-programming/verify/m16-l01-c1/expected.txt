@@ -1,0 +1,2 @@
+{ message: 'Hello, Asha!' }
+Bad JSON status: 400 { error: 'Invalid JSON body' }

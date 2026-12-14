@@ -1,0 +1,16 @@
+ item_id | cat | price 
+---------+-----+-------
+       2 | A   |   200
+       4 | B   |    70
+(2 rows)
+
+ user_id | display_name 
+---------+--------------
+       1 | Asha
+(1 row)
+
+ name  | last_order_day | total 
+-------+----------------+-------
+ Asha  | 2026-12-05     |    75
+ Bilal |                |      
+(2 rows)

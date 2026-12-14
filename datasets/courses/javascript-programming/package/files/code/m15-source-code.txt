@@ -1,0 +1,166 @@
+JS-101 JavaScript Programming - Module 15: Node.js Core: File System, Paths, Events and Processes
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Async file I/O, directory scan and cleanup with node:fs/promises [m15-l01-c1]  ===
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
+
+async function main() {
+  const workDir = await fs.mkdtemp(path.join(os.tmpdir(), "js101-fs-"));
+  try {
+    const sub = path.join(workDir, "reports");
+    await fs.mkdir(sub, { recursive: true });
+    const file = path.join(sub, "summary.json");
+    await fs.writeFile(file, JSON.stringify({ course: "JS-101", ok: true }, null, 2), "utf8");
+
+    const entries = await fs.readdir(sub, { withFileTypes: true });
+    for (const ent of entries) {
+      console.log("Found:", ent.name, "isFile:", ent.isFile(), "ext:", path.extname(ent.name));
+    }
+    const raw = await fs.readFile(file, "utf8");
+    console.log("Parsed:", JSON.parse(raw));
+  } finally {
+    await fs.rm(workDir, { recursive: true, force: true });
+  }
+}
+main();
+
+=== EventEmitter job tracker and process.argv parsing [m15-l02-c1]  ===
+const { EventEmitter } = require("node:events");
+
+class JobRunner extends EventEmitter {
+  run(tasks) {
+    this.emit("start", tasks.length);
+    for (const t of tasks) {
+      if (t.fail) {
+        this.emit("error", new Error(`Task ${t.name} failed`));
+      } else {
+        this.emit("done", t.name);
+      }
+    }
+    this.emit("finish");
+  }
+}
+
+const runner = new JobRunner();
+runner.once("start", (n) => console.log(`Starting ${n} tasks`));
+runner.on("done", (name) => console.log(`  completed: ${name}`));
+runner.on("error", (err) => console.log(`  handled error: ${err.message}`));
+runner.on("finish", () => console.log("All tasks processed"));
+
+runner.run([
+  { name: "lint", fail: false },
+  { name: "deploy", fail: true },
+  { name: "notify", fail: false },
+]);
+
+console.log("CLI args:", process.argv.slice(2));
+
+=== Solutions 1, 2 & 5: argv flags, recursive scan and JSONL aggregator [m15-l03-c1]  ===
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
+
+function parseCli(argv) {
+  const opts = { verbose: false, port: 8080, files: [] };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--verbose") opts.verbose = true;
+    else if (argv[i] === "--port" && i + 1 < argv.length) opts.port = Number(argv[++i]);
+    else opts.files.push(argv[i]);
+  }
+  return opts;
+}
+console.log("Ex1:", parseCli(["--port", "3000", "--verbose", "app.js"]));
+
+async function main() {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "js101-prac-"));
+  try {
+    await fs.mkdir(path.join(root, "src"), { recursive: true });
+    await fs.writeFile(path.join(root, "README.md"), "# Hi", "utf8");
+    await fs.writeFile(path.join(root, "src", "a.js"), "// a", "utf8");
+    await fs.writeFile(path.join(root, "src", "b.js"), "// b", "utf8");
+
+    const entries = await fs.readdir(root, { recursive: true, withFileTypes: true });
+    const extCounts = {};
+    for (const e of entries) {
+      if (e.isFile()) {
+        const ext = path.extname(e.name);
+        extCounts[ext] = (extCounts[ext] ?? 0) + 1;
+      }
+    }
+    console.log("Ex2 ext counts:", extCounts);
+
+    const logFile = path.join(root, "metrics.jsonl");
+    const rows = [
+      { path: "/api/a", ms: 20 },
+      { path: "/api/b", ms: 50 },
+      { path: "/api/a", ms: 40 },
+    ];
+    await fs.writeFile(logFile, rows.map((r) => JSON.stringify(r)).join("\n") + "\n", "utf8");
+    const lines = (await fs.readFile(logFile, "utf8")).trim().split("\n").map(JSON.parse);
+    const agg = {};
+    for (const r of lines) {
+      agg[r.path] = agg[r.path] ?? { sum: 0, count: 0 };
+      agg[r.path].sum += r.ms;
+      agg[r.path].count += 1;
+    }
+    for (const [k, v] of Object.entries(agg)) {
+      console.log(`Ex5 ${k}: avg ${v.sum / v.count}ms`);
+    }
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+}
+main();
+
+=== Directory auditor reference solution [m15-l05-a1]  ===
+const { EventEmitter } = require("node:events");
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
+
+class DirectoryAuditor extends EventEmitter {
+  async audit(rootDir) {
+    const summary = { totalFiles: 0, totalBytes: 0, byExtension: {} };
+    const entries = await fs.readdir(rootDir, { recursive: true, withFileTypes: true });
+    const files = entries
+      .filter((e) => e.isFile() && !e.name.startsWith("."))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const ent of files) {
+      const full = path.join(ent.parentPath ?? rootDir, ent.name);
+      const st = await fs.stat(full);
+      const ext = path.extname(ent.name) || "(none)";
+      summary.totalFiles++;
+      summary.totalBytes += st.size;
+      summary.byExtension[ext] = (summary.byExtension[ext] ?? 0) + 1;
+      this.emit("file", { name: ent.name, ext, bytes: st.size });
+    }
+    this.emit("done", summary);
+    return summary;
+  }
+}
+
+async function main() {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "js101-audit-"));
+  try {
+    await fs.mkdir(path.join(tmp, "docs"), { recursive: true });
+    await fs.writeFile(path.join(tmp, "index.js"), "console.log('hi');", "utf8");
+    await fs.writeFile(path.join(tmp, "docs", "guide.md"), "# Guide\n", "utf8");
+    await fs.writeFile(path.join(tmp, ".env"), "SECRET=1", "utf8");
+
+    const auditor = new DirectoryAuditor();
+    auditor.on("file", (info) => console.log(`  file: ${info.name} (${info.bytes}B)`));
+    auditor.on("done", (s) => console.log("Audit complete:", s));
+
+    const summary = await auditor.audit(tmp);
+    const outPath = path.join(tmp, "audit-report.json");
+    await fs.writeFile(outPath, JSON.stringify(summary, null, 2), "utf8");
+    const check = JSON.parse(await fs.readFile(outPath, "utf8"));
+    console.log("Verified report totalFiles:", check.totalFiles);
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+}
+main();

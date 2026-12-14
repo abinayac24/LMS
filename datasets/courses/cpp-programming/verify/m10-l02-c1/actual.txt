@@ -1,0 +1,2 @@
+After manual erase: 30 20 10
+Passing students: Ana(92) Cara(81)

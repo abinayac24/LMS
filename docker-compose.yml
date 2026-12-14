@@ -34,6 +34,14 @@ x-backend-env: &backend-env
   MALWARE_CLAMD_PORT: ${MALWARE_CLAMD_PORT:-3310}
   # Strict source classification (OFF unless the owner approves it; see docs/MOODLE_INTEGRATION_READINESS.md 19.3).
   DATASET_CLASSIFICATION_STRICT: ${DATASET_CLASSIFICATION_STRICT:-false}
+  # Moodle .mbz backups (see docs/MOODLE_DATASET_PRODUCTION_HANDOVER.md). The default is DISABLED. "enabled" additionally
+  # needs MOODLE_D6_APPROVAL_REFERENCE (the owner's written D6 decision) and database migration 0024; without both the server
+  # refuses every upload. "synthetic_test" is accepted only when ENV is development/test.
+  MOODLE_UPLOAD_MODE: ${MOODLE_UPLOAD_MODE:-disabled}
+  MOODLE_D6_APPROVAL_REFERENCE: ${MOODLE_D6_APPROVAL_REFERENCE:-}
+  MOODLE_UPLOAD_MAX_MB: ${MOODLE_UPLOAD_MAX_MB:-200}
+  # The converter runs inside the WORKER (offline, no network); both services mount ./datasets read-only.
+  CONVERTER_TOOLS_DIR: ${CONVERTER_TOOLS_DIR:-/srv/datasets/tools}
 
 services:
   caddy:
@@ -167,6 +175,7 @@ services:
     volumes:
       - ./backend/app:/srv/app
       - lms_files:/srv/var/storage   # the SAME volume as the backend: jobs read/write uploaded files (STORAGE_LOCAL_ROOT=./var/storage)
+      - ./datasets:/srv/datasets:ro   # converter tools + shared catalogue (Moodle conversion and dataset jobs run in the worker); read-only
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,0 +1,15 @@
+ employee | manager 
+----------+---------
+ Asha     | (CEO)
+ Bilal    | Asha
+ Cara     | Asha
+ Dev      | Bilal
+(4 rows)
+
+ name  | completed_tasks 
+-------+-----------------
+ Asha  |               0
+ Bilal |               1
+ Cara  |               1
+ Dev   |               0
+(4 rows)

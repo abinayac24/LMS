@@ -1,0 +1,10 @@
+age >= 18: true
+age == 20: true
+age != 20: false
+adult and member: false
+adult or member: true
+not member: true
+safe check: false
+2 + 3 * 4 = 14
+(2 + 3) * 4 = 20
+10 - 4 - 3 = 3

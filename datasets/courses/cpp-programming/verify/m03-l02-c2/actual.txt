@@ -1,0 +1,2 @@
+Enter a number from 1 to 10: Enter a number from 1 to 10: Enter a number from 1 to 10: 
+Accepted 7

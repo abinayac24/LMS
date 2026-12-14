@@ -1,0 +1,5 @@
+ok 1 - Capstone ExpenseLedger persistence round-trip
+ok 2 - Capstone Expense HTTP API end-to-end
+# tests 2
+# pass 2
+# fail 0

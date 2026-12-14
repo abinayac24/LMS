@@ -1,0 +1,211 @@
+CPP-101 C++ Programming - Module 14: RAII, Smart Pointers and Move Semantics
+Every example of this module. Save each block under the file name shown and run it.
+
+=== unique_ptr, shared_ptr and breaking cycles with weak_ptr [m14-l01-c1]  ===
+#include <iostream>
+#include <memory>
+#include <string>
+
+struct Resource {
+    std::string name;
+    explicit Resource(std::string n) : name(std::move(n)) {
+        std::cout << "+ acquire " << name << '\n';
+    }
+    ~Resource() { std::cout << "- release " << name << '\n'; }
+};
+
+struct Node {
+    std::string label;
+    std::shared_ptr<Node> next;
+    std::weak_ptr<Node> parent; // weak_ptr avoids cycle leak!
+    explicit Node(std::string l) : label(std::move(l)) {}
+    ~Node() { std::cout << "~Node " << label << '\n'; }
+};
+
+int main() {
+    auto u = std::make_unique<Resource>("Config");
+    auto u2 = std::move(u);
+    std::cout << "u is null after move: " << std::boolalpha << (u == nullptr) << '\n';
+
+    auto root = std::make_shared<Node>("root");
+    auto child = std::make_shared<Node>("child");
+    root->next = child;
+    child->parent = root;
+
+    std::cout << "root use_count: " << root.use_count() << '\n';
+    if (auto locked = child->parent.lock()) {
+        std::cout << "child parent: " << locked->label << '\n';
+    }
+}
+
+=== Rule of Five custom Buffer with move tracking [m14-l02-c1]  ===
+#include <algorithm>
+#include <iostream>
+#include <utility>
+
+class OwnedBuffer {
+public:
+    explicit OwnedBuffer(std::size_t n) : size_(n), data_(n ? new int[n]{} : nullptr) {}
+    ~OwnedBuffer() { delete[] data_; }
+
+    OwnedBuffer(const OwnedBuffer& other)
+        : size_(other.size_), data_(other.size_ ? new int[other.size_] : nullptr) {
+        std::copy(other.data_, other.data_ + size_, data_);
+        std::cout << "[copy ctor]\n";
+    }
+    OwnedBuffer& operator=(const OwnedBuffer& other) {
+        if (this != &other) {
+            OwnedBuffer tmp(other);
+            swap(tmp);
+        }
+        return *this;
+    }
+
+    OwnedBuffer(OwnedBuffer&& other) noexcept
+        : size_(std::exchange(other.size_, 0)), data_(std::exchange(other.data_, nullptr)) {
+        std::cout << "[move ctor]\n";
+    }
+    OwnedBuffer& operator=(OwnedBuffer&& other) noexcept {
+        if (this != &other) {
+            delete[] data_;
+            size_ = std::exchange(other.size_, 0);
+            data_ = std::exchange(other.data_, nullptr);
+        }
+        return *this;
+    }
+
+    void swap(OwnedBuffer& other) noexcept {
+        std::swap(size_, other.size_);
+        std::swap(data_, other.data_);
+    }
+    std::size_t size() const noexcept { return size_; }
+
+private:
+    std::size_t size_;
+    int* data_;
+};
+
+int main() {
+    OwnedBuffer a(100);
+    OwnedBuffer b = a;              // copy
+    OwnedBuffer c = std::move(a);   // move
+    std::cout << "a.size=" << a.size() << " b.size=" << b.size() << " c.size=" << c.size() << '\n';
+}
+
+=== I2/A1 solutions: weak_ptr cache and move-only resource handle [m14-l03-c1]  ===
+#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <utility>
+
+struct Asset {
+    int id;
+    explicit Asset(int i) : id(i) { std::cout << "load asset " << id << '\n'; }
+    ~Asset() { std::cout << "unload asset " << id << '\n'; }
+};
+
+class AssetCache {
+public:
+    std::shared_ptr<Asset> get(int id) {
+        if (auto sp = cache_[id].lock()) return sp;
+        auto sp = std::make_shared<Asset>(id);
+        cache_[id] = sp;
+        return sp;
+    }
+private:
+    std::unordered_map<int, std::weak_ptr<Asset>> cache_;
+};
+
+class MoveOnlyHandle {
+public:
+    explicit MoveOnlyHandle(int fd) : fd_(fd) {}
+    ~MoveOnlyHandle() { if (fd_ >= 0) std::cout << "close fd " << fd_ << '\n'; }
+    MoveOnlyHandle(const MoveOnlyHandle&) = delete;
+    MoveOnlyHandle& operator=(const MoveOnlyHandle&) = delete;
+    MoveOnlyHandle(MoveOnlyHandle&& o) noexcept : fd_(std::exchange(o.fd_, -1)) {}
+    MoveOnlyHandle& operator=(MoveOnlyHandle&& o) noexcept {
+        if (this != &o) {
+            if (fd_ >= 0) std::cout << "close fd " << fd_ << '\n';
+            fd_ = std::exchange(o.fd_, -1);
+        }
+        return *this;
+    }
+    int fd() const noexcept { return fd_; }
+private:
+    int fd_;
+};
+
+int main() {
+    AssetCache cache;
+    {
+        auto a1 = cache.get(7);
+        auto a2 = cache.get(7); // cache hit!
+        std::cout << "same ptr? " << std::boolalpha << (a1 == a2) << '\n';
+    } // asset 7 unloads here
+    auto a3 = cache.get(7); // reloaded
+
+    MoveOnlyHandle h1(42);
+    MoveOnlyHandle h2 = std::move(h1);
+    std::cout << "h1.fd=" << h1.fd() << " h2.fd=" << h2.fd() << '\n';
+}
+
+=== Document tree reference solution [m14-l05-a1]  ===
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+class DocNode : public std::enable_shared_from_this<DocNode> {
+public:
+    static std::shared_ptr<DocNode> create(std::string name) {
+        return std::shared_ptr<DocNode>(new DocNode(std::move(name)));
+    }
+
+    ~DocNode() {
+        std::cout << "~DocNode(" << name_ << ")\n";
+    }
+
+    std::shared_ptr<DocNode> add_child(std::string name) {
+        auto child = create(std::move(name));
+        child->parent_ = weak_from_this();
+        children_.push_back(child);
+        return child;
+    }
+
+    std::string full_path() const {
+        std::vector<std::string> parts{name_};
+        auto cur = parent_.lock();
+        while (cur) {
+            parts.push_back(cur->name_);
+            cur = cur->parent_.lock();
+        }
+        std::string out;
+        for (auto it = parts.rbegin(); it != parts.rend(); ++it) {
+            out += '/' + *it;
+        }
+        return out;
+    }
+
+private:
+    explicit DocNode(std::string name) : name_(std::move(name)) {}
+
+    std::string name_;
+    std::weak_ptr<DocNode> parent_;
+    std::vector<std::shared_ptr<DocNode>> children_;
+};
+
+int main() {
+    auto root = DocNode::create("workspace");
+    auto src = root->add_child("src");
+    auto leaf = src->add_child("main.cpp");
+
+    std::cout << "Leaf path: " << leaf->full_path() << '\n';
+    std::cout << "root use_count: " << root.use_count() << '\n';
+
+    leaf.reset();
+    src.reset();
+    std::cout << "Resetting root now:\n";
+    root.reset();
+    std::cout << "Done.\n";
+}

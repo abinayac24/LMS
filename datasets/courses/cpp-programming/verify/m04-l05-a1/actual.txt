@@ -1,0 +1,5 @@
+sum 25, mean 5, range 8
+contains 9: true, contains 5: false
+product 864
+7 is odd
+about 3

@@ -1,0 +1,571 @@
+{
+ "course": "CPP-101",
+ "lessons": 93,
+ "words": 36504,
+ "minWords": 300,
+ "medianWords": 343,
+ "videos": 9,
+ "docLinks": 80,
+ "links": [],
+ "problems": [],
+ "lessonStats": [
+  {
+   "key": "m01-l01",
+   "title": "Course Overview and Prerequisites",
+   "words": 1150,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l02",
+   "title": "Installing a C++ Toolchain on Windows, macOS and Linux",
+   "words": 941,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l03",
+   "title": "Your First C++ Program",
+   "words": 743,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m01-l04",
+   "title": "Running the Course Examples and CMake Basics",
+   "words": 827,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l05",
+   "title": "Practice: First Programs",
+   "words": 426,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m01-l06",
+   "title": "Quiz: Getting Started with C++",
+   "words": 482,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l07",
+   "title": "Assignment: Course Welcome Card",
+   "words": 365,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m02-l01",
+   "title": "Variables, Constants and Fundamental Types",
+   "words": 821,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l02",
+   "title": "Operators and Expressions",
+   "words": 707,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l03",
+   "title": "Input, Formatted Output and Type Conversions",
+   "words": 871,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l04",
+   "title": "Practice: Types, Operators and Input",
+   "words": 411,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l05",
+   "title": "Quiz: Types, Operators and Conversions",
+   "words": 445,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m02-l06",
+   "title": "Assignment: Fuel Efficiency Report",
+   "words": 404,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l01",
+   "title": "Decisions: if, else and switch",
+   "words": 516,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m03-l02",
+   "title": "Repetition: while, do-while and for",
+   "words": 547,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m03-l03",
+   "title": "Loop Patterns: Accumulators, Search, Primes and Menus",
+   "words": 453,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l04",
+   "title": "Practice: Control Flow Exercises",
+   "words": 454,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m03-l05",
+   "title": "Quiz: Control Flow",
+   "words": 421,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m03-l06",
+   "title": "Assignment: Number Analyser with Menu",
+   "words": 358,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l01",
+   "title": "Functions: Declaring, Calling and Returning",
+   "words": 532,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m04-l02",
+   "title": "Scope, Lifetime and Recursion",
+   "words": 519,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m04-l03",
+   "title": "Practice: Function Exercises",
+   "words": 349,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m04-l04",
+   "title": "Quiz: Functions and Recursion",
+   "words": 399,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m04-l05",
+   "title": "Assignment: Statistics Library",
+   "words": 320,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l01",
+   "title": "Fixed and Dynamic Arrays: std::array and std::vector",
+   "words": 394,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l02",
+   "title": "Text in C++: std::string and std::string_view",
+   "words": 383,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l03",
+   "title": "Practice: Vector and String Exercises",
+   "words": 343,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m05-l04",
+   "title": "Quiz: Arrays, Vectors and Strings",
+   "words": 352,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m05-l05",
+   "title": "Assignment: Gradebook Matrix Processor",
+   "words": 362,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l01",
+   "title": "References and Pointers",
+   "words": 357,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l02",
+   "title": "Stack, Heap and Dynamic Memory",
+   "words": 348,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l03",
+   "title": "Practice: Pointers, References and Memory",
+   "words": 365,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l04",
+   "title": "Quiz: References, Pointers and Dynamic Memory",
+   "words": 356,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m06-l05",
+   "title": "Assignment: Dynamic IntBuffer",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l01",
+   "title": "Classes, Encapsulation and Invariants",
+   "words": 322,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l02",
+   "title": "Constructors, Destructors and Static Members",
+   "words": 329,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l03",
+   "title": "Practice: Class Design Exercises",
+   "words": 315,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m07-l04",
+   "title": "Quiz: Classes and Encapsulation",
+   "words": 401,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m07-l05",
+   "title": "Assignment: Library Book & Loan Tracker",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l01",
+   "title": "Inheritance and Virtual Functions",
+   "words": 365,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l02",
+   "title": "Abstract Interfaces, Object Slicing and Composition",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l03",
+   "title": "Practice: Inheritance and Polymorphism",
+   "words": 306,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m08-l04",
+   "title": "Quiz: Inheritance and Polymorphism",
+   "words": 349,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m08-l05",
+   "title": "Assignment: Plugin Text Formatter Pipeline",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l01",
+   "title": "Operator Overloading and C++20 Comparisons",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l02",
+   "title": "Function Templates, Class Templates and C++20 Concepts",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l03",
+   "title": "Practice: Operators and Generic Templates",
+   "words": 310,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m09-l04",
+   "title": "Quiz: Operator Overloading and Templates",
+   "words": 345,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m09-l05",
+   "title": "Assignment: Generic RingQueue<T, N> with Operators",
+   "words": 335,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l01",
+   "title": "STL Containers: Associative Maps, Sets and Adapters",
+   "words": 332,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l02",
+   "title": "Iterators and Iterator Invalidation",
+   "words": 317,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l03",
+   "title": "Practice: STL Containers and Iterators",
+   "words": 321,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l04",
+   "title": "Quiz: STL Containers and Iterators",
+   "words": 355,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m10-l05",
+   "title": "Assignment: Task Scheduler & Word Analytics",
+   "words": 327,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l01",
+   "title": "STL Algorithms and Numeric Operations",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l02",
+   "title": "Lambda Expressions, Captures and std::function",
+   "words": 322,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l03",
+   "title": "Practice: Algorithms and Lambdas",
+   "words": 310,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l04",
+   "title": "Quiz: STL Algorithms and Lambdas",
+   "words": 320,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m11-l05",
+   "title": "Assignment: Sales Analytics Pipeline with Algorithms & Lambdas",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l01",
+   "title": "Exceptions and Error Handling Strategies",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l02",
+   "title": "Assertions, Compiler Warnings and Debugging Tools",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l03",
+   "title": "Practice: Error Handling and Debugging",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l04",
+   "title": "Quiz: Exceptions and Debugging",
+   "words": 344,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m12-l05",
+   "title": "Assignment: Robust INI Config Parser",
+   "words": 352,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l01",
+   "title": "File Handling with <fstream> and <filesystem>",
+   "words": 333,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l02",
+   "title": "String Streams, Formatting and Structured File Parsing",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l03",
+   "title": "Practice: File I/O and Stream Parsing",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l04",
+   "title": "Quiz: File I/O and Streams",
+   "words": 361,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m13-l05",
+   "title": "Assignment: CSV Grade & Report Exporter",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l01",
+   "title": "RAII and Smart Pointers: unique_ptr, shared_ptr and weak_ptr",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l02",
+   "title": "Move Semantics and the Rule of Zero / Five",
+   "words": 330,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l03",
+   "title": "Practice: RAII, Smart Pointers and Moves",
+   "words": 325,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l04",
+   "title": "Quiz: RAII, Smart Pointers and Move Semantics",
+   "words": 355,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m14-l05",
+   "title": "Assignment: RAII Document Tree with Smart Pointers",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l01",
+   "title": "Modern C++17/20: structured bindings, optional, variant and ranges",
+   "words": 300,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l02",
+   "title": "Concurrency: Threads, Mutexes, Atomics and Async",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l03",
+   "title": "Practice: Modern C++ and Concurrency",
+   "words": 322,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l04",
+   "title": "Quiz: Modern C++ and Concurrency",
+   "words": 307,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m15-l05",
+   "title": "Assignment: Concurrent Log Analyzer with Modern C++",
+   "words": 334,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l01",
+   "title": "Linked Lists, Stacks, Queues and Binary Search Trees",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l02",
+   "title": "Graphs, BFS/DFS Traversals and Algorithm Complexity",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l03",
+   "title": "Practice: Data Structures and Algorithms",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l04",
+   "title": "Quiz: Data Structures and Algorithms",
+   "words": 342,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m16-l05",
+   "title": "Assignment: Weighted Shortest-Path Router (Dijkstra)",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l01",
+   "title": "Headers, Namespaces, Multi-File Builds and CMake",
+   "words": 318,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l02",
+   "title": "Building Real-World CLI Applications and Unit Tests",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l03",
+   "title": "Practice: Modular C++ & Testing Exercises",
+   "words": 309,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l04",
+   "title": "Quiz: Multi-File Projects and CLI Architecture",
+   "words": 310,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m17-l05",
+   "title": "Assignment: Modular CLI Budget & Expense Analyzer",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l01",
+   "title": "Course Revision and C++ Technical Interview Preparation",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l02",
+   "title": "Practice: Code Review & Debugging Drills",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l03",
+   "title": "Capstone Project: Inventory Management System",
+   "words": 460,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l04",
+   "title": "Final Assessment: Comprehensive C++20 Mastery",
+   "words": 572,
+   "codeBlocks": 0
+  }
+ ]
+}

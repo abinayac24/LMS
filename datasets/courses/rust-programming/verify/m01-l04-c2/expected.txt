@@ -1,0 +1,5 @@
+Pencil      3    1.35
+Notebook    2    5.98
+Eraser      1    0.80
+---------------------
+TOTAL            8.13

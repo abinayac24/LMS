@@ -1,11 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlertTriangle, ArrowRight, CheckCircle2, Code2, Database, FileArchive, Loader2, PackageCheck, RefreshCw, Trash2, Upload,
+  AlertTriangle, CheckCircle2, Code2, FileArchive, Loader2, PackageCheck, RefreshCw, Trash2, Upload,
 } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { PageHeader } from "@/components/app/Common";
 import { ErrorState, InlineError } from "@/components/app/States";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,9 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DatasetCatalogPanel } from "@/features/lms/DatasetCatalogPanel";
+import { DatasetOverview, OverviewSkeleton } from "@/features/lms/DatasetOverview";
+import { importProgress } from "@/features/lms/datasetStats";
+import { MoodleImportPanel } from "@/features/lms/MoodleImportPanel";
 import { cardBadges, governanceOf, retryOutlook, sourceLabel, type Governance } from "@/features/lms/governance";
 import { api, errorMessage, postBinary } from "@/lib/api";
 import { P } from "@/lib/permissions";
@@ -143,6 +145,10 @@ function ModePicker({
   );
 }
 
+export function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs font-semibold uppercase tracking-wider text-primary">{children}</p>;
+}
+
 function ItemStatus({ item }: { item: DatasetItem }) {
   if (item.status === "completed") return <Badge variant="success" dot>Imported (draft)</Badge>;
   if (item.status === "failed") return <Badge variant="danger" dot>Failed</Badge>;
@@ -219,6 +225,7 @@ export function DatasetSetupPage() {
   const retry = retryOutlook(data?.items ?? []);
   const hasFailed = retry.retryable > 0;
   const processing = data?.status === "processing";
+  const institution = useAuth((st) => st.session?.tenant.name);
   const badge = data
     ? data.status === "failed" && retry.retryable === 0 && retry.blocked > 0
       ? { ...STATUS_BADGE.failed, text: "An import failed and cannot be retried until the platform approves its package again. Ask your platform administrator; nothing was imported." }
@@ -227,30 +234,21 @@ export function DatasetSetupPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title="Dataset setup"
-        description="Decide how this institution's Courses and Coding content is populated. Saving a choice imports nothing; processing starts only when you ask for it."
-        actions={
-          <Button variant="outline" asChild>
-            <Link to="/app/lms/courses">Continue to Courses <ArrowRight /></Link>
-          </Button>
-        }
-      />
-
       {setup.isLoading || !data ? (
-        setup.error ? <ErrorState error={setup.error} onRetry={() => setup.refetch()} /> : <div role="status" aria-busy="true" className="space-y-3"><p className="text-sm text-muted-foreground">Loading dataset setup and the catalogue…</p><Skeleton className="h-96 w-full" /></div>
+        setup.error ? <ErrorState error={setup.error} onRetry={() => setup.refetch()} /> : <OverviewSkeleton />
       ) : (
         <>
-          <div role="status" className="flex items-start gap-3 rounded-md border border-border bg-card p-3 text-sm">
-            {processing ? <Loader2 className="mt-0.5 size-4 animate-spin text-primary" aria-hidden /> : <Database className="mt-0.5 size-4 text-primary" aria-hidden />}
-            <div className="space-y-1">
-              <Badge variant={badge!.variant} dot>{badge!.label}</Badge>
-              <p className="text-muted-foreground">{badge!.text}</p>
-            </div>
-          </div>
+          <DatasetOverview
+            input={{ defaults: data.defaults, combined: data.combined, items: data.items }}
+            institution={institution ?? null}
+            statusLabel={badge!.label} statusVariant={badge!.variant} statusText={badge!.text}
+            processing={processing} selected={picked.length} canManage={canManage} previewBusy={busy === "preview"}
+            onReview={openSummary} refreshedAt={setup.dataUpdatedAt || Date.now()} onRefresh={() => setup.refetch()} refreshing={setup.isFetching}
+          />
 
           <Card>
             <CardHeader>
+              <Eyebrow>Step 1 · Source</Eyebrow>
               <CardTitle>Content sources</CardTitle>
               <CardDescription>Courses and Coding are chosen independently. You can change a choice later.</CardDescription>
             </CardHeader>
@@ -272,6 +270,19 @@ export function DatasetSetupPage() {
               </div>
             </CardContent>
           </Card>
+
+          <MoodleImportPanel
+            pick={{
+              picked,
+              onToggle: toggle,
+              canPick: canManage && wantsDefault && !processing,
+              hint: !canManage
+                ? "You need course management access to import."
+                : processing
+                  ? "An import is running."
+                  : "Choose Default dataset under Content sources and save to import.",
+            }}
+          />
 
           <DatasetCatalogPanel
             pick={{
@@ -423,13 +434,18 @@ export function DatasetSetupPage() {
             </Card>
           )}
 
+          <SelectionBar
+            titles={picked.map((k) => data.defaults.find((d) => d.key === k)?.title ?? data.combined?.find((c) => c.key === k)?.title ?? k)}
+            onClear={() => setPicked([])} onReview={openSummary} busy={busy === "preview"} disabled={!canManage || processing || (dirty && data.configured)}
+          />
+
           <ImportSummaryDialog
             preview={preview} busy={busy === "start"} onClose={() => setPreview(null)}
             onConfirm={() => preview && run("start", preview.datasets.map((r) => r.key))}
           />
 
           {data.items.length > 0 && (
-            <ImportHistory items={data.items} runs={data.runs} historyAvailable={data.historyAvailable} onReview={setReviewKey} />
+            <ImportHistory items={data.items} runs={data.runs} historyAvailable={data.historyAvailable} onReview={setReviewKey} canManage={canManage && !processing} retrying={busy === "retry"} onRetry={(key) => run("retry", [key])} />
           )}
           <UpdateDialog
             datasetKey={reviewKey} canManage={canManage} onClose={() => setReviewKey(null)}
@@ -446,6 +462,26 @@ export function DatasetSetupPage() {
           )}
         </>
       )}
+    </div>
+  );
+}
+
+function SelectionBar({ titles, onClear, onReview, busy, disabled }: { titles: string[]; onClear: () => void; onReview: () => void; busy: boolean; disabled: boolean }) {
+  if (titles.length === 0) return null;
+  const shown = titles.slice(0, 3).join(", ");
+  return (
+    <div
+      role="region" aria-label="Selected datasets" data-testid="selection-bar"
+      className="sticky bottom-4 z-20 mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div className="min-w-0">
+        <p className="text-sm font-semibold" aria-live="polite">{titles.length} {titles.length === 1 ? "dataset" : "datasets"} selected</p>
+        <p className="truncate text-xs text-muted-foreground" title={titles.join(", ")}>{shown}{titles.length > 3 ? ` and ${titles.length - 3} more` : ""}</p>
+      </div>
+      <div className="flex shrink-0 gap-2">
+        <Button variant="ghost" size="sm" onClick={onClear}>Clear</Button>
+        <Button size="sm" onClick={onReview} loading={busy} disabled={disabled}><PackageCheck /> Preview and import</Button>
+      </div>
     </div>
   );
 }
@@ -513,12 +549,13 @@ const RUN_STATUS: Record<DatasetRun["status"], { label: string; variant: "succes
   completed: { label: "Completed", variant: "success" }, failed: { label: "Failed", variant: "danger" }, cancelled: { label: "Cancelled", variant: "neutral" },
 };
 
-function ImportHistory({ items, runs, historyAvailable, onReview }: { items: DatasetItem[]; runs: DatasetRun[]; historyAvailable: boolean; onReview: (key: string) => void }) {
+function ImportHistory({ items, runs, historyAvailable, onReview, canManage, retrying, onRetry }: { items: DatasetItem[]; runs: DatasetRun[]; historyAvailable: boolean; onReview: (key: string) => void; canManage: boolean; retrying: boolean; onRetry: (key: string) => void }) {
   const when = (iso: string) => new Date(iso).toLocaleString();
   const titleOf = (key: string) => items.find((i) => i.key === key)?.title ?? key;
   return (
     <Card>
       <CardHeader>
+        <Eyebrow>Step 3 · Track</Eyebrow>
         <CardTitle>Imported datasets and history</CardTitle>
         <CardDescription>
           This institution's own imports. A newer catalogue version never changes an imported course. Manual courses are not listed here and
@@ -556,7 +593,23 @@ function ImportHistory({ items, runs, historyAvailable, onReview }: { items: Dat
                 )}
                 {i.status === "failed" && i.errorMessage && <p className="text-xs text-danger-text">{i.errorMessage}{i.errorCode && ` (${i.errorCode})`}</p>}
               </div>
-              <div className="shrink-0"><ItemStatus item={i} /></div>
+              <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+                <ItemStatus item={i} />
+                <div className="w-40" role="progressbar" aria-label={`Progress of ${i.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={importProgress(i.status, i.importStatus)}>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+                    <div
+                      className={`h-full rounded-full transition-[width] duration-500 ${i.status === "failed" ? "bg-danger" : i.status === "completed" ? "bg-success" : "bg-primary"}`}
+                      style={{ width: `${importProgress(i.status, i.importStatus)}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-right text-[11px] text-muted-foreground">{importProgress(i.status, i.importStatus)}%</p>
+                </div>
+                {i.status === "failed" && i.retryable !== false && !i.governanceRevoked && (
+                  <Button size="sm" variant="outline" onClick={() => onRetry(i.key)} disabled={!canManage} loading={retrying} aria-label={`Retry ${i.title}`}>
+                    <RefreshCw /> Retry
+                  </Button>
+                )}
+              </div>
             </li>
           ))}
         </ul>

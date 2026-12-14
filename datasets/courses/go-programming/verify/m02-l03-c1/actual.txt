@@ -1,0 +1,6 @@
+levels: 0 1 2 3
+flags: 1 2 4
+perm=101 canWrite=false canExec=true
+sizes: 1024 1048576 1073741824
+float32 float64 12.57
+4

@@ -1,0 +1,3 @@
+Ananya: 6500.00
+Kiran: 5400.00
+Total payroll: 11900.00

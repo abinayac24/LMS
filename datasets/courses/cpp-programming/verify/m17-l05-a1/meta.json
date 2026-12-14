@@ -1,0 +1,1 @@
+{"file": "main.cpp", "stdin": "", "check": "exact", "args": ["--category", "Cloud", "--min", "50", "transactions.csv"], "expect_fail": false}

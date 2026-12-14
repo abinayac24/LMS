@@ -1,0 +1,6 @@
+Starting 3 tasks
+  completed: lint
+  handled error: Task deploy failed
+  completed: notify
+All tasks processed
+CLI args: [ '--env', 'prod' ]

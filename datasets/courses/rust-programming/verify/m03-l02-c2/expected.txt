@@ -1,0 +1,14 @@
+0.1 + 0.2 = 0.30000000000000004
+equal to 0.3? false
+close to 0.3? true
+area = 12.566, sqrt(2) = 1.4142
+rounding 2.5: round=3 floor=2 ceil=3
+1.0 / 0.0 = inf
+can edit: false
+can view: true
+'R': alphabetic=true numeric=false upper=R
+'u': alphabetic=true numeric=false upper=U
+'7': alphabetic=false numeric=true upper=7
+' ': alphabetic=false numeric=false upper=
+'é': alphabetic=true numeric=false upper=É
+digit value of '7': Some(7)

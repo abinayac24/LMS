@@ -1,0 +1,8 @@
+Ravi has 150
+tea: 2.00
+coffee: 3.00
+cake: 4.50
+[ 'tea', 'coffee', 'cake' ] [ 2, 3, 4.5 ]
+{ tea: 2.2, coffee: 3.3, cake: 4.95 }
+[ '2', '10', 'z', 'a' ]
+1

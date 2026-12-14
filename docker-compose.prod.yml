@@ -22,6 +22,14 @@ x-backend-env: &backend-env
   MALWARE_CLAMD_PORT: ${MALWARE_CLAMD_PORT:-3310}
   # Strict source classification (OFF unless the owner approves it; see docs/MOODLE_INTEGRATION_READINESS.md 19.3).
   DATASET_CLASSIFICATION_STRICT: ${DATASET_CLASSIFICATION_STRICT:-false}
+  # Moodle .mbz backups (see docs/MOODLE_DATASET_PRODUCTION_HANDOVER.md). The default is DISABLED. "enabled" additionally
+  # needs MOODLE_D6_APPROVAL_REFERENCE (the owner's written D6 decision) and database migration 0024; without both the server
+  # refuses every upload. "synthetic_test" is accepted only when ENV is development/test.
+  MOODLE_UPLOAD_MODE: ${MOODLE_UPLOAD_MODE:-disabled}
+  MOODLE_D6_APPROVAL_REFERENCE: ${MOODLE_D6_APPROVAL_REFERENCE:-}
+  MOODLE_UPLOAD_MAX_MB: ${MOODLE_UPLOAD_MAX_MB:-200}
+  # The converter runs inside the WORKER (offline, no network); both services mount ./datasets read-only.
+  CONVERTER_TOOLS_DIR: ${CONVERTER_TOOLS_DIR:-/srv/datasets/tools}
   SMTP_HOST: ${SMTP_HOST:-}
   SMTP_PORT: ${SMTP_PORT:-587}
   SMTP_USERNAME: ${SMTP_USERNAME:-}
@@ -31,8 +39,18 @@ x-backend-env: &backend-env
   MAIL_FROM: ${MAIL_FROM:-AgnoHire LMS <no-reply@lms.agnocon.com>}
   LOGIN_URL_TEMPLATE: ${LOGIN_URL_TEMPLATE:-https://lms.agnocon.com/login}
   # Learning-resource files (Sprint 1C): local disk on the lms_files volume until the S3 adapter exists.
-  STORAGE_BACKEND: local
+  # Object storage: "local" (the lms_files volume) or "s3" (S3-compatible bucket; core/storage_s3.py). With "s3" the
+  # bucket and both keys are REQUIRED (the app refuses to start a storage client without them; it never falls back to
+  # local disk). Keys come from the host environment / secret store, never from this file.
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
   STORAGE_LOCAL_ROOT: /srv/var/storage
+  STORAGE_S3_ENDPOINT: ${STORAGE_S3_ENDPOINT:-}
+  STORAGE_S3_BUCKET: ${STORAGE_S3_BUCKET:-}
+  STORAGE_S3_REGION: ${STORAGE_S3_REGION:-}
+  STORAGE_S3_ACCESS_KEY: ${STORAGE_S3_ACCESS_KEY:-}
+  STORAGE_S3_SECRET_KEY: ${STORAGE_S3_SECRET_KEY:-}
+  STORAGE_S3_PATH_STYLE: ${STORAGE_S3_PATH_STYLE:-true}
+  STORAGE_S3_SSE: ${STORAGE_S3_SSE:-}
   LMS_MAX_DOCUMENT_MB: ${LMS_MAX_DOCUMENT_MB:-50}
   LMS_MAX_VIDEO_MB: ${LMS_MAX_VIDEO_MB:-500}
   LMS_UPLOAD_PART_MB: ${LMS_UPLOAD_PART_MB:-8}
@@ -142,6 +160,7 @@ services:
     environment: *backend-env
     volumes:
       - lms_files:/srv/var/storage   # the SAME volume as the backend (STORAGE_LOCAL_ROOT): jobs read/write uploaded files
+      - ./datasets:/srv/datasets:ro   # converter tools + shared catalogue (Moodle conversion and dataset jobs run in the worker); read-only
     depends_on:
       postgres:
         condition: service_healthy

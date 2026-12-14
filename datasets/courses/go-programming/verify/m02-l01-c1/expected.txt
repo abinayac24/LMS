@@ -1,0 +1,4 @@
+count=0 price=0 active=false label=""
+inventory Pune 2024 0.75
+after swap: 20 10
+area: 24

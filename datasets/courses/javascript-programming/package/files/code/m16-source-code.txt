@@ -1,0 +1,304 @@
+JS-101 JavaScript Programming - Module 16: HTTP Servers and REST APIs in Node.js
+Every example of this module. Save each block under the file name shown and run it.
+
+=== node:http server with URL parsing and JSON body helper [m16-l01-c1]  ===
+const http = require("node:http");
+
+async function readJsonBody(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const text = Buffer.concat(chunks).toString("utf8");
+  return text ? JSON.parse(text) : {};
+}
+
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  if (req.method === "GET" && url.pathname === "/greet") {
+    const name = url.searchParams.get("name") || "World";
+    return sendJson(res, 200, { message: `Hello, ${name}!` });
+  }
+  if (req.method === "POST" && url.pathname === "/echo") {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 201, { echoed: body });
+    } catch {
+      return sendJson(res, 400, { error: "Invalid JSON body" });
+    }
+  }
+  return sendJson(res, 404, { error: "Not found" });
+});
+
+async function main() {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    console.log(await (await fetch(`${base}/greet?name=Asha`)).json());
+    const bad = await fetch(`${base}/echo`, { method: "POST", body: "{oops" });
+    console.log("Bad JSON status:", bad.status, await bad.json());
+  } finally {
+    server.close();
+  }
+}
+main();
+
+=== In-memory REST CRUD router tested end-to-end with fetch [m16-l02-c1]  ===
+const http = require("node:http");
+
+function createBooksApi() {
+  let nextId = 1;
+  const books = new Map();
+
+  function send(res, code, body) {
+    res.writeHead(code, { "Content-Type": "application/json" });
+    res.end(body === null ? "" : JSON.stringify(body));
+  }
+
+  return http.createServer(async (req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    const match = url.pathname.match(/^\/books\/(\d+)$/);
+
+    if (req.method === "GET" && url.pathname === "/books") {
+      return send(res, 200, [...books.values()]);
+    }
+    if (req.method === "POST" && url.pathname === "/books") {
+      let raw = "";
+      for await (const c of req) raw += c;
+      const data = JSON.parse(raw || "{}");
+      if (!data.title?.trim()) return send(res, 400, { error: "title required" });
+      const book = { id: nextId++, title: data.title.trim() };
+      books.set(book.id, book);
+      return send(res, 201, book);
+    }
+    if (match) {
+      const id = Number(match[1]);
+      if (!books.has(id)) return send(res, 404, { error: "book not found" });
+      if (req.method === "GET") return send(res, 200, books.get(id));
+      if (req.method === "DELETE") {
+        books.delete(id);
+        res.writeHead(204);
+        return res.end();
+      }
+    }
+    return send(res, 404, { error: "route not found" });
+  });
+}
+
+async function main() {
+  const srv = createBooksApi();
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const created = await (await fetch(`${base}/books`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "Eloquent JS" }),
+    })).json();
+    console.log("Created:", created);
+    console.log("List:", await (await fetch(`${base}/books`)).json());
+    const del = await fetch(`${base}/books/${created.id}`, { method: "DELETE" });
+    console.log("Delete status:", del.status);
+    console.log("After delete status:", (await fetch(`${base}/books/${created.id}`)).status);
+  } finally {
+    srv.close();
+  }
+}
+main();
+
+=== Solutions 2, 3 & 5: query filter, PATCH validation and size guard [m16-l03-c1]  ===
+const http = require("node:http");
+
+async function readLimitedJson(req, maxBytes = 1024) {
+  let total = 0;
+  const chunks = [];
+  for await (const c of req) {
+    total += c.length;
+    if (total > maxBytes) {
+      const err = new Error("Payload too large");
+      err.status = 413;
+      throw err;
+    }
+    chunks.push(c);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+  } catch {
+    const err = new Error("Invalid JSON");
+    err.status = 400;
+    throw err;
+  }
+}
+
+const items = new Map([
+  [1, { id: 1, name: "Desk", category: "office", price: 150 }],
+  [2, { id: 2, name: "Mouse", category: "tech", price: 25 }],
+]);
+
+const srv = http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  const send = (code, data) => {
+    res.writeHead(code, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(data));
+  };
+  if (req.method === "GET" && url.pathname === "/items") {
+    const cat = url.searchParams.get("category");
+    const list = [...items.values()].filter((i) => !cat || i.category === cat);
+    return send(200, list);
+  }
+  const m = url.pathname.match(/^\/items\/(\d+)$/);
+  if (req.method === "PATCH" && m) {
+    const item = items.get(Number(m[1]));
+    if (!item) return send(404, { error: "not found" });
+    try {
+      const patch = await readLimitedJson(req, 256);
+      if (patch.price !== undefined && (typeof patch.price !== "number" || patch.price <= 0)) {
+        return send(400, { error: "price must be > 0" });
+      }
+      if (patch.price !== undefined) item.price = patch.price;
+      return send(200, item);
+    } catch (err) {
+      return send(err.status || 400, { error: err.message });
+    }
+  }
+  return send(404, { error: "route not found" });
+});
+
+async function main() {
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    console.log("Tech items:", await (await fetch(`${base}/items?category=tech`)).json());
+    const patch = await fetch(`${base}/items/2`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ price: 29 }),
+    });
+    console.log("Patched:", patch.status, await patch.json());
+    const huge = await fetch(`${base}/items/2`, {
+      method: "PATCH",
+      body: JSON.stringify({ note: "x".repeat(400) }),
+    });
+    console.log("Oversized status:", huge.status, await huge.json());
+  } finally {
+    srv.close();
+  }
+}
+main();
+
+=== Notes REST API reference solution [m16-l05-a1]  ===
+const http = require("node:http");
+
+function createNotesServer() {
+  let nextId = 1;
+  const notes = new Map();
+
+  const send = (res, status, data) => {
+    if (data === null) {
+      res.writeHead(status);
+      res.end();
+      return;
+    }
+    res.writeHead(status, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(data));
+  };
+
+  async function readJson(req) {
+    let raw = "";
+    for await (const c of req) raw += c;
+    return JSON.parse(raw || "{}");
+  }
+
+  return http.createServer(async (req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    const byId = url.pathname.match(/^\/notes\/(\d+)$/);
+
+    if (req.method === "GET" && url.pathname === "/notes") {
+      const tag = url.searchParams.get("tag");
+      const list = [...notes.values()].filter((n) => !tag || n.tag === tag);
+      return send(res, 200, list);
+    }
+
+    if (req.method === "POST" && url.pathname === "/notes") {
+      let body;
+      try {
+        body = await readJson(req);
+      } catch {
+        return send(res, 400, { error: "invalid json" });
+      }
+      const title = typeof body.title === "string" ? body.title.trim() : "";
+      if (!title) return send(res, 400, { error: "title is required" });
+      const note = {
+        id: nextId++,
+        title,
+        tag: typeof body.tag === "string" && body.tag.trim() ? body.tag.trim() : "general",
+        pinned: Boolean(body.pinned),
+      };
+      notes.set(note.id, note);
+      return send(res, 201, note);
+    }
+
+    if (byId) {
+      const id = Number(byId[1]);
+      const existing = notes.get(id);
+      if (!existing) return send(res, 404, { error: "note not found" });
+
+      if (req.method === "PATCH") {
+        let patch;
+        try {
+          patch = await readJson(req);
+        } catch {
+          return send(res, 400, { error: "invalid json" });
+        }
+        if (patch.title !== undefined) existing.title = String(patch.title).trim();
+        if (patch.pinned !== undefined) existing.pinned = Boolean(patch.pinned);
+        return send(res, 200, existing);
+      }
+      if (req.method === "DELETE") {
+        notes.delete(id);
+        return send(res, 204, null);
+      }
+    }
+    return send(res, 404, { error: "route not found" });
+  });
+}
+
+async function main() {
+  const srv = createNotesServer();
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const bad = await fetch(`${base}/notes`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "   " }),
+    });
+    console.log("Blank title:", bad.status, await bad.json());
+
+    const n1 = await (await fetch(`${base}/notes`, {
+      method: "POST",
+      body: JSON.stringify({ title: "Ship API", tag: "work" }),
+    })).json();
+    await fetch(`${base}/notes`, {
+      method: "POST",
+      body: JSON.stringify({ title: "Buy milk", tag: "home" }),
+    });
+    console.log("Filter work:", await (await fetch(`${base}/notes?tag=work`)).json());
+
+    const patched = await (await fetch(`${base}/notes/${n1.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ pinned: true }),
+    })).json();
+    console.log("Patched:", patched);
+
+    const del = await fetch(`${base}/notes/${n1.id}`, { method: "DELETE" });
+    const missing = await fetch(`${base}/notes/${n1.id}`, { method: "DELETE" });
+    console.log("Delete statuses:", del.status, missing.status);
+  } finally {
+    srv.close();
+  }
+}
+main();

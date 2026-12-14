@@ -1,0 +1,8 @@
+Characters: 227
+Words: 31
+Sentences: 5
+Top words: release(3) shipping(3) team(3) every(2) before(1)
+E-mails: [ 'support@example.com', 'sales@example.org' ]
+Hashtags: [ '#release', '#shipping' ]
+Longest word: Shipping
+Our team ships often! Contact [email hidden] or [email hidden] for help.

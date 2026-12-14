@@ -1,0 +1,439 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "Rust Programming",
+    "description": "A complete, hands-on Rust course from the first program to a tested command-line application. You learn the toolchain (rustup, Cargo, rust-analyzer), the core language (variables, types, functions, control flow), the ideas that make Rust different (ownership, borrowing, references, slices and lifetimes), data modelling with structs, enums and pattern matching, collections, error handling with Result, Option and the ? operator, generics and traits, closures and iterators, smart pointers (Box, Rc, RefCell), safe concurrency with threads, channels, Arc and Mutex, modules and testing. Every runnable example is a complete program whose output is shown and was checked by compiling and running it. The course ends with a capstone inventory tool and a final assessment.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "RUST-101",
+    "title": "Rust Programming",
+    "summary": "A complete, hands-on Rust course from the first program to a tested command-line application. You learn the toolchain (rustup, Cargo, rust-analyzer), the core language (variables, types, functions, control flow), the ideas that make Rust different (ownership, borrowing, references, slices and lifetimes), data modelling with structs, enums and pattern matching, collections, error handling with Result, Option and the ? operator, generics and traits, closures and iterators, smart pointers (Box, Rc, RefCell), safe concurrency with threads, channels, Arc and Mutex, modules and testing. Every runnable example is a complete program whose output is shown and was checked by compiling and running it. The course ends with a capstone inventory tool and a final assessment.",
+    "description": "\n## About this course\n\nRust is a compiled, statically typed systems programming language that gives you the speed and low-level control of\nC and C++ while preventing whole classes of bugs (use-after-free, data races, null pointer dereferences) at compile\ntime. It is used for command-line tools, web services, operating-system components, embedded firmware, game engines,\nbrowsers and blockchain systems. This course takes you from zero to writing, structuring and testing real Rust programs.\n\n## Who it is for\n\n- Programmers who already know the basics of one language (Python, JavaScript, Java, C#, C, Go ...) and want to learn Rust properly.\n- Students who want to understand how memory and ownership work without learning them the hard way in C.\n\nYou should be comfortable with variables, `if` statements, loops and functions in some language, and with running a\ncommand in a terminal. No previous Rust or systems-programming experience is needed.\n\n## Installation (summary)\n\nModule 1 walks through each step for Windows, macOS and Linux. In short:\n\n1. Install Rust with **rustup**, the official installer from <https://www.rust-lang.org/tools/install>.\n   On Windows run `rustup-init.exe` (it may ask you to install the Visual Studio C++ Build Tools first);\n   on macOS and Linux run the one-line `curl ... | sh` command shown on that page.\n2. Check the installation: `rustc --version` and `cargo --version`.\n3. Install Visual Studio Code and its **rust-analyzer** extension for completion, inline errors and formatting.\n\n## How the course is organised\n\n| Part | Modules | Topics |\n|---|---|---|\n| Beginner | 1-4 | toolchain and Cargo, variables and types, functions and control flow |\n| Core Rust | 5-8 | ownership, borrowing and slices, structs, enums and pattern matching |\n| Intermediate | 9-13 | collections, error handling, generics and traits, lifetimes, closures and iterators |\n| Advanced | 14-16 | smart pointers, concurrency, modules, crates and testing |\n| Practice and readiness | 17-18 | real-world projects, capstone project and final assessment |\n\nEvery module has three sections: **Concepts** (explanations with complete, runnable examples), **Practice**\n(graded exercises, a debugging exercise and a real-world scenario, with solutions) and **Assessment** (a quiz with an\nanswer key and a programming assignment with a rubric and a reference solution).\n\n## Running the examples\n\nEach module's last lesson has a downloadable text file with every example of the module. Each example is a single\nfile. Save it as `main.rs` and run:\n\n```text\nrustc --edition 2021 main.rs\n./main          (Windows: .\\main.exe)\n```\n\nor create a Cargo project with `cargo new demo`, paste the example into `demo/src/main.rs` and run `cargo run`.\nThe examples use only the standard library. A few Cargo examples need crates from crates.io; they say so and are\nmarked as not runnable on their own. Examples that demonstrate a compiler error are labelled: the expected output\nis the key line of the error message.\n",
+    "learningObjectives": [
+      "Install and use the Rust toolchain: rustup, rustc, Cargo, rustfmt, Clippy and rust-analyzer in VS Code.",
+      "Write Rust programs with variables, scalar and compound types, functions, expressions and control flow.",
+      "Explain ownership, moves, copying, borrowing and slices, and read and fix borrow-checker errors.",
+      "Model data with structs, enums and methods, and process it with exhaustive pattern matching.",
+      "Use Vec, String, HashMap and other standard collections, closures and iterator chains.",
+      "Handle errors idiomatically with Result, Option, the ? operator and custom error types.",
+      "Write reusable code with generics, traits, trait bounds, trait objects and explicit lifetimes.",
+      "Use Box, Rc and RefCell, and write safe concurrent programs with threads, channels, Arc and Mutex.",
+      "Organise code into modules and crates, and write unit tests with #[test] and cargo test.",
+      "Design, build and test a complete command-line application in Rust."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with Rust",
+        "description": "What Rust is and why it exists, installing the tool chain on every platform, VS Code with rust-analyzer, the anatomy of a program and formatted output.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Concepts",
+            "description": "Rust overview, installation and your first programs.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Why Rust? Course Overview and Prerequisites",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-why-rust-course-overview-and-prerequisites.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.rust-lang.org/learn",
+                    "title": "Learn Rust (rust-lang.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/",
+                    "title": "The Rust Programming Language book (doc.rust-lang.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=BpPEoZW5IiY",
+                    "title": "Video: Learn Rust Programming - Complete Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing Rust: rustup, Cargo and VS Code",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-installing-rust-rustup-cargo-and-vs-code.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.rust-lang.org/tools/install",
+                    "title": "Install Rust (rust-lang.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://rustup.rs/",
+                    "title": "rustup: the Rust toolchain installer (rustup.rs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch01-01-installation.html",
+                    "title": "The Rust Book: Installation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/languages/rust",
+                    "title": "Rust in Visual Studio Code (code.visualstudio.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://rust-analyzer.github.io/",
+                    "title": "rust-analyzer (official site)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Hello, World! Anatomy of a Rust Program",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-hello-world-anatomy-of-a-rust-program.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch01-02-hello-world.html",
+                    "title": "The Rust Book: Hello, World!"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/std/fmt/index.html",
+                    "title": "std::fmt formatting (Rust standard library)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/rustc/what-is-rustc.html",
+                    "title": "The rustc book: What is rustc?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Exercises on first programs and formatted output.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Practice: First Programs and Formatted Output",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-practice-first-programs-and-formatted-output.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for Module 1.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Quiz: Getting Started with Rust",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-quiz-getting-started-with-rust.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l06",
+                "title": "Assignment: A Formatted Course Banner",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-assignment-a-formatted-course-banner.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Cargo and the Rust Toolchain",
+        "description": "Cargo projects and manifests, dependencies and semantic versioning, formatting, linting, documentation and unit tests.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts",
+            "description": "Building, running, depending on crates and testing with Cargo.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Cargo Projects: new, build, run and check",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-cargo-projects-new-build-run-and-check.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html",
+                    "title": "The Rust Book: Hello, Cargo!"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/cargo/getting-started/first-steps.html",
+                    "title": "The Cargo Book: First Steps with Cargo"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/cargo/reference/manifest.html",
+                    "title": "The Cargo Book: The Manifest Format"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/std/env/fn.args.html",
+                    "title": "std::env::args (Rust standard library)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Dependencies, crates.io and Semantic Versioning",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-dependencies-crates-io-and-semantic-versioning.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/cargo/guide/dependencies.html",
+                    "title": "The Cargo Book: Dependencies"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://docs.rs/",
+                    "title": "docs.rs: documentation for crates"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/cargo/",
+                    "title": "The Cargo Book"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Formatting, Linting, Docs and Tests with Cargo",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-formatting-linting-docs-and-tests-with-cargo.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/cargo/guide/tests.html",
+                    "title": "The Cargo Book: Tests"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch11-01-writing-tests.html",
+                    "title": "The Rust Book: How to Write Tests"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/clippy/",
+                    "title": "Clippy documentation (doc.rust-lang.org)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://rust-lang.github.io/rustfmt/",
+                    "title": "rustfmt configuration options (rust-lang.github.io)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/rustdoc/",
+                    "title": "The rustdoc book"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/std/macro.assert_eq.html",
+                    "title": "assert_eq! macro (Rust standard library)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Exercises on the Cargo workflow.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Practice: Working with Cargo Projects",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-practice-working-with-cargo-projects.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for Module 2.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: Cargo and the Rust Toolchain",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-cargo-and-the-rust-toolchain.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: A Tested Unit Converter",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-a-tested-unit-converter.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Variables, Mutability and Data Types",
+        "description": "Bindings, mutability, constants and shadowing; integers, floats, booleans and characters; overflow and conversions; tuples, arrays and type inference.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts",
+            "description": "Variables and Rust's scalar and compound types.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Variables, Mutability, Constants and Shadowing",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-variables-mutability-constants-and-shadowing.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+                    "title": "The Rust Book: Variables and Mutability"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=zF34dRivLOw",
+                    "title": "Video: Rust Crash Course | Rustlang (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Scalar Types: Integers, Floats, Booleans and Characters",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-scalar-types-integers-floats-booleans-and-charac.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+                    "title": "The Rust Book: Data Types"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/reference/",
+                    "title": "The Rust Reference"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Compound Types: Tuples, Arrays and Type Inference",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-compound-types-tuples-arrays-and-type-inference.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+                    "title": "The Rust Book: Data Types"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://doc.rust-lang.org/std/primitive.slice.html",
+                    "title": "Primitive type slice (Rust standard library)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Exercises on variables, types and conversions.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Practice: Variables and Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-practice-variables-and-data-types.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for Module 3.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Variables and Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-variables-and-data-types.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: Weather Station Summary",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-weather-station-summary.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

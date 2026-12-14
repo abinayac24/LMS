@@ -1,0 +1,8 @@
+bytes: 5 runes: 4
+first byte: 67 C
+0:C(67) 1:a(97) 2:f(102) 3:é(233) 
+reversed: !oG
+124 <nil>
+error: strconv.Atoi: parsing "12a": invalid syntax
+99!
+11111111 "tab\there"

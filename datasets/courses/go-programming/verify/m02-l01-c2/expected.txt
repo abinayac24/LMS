@@ -1,0 +1,5 @@
+inner total: 1
+inner total: 2
+inner total: 3
+outer total: 0
+sum: 6

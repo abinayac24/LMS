@@ -1,0 +1,4 @@
+  file: guide.md (8B)
+  file: index.js (18B)
+Audit complete: { totalFiles: 2, totalBytes: 26, byExtension: { '.md': 1, '.js': 1 } }
+Verified report totalFiles: 2

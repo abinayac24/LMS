@@ -1,0 +1,8 @@
+    ok 1 - computes subtotal without coupon
+    ok 2 - applies valid percentage coupon
+    ok 3 - rejects expired coupon and minimum spend shortfall
+    ok 4 - rejects empty cart and invalid item qty
+    ok 5 - invokes injected logger once with final totals
+# tests 5
+# pass 5
+# fail 0

@@ -1,0 +1,2 @@
+{ count: 6, min: 4, max: 42, mean: 18 }
+{ count: 0, min: null, max: null, mean: null }

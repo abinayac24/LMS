@@ -1,0 +1,1 @@
+{"file": "main.cpp", "stdin": "4\nAsha,92,88,95\nBilal,78,84,80\nClara,65,70,68\nDev,96,94,91\n", "check": "exact", "args": [], "expect_fail": false}

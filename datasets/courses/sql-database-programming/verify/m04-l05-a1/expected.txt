@@ -1,0 +1,4 @@
+ order_id | customer | status | total_cents 
+----------+----------+--------+-------------
+        1 | Asha     | paid   |       13500
+(1 row)

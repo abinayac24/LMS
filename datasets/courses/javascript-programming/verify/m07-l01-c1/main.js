@@ -1,0 +1,12 @@
+const title = "  JavaScript: The Good Parts  ";
+const clean = title.trim();
+console.log(`[${clean}]`, clean.length);
+console.log(clean.toUpperCase(), clean.toLowerCase());
+console.log(clean.includes("Good"), clean.includes("good"), clean.startsWith("Java"), clean.endsWith("Parts"));
+console.log(clean.indexOf("a"), clean.lastIndexOf("a"), clean.indexOf("z"));
+console.log(clean.slice(0, 10), "|", clean.slice(-5), "|", clean.at(-1));
+console.log("a-b-c".replace("-", "+"), "a-b-c".replaceAll("-", "+"));
+console.log("red,green,,blue".split(","), "abc".split(""));
+console.log("7".padStart(3, "0"), "ab".repeat(3), ["x", "y"].join("/"));
+title.trim();
+console.log(title.length);

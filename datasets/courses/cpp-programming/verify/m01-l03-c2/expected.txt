@@ -1,0 +1,6 @@
+Course: C++ Programming
+Modules: 18
+Hours: 60, lessons per module: 6
+Minutes of study: 3600
+Tab	separated	columns
+A quote: "C++" and a backslash: \

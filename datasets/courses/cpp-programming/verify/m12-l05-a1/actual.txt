@@ -1,0 +1,4 @@
+Loaded host=127.0.0.1 port=8080
+Caught parse error at line 2: line 2: missing '='
+Existing config preserved? host=127.0.0.1
+Caught duplicate at line 2: line 2: duplicate key

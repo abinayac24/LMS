@@ -1,0 +1,809 @@
+{
+ "course": "CPP-101",
+ "ext": "cpp",
+ "stats": {
+  "modules": 18,
+  "sections": 54,
+  "lessons": 93,
+  "code_blocks": 113,
+  "runnable": 112,
+  "not_runnable": 1,
+  "links": 113,
+  "quiz_questions": 129,
+  "assignments": 18,
+  "files": 18
+ },
+ "examples": [
+  {
+   "id": "m01-l03-c1",
+   "name": "Hello, World",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c2",
+   "name": "Printing several values",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c3",
+   "name": "What a compile error looks like",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Command-line arguments and exit status",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c1",
+   "name": "Solution 3: seconds in a week",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c2",
+   "name": "Solution 6: numbered arguments",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l07-a1",
+   "name": "Welcome card reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Fundamental types in action",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Initialisation, constants and auto",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Arithmetic, increment and compound assignment",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "Comparisons, logic and precedence",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Reading a line, an integer and a double",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "name": "Formatting a price table",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c3",
+   "name": "Explicit and implicit conversions",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution 1: Celsius to Fahrenheit",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution 4: seconds to hh:mm:ss",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Scenario: bill splitter",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Fuel report reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Ticket price with if / else if",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "name": "switch with fall-through and default",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c3",
+   "name": "Short-circuit evaluation guards a risky test",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c4",
+   "name": "if with an initialiser",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "Collatz sequence with while",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "do-while: validate input at least once",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c3",
+   "name": "for, range-for, break and continue",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c4",
+   "name": "Nested loops: multiplication table",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "Statistics of numbers read from input",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "Primes up to 50 and a primality test",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c3",
+   "name": "Menu loop with switch",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "B2 solution: sum of digits",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "I1 solution: FizzBuzz",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "I2 solution: Euclid's algorithm",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c4",
+   "name": "A1 solution: guessing feedback",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c5",
+   "name": "Scenario solution: tiered electricity bill",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "Number analyser reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "name": "Functions with parameters, return values and void",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c2",
+   "name": "Pass by value does not change the caller",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c3",
+   "name": "Default arguments and overloading",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c4",
+   "name": "constexpr and [[nodiscard]]",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "name": "Scope, shadowing and static locals",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c2",
+   "name": "Recursion: factorial, power and digit sum",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c3",
+   "name": "Fibonacci: naive recursion versus memoisation",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c4",
+   "name": "Recursion: binary search and Euclid",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "name": "B1/B2 solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c2",
+   "name": "I1/I2 solution: digits and palindromes",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c3",
+   "name": "A1 solution: permutations by backtracking",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c4",
+   "name": "Scenario solution: loan instalment in small functions",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l05-a1",
+   "name": "Statistics reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "name": "std::array and std::vector basics",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c2",
+   "name": "Capacity vs size and 2D grids",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "name": "Searching, slicing and C++20 string checks",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c2",
+   "name": "Parsing CSV-style records with string_view",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "name": "B1/B2 solutions: unique elements and vowel counter",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c2",
+   "name": "I1/A1 solutions: matrix transpose and run-length encoding",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l05-a1",
+   "name": "Gradebook reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "name": "References and nullable search pointers",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c2",
+   "name": "Pointer arithmetic on contiguous buffers",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "name": "Manual new/delete and setting pointers to nullptr",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c2",
+   "name": "Const correctness with pointers",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "name": "B1/B2/I1 solutions: references and two-pointer reversal",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c2",
+   "name": "I2/A1 solutions: manual resize and mutable search pointer",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l05-a1",
+   "name": "Dynamic IntBuffer reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "name": "Encapsulated BankAccount with invariants",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "name": "Initializer lists, delegating constructors, destructors and static ID",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "name": "B1/I1 solutions: Rectangle and reduced Rational",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c2",
+   "name": "A1 solution: fixed-capacity RingBuffer",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l05-a1",
+   "name": "Library tracker reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "name": "Polymorphic Shape hierarchy with virtual and override",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "name": "Notifier interface and composition in AlertService",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "name": "I1 solution: polymorphic Employee payroll",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c2",
+   "name": "A1 solution: polymorphic arithmetic expression tree",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l05-a1",
+   "name": "Text filter pipeline reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "name": "Vec2 operators and C++20 defaulted <=>",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "name": "Generic FixedStack<T, N> and C++20 concept-constrained sum",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "name": "I1/B1 solutions: Duration operators and constrained min_of",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c2",
+   "name": "A1 solution: Matrix2x2<T> template",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l05-a1",
+   "name": "RingQueue template reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "name": "Frequency counter with map, unordered_set and priority_queue",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "name": "Iterator navigation, reverse iterators and safe C++20 erase_if",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "name": "I1/I2/A1 solutions: inverted index, top-K min-heap, lower_bound range",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l05-a1",
+   "name": "Task scheduler reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "name": "Sorting, searching, transforming and accumulating",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "name": "Captures, generic lambdas and std::function callbacks",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "name": "B1/I1/I2/A1 solutions: STL algorithm pipeline",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l05-a1",
+   "name": "Sales analytics reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "name": "Custom exception class and stack unwinding",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "name": "static_assert, runtime validation and strong exception guarantee",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "name": "I2/A1 solutions: exception order and transactional rollback",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l05-a1",
+   "name": "INI config parser reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "name": "Writing, reading and inspecting a text file with fstream and filesystem",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "name": "Line-oriented CSV parsing and binary record round-trip",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "name": "A1 solution: reading bundled expenses.csv and printing aligned summary",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l05-a1",
+   "name": "CSV report exporter reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "name": "unique_ptr, shared_ptr and breaking cycles with weak_ptr",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c1",
+   "name": "Rule of Five custom Buffer with move tracking",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "name": "I2/A1 solutions: weak_ptr cache and move-only resource handle",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-a1",
+   "name": "Document tree reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "name": "Structured bindings, optional, variant and C++20 ranges",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "name": "jthread, scoped_lock, atomic and std::async",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c1",
+   "name": "B1/I1/A1 solutions: optional, variant visitor and parallel async sum",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l05-a1",
+   "name": "Concurrent log analyzer reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "name": "Unique-ptr Binary Search Tree with insert, search and in-order traversal",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "name": "BFS shortest path and DFS traversal on an adjacency list",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-c1",
+   "name": "B1/I1/I2 solutions: bracket checker, list reversal, merge sort",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l05-a1",
+   "name": "Dijkstra router reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c1",
+   "name": "Namespaces and simulated header/implementation separation",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c2",
+   "name": "Production CMakeLists.txt layout with library and test target",
+   "lang": "cmake",
+   "runnable": false,
+   "reason": "CMake build configuration file (evaluated by cmake, not g++)"
+  },
+  {
+   "id": "m17-l02-c1",
+   "name": "Testable CLI argument parser and mini test runner",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l03-c1",
+   "name": "I1/A1 solutions: unit-test harness and namespace query parser",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l05-a1",
+   "name": "CLI expense analyzer reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l01-c1",
+   "name": "Idiomatic modern C++20 mini-checklist in action",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l02-c1",
+   "name": "Before/after refactoring: safe polymorphic registry",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l03-a1",
+   "name": "Capstone Inventory Management System reference solution",
+   "lang": "cpp",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

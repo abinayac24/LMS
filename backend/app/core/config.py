@@ -86,12 +86,16 @@ class Settings(BaseSettings):
     student_login_url_template: str = "https://localhost:8443/login"
 
     # --- Object storage (logos, exports later). Development uses a local directory; production
-    # uses an S3-compatible bucket through an adapter that is not built yet (see core/storage.py).
+    # uses an S3-compatible bucket through core/storage_s3.py (signed requests over httpx, no SDK).
     storage_backend: Literal["local", "s3"] = "local"
     storage_local_root: str = "./var/storage"
     storage_s3_endpoint: str | None = None  # e.g. MinIO / R2; unset = AWS
     storage_s3_bucket: str | None = None
     storage_s3_region: str | None = None
+    storage_s3_access_key: SecretStr | None = None
+    storage_s3_secret_key: SecretStr | None = None
+    storage_s3_path_style: bool = True  # MinIO / most S3-compatible stores; AWS itself ignores it
+    storage_s3_sse: Literal["", "AES256", "aws:kms"] = ""  # server-side encryption sent on every write
 
     # --- LMS learning resources (Sprint 1C). Uploads arrive in parts through the API (bounded
     # request size); limits are per file category and enforced while streaming.
@@ -122,6 +126,16 @@ class Settings(BaseSettings):
     malware_clamd_host: str = "clamav"
     malware_clamd_port: int = Field(default=3310, ge=1, le=65535)
     malware_scan_timeout_seconds: int = Field(default=600, ge=10, le=7200)
+    # Moodle backup (.mbz) upload (services/moodle_submissions.py). The lifecycle of ORIGINAL backups (retention
+    # period, who may read them, deletion) is owner decision D6 and is NOT decided. Therefore the default is
+    # "disabled": real backups are refused. "synthetic_test" accepts uploads only in development/test environments
+    # (for synthetic fixtures). "enabled" additionally requires moodle_d6_approval_reference (a reference to the
+    # written D6 approval of the owner); without it the gate stays closed even in "enabled" mode.
+    moodle_upload_mode: str = Field(default="disabled", pattern="^(disabled|synthetic_test|enabled)$")
+    moodle_d6_approval_reference: str = ""
+    moodle_upload_max_mb: int = Field(default=200, ge=1, le=2048)
+    # where the converter package (moodle_converter) is mounted inside the image (compose mounts ./datasets)
+    converter_tools_dir: str = "/srv/datasets/tools"
     # Lifetime of the signed URL used by <video>/<img>/download links (re-authorised on every use).
     lms_file_url_ttl_seconds: int = Field(default=300, ge=30, le=600)
 

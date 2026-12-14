@@ -1,0 +1,215 @@
+JS-101 JavaScript Programming - Module 10: Object-Oriented JavaScript: Classes and Composition
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Class with #private fields, getter, static method and invariants [m10-l01-c1]  ===
+class BankAccount {
+  #owner;
+  #balance;
+  static #nextId = 100;
+  #id;
+
+  constructor(owner, initialBalance = 0) {
+    if (initialBalance < 0) throw new RangeError("Initial balance cannot be negative");
+    this.#id = ++BankAccount.#nextId;
+    this.#owner = owner;
+    this.#balance = initialBalance;
+  }
+
+  get id() { return this.#id; }
+  get owner() { return this.#owner; }
+  get balance() { return this.#balance; }
+
+  deposit(amount) {
+    if (amount <= 0) return false;
+    this.#balance += amount;
+    return true;
+  }
+
+  withdraw(amount) {
+    if (amount <= 0 || amount > this.#balance) return false;
+    this.#balance -= amount;
+    return true;
+  }
+
+  static transfer(from, to, amount) {
+    if (!from.withdraw(amount)) return false;
+    to.deposit(amount);
+    return true;
+  }
+}
+
+const a = new BankAccount("Asha", 500);
+const b = new BankAccount("Bilal", 100);
+console.log("Transfer 200 ok?", BankAccount.transfer(a, b, 200));
+console.log("Transfer 900 ok?", BankAccount.transfer(a, b, 900));
+console.log(`#${a.id} ${a.owner}: ${a.balance}, #${b.id} ${b.owner}: ${b.balance}`);
+
+=== extends/super polymorphism and composition-based service [m10-l02-c1]  ===
+class Shape {
+  #name;
+  constructor(name) { this.#name = name; }
+  get name() { return this.#name; }
+  area() { throw new Error("Subclass must implement area()"); }
+  describe() { return `${this.#name} (area=${this.area().toFixed(2)})`; }
+}
+
+class Rectangle extends Shape {
+  #w; #h;
+  constructor(w, h) {
+    super("Rectangle");
+    this.#w = w;
+    this.#h = h;
+  }
+  area() { return this.#w * this.#h; }
+}
+
+class Circle extends Shape {
+  #r;
+  constructor(r) {
+    super("Circle");
+    this.#r = r;
+  }
+  area() { return Math.PI * this.#r * this.#r; }
+}
+
+const shapes = [new Rectangle(3, 4), new Circle(2)];
+for (const s of shapes) console.log(s.describe());
+
+// Composition: AlertService accepts any { send(msg) } notifier
+class AlertService {
+  #notifiers;
+  constructor(notifiers) { this.#notifiers = notifiers; }
+  broadcast(msg) { for (const n of this.#notifiers) n.send(msg); }
+}
+const alerts = new AlertService([
+  { send: (m) => console.log("[EMAIL]", m) },
+  { send: (m) => console.log("[SLACK]", m) },
+]);
+alerts.broadcast("Build green");
+
+=== Solutions 1-3 & 5: Temperature, ShoppingCart, Strategy and BoundedQueue [m10-l03-c1]  ===
+class Temperature {
+  #c;
+  constructor(celsius) {
+    if (celsius < -273.15) throw new RangeError("Below absolute zero");
+    this.#c = celsius;
+  }
+  get celsius() { return this.#c; }
+  get fahrenheit() { return (this.#c * 9) / 5 + 32; }
+  static fromFahrenheit(f) { return new Temperature(((f - 32) * 5) / 9); }
+}
+const t = Temperature.fromFahrenheit(77);
+console.log("Ex1:", t.celsius, "C =", t.fahrenheit, "F");
+
+class ShoppingCart {
+  #items = new Map();
+  add(name, cents, qty = 1) {
+    const cur = this.#items.get(name);
+    this.#items.set(name, { name, cents, qty: (cur?.qty ?? 0) + qty });
+  }
+  get totalCents() {
+    let total = 0;
+    for (const it of this.#items.values()) total += it.cents * it.qty;
+    return total;
+  }
+  items() { return [...this.#items.values()].map((it) => ({ ...it })); }
+}
+const cart = new ShoppingCart();
+cart.add("Notebook", 450, 2);
+cart.add("Pen", 150, 3);
+console.log("Ex2 total cents:", cart.totalCents, "items:", cart.items().length);
+
+class ShippingCalculator {
+  #strategy;
+  constructor(strategy) { this.#strategy = strategy; }
+  setStrategy(s) { this.#strategy = s; }
+  quote(kg) { return this.#strategy.cost(kg); }
+}
+const std = { cost: (kg) => 5 + kg * 2 };
+const exp = { cost: (kg) => 15 + kg * 4 };
+const calc = new ShippingCalculator(std);
+console.log("Ex3 std:", calc.quote(3), "exp:", (calc.setStrategy(exp), calc.quote(3)));
+
+class BoundedQueue {
+  #max; #items = [];
+  constructor(max) { this.#max = max; }
+  enqueue(v) {
+    const evicted = this.#items.length >= this.#max ? this.#items.shift() : null;
+    this.#items.push(v);
+    return evicted;
+  }
+  dequeue() { return this.#items.shift() ?? null; }
+  get size() { return this.#items.length; }
+}
+const bq = new BoundedQueue(2);
+console.log("Ex5:", bq.enqueue("a"), bq.enqueue("b"), bq.enqueue("c"), bq.dequeue());
+
+=== Enrolment system reference solution [m10-l05-a1]  ===
+class Student {
+  #id; #name; #email;
+  constructor(id, name, email) {
+    if (!Student.isValidEmail(email)) throw new Error(`Invalid email: ${email}`);
+    this.#id = id;
+    this.#name = name;
+    this.#email = email;
+  }
+  static isValidEmail(email) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email); }
+  get id() { return this.#id; }
+  get name() { return this.#name; }
+  get email() { return this.#email; }
+}
+
+class Course {
+  #code; #title; #capacity; #enrolled = new Set();
+  constructor(code, title, capacity) {
+    if (capacity < 1) throw new RangeError("Capacity must be >= 1");
+    this.#code = code;
+    this.#title = title;
+    this.#capacity = capacity;
+  }
+  get code() { return this.#code; }
+  get title() { return this.#title; }
+  get seatsLeft() { return this.#capacity - this.#enrolled.size; }
+  hasStudent(id) { return this.#enrolled.has(id); }
+  _addId(id) {
+    if (this.#enrolled.has(id)) return { ok: false, reason: "already enrolled" };
+    if (this.seatsLeft <= 0) return { ok: false, reason: "course full" };
+    this.#enrolled.add(id);
+    return { ok: true };
+  }
+  _removeId(id) {
+    return this.#enrolled.delete(id) ? { ok: true } : { ok: false, reason: "not enrolled" };
+  }
+  rosterIds() { return [...this.#enrolled].sort(); }
+}
+
+class EnrolmentRegistry {
+  #students = new Map();
+  registerStudent(s) { this.#students.set(s.id, s); }
+  enrol(studentId, course) {
+    if (!this.#students.has(studentId)) return { ok: false, reason: "unknown student" };
+    return course._addId(studentId);
+  }
+  drop(studentId, course) { return course._removeId(studentId); }
+  printRoster(course) {
+    const names = course.rosterIds().map((id) => `${id}:${this.#students.get(id).name}`);
+    console.log(`${course.code} (${course.seatsLeft} seats left): ${names.join(", ") || "empty"}`);
+  }
+}
+
+const reg = new EnrolmentRegistry();
+const s1 = new Student("S02", "Bilal", "bilal@uni.test");
+const s2 = new Student("S01", "Asha", "asha@uni.test");
+const s3 = new Student("S03", "Cara", "cara@uni.test");
+[s1, s2, s3].forEach((s) => reg.registerStudent(s));
+
+const js = new Course("JS-101", "JavaScript", 2);
+console.log("Enrol S02:", reg.enrol("S02", js));
+console.log("Dup S02:", reg.enrol("S02", js));
+console.log("Enrol S01:", reg.enrol("S01", js));
+console.log("Full S03:", reg.enrol("S03", js));
+reg.printRoster(js);
+
+console.log("Drop S02:", reg.drop("S02", js));
+console.log("Enrol S03:", reg.enrol("S03", js));
+reg.printRoster(js);

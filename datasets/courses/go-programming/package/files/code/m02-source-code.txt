@@ -1,0 +1,270 @@
+GO-101 Go Programming - Module 2: Variables, Data Types and Constants
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Declarations and zero values [m02-l01-c1]  ===
+package main
+
+import "fmt"
+
+var appName = "inventory" // package-level: needs var
+
+func main() {
+	var count int
+	var price float64
+	var active bool
+	var label string
+	fmt.Printf("count=%d price=%v active=%t label=%q\n", count, price, active, label)
+
+	var city string = "Pune"
+	year := 2024
+	ratio := 0.75
+	fmt.Println(appName, city, year, ratio)
+
+	a, b := 10, 20
+	a, b = b, a
+	fmt.Println("after swap:", a, b)
+
+	var (
+		width  = 8
+		height = 3
+	)
+	fmt.Println("area:", width*height)
+}
+
+=== Shadowing pitfall [m02-l01-c2]  ===
+package main
+
+import "fmt"
+
+func main() {
+	total := 0
+	for i := 1; i <= 3; i++ {
+		total := total + i // declares a NEW total that shadows the outer one
+		fmt.Println("inner total:", total)
+	}
+	fmt.Println("outer total:", total)
+
+	sum := 0
+	for i := 1; i <= 3; i++ {
+		sum = sum + i // assigns to the outer variable
+	}
+	fmt.Println("sum:", sum)
+}
+
+=== Integers, floats and conversions [m02-l02-c1]  ===
+package main
+
+import (
+	"fmt"
+	"math"
+)
+
+func main() {
+	fmt.Println(7/2, -7/2, 7%3, -7%3)
+	fmt.Println(7.0/2, float64(7)/2)
+
+	var small int8 = math.MaxInt8
+	small++
+	fmt.Println("int8 overflow:", small)
+
+	var u uint8 = 0
+	u--
+	fmt.Println("uint8 underflow:", u)
+
+	f := 3.99
+	fmt.Println("truncated:", int(f))
+
+	a := 0.1
+	b := 0.2
+	fmt.Println(a+b == 0.3, a+b)
+	fmt.Printf("%.2f\n", a+b)
+
+	cents := 1999 + 501
+	fmt.Printf("total: %d.%02d\n", cents/100, cents%100)
+}
+
+=== Strings, bytes and runes [m02-l02-c2]  ===
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"unicode/utf8"
+)
+
+func main() {
+	s := "Café"
+	fmt.Println("bytes:", len(s), "runes:", utf8.RuneCountInString(s))
+	fmt.Println("first byte:", s[0], string(s[0]))
+
+	for i, r := range s {
+		fmt.Printf("%d:%c(%d) ", i, r, r)
+	}
+	fmt.Println()
+
+	runes := []rune("Go!")
+	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+		runes[i], runes[j] = runes[j], runes[i]
+	}
+	fmt.Println("reversed:", string(runes))
+
+	n, err := strconv.Atoi("123")
+	fmt.Println(n+1, err)
+	_, err = strconv.Atoi("12a")
+	fmt.Println("error:", err)
+	fmt.Println(strconv.Itoa(99) + "!")
+	fmt.Println(strconv.FormatInt(255, 2), strconv.Quote("tab\there"))
+}
+
+=== Constants and iota [m02-l03-c1]  ===
+package main
+
+import "fmt"
+
+type Level int
+
+const (
+	Debug Level = iota
+	Info
+	Warn
+	Error
+)
+
+type Permission uint8
+
+const (
+	Read Permission = 1 << iota
+	Write
+	Execute
+)
+
+const (
+	_  = iota
+	KB = 1 << (10 * iota)
+	MB
+	GB
+)
+
+const Pi = 3.14159
+
+func main() {
+	fmt.Println("levels:", Debug, Info, Warn, Error)
+	fmt.Println("flags:", Read, Write, Execute)
+
+	perm := Read | Execute
+	fmt.Printf("perm=%03b canWrite=%t canExec=%t\n", perm, perm&Write != 0, perm&Execute != 0)
+
+	fmt.Println("sizes:", KB, MB, GB)
+
+	var r32 float32 = Pi
+	area := Pi * 2 * 2
+	fmt.Printf("%T %T %.2f\n", r32, area, area)
+
+	const huge = 1 << 100
+	fmt.Println(huge >> 98)
+}
+
+=== Solution: temperature table [m02-l04-c1]  ===
+package main
+
+import "fmt"
+
+func main() {
+	for _, c := range []float64{0, 25, 100} {
+		f := c*9/5 + 32
+		fmt.Printf("%5.1f C = %5.1f F\n", c, f)
+	}
+}
+
+=== Solution: parse and sum [m02-l04-c2]  ===
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func main() {
+	inputs := []string{"12", "7", "x9", "30"}
+	sum, bad := 0, 0
+	for _, s := range inputs {
+		n, err := strconv.Atoi(s)
+		if err != nil {
+			bad++
+			continue
+		}
+		sum += n
+	}
+	fmt.Println("sum:", sum, "invalid:", bad)
+}
+
+=== Solution: rune report [m02-l04-c3]  ===
+package main
+
+import (
+	"fmt"
+	"unicode/utf8"
+)
+
+func main() {
+	w := "naïve"
+	fmt.Println("bytes:", len(w), "runes:", utf8.RuneCountInString(w))
+	for i, r := range w {
+		fmt.Printf("offset %d: %c (%d byte(s))\n", i, r, utf8.RuneLen(r))
+	}
+}
+
+=== Solution: tax in integer cents [m02-l04-c4]  ===
+package main
+
+import "fmt"
+
+func main() {
+	const taxPercent = 18
+	price := 1999
+	tax := (price*taxPercent + 50) / 100
+	total := price + tax
+	fmt.Printf("price: %d.%02d\n", price/100, price%100)
+	fmt.Printf("tax:   %d.%02d\n", tax/100, tax%100)
+	fmt.Printf("total: %d.%02d\n", total/100, total%100)
+}
+
+=== Storage converter [m02-l06-a1]  ===
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+const (
+	_  = iota
+	KB = 1 << (10 * iota)
+	MB
+	GB
+)
+
+func main() {
+	inputs := []string{"512", "2048", "5242880", "3221225472", "ten"}
+	valid, invalid := 0, 0
+	for _, in := range inputs {
+		n, err := strconv.ParseInt(in, 10, 64)
+		if err != nil {
+			fmt.Printf("%-12s invalid\n", in)
+			invalid++
+			continue
+		}
+		valid++
+		switch {
+		case n >= GB:
+			fmt.Printf("%-12s %.2f GB\n", in, float64(n)/float64(GB))
+		case n >= MB:
+			fmt.Printf("%-12s %.2f MB\n", in, float64(n)/float64(MB))
+		case n >= KB:
+			fmt.Printf("%-12s %.2f KB\n", in, float64(n)/float64(KB))
+		default:
+			fmt.Printf("%-12s %d B\n", in, n)
+		}
+	}
+	fmt.Printf("valid: %d, invalid: %d\n", valid, invalid)
+}

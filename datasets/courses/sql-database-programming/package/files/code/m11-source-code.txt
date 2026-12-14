@@ -1,0 +1,208 @@
+SQL-101 SQL and Database Programming - Module 11: PL/pgSQL Functions and Stored Procedures
+Every example of this module. Save each block under the file name shown and run it.
+
+=== SQL function, PL/pgSQL RETURNS TABLE and EXCEPTION handling [m11-l01-c1]  ===
+CREATE TABLE products (
+    sku         text PRIMARY KEY,
+    name        text NOT NULL,
+    price_cents integer NOT NULL
+);
+
+INSERT INTO products VALUES ('A1', 'Mouse', 2500), ('B2', 'Keyboard', 8500), ('C3', 'Dock', 14000);
+
+-- Plain inlinable SQL function
+CREATE FUNCTION apply_tax(p_cents integer, p_pct numeric)
+RETURNS integer
+LANGUAGE sql
+IMMUTABLE
+AS $$
+    SELECT ROUND(p_cents * (1 + p_pct / 100.0))::integer;
+$$;
+
+-- PL/pgSQL set-returning function with prefixed parameters
+CREATE FUNCTION products_over(p_min_cents integer)
+RETURNS TABLE (sku text, name text, taxed_cents integer)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_min_cents < 0 THEN
+        RAISE EXCEPTION 'minimum price cannot be negative: %', p_min_cents;
+    END IF;
+
+    RETURN QUERY
+    SELECT p.sku, p.name, apply_tax(p.price_cents, 10)
+    FROM products p
+    WHERE p.price_cents >= p_min_cents
+    ORDER BY p.sku;
+END;
+$$;
+
+-- Safe division helper catching division_by_zero
+CREATE FUNCTION safe_ratio(p_num numeric, p_den numeric)
+RETURNS numeric
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN ROUND(p_num / p_den, 2);
+EXCEPTION
+    WHEN division_by_zero THEN
+        RETURN NULL;
+END;
+$$;
+
+SELECT * FROM products_over(5000);
+SELECT safe_ratio(10, 4) AS ok_ratio, safe_ratio(10, 0) AS zero_ratio;
+
+=== Stored procedure with validation and CALL execution [m11-l02-c1]  ===
+CREATE TABLE wallets (
+    wallet_id integer PRIMARY KEY,
+    owner     text    NOT NULL,
+    balance   integer NOT NULL CHECK (balance >= 0)
+);
+
+INSERT INTO wallets VALUES (1, 'Asha', 1000), (2, 'Bilal', 300);
+
+CREATE PROCEDURE transfer_funds(p_from integer, p_to integer, p_amount integer)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_bal integer;
+BEGIN
+    IF p_amount <= 0 THEN
+        RAISE EXCEPTION 'transfer amount must be positive';
+    END IF;
+    IF p_from = p_to THEN
+        RAISE EXCEPTION 'source and destination wallets must differ';
+    END IF;
+
+    SELECT balance INTO STRICT v_bal FROM wallets WHERE wallet_id = p_from;
+    IF v_bal < p_amount THEN
+        RAISE EXCEPTION 'insufficient funds in wallet % (has %, needs %)', p_from, v_bal, p_amount;
+    END IF;
+
+    UPDATE wallets SET balance = balance - p_amount WHERE wallet_id = p_from;
+    UPDATE wallets SET balance = balance + p_amount WHERE wallet_id = p_to;
+END;
+$$;
+
+CALL transfer_funds(1, 2, 250);
+
+-- Demonstrate catching procedure failure cleanly in an anonymous DO block
+DO $$
+BEGIN
+    CALL transfer_funds(1, 2, 9999);
+EXCEPTION
+    WHEN OTHERS THEN
+        INSERT INTO wallets VALUES (99, 'AUDIT:' || SQLERRM, 0);
+END;
+$$;
+
+SELECT wallet_id, owner, balance FROM wallets ORDER BY wallet_id;
+
+=== Solutions 1, 3 & 5: IMMUTABLE helper, IF NOT FOUND procedure and idempotent function [m11-l03-c1]  ===
+CREATE TABLE items (
+    sku text PRIMARY KEY,
+    qty integer NOT NULL CHECK (qty >= 0)
+);
+CREATE TABLE restock_log (
+    log_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku    text NOT NULL,
+    added  integer NOT NULL
+);
+INSERT INTO items VALUES ('KB-1', 5);
+
+CREATE FUNCTION norm_email(p_raw text) RETURNS text LANGUAGE sql IMMUTABLE AS $$
+    SELECT lower(btrim(p_raw));
+$$;
+
+CREATE PROCEDURE restock_item(p_sku text, p_qty integer)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_qty <= 0 THEN RAISE EXCEPTION 'qty must be > 0'; END IF;
+    UPDATE items SET qty = qty + p_qty WHERE sku = p_sku;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'unknown sku: %', p_sku;
+    END IF;
+    INSERT INTO restock_log (sku, added) VALUES (p_sku, p_qty);
+END;
+$$;
+
+CALL restock_item('KB-1', 12);
+
+SELECT norm_email('  Asha@Example.COM  ') AS normalized;
+SELECT sku, qty FROM items;
+SELECT log_id, sku, added FROM restock_log;
+
+=== Bank transfer procedure reference solution [m11-l05-a1]  ===
+CREATE TABLE accounts (
+    acct_id       integer PRIMARY KEY,
+    owner         text    NOT NULL,
+    balance_cents integer NOT NULL CHECK (balance_cents >= 0)
+);
+
+CREATE TABLE ledger_entries (
+    entry_id     integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    acct_id      integer NOT NULL REFERENCES accounts (acct_id),
+    kind         text    NOT NULL CHECK (kind IN ('debit', 'credit')),
+    amount_cents integer NOT NULL CHECK (amount_cents > 0),
+    note         text    NOT NULL
+);
+
+INSERT INTO accounts VALUES (1, 'Asha', 10000), (2, 'Bilal', 2500);
+
+CREATE FUNCTION calc_fee(p_cents integer)
+RETURNS integer LANGUAGE sql IMMUTABLE AS $$
+    SELECT GREATEST(50, p_cents / 100);
+$$;
+
+CREATE PROCEDURE transfer_with_fee(p_from integer, p_to integer, p_cents integer)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_fee integer := calc_fee(p_cents);
+    v_bal integer;
+BEGIN
+    IF p_cents <= 0 THEN RAISE EXCEPTION 'amount must be positive'; END IF;
+    IF p_from = p_to THEN RAISE EXCEPTION 'cannot transfer to self'; END IF;
+
+    SELECT balance_cents INTO STRICT v_bal FROM accounts WHERE acct_id = p_from;
+    IF v_bal < p_cents + v_fee THEN
+        RAISE EXCEPTION 'insufficient funds: need %, have %', p_cents + v_fee, v_bal;
+    END IF;
+
+    UPDATE accounts SET balance_cents = balance_cents - (p_cents + v_fee) WHERE acct_id = p_from;
+    UPDATE accounts SET balance_cents = balance_cents + p_cents WHERE acct_id = p_to;
+
+    INSERT INTO ledger_entries (acct_id, kind, amount_cents, note) VALUES
+        (p_from, 'debit', p_cents + v_fee, 'transfer out + fee'),
+        (p_to, 'credit', p_cents, 'transfer in');
+END;
+$$;
+
+CREATE FUNCTION account_statement(p_acct_id integer)
+RETURNS TABLE (entry_id integer, kind text, amount_cents integer, note text)
+LANGUAGE sql
+STABLE
+AS $$
+    SELECT entry_id, kind, amount_cents, note
+    FROM ledger_entries
+    WHERE acct_id = p_acct_id
+    ORDER BY entry_id;
+$$;
+
+CALL transfer_with_fee(1, 2, 4000);
+
+DO $$
+BEGIN
+    CALL transfer_with_fee(1, 2, 90000);
+EXCEPTION
+    WHEN OTHERS THEN
+        INSERT INTO ledger_entries (acct_id, kind, amount_cents, note)
+        VALUES (1, 'debit', 1, 'FAILED_TEST: ' || SQLERRM);
+        DELETE FROM ledger_entries WHERE note LIKE 'FAILED_TEST:%';
+END;
+$$;
+
+SELECT acct_id, owner, balance_cents FROM accounts ORDER BY acct_id;
+SELECT * FROM account_statement(1);

@@ -1,0 +1,15 @@
+ student_id | full_name 
+------------+-----------
+          1 | Asha Rao
+(1 row)
+
+ Score 
+-------
+    91
+(1 row)
+
+  table_name  
+--------------
+ Exam Results
+ students
+(2 rows)

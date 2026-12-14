@@ -1,0 +1,17 @@
+ inv_id | client | cents 
+--------+--------+-------
+      2 | Acme   |  3000
+      5 | Gamma  |  2200
+(2 rows)
+
+ client | paid_cents 
+--------+------------
+ Acme   |       5000
+ Beta   |       9000
+(2 rows)
+
+ client | paid_cents 
+--------+------------
+ Acme   |       5000
+ Beta   |      10500
+(2 rows)

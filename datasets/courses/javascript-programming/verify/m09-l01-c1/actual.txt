@@ -1,0 +1,6 @@
+c1: 11 12 c2: 1
+Connecting DB...
+{ ready: true } { ready: true }
+computing 6
+computing 7
+36 36 49

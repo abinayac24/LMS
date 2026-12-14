@@ -1,0 +1,9 @@
+[JavaScript: The Good Parts] 26
+JAVASCRIPT: THE GOOD PARTS javascript: the good parts
+true false true true
+1 22 -1
+JavaScript | Parts | s
+a+b-c a+b+c
+[ 'red', 'green', '', 'blue' ] [ 'a', 'b', 'c' ]
+007 ababab x/y
+30

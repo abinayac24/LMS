@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, BookOpen, CheckCircle2, Info, Library, Loader2, PackageCheck, ShieldCheck } from "lucide-react";
+import { AlertTriangle, BookOpen, Boxes, CheckCircle2, Check, Info, Library, Loader2, PackageCheck, ShieldCheck, X } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { SearchBox } from "@/components/app/Common";
@@ -11,8 +11,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Select } from "@/components/ui/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
+import { SORTS, sortEntries, type CatalogSort } from "./datasetStats";
 import {
-  GATE_STATE, GOVERNANCE_STATUS, blockedExplanation, cardBadges, gateRows, governanceOf, isIncomplete, sourceLabel,
+  GATE_STATE, GOVERNANCE_STATUS, blockedExplanation, cardBadges, gateRows, governanceOf, isIncomplete, isMoodlePackage, sourceLabel,
   type BadgeVariant, type Governance,
 } from "./governance";
 
@@ -24,7 +25,7 @@ interface InstitutionState {
   updateAvailable?: boolean; updatedAt?: string | null;
   components?: { key: string; title: string; status: Exclude<InstitutionStatus, "partial"> }[] | null;
 }
-interface CatalogEntry {
+export interface CatalogEntry {
   key: string; domain: string; title: string; courseCode: string | null; description: string | null; subject: string | null;
   level: string | null; tags: string[]; version: string | null; formatVersion: string | null; duration: string | null;
   sizeBytes: number | null; availability: "available" | "unavailable"; importReady: boolean;
@@ -53,7 +54,7 @@ interface CatalogMeta {
 }
 const CAPABILITY: Record<string, string> = { import: "Import", retry: "Retry", version_copy: "Newer version as a copy" };
 
-const formatSize = (n: number | null) => (n == null ? "" : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+export const formatSize = (n: number | null) => (n == null ? "" : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 const INSTITUTION: Record<InstitutionStatus, { label: string; variant: BadgeVariant }> = {
   not_imported: { label: "Not imported", variant: "neutral" },
@@ -76,11 +77,12 @@ const VALIDATION: Record<CatalogEntry["validation"]["status"], { label: string; 
   not_checked: { label: "Not validated", variant: "neutral" },
 };
 
-function EntryBadges({ e }: { e: CatalogEntry }) {
+export function EntryBadges({ e }: { e: CatalogEntry }) {
   const inst = e.institution ? INSTITUTION[e.institution.status] : null;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {e.kind === "combined" && <Badge variant="primary">Combined · {e.components?.length ?? 0} datasets</Badge>}
+      {isMoodlePackage(e) ? <Badge variant="info" title="Converted from a Moodle course backup. Its source, rights, malware scan and unsupported content were reviewed by the platform.">Moodle backup</Badge> : !governanceOf(e).required && (!e.provider || e.provider === "native_course") ? <Badge variant="neutral" title="Written by the platform for AgnoHire">Native package</Badge> : null}
       {e.provider && e.provider !== "native_course" && <Badge variant="outline">{e.providerLabel ?? e.provider}</Badge>}
       {e.category && <Badge variant="neutral">{e.category}</Badge>}
       {e.importReady ? <Badge variant="success" dot>Available</Badge> : <Badge variant="danger" dot>Unavailable</Badge>}
@@ -129,8 +131,12 @@ function GovernanceSection({ e }: { e: CatalogEntry }) {
           {g.privacy ? `${g.privacy.status} · ${g.privacy.unresolved ?? 0} of ${g.privacy.findings ?? 0} flagged item(s) unresolved` : "Not recorded"}
           {g.privacy?.emailOptOut ? " · e-mail redaction was switched off" : ""}
         </Fact>
-        <Fact label="Unsupported content">
+        <Fact label="Unsupported activities detected by conversion">
+          {g.conversion ? `${g.conversion.unsupported ?? 0} unsupported (${g.conversion.converted ?? 0} converted, ${g.conversion.partial ?? 0} partly converted)` : "Not recorded"}
+        </Fact>
+        <Fact label="Unsupported items needing a reviewer decision">
           {g.unsupported ? `${g.unsupported.total} item(s): ${g.unsupported.accepted} accepted, ${g.unsupported.pending} awaiting a decision, ${g.unsupported.blocking} blocking` : "None recorded"}
+          <span className="mt-0.5 block text-xs text-muted-foreground">Counted separately from the activities detected by conversion, so the two numbers can differ.</span>
         </Fact>
         <Fact label="Authorised approval">
           {g.approval && g.approval.status !== "none"
@@ -184,6 +190,7 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
   const [kind, setKind] = React.useState("");
   const [domain, setDomain] = React.useState("courses");
   const [selected, setSelected] = React.useState<string | null>(null);
+  const [sort, setSort] = React.useState<CatalogSort["key"]>("title");
 
   const catalog = useQuery({
     queryKey: ["dataset-catalog", { q, subject, level, availability, status, category, kind, domain }],
@@ -196,14 +203,24 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
       }),
     placeholderData: (previous) => previous,
   });
-  const rows = catalog.data?.data ?? [];
+  const rows = sortEntries(catalog.data?.data ?? [], sort);
   const meta = (catalog.data?.meta ?? {}) as CatalogMeta;
   const filtered = !!(q || subject || level || availability || status || category || kind);
   const clear = () => { setQ(""); setSubject(""); setLevel(""); setAvailability(""); setStatus(""); setCategory(""); setKind(""); };
+  const chips: { label: string; clear: () => void }[] = [
+    q && { label: `Search: ${q}`, clear: () => setQ("") },
+    category && { label: `Category: ${category}`, clear: () => setCategory("") },
+    kind && { label: `Type: ${kind === "combined" ? "Combined" : "Individual"}`, clear: () => setKind("") },
+    subject && { label: `Subject: ${subject}`, clear: () => setSubject("") },
+    level && { label: `Level: ${level}`, clear: () => setLevel("") },
+    availability && { label: `Availability: ${availability}`, clear: () => setAvailability("") },
+    status && { label: `Status: ${status.replace("_", " ")}`, clear: () => setStatus("") },
+  ].filter(Boolean) as { label: string; clear: () => void }[];
 
   return (
     <Card>
       <CardHeader>
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Step 2 · Browse and select</p>
         <CardTitle className="flex items-center gap-2"><Library className="size-5 text-primary" aria-hidden /> Dataset catalogue</CardTitle>
         <CardDescription>
           The approved dataset packages maintained centrally for every institution. Browse what exists here; import into this
@@ -225,7 +242,7 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
           </p>
         )}
 
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-secondary/40 p-3">
           <SearchBox value={q} onChange={setQ} placeholder="Search by name, code or subject" />
           <label className="space-y-1 text-xs text-muted-foreground">
             Domain
@@ -287,8 +304,25 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
               </Select>
             </label>
           )}
-          {filtered && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
+          <label className="space-y-1 text-xs text-muted-foreground">
+            Sort by
+            <Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as CatalogSort["key"])} className="w-40">
+              {SORTS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+            </Select>
+          </label>
+          {filtered && <Button variant="ghost" size="sm" onClick={clear}>Reset filters</Button>}
         </div>
+        {chips.length > 0 && (
+          <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters" data-testid="filter-chips">
+            {chips.map((c) => (
+              <li key={c.label}>
+                <button type="button" onClick={c.clear} aria-label={`Remove filter ${c.label}`} className="inline-flex items-center gap-1 rounded-full border border-border bg-accent px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-accent/70 focus-visible:outline-2 focus-visible:outline-ring">
+                  {c.label} <X className="size-3" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {catalog.isLoading ? (
           <div className="space-y-3" aria-busy>
@@ -313,50 +347,57 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
                 <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {pick.hint}
               </p>
             )}
-            <ul className="space-y-3">
-              {rows.map((e) => (
-                <li key={e.key} className="rounded-lg border border-border bg-card p-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="min-w-0 space-y-2">
-                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <h3 className="text-base font-semibold">{e.title}</h3>
-                        {e.courseCode && <span className="text-sm text-muted-foreground">{e.courseCode}</span>}
-                        {e.version && <Badge variant="outline">v{e.version}</Badge>}
-                      </div>
-                      {e.description && <p className="line-clamp-2 text-sm text-muted-foreground">{e.description}</p>}
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                        {e.subject && <Badge variant="primary">{e.subject}</Badge>}
-                        {e.level && <Badge variant="neutral">{e.level}</Badge>}
-                        {e.counts && <span>{e.counts.modules} modules · {e.counts.lessons} lessons</span>}
-                        {e.sizeBytes != null && <span>· {formatSize(e.sizeBytes)}</span>}
-                      </div>
-                      <EntryBadges e={e} />
-                      {e.problems.length > 0 && (
-                        <ul className="space-y-0.5 text-xs text-danger-text">
-                          {e.problems.map((p) => <li key={p.code}>{p.message}</li>)}
-                        </ul>
-                      )}
+            <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" aria-label="Datasets">
+              {rows.map((e) => {
+                const isPicked = !!pick?.picked.includes(e.key);
+                return (
+                <li
+                  key={e.key} data-testid="dataset-card" data-picked={isPicked}
+                  className={`flex min-h-72 flex-col rounded-xl border bg-card p-4 shadow-xs transition-all hover:-translate-y-px hover:shadow-sm ${isPicked ? "border-primary ring-2 ring-primary/30" : "border-border"} ${e.importReady ? "" : "bg-secondary/30"}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${e.kind === "combined" ? "bg-info-subtle text-info-text" : "bg-accent text-primary"}`} aria-hidden>
+                      {e.kind === "combined" ? <Boxes className="size-5" /> : <BookOpen className="size-5" />}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-base font-semibold leading-snug">{e.title}</h3>
+                      <p className="text-xs text-muted-foreground">
+                        {[e.courseCode, e.version && `v${e.version}`, e.category].filter(Boolean).join(" · ") || (e.kind === "combined" ? "Combined dataset" : "Dataset")}
+                      </p>
                     </div>
-                    <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
-                    <Button variant="outline" size="sm" className="shrink-0" onClick={() => setSelected(e.key)} aria-label={`Details of ${e.title}`}>
+                    {isPicked && <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden><Check className="size-3.5" /></span>}
+                  </div>
+                  <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm text-muted-foreground">{e.description ?? "No description provided."}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                    {e.subject && <Badge variant="primary">{e.subject}</Badge>}
+                    {e.level && <Badge variant="neutral">{e.level}</Badge>}
+                    {e.counts && <span>{e.counts.modules} modules · {e.counts.lessons} lessons</span>}
+                    {e.sizeBytes != null && <span>· {formatSize(e.sizeBytes)}</span>}
+                  </div>
+                  <div className="mt-3"><EntryBadges e={e} /></div>
+                  {e.problems.length > 0 && (
+                    <ul className="mt-2 space-y-0.5 text-xs text-danger-text">
+                      {e.problems.map((p) => <li key={p.code}>{p.message}</li>)}
+                    </ul>
+                  )}
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+                    <Button variant="outline" size="sm" onClick={() => setSelected(e.key)} aria-label={`Details of ${e.title}`}>
                       <BookOpen /> Details
                     </Button>
-                      {pick && domain === "courses" && e.importReady && e.institution?.status !== "imported" && (
-                        <>
-                          <Button
-                            size="sm" variant={pick.picked.includes(e.key) ? "default" : "secondary"}
-                            disabled={!pick.canPick || ["queued", "processing"].includes(e.institution?.status ?? "")}
-                            aria-pressed={pick.picked.includes(e.key)} aria-label={`Select ${e.title} for import`}
-                            onClick={() => pick.onToggle(e.key)}
-                          >
-                            {pick.picked.includes(e.key) ? "Selected for import" : "Select for import"}
-                          </Button>
-                        </>
-                      )}
-                    </div>
+                    {pick && domain === "courses" && e.importReady && e.institution?.status !== "imported" && (
+                      <Button
+                        size="sm" variant={isPicked ? "default" : "secondary"}
+                        disabled={!pick.canPick || ["queued", "processing"].includes(e.institution?.status ?? "")}
+                        aria-pressed={isPicked} aria-label={`Select ${e.title} for import`}
+                        onClick={() => pick.onToggle(e.key)}
+                      >
+                        {isPicked ? "Selected for import" : "Select for import"}
+                      </Button>
+                    )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </>
         )}
@@ -366,7 +407,7 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
   );
 }
 
-function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: string | null; onClose: () => void }) {
+export function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: string | null; onClose: () => void }) {
   const detail = useQuery({
     queryKey: ["dataset-catalog", "detail", datasetKey],
     enabled: !!datasetKey,
