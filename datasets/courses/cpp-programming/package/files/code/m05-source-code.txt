@@ -1,0 +1,252 @@
+CPP-101 C++ Programming - Module 5: Arrays, Vectors and Strings
+Every example of this module. Save each block under the file name shown and run it.
+
+=== std::array and std::vector basics [m05-l01-c1]  ===
+#include <array>
+#include <iostream>
+#include <vector>
+
+double mean(const std::vector<int>& values) {
+    if (values.empty()) return 0.0;
+    long long sum = 0;
+    for (int v : values) sum += v;
+    return static_cast<double>(sum) / static_cast<double>(values.size());
+}
+
+int main() {
+    std::array<int, 3> rgb{255, 128, 64};
+    std::cout << "RGB channels: " << rgb[0] << ", " << rgb[1] << ", " << rgb[2]
+              << " (size " << rgb.size() << ")\n";
+
+    std::vector<int> scores{82, 91, 76};
+    scores.push_back(95);
+    scores.push_back(88);
+
+    std::cout << "Count: " << scores.size() << ", front: " << scores.front()
+              << ", back: " << scores.back() << '\n';
+    std::cout << "Mean score: " << mean(scores) << '\n';
+}
+
+=== Capacity vs size and 2D grids [m05-l01-c2]  ===
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> nums;
+    nums.reserve(8);
+    std::cout << "After reserve(8): size=" << nums.size()
+              << ", capacity=" << nums.capacity() << '\n';
+
+    for (int i = 1; i <= 5; ++i) nums.push_back(i * 10);
+    std::cout << "After 5 pushes: size=" << nums.size()
+              << ", at(2)=" << nums.at(2) << '\n';
+
+    // 3x4 multiplication table stored as vector of vectors
+    std::vector<std::vector<int>> grid(3, std::vector<int>(4, 0));
+    for (std::size_t r = 0; r < grid.size(); ++r) {
+        for (std::size_t c = 0; c < grid[r].size(); ++c) {
+            grid[r][c] = static_cast<int>((r + 1) * (c + 1));
+            std::cout << grid[r][c] << (c + 1 == grid[r].size() ? '\n' : ' ');
+        }
+    }
+}
+
+=== Searching, slicing and C++20 string checks [m05-l02-c1]  ===
+#include <iostream>
+#include <string>
+#include <string_view>
+
+void inspect_filename(std::string_view name) {
+    std::cout << "File: " << name << " (len " << name.size() << ")";
+    if (name.ends_with(".cpp")) {
+        std::cout << " -> C++ source";
+    }
+    auto dot = name.rfind('.');
+    if (dot != std::string_view::npos) {
+        std::cout << ", ext=" << name.substr(dot);
+    }
+    std::cout << '\n';
+}
+
+int main() {
+    std::string path = "src/engine/renderer.cpp";
+    auto slash = path.rfind('/');
+    std::string file = (slash == std::string::npos) ? path : path.substr(slash + 1);
+    inspect_filename(file);
+    inspect_filename("CMakeLists.txt");
+
+    std::string line = "user=asha;role=admin";
+    auto eq = line.find('=');
+    auto semi = line.find(';');
+    std::cout << "User: " << line.substr(eq + 1, semi - eq - 1) << '\n';
+}
+
+=== Parsing CSV-style records with string_view [m05-l02-c2]  ===
+#include <iostream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+std::vector<std::string_view> split_sv(std::string_view text, char delim) {
+    std::vector<std::string_view> parts;
+    std::size_t start = 0;
+    while (start <= text.size()) {
+        auto pos = text.find(delim, start);
+        if (pos == std::string_view::npos) {
+            parts.push_back(text.substr(start));
+            break;
+        }
+        parts.push_back(text.substr(start, pos - start));
+        start = pos + 1;
+    }
+    return parts;
+}
+
+int main() {
+    std::string record = "CPP-101,C++ Programming,64,Intermediate";
+    auto fields = split_sv(record, ',');
+    for (std::size_t i = 0; i < fields.size(); ++i) {
+        std::cout << i << ": [" << fields[i] << "]\n";
+    }
+}
+
+=== B1/B2 solutions: unique elements and vowel counter [m05-l03-c1]  ===
+#include <cctype>
+#include <iostream>
+#include <string>
+#include <vector>
+
+bool contains(const std::vector<int>& v, int target) {
+    for (int x : v) {
+        if (x == target) return true;
+    }
+    return false;
+}
+
+int main() {
+    std::vector<int> raw{4, 2, 4, 7, 2, 9};
+    std::vector<int> unique;
+    for (int x : raw) {
+        if (!contains(unique, x)) unique.push_back(x);
+    }
+    std::cout << "Unique:";
+    for (int x : unique) std::cout << ' ' << x;
+    std::cout << '\n';
+
+    std::string text = "Modern C++20";
+    int vowels = 0;
+    for (unsigned char ch : text) {
+        char low = static_cast<char>(std::tolower(ch));
+        if (low == 'a' || low == 'e' || low == 'i' || low == 'o' || low == 'u') {
+            ++vowels;
+        }
+    }
+    std::cout << "Vowels: " << vowels << '\n';
+}
+
+=== I1/A1 solutions: matrix transpose and run-length encoding [m05-l03-c2]  ===
+#include <iostream>
+#include <string>
+#include <vector>
+
+std::string rle_encode(std::string_view s) {
+    if (s.empty()) return {};
+    std::string out;
+    char cur = s[0];
+    int count = 1;
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (s[i] == cur) {
+            ++count;
+        } else {
+            out += cur + std::to_string(count);
+            cur = s[i];
+            count = 1;
+        }
+    }
+    out += cur + std::to_string(count);
+    return out;
+}
+
+int main() {
+    std::vector<std::vector<int>> m{{1, 2, 3}, {4, 5, 6}};
+    std::vector<std::vector<int>> t(3, std::vector<int>(2, 0));
+    for (std::size_t r = 0; r < m.size(); ++r) {
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            t[c][r] = m[r][c];
+        }
+    }
+    for (const auto& row : t) {
+        std::cout << row[0] << ' ' << row[1] << '\n';
+    }
+    std::cout << "RLE: " << rle_encode("aaabbcdddd") << '\n';
+}
+
+=== Gradebook reference solution [m05-l05-a1]  ===
+#include <array>
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+
+char letter_grade(double avg) {
+    if (avg >= 90.0) return 'A';
+    if (avg >= 80.0) return 'B';
+    if (avg >= 70.0) return 'C';
+    if (avg >= 60.0) return 'D';
+    return 'F';
+}
+
+std::vector<std::string> split_csv(const std::string& line) {
+    std::vector<std::string> out;
+    std::size_t start = 0;
+    while (true) {
+        auto pos = line.find(',', start);
+        if (pos == std::string::npos) {
+            out.push_back(line.substr(start));
+            break;
+        }
+        out.push_back(line.substr(start, pos - start));
+        start = pos + 1;
+    }
+    return out;
+}
+
+int main() {
+    int n = 0;
+    std::cin >> n;
+    std::vector<std::string> names;
+    std::vector<std::array<int, 3>> scores;
+
+    for (int i = 0; i < n; ++i) {
+        std::string line;
+        std::getline(std::cin >> std::ws, line);
+        auto cols = split_csv(line);
+        names.push_back(cols[0]);
+        scores.push_back({std::stoi(cols[1]), std::stoi(cols[2]), std::stoi(cols[3])});
+    }
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::array<double, 3> quiz_totals{0.0, 0.0, 0.0};
+    std::size_t best_idx = 0;
+    double best_avg = -1.0;
+
+    for (std::size_t i = 0; i < names.size(); ++i) {
+        double sum = 0.0;
+        for (std::size_t q = 0; q < 3; ++q) {
+            sum += scores[i][q];
+            quiz_totals[q] += scores[i][q];
+        }
+        double avg = sum / 3.0;
+        if (avg > best_avg) {
+            best_avg = avg;
+            best_idx = i;
+        }
+        std::cout << names[i] << ": avg=" << avg << " grade=" << letter_grade(avg) << '\n';
+    }
+
+    std::cout << "Quiz averages: "
+              << quiz_totals[0] / n << ", "
+              << quiz_totals[1] / n << ", "
+              << quiz_totals[2] / n << '\n';
+    std::cout << "Top student: " << names[best_idx] << " (" << best_avg << ")\n";
+}

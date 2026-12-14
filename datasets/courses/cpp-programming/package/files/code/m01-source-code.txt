@@ -1,0 +1,88 @@
+CPP-101 C++ Programming - Module 1: Getting Started with C++
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Hello, World [m01-l03-c1] hello.cpp ===
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, World!\n";
+    return 0;
+}
+
+=== Printing several values [m01-l03-c2]  ===
+#include <iostream>
+
+int main() {
+    // Chained output: each << sends one more value
+    std::cout << "Course: " << "C++ Programming" << '\n';
+    std::cout << "Modules: " << 18 << '\n';
+    std::cout << "Hours: " << 60 << ", lessons per module: " << 6 << '\n';
+
+    /* Arithmetic is evaluated before printing */
+    std::cout << "Minutes of study: " << 60 * 60 << '\n';
+    std::cout << "Tab\tseparated\tcolumns\n";
+    std::cout << "A quote: \"C++\" and a backslash: \\\n";
+}
+
+=== What a compile error looks like [m01-l03-c3]  ===
+#include <iostream>
+
+int main() {
+    std::cout << "Missing semicolon"
+    return 0;
+}
+
+=== Command-line arguments and exit status [m01-l04-c1]  ===
+#include <iostream>
+#include <string>
+
+int main(int argc, char* argv[]) {
+    if (argc < 3) {
+        std::cout << "usage: main NAME TIMES\n";
+        return 1;                       // non-zero: failure
+    }
+    std::string name = argv[1];
+    int times = std::stoi(argv[2]);     // text "3" -> number 3
+    std::cout << "Arguments received: " << argc - 1 << '\n';
+    for (int i = 1; i <= times; ++i) {
+        std::cout << i << ". Hello, " << name << '\n';
+    }
+    return 0;
+}
+
+=== Solution 3: seconds in a week [m01-l05-c1]  ===
+#include <iostream>
+
+int main() {
+    std::cout << "Seconds in a week: " << 7 * 24 * 60 * 60 << '\n';
+}
+
+=== Solution 6: numbered arguments [m01-l05-c2]  ===
+#include <iostream>
+
+int main(int argc, char* argv[]) {
+    std::cout << "Received " << argc - 1 << " argument(s)\n";
+    for (int i = 1; i < argc; ++i) {
+        std::cout << i << ": " << argv[i] << '\n';
+    }
+}
+
+=== Welcome card reference solution [m01-l07-a1]  ===
+// Course welcome card - CPP-101 Module 1 assignment
+#include <iostream>
+
+int main() {
+    const int hours_per_week = 6;
+    const int weeks = 10;
+
+    std::cout << "********************************\n";
+    std::cout << "Learner: Ravi Kumar\n";
+    std::cout << "Course:  CPP-101 C++ Programming\n";
+    std::cout << "Hours per week: " << hours_per_week << '\n';
+    std::cout << "Weeks: " << weeks << '\n';
+    std::cout << "Total study hours: " << hours_per_week * weeks << '\n';
+    std::cout << "Motto: \"Compile early, compile often\"\n";
+    std::cout << "Work folder: C:\\dev\\cpp-course\n";
+    std::cout << "********************************\n";
+    return 0;
+}

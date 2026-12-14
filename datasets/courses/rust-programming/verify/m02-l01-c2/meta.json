@@ -1,0 +1,1 @@
+{"file": "main.rs", "stdin": "", "check": "exact", "args": ["report", "--verbose"], "expect_fail": false}

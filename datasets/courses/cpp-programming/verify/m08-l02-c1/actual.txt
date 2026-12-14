@@ -1,0 +1,2 @@
+[EMAIL -> ops@example.com] Disk usage exceeded 90%
+[SLACK #incidents] Disk usage exceeded 90%

@@ -1,0 +1,2 @@
+Unique: 4 2 7 9
+Vowels: 2

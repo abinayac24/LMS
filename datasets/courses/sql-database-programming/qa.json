@@ -1,0 +1,847 @@
+{
+ "course": "SQL-101",
+ "lessons": 83,
+ "words": 33035,
+ "minWords": 280,
+ "medianWords": 328,
+ "videos": 0,
+ "docLinks": 38,
+ "links": [
+  {
+   "url": "https://www.postgresql.org/docs/16/app-psql.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/backup.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m15-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/datatype-numeric.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/datatype.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l01",
+    "m03-l03"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/ddl-constraints.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l01",
+    "m04-l02",
+    "m14-l01",
+    "m14-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/ddl.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/dml.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l03",
+    "m05-l01",
+    "m05-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/functions-aggregate.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01",
+    "m07-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/functions-datetime.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/functions-subquery.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/indexes.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m14-l02",
+    "m15-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/mvcc.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/plpgsql.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l01",
+    "m11-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/queries-table-expressions.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l01",
+    "m06-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/queries-union.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/queries-with.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l01",
+    "m10-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/queries.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l01",
+    "m06-l02",
+    "m16-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/rules-materializedviews.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/sql-createprocedure.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/sql-delete.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/sql-insert.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/sql-syntax-lexical.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l04",
+    "m02-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/sql-update.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/triggers.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m12-l01",
+    "m12-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-concepts.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-fk.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-join.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l01",
+    "m08-l02",
+    "m14-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-transactions.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l01",
+    "m13-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-views.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial-window.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l02",
+    "m16-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/tutorial.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/user-manag.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m15-l02"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/docs/16/using-explain.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m15-l01",
+    "m16-l01"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/download/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/download/linux/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/download/macosx/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.postgresql.org/download/windows/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l03"
+   ]
+  }
+ ],
+ "problems": [
+  "m05-l02: only 282 words",
+  "m05-l05: only 299 words",
+  "m07-l01: only 285 words",
+  "m07-l02: only 291 words",
+  "m07-l03: only 281 words",
+  "m08-l03: only 295 words",
+  "m09-l03: only 296 words",
+  "m11-l03: only 292 words",
+  "m12-l03: only 280 words",
+  "m16-l02: only 297 words"
+ ],
+ "lessonStats": [
+  {
+   "key": "m01-l01",
+   "title": "Course Overview and Database Fundamentals",
+   "words": 1067,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l02",
+   "title": "Relational Database Concepts",
+   "words": 883,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m01-l03",
+   "title": "Installing PostgreSQL 16, psql and pgAdmin",
+   "words": 944,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l04",
+   "title": "Your First SQL Script and Running the Course Examples",
+   "words": 795,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m01-l05",
+   "title": "Practice: Getting Started with SQL",
+   "words": 590,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m01-l06",
+   "title": "Quiz: Databases and PostgreSQL Basics",
+   "words": 477,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l07",
+   "title": "Assignment: A Personal Book Collection Database",
+   "words": 315,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m02-l01",
+   "title": "SQL Syntax: Statements, Identifiers, Literals and Comments",
+   "words": 683,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l02",
+   "title": "Creating Databases, Schemas and Tables",
+   "words": 548,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l03",
+   "title": "Changing Table Structure with ALTER, DROP and TRUNCATE",
+   "words": 661,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l04",
+   "title": "Practice: Syntax, Tables and Schema Changes",
+   "words": 393,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m02-l05",
+   "title": "Quiz: SQL Syntax and Table Definition",
+   "words": 415,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m02-l06",
+   "title": "Assignment: Designing and Evolving a Clinic Schema",
+   "words": 337,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l01",
+   "title": "Numeric, Text and Boolean Types",
+   "words": 717,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m03-l02",
+   "title": "Dates, Times, Time Zones and Intervals",
+   "words": 696,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m03-l03",
+   "title": "Casting, Enumerations, Arrays, JSON and Choosing Types",
+   "words": 680,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l04",
+   "title": "Practice: Choosing and Using Data Types",
+   "words": 445,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l05",
+   "title": "Quiz: Data Types",
+   "words": 345,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m03-l06",
+   "title": "Assignment: A Typed Event Booking Table",
+   "words": 343,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l01",
+   "title": "Column and Table Constraints: NOT NULL, UNIQUE, CHECK and DEFAULT",
+   "words": 321,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l02",
+   "title": "Primary Keys, Foreign Keys and Referential Actions",
+   "words": 321,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l03",
+   "title": "Practice: Constraints and Referential Integrity",
+   "words": 310,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l04",
+   "title": "Quiz: Constraints and Keys",
+   "words": 401,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m04-l05",
+   "title": "Assignment: E-Commerce Order & Inventory Constraints",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l01",
+   "title": "INSERT, RETURNING and Upsert (ON CONFLICT)",
+   "words": 307,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l02",
+   "title": "Safe UPDATE and DELETE Operations",
+   "words": 282,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l03",
+   "title": "Practice: CRUD and Upsert",
+   "words": 300,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l04",
+   "title": "Quiz: CRUD Operations and Upsert",
+   "words": 471,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m05-l05",
+   "title": "Assignment: Inventory Sync & Audit Pipeline",
+   "words": 299,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l01",
+   "title": "SELECT, WHERE, Pattern Matching and Three-Valued Logic",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l02",
+   "title": "Sorting (`ORDER BY`) and Pagination (`LIMIT` / `FETCH`)",
+   "words": 325,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l03",
+   "title": "Practice: Querying, Filtering and Sorting",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l04",
+   "title": "Quiz: Filtering, Sorting and Pagination",
+   "words": 392,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m06-l05",
+   "title": "Assignment: Support Ticket Triage & Search Query",
+   "words": 307,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l01",
+   "title": "Aggregate Functions and NULL Behaviour",
+   "words": 285,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l02",
+   "title": "GROUP BY, HAVING and Multi-Level Grouping (ROLLUP)",
+   "words": 291,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l03",
+   "title": "Practice: Aggregation and Grouping",
+   "words": 281,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l04",
+   "title": "Quiz: Aggregation and Grouping",
+   "words": 441,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m07-l05",
+   "title": "Assignment: Regional Sales & Cohort Analytics Report",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l01",
+   "title": "INNER, LEFT, RIGHT, FULL OUTER and Self Joins",
+   "words": 338,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l02",
+   "title": "Multi-Table Joins and Set Operations (UNION, INTERSECT, EXCEPT)",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l03",
+   "title": "Practice: Joins and Set Operations",
+   "words": 295,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l04",
+   "title": "Quiz: Joins and Set Operations",
+   "words": 434,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m08-l05",
+   "title": "Assignment: University Enrolment & Transcript Joins",
+   "words": 325,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l01",
+   "title": "Subqueries: Scalar, Correlated, EXISTS and LATERAL",
+   "words": 311,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l02",
+   "title": "Views and Materialized Views",
+   "words": 317,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l03",
+   "title": "Practice: Subqueries and Views",
+   "words": 296,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l04",
+   "title": "Quiz: Subqueries, Views and Materialized Views",
+   "words": 433,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m09-l05",
+   "title": "Assignment: Customer Cohort Subqueries & Reporting Views",
+   "words": 303,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l01",
+   "title": "Common Table Expressions (CTEs) and Recursive Queries",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l02",
+   "title": "Window Functions: OVER, PARTITION BY, Ranking and Running Totals",
+   "words": 323,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l03",
+   "title": "Practice: CTEs and Window Functions",
+   "words": 315,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l04",
+   "title": "Quiz: CTEs and Window Functions",
+   "words": 427,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m10-l05",
+   "title": "Assignment: SaaS Subscription Cohort & Revenue Analytics",
+   "words": 318,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l01",
+   "title": "SQL Functions and PL/pgSQL Basics",
+   "words": 310,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l02",
+   "title": "Stored Procedures (`CREATE PROCEDURE`) and Volatility Categories",
+   "words": 318,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l03",
+   "title": "Practice: PL/pgSQL Functions and Procedures",
+   "words": 292,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l04",
+   "title": "Quiz: PL/pgSQL Functions and Procedures",
+   "words": 373,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m11-l05",
+   "title": "Assignment: Bank Account Functions & Transfer Procedure",
+   "words": 367,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l01",
+   "title": "Triggers in PostgreSQL: BEFORE/AFTER, NEW/OLD and Audit Logs",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l02",
+   "title": "Trigger Guardrails, Statement Triggers and When Not to Use Triggers",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l03",
+   "title": "Practice: Triggers and Audit Design",
+   "words": 280,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l04",
+   "title": "Quiz: Triggers",
+   "words": 378,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m12-l05",
+   "title": "Assignment: Inventory Audit & Price-Guard Triggers",
+   "words": 344,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l01",
+   "title": "Transactions, ACID Properties and SAVEPOINT",
+   "words": 352,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l02",
+   "title": "Concurrency, Isolation Levels and Row Locking (MVCC)",
+   "words": 316,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l03",
+   "title": "Practice: Transactions and Concurrency",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l04",
+   "title": "Quiz: Transactions, ACID and Concurrency",
+   "words": 428,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m13-l05",
+   "title": "Assignment: Transactional Ticket Booking & Lock-Safe Workflow",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l01",
+   "title": "Database Design and Normalization (1NF, 2NF, 3NF, BCNF)",
+   "words": 365,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l02",
+   "title": "Schema Patterns, Generated Columns and Intentional Denormalization",
+   "words": 313,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l03",
+   "title": "Practice: Database Design and Normalization",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l04",
+   "title": "Quiz: Database Design and Normalization",
+   "words": 385,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m14-l05",
+   "title": "Assignment: Refactoring a Messy Spreadsheet into 3NF",
+   "words": 309,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l01",
+   "title": "Indexes and Query Optimization with EXPLAIN ANALYZE",
+   "words": 336,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l02",
+   "title": "Database Security, Roles, SQL Injection Prevention and Backups",
+   "words": 328,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l03",
+   "title": "Practice: Indexing, EXPLAIN and Security",
+   "words": 340,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l04",
+   "title": "Quiz: Indexing, Performance and Security",
+   "words": 431,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m15-l05",
+   "title": "Assignment: Query Tuning, Safe Dynamic Search & Backup Plan",
+   "words": 332,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l01",
+   "title": "Course Revision and SQL Technical Interview Preparation",
+   "words": 315,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l02",
+   "title": "Practice: SQL Code Review and Query Debugging Drills",
+   "words": 297,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l03",
+   "title": "Capstone Project: Library Management & Lending Database",
+   "words": 466,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l04",
+   "title": "Final Assessment: Comprehensive PostgreSQL and SQL Mastery",
+   "words": 541,
+   "codeBlocks": 0
+  }
+ ]
+}

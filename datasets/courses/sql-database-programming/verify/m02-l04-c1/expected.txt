@@ -1,0 +1,4 @@
+   phrase    |  path   
+-------------+---------
+ Don't panic | C:\temp
+(1 row)

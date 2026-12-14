@@ -1,0 +1,7 @@
+ code |  name   
+------+---------
+ IN   | India
+ NG   | Nigeria
+(2 rows)
+
+psql:/w/m03-l03-c3/main.sql:5: ERROR:  value too long for type character varying(2)

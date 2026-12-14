@@ -1,0 +1,15 @@
+ text_compare | number_compare | characters | bytes | char_padding | and_null | or_null 
+--------------+----------------+------------+-------+--------------+----------+---------
+ t            | f              |          5 |     6 | ab|          |          | t
+(1 row)
+
+   name    | enabled 
+-----------+---------
+ dark_mode | t
+(1 row)
+
+  name  
+--------
+ beta
+ legacy
+(2 rows)

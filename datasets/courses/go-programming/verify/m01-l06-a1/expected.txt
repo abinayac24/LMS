@@ -1,0 +1,7 @@
+Student: Ravi Kumar (S1024)
+-----------------
+Go             88
+Databases      75
+Networks       92
+-----------------
+Average      85.0

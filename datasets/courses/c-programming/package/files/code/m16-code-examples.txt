@@ -1,0 +1,94 @@
+C Programming (C-101), module 16: Preprocessor and Header Files
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+#define MAX_STUDENTS 30
+#define PROGRAM_NAME "Gradebook"
+
+int main(void) {
+    int marks[MAX_STUDENTS] = {0};
+    printf("%s holds %zu students\n", PROGRAM_NAME, sizeof marks / sizeof marks[0]);
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+#define BAD_SQUARE(x) x * x
+#define SQUARE(x) ((x) * (x))
+
+int main(void) {
+    printf("%d\n", BAD_SQUARE(1 + 2));
+    printf("%d\n", SQUARE(1 + 2));
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int total = 0;
+    for (int i = 1; i <= 3; i++) {
+        total += i;
+#ifdef DEBUG
+        printf("debug: i=%d total=%d\n", i, total);
+#endif
+    }
+    printf("Total: %d\n", total);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+/* file: mathutil.h */
+#ifndef MATHUTIL_H
+#define MATHUTIL_H
+
+int clamp(int value, int low, int high);
+long sum_to(int n);
+
+#endif /* MATHUTIL_H */
+
+/* ---- Example 5 ---- */
+/* file: mathutil.c */
+#include "mathutil.h"
+
+static int is_valid_range(int low, int high) {
+    return low <= high;
+}
+
+int clamp(int value, int low, int high) {
+    if (!is_valid_range(low, high)) {
+        return value;
+    }
+    if (value < low) {
+        return low;
+    }
+    if (value > high) {
+        return high;
+    }
+    return value;
+}
+
+long sum_to(int n) {
+    long total = 0;
+    for (int i = 1; i <= n; i++) {
+        total += i;
+    }
+    return total;
+}
+
+/* ---- Example 6 ---- */
+/* file: main.c */
+#include <stdio.h>
+#include "mathutil.h"
+
+int main(void) {
+    printf("clamp(150, 0, 100) = %d\n", clamp(150, 0, 100));
+    printf("clamp(-5, 0, 100) = %d\n", clamp(-5, 0, 100));
+    printf("sum_to(100) = %ld\n", sum_to(100));
+    return 0;
+}

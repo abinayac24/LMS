@@ -1,0 +1,9 @@
+16
+27
+Hello, Lena!
+Hello, guest!
+Hi, guest!
+Hello, null!
+undefined
+4
+function

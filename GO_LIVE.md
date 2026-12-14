@@ -54,3 +54,15 @@ are left alone; removing a demo institution is a separate, backed-up, reviewed s
 - Caddy caps upload-part requests at 16 MB (`Caddyfile.prod`); parts are 8 MB by default
   (`LMS_UPLOAD_PART_MB`). If you raise the part size above 16, raise the cap too.
 - Limits: `LMS_MAX_DOCUMENT_MB` (50), `LMS_MAX_VIDEO_MB` (500). Per-institution quotas do not exist yet.
+
+## Moodle dataset governance and malware scanning (added 8 Dec 2026)
+
+Read `docs/MOODLE_INTEGRATION_READINESS.md` sections 19-21 before deploying a release that contains migrations 0022/0023.
+They add the `clamav` service, the governance tables and the quarantine lock. The production backend runs
+`alembic upgrade head` when it starts, so **the database backup in section 21.4 must exist before the backend is started**.
+Real Moodle compatibility and production readiness of the Moodle integration are not claimed; see the same document.
+
+## Production authorization pack (8 Dec 2026)
+Before the first production start read `docs/PRODUCTION_DEPLOYMENT_RUNBOOK.md` (owner decisions, host checklist, ordered runbook).
+Two required production settings that the older steps above do not mention: `SETTINGS_ENCRYPTION_KEY` (Fernet key protecting
+database-stored secrets; back it up with the database) and `LMS_OWNER_PASSWORD` / `LMS_APP_PASSWORD` (applied to the database roles on first initialisation by `infra/postgres/init/02-role-passwords.sh`).

@@ -1,0 +1,12 @@
+22 12 85 3 2
+14 20 9
+true false true
+1000 1110 0110 0100
+n = 3
+AND with false first:
+  evaluated left
+false
+OR with true first:
+  evaluated left
+true
+golang true

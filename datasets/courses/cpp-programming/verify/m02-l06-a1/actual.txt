@@ -1,0 +1,7 @@
+Driver:        Rahul
+Distance (km):   420.50
+Fuel (L):         31.20
+km per litre:     13.48
+L per 100 km:      7.42
+Fuel cost:      3198.00
+Rating:        Average

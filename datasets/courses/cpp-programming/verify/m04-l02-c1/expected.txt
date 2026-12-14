@@ -1,0 +1,3 @@
+inner x = 20
+outer x = 10
+123

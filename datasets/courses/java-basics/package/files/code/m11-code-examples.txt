@@ -1,0 +1,66 @@
+Java Basics, module 11: Inheritance and polymorphism
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class Animal {
+    protected String name;
+
+    public Animal(String name) {
+        this.name = name;
+    }
+
+    public String sound() {
+        return "...";
+    }
+
+    public void introduce() {
+        System.out.println(name + " says " + sound());
+    }
+}
+
+public class Dog extends Animal {
+    public Dog(String name) {
+        super(name);                // call the superclass constructor first
+    }
+
+    @Override
+    public String sound() {
+        return "Woof";
+    }
+}
+
+public class Cat extends Animal {
+    public Cat(String name) {
+        super(name);
+    }
+
+    @Override
+    public String sound() {
+        return "Meow";
+    }
+}
+
+// ---- Example 2 ----
+Animal[] pets = { new Dog("Rex"), new Cat("Tom"), new Animal("Thing") };
+for (Animal pet : pets) {
+    pet.introduce();
+}
+
+// ---- Example 3 ----
+Animal a = new Dog("Rex");
+if (a instanceof Dog) {
+    Dog d = (Dog) a;               // cast to reach Dog-only members
+    System.out.println("It is a dog: " + d.sound());
+}
+
+// ---- Example 4 ----
+public class LoudDog extends Dog {
+    public LoudDog(String name) {
+        super(name);
+    }
+
+    @Override
+    public String sound() {
+        return super.sound().toUpperCase() + "!";
+    }
+}

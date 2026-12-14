@@ -1,0 +1,4 @@
+Tracker / outer / inner / counter=1
+Tracker / outer / inner / counter=2
+Local Tracker
+ReferenceError: outerValue is not defined

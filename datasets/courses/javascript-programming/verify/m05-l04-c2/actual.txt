@@ -1,0 +1,5 @@
+average: 77.1
+max: 92 min: 55
+passed: 6
+sorted: 92 92 88 78 71 64 55
+distinct: 78 92 64 88 55 71

@@ -1,0 +1,9 @@
+ event_id |       email        
+----------+--------------------
+       42 | User42@Example.COM
+(1 row)
+
+ urgent_count 
+--------------
+          500
+(1 row)

@@ -1,0 +1,14 @@
+import { chromium } from "./node_modules/.pnpm/playwright-core@1.49.1/node_modules/playwright-core/index.mjs";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await (await b.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
+p.on("response", (r) => { if (r.url().includes("/api/") && r.status() >= 400 && !r.url().includes("refresh")) console.log("HTTP", r.status(), r.url()); });
+await p.goto("http://127.0.0.1:5180/login");
+await p.getByLabel("Email").fill("admin@synthetic-uni.test");
+await p.getByLabel("Password", { exact: true }).fill("Test@12345");
+await p.getByRole("button", { name: "Sign in" }).click();
+await p.waitForURL(/\/app/);
+await p.evaluate(()=>{window.history.pushState({}, "", "/app/institution/dataset-setup"); window.dispatchEvent(new PopStateEvent("popstate"));});
+await p.waitForTimeout(3000);
+await p.screenshot({ path: "explore1.png", fullPage: true });
+console.log((await p.locator("main").innerText()).slice(0, 4000));
+await b.close();

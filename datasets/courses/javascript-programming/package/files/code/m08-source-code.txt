@@ -1,0 +1,155 @@
+JS-101 JavaScript Programming - Module 8: Modern ES2015+ Syntax, Map, Set and Modules
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Destructuring, spread/rest, optional chaining and ?? [m08-l01-c1]  ===
+const config = {
+  host: "api.example.com",
+  retries: 0,
+  tls: { enabled: true },
+};
+
+const { host, port = 443, retries, tls: { enabled: tlsOn } } = config;
+console.log(`host=${host} port=${port} retries=${retries} tls=${tlsOn}`);
+
+const scores = [98, 85, 79, 74];
+const [gold, silver, ...others] = scores;
+console.log("Top 2:", gold, silver, "Rest:", others);
+
+function formatUser({ name, city = "Unknown" } = {}) {
+  return `${name ?? "Guest"} (${city})`;
+}
+console.log(formatUser({ name: "Asha", city: "Pune" }));
+console.log(formatUser());
+
+const payload = { user: { name: "Leo" } };
+console.log("Zip:", payload.user?.address?.zip ?? "N/A");
+console.log("Retries kept:", config.retries ?? 3);
+
+=== Frequency counting with Map and set algebra with Set [m08-l02-c1]  ===
+const events = ["login", "view", "login", "purchase", "view", "login"];
+const counts = new Map();
+for (const ev of events) {
+  counts.set(ev, (counts.get(ev) ?? 0) + 1);
+}
+for (const [ev, n] of counts) {
+  console.log(`${ev}: ${n}`);
+}
+
+const backend = new Set(["node", "sql", "docker"]);
+const fullstack = new Set(["node", "react", "docker"]);
+console.log("Common:", [...backend.intersection(fullstack)]);
+console.log("Backend only:", [...backend.difference(fullstack)]);
+console.log("All unique:", [...backend.union(fullstack)]);
+
+=== Simulated module boundary pattern and dynamic export inspection [m08-l03-c1]  ===
+// In real multi-file ESM:
+//   // pricing.mjs
+//   export const TAX = 0.08;
+//   export function withTax(price) { return +(price * (1 + TAX)).toFixed(2); }
+//   // app.mjs
+//   import { TAX, withTax } from "./pricing.mjs";
+
+const pricingModule = (() => {
+  const TAX = 0.08; // private unless exported
+  function withTax(price) {
+    return Number((price * (1 + TAX)).toFixed(2));
+  }
+  return Object.freeze({ TAX, withTax });
+})();
+
+const { TAX, withTax } = pricingModule;
+console.log("Tax rate:", TAX);
+console.log("Price with tax:", withTax(25));
+
+=== ES Module import/export syntax reference (multi-file) [m08-l03-c2]  ===
+// math.mjs
+export const PI = 3.14159;
+export function circleArea(r) {
+  return PI * r * r;
+}
+export default function describe() {
+  return "Geometry helpers";
+}
+
+// main.mjs
+import describe, { PI, circleArea as area } from "./math.mjs";
+console.log(describe(), PI, area(2));
+
+=== Solutions 1-5: spread, Map grouping, Set overlap, structuredClone and flag resolver [m08-l04-c1]  ===
+const defaults = { retries: 3, timeout: 5000, cache: true };
+const userOpts = { timeout: 0, cache: false };
+const merged = { ...defaults, ...userOpts };
+const { retries, timeout, cache } = merged;
+console.log("Ex1:", retries, timeout, cache);
+
+const staff = [
+  { dept: "Eng", name: "Asha" },
+  { dept: "Ops", name: "Ben" },
+  { dept: "Eng", name: "Cara" },
+];
+const byDept = new Map();
+for (const { dept, name } of staff) {
+  if (!byDept.has(dept)) byDept.set(dept, []);
+  byDept.get(dept).push(name);
+}
+console.log("Ex2:", [...byDept.entries()]);
+
+const postA = new Set(["JS", "Node", "js"].map((s) => s.toLowerCase()));
+const postB = new Set(["node", "web"].map((s) => s.toLowerCase()));
+console.log("Ex3 overlap:", [...postA.intersection(postB)]);
+
+const base = { host: "localhost", auth: { token: "dev" } };
+const copy = structuredClone(base);
+copy.auth.token = "prod";
+console.log("Ex4 base token:", base.auth.token);
+
+function resolveFlags(tenant, plan, names) {
+  const out = new Map();
+  for (const name of names) {
+    out.set(name, tenant?.flags?.[name] ?? plan?.flags?.[name] ?? false);
+  }
+  return out;
+}
+const flags = resolveFlags({ flags: { darkMode: false } }, { flags: { darkMode: true, beta: true } }, ["darkMode", "beta", "sso"]);
+console.log("Ex5:", [...flags.entries()]);
+
+=== Inventory & tag index reference solution [m08-l06-a1]  ===
+const products = [
+  { sku: "P1", name: "Mouse", price: 25, tags: ["USB", "desk", "usb"], supplier: { region: "APAC" } },
+  { sku: "P2", name: "Keyboard", price: 75, tags: ["usb", "mechanical"], supplier: { region: "EU" } },
+  { sku: "P3", name: "Dock", price: 140, tags: ["USB", "video", "desk"] },
+  { sku: "P4", name: "Stand", price: 40, tags: ["desk", "ergonomic"], supplier: { region: "APAC" } },
+];
+
+const bySku = new Map(products.map((p) => [p.sku, p]));
+const tagIndex = new Map();
+
+for (const { sku, tags } of products) {
+  for (const raw of tags) {
+    const tag = raw.toLowerCase();
+    if (!tagIndex.has(tag)) tagIndex.set(tag, new Set());
+    tagIndex.get(tag).add(sku);
+  }
+}
+
+function findByAllTags(index, required) {
+  if (required.length === 0) return [];
+  const sets = required.map((t) => index.get(t.toLowerCase()) ?? new Set());
+  let common = sets[0];
+  for (let i = 1; i < sets.length; i++) {
+    common = common.intersection(sets[i]);
+  }
+  return [...common].sort();
+}
+
+console.log("USB + desk SKUs:", findByAllTags(tagIndex, ["usb", "desk"]));
+
+const regions = new Map();
+for (const p of bySku.values()) {
+  const reg = p.supplier?.region ?? "unassigned";
+  regions.set(reg, (regions.get(reg) ?? 0) + 1);
+}
+console.log("Regions:", [...regions.entries()].sort((a, b) => a[0].localeCompare(b[0])));
+
+const discountedP2 = { ...bySku.get("P2"), price: 65 };
+console.log("P2 original/updated price:", bySku.get("P2").price, discountedP2.price);

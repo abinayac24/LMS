@@ -1,10 +1,9 @@
 """Object-storage abstraction (logos; LMS learning resources stream through it since Sprint 1C).
 
 Callers depend on the ``ObjectStorage`` protocol and build keys with ``tenant_key`` so every object
-lives under ``tenants/<tenant_id>/...``. Development uses ``LocalDiskStorage``. Production is meant
-to use an S3-compatible adapter (AWS S3, MinIO, R2 ...) implementing the same four methods; it is
-deliberately not built until the SDK choice is approved, and ``get_storage`` says so instead of
-silently falling back to local disk.
+lives under ``tenants/<tenant_id>/...``. Development uses ``LocalDiskStorage``. Production uses the
+S3-compatible adapter in ``storage_s3.py`` (AWS S3, MinIO, R2 ...; signed requests over httpx, no SDK); an
+incomplete S3 configuration raises instead of silently falling back to local disk.
 """
 
 import asyncio
@@ -164,7 +163,30 @@ class LocalDiskStorage:
 def get_storage(settings: Settings) -> ObjectStorage:
     if settings.storage_backend == "local":
         return LocalDiskStorage(settings.storage_local_root)
-    raise NotImplementedError(
-        "The S3-compatible storage adapter is not built yet. Implement ObjectStorage for the "
-        "chosen SDK and return it here (bucket/endpoint/region settings already exist)."
+    from app.core.storage_s3 import S3Storage  # imported lazily: the local backend needs none of it
+
+    missing = [
+        name
+        for name, value in (
+            ("STORAGE_S3_BUCKET", settings.storage_s3_bucket),
+            ("STORAGE_S3_ACCESS_KEY", settings.storage_s3_access_key),
+            ("STORAGE_S3_SECRET_KEY", settings.storage_s3_secret_key),
+        )
+        if not value
+    ]
+    if missing:
+        raise RuntimeError("STORAGE_BACKEND=s3 needs " + ", ".join(missing))
+    assert (
+        settings.storage_s3_bucket
+        and settings.storage_s3_access_key
+        and settings.storage_s3_secret_key
+    )
+    return S3Storage(
+        bucket=settings.storage_s3_bucket,
+        access_key=settings.storage_s3_access_key.get_secret_value(),
+        secret_key=settings.storage_s3_secret_key.get_secret_value(),
+        region=settings.storage_s3_region or "us-east-1",
+        endpoint=settings.storage_s3_endpoint,
+        path_style=settings.storage_s3_path_style,
+        sse=settings.storage_s3_sse,
     )

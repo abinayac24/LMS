@@ -45,8 +45,10 @@ from app.modules.lms.import_format import (
     MAX_BODY_FILE_BYTES,
     all_lessons,
     check_manifest,
+    declared_file_paths,
     parse_manifest,
 )
+from app.modules.lms.markdown_images import base_dir_of, check_body_images
 from app.modules.lms.models import ContentImport
 from app.modules.lms.services import import_packages as packages
 from app.modules.lms.services.job_context import JobAuthorization
@@ -324,6 +326,7 @@ async def run_validation(
         await staging.remove(list(targets.values()))
 
         resource_paths, body_paths = _roles(manifest)
+        body_images = _body_image_scopes(manifest, limits)
         budget = ExtractionBudget(max_total=limits.max_total_bytes)
         pending = list(inspection.files)
         while pending:
@@ -344,6 +347,8 @@ async def run_validation(
                     entry,
                     entry.path.casefold() in resource_paths,
                     entry.path.casefold() in body_paths,
+                    body_images.get(entry.path.casefold(), []),
+                    limits,
                 )
             await _heartbeat(job, import_id)
 
@@ -418,6 +423,18 @@ def _roles(manifest: Any) -> tuple[set[str], set[str]]:
     return resources, bodies
 
 
+def _body_image_scopes(manifest: Any, limits: ZipLimits) -> dict[str, list[set[str]]]:
+    """Per lesson body file (casefolded path): the file resources of every lesson that uses it,
+    i.e. the images that body may embed."""
+    scopes: dict[str, list[set[str]]] = {}
+    for _, lesson in all_lessons(manifest):
+        if lesson.body_file:
+            scopes.setdefault(lesson.body_file.casefold(), []).append(
+                declared_file_paths(lesson, limits)
+            )
+    return scopes
+
+
 async def _extract(
     storage: ObjectStorage,
     package_key: str,
@@ -450,7 +467,13 @@ async def _extract(
 
 
 async def _check_extracted(
-    storage: ObjectStorage, dest: str, entry: ZipEntry, is_resource: bool, is_body: bool
+    storage: ObjectStorage,
+    dest: str,
+    entry: ZipEntry,
+    is_resource: bool,
+    is_body: bool,
+    image_scopes: list[set[str]] | None = None,
+    limits: ZipLimits | None = None,
 ) -> None:
     """Content checks on what reached staging: magic bytes for resource files, UTF-8 Markdown for
     lesson body files (the same rules the upload API applies to course files and drafts)."""
@@ -474,11 +497,17 @@ async def _check_extracted(
             )
         data = await read_range(storage, dest, 0, entry.size)
         try:
-            clean_markdown(data.decode("utf-8"))
+            text = clean_markdown(data.decode("utf-8"))
         except (UnicodeDecodeError, ValueError) as exc:
             raise EntryRejected(
                 "BODY_FILE_INVALID", "The lesson body file is not valid UTF-8 Markdown.", entry.path
             ) from exc
+        for declared in image_scopes or []:
+            problems = check_body_images(
+                text, base_dir_of(entry.path), declared, limits or ZipLimits(), entry.path
+            )
+            if problems:
+                raise EntryRejected(problems[0].code, problems[0].message, entry.path)
 
 
 async def purge_staging(

@@ -1,0 +1,4 @@
+Created: { id: 1, title: 'Eloquent JS' }
+List: [ { id: 1, title: 'Eloquent JS' } ]
+Delete status: 204
+After delete status: 404

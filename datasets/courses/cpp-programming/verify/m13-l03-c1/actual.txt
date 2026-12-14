@@ -1,0 +1,4 @@
+Cloud         200.00
+Meals          32.25
+Travel         63.75
+TOTAL         296.00

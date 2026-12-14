@@ -1,0 +1,4 @@
+A1 Pens     order 35
+D4 Tape     order 11
+C3 Stapler  order 7
+Total units: 53

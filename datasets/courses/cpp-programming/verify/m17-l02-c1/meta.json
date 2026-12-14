@@ -1,0 +1,1 @@
+{"file": "main.cpp", "stdin": "", "check": "exact", "args": ["--verbose", "--limit", "25", "server.log"], "expect_fail": false}

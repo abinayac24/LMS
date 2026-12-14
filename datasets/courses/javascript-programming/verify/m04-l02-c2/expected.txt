@@ -1,0 +1,7 @@
+0 5 10
+first=a, others=2
+21
+hey!!
+15 4.5
+add 14
+sub 6

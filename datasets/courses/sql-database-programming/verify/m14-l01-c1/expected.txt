@@ -1,0 +1,4 @@
+ order_id | name | product  | qty | paid_unit_cents | current_list 
+----------+------+----------+-----+-----------------+--------------
+      100 | Asha | Keyboard |   2 |            8000 |         9500
+(1 row)

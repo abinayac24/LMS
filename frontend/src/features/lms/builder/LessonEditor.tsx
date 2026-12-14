@@ -13,10 +13,10 @@ import { Input, Select, Textarea } from "@/components/ui/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  LESSON_TYPE_LABEL, STATE_LABEL, type LessonDetail, type LessonType, type Resource, type Revision,
+  LESSON_TYPE_LABEL, STATE_LABEL, type FileAccess, type LessonDetail, type LessonType, type Resource, type Revision,
 } from "@/features/lms/builder/builderTypes";
 import { MarkdownEditor } from "@/features/lms/builder/MarkdownEditor";
-import { MarkdownView } from "@/features/lms/builder/MarkdownView";
+import { MarkdownView, embeddedImageIds } from "@/features/lms/builder/MarkdownView";
 import { FileResourceView } from "@/features/lms/builder/FileResourceView";
 import { isHttpUrl, ResourceEditor } from "@/features/lms/builder/ResourceEditor";
 import { RevisionHistoryDialog } from "@/features/lms/builder/RevisionHistoryDialog";
@@ -58,6 +58,16 @@ export function LessonPreview({
   courseId: string; title: string; lessonType: LessonType; duration?: string | number | null; body: string;
   resources: Resource[];
 }) {
+  const imageSource = React.useCallback(
+    async (fileId: string) =>
+      (await api.post<FileAccess>(`/courses/${courseId}/files/${fileId}/access`, { purpose: "view" })).data.url,
+    [courseId],
+  );
+  // like the learner page: images shown inside the text are not repeated in the materials list
+  const embedded = embeddedImageIds(body);
+  const shown = resources.filter(
+    (r) => r.isPrimary || r.kind !== "file" || !r.fileId || !embedded.has(r.fileId.toLowerCase()),
+  );
   return (
     <article className="space-y-4">
       <header className="space-y-1">
@@ -67,9 +77,9 @@ export function LessonPreview({
         </p>
         <h2 className="text-2xl font-semibold">{title || "Untitled lesson"}</h2>
       </header>
-      {resources.length > 0 && (
+      {shown.length > 0 && (
         <ul className="space-y-2">
-          {resources.map((r, i) => (
+          {shown.map((r, i) => (
             <li key={i}>
               {r.kind === "file" && r.fileId ? (
                 <FileResourceView courseId={courseId} resource={r} />
@@ -90,7 +100,7 @@ export function LessonPreview({
           ))}
         </ul>
       )}
-      <MarkdownView source={body} />
+      <MarkdownView source={body} imageSource={imageSource} />
     </article>
   );
 }

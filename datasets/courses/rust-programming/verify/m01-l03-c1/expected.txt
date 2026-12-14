@@ -1,0 +1,7 @@
+Hello, Rust!
+7 x Widget at 3.50 each
+[Widget    ] [     7] [  ok   ]
+Code: 00042  hex: ff  binary: 101
+Total: 24.50
+Debug view of the name: "Widget"
+Braces are written as {}

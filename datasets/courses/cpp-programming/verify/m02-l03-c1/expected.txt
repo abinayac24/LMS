@@ -1,0 +1,4 @@
+Name: Age: GPA:
+Hello, Meera Iyer!
+Next year you will be 20.
+GPA out of 10: 8.7

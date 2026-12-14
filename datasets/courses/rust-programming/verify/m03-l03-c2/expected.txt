@@ -1,0 +1,10 @@
+Mon  18.50
+Tue  21.00
+Wed  19.25
+Thu  23.50
+Fri  20.00
+average: 20.45
+there is no day 7
+sorted: [40, 72, 88, 95]
+contains 72? true
+grid[1][2] = 6, rows = 2, cols = 3

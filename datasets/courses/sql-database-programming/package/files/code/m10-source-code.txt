@@ -1,0 +1,153 @@
+SQL-101 SQL and Database Programming - Module 10: Common Table Expressions (CTEs) and Window Functions
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Chained CTEs and WITH RECURSIVE category tree [m10-l01-c1]  ===
+CREATE TABLE categories (
+    cat_id    integer PRIMARY KEY,
+    name      text NOT NULL,
+    parent_id integer REFERENCES categories (cat_id)
+);
+
+INSERT INTO categories VALUES
+    (1, 'Electronics', NULL),
+    (2, 'Computers', 1),
+    (3, 'Laptops', 2),
+    (4, 'Desktops', 2),
+    (5, 'Audio', 1);
+
+WITH RECURSIVE tree AS (
+    SELECT cat_id, name, parent_id, 0 AS depth, name::text AS path
+    FROM categories
+    WHERE parent_id IS NULL
+    UNION ALL
+    SELECT c.cat_id, c.name, c.parent_id, t.depth + 1, t.path || ' > ' || c.name
+    FROM categories c
+    JOIN tree t ON t.cat_id = c.parent_id
+    WHERE t.depth < 10
+)
+SELECT cat_id, depth, path
+FROM tree
+ORDER BY path;
+
+=== ROW_NUMBER, DENSE_RANK, LAG and running total with ROWS frame [m10-l02-c1]  ===
+CREATE TABLE daily_sales (
+    region text NOT NULL,
+    day    date NOT NULL,
+    rev    integer NOT NULL,
+    PRIMARY KEY (region, day)
+);
+
+INSERT INTO daily_sales VALUES
+    ('North', DATE '2026-12-01', 100),
+    ('North', DATE '2026-12-02', 150),
+    ('North', DATE '2026-12-03', 120),
+    ('South', DATE '2026-12-01', 200),
+    ('South', DATE '2026-12-02', 200);
+
+WITH enriched AS (
+    SELECT region, day, rev,
+           SUM(rev) OVER (PARTITION BY region ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_rev,
+           rev - LAG(rev) OVER (PARTITION BY region ORDER BY day) AS delta_prev,
+           ROW_NUMBER() OVER (PARTITION BY region ORDER BY rev DESC, day ASC) AS rn
+    FROM daily_sales
+)
+SELECT region, day, rev, running_rev, delta_prev, rn
+FROM enriched
+ORDER BY region, day;
+
+=== Solutions 1, 3 & 5: top-2 per dept, moving average and recursive org subtree [m10-l03-c1]  ===
+CREATE TABLE org (
+    emp_id     integer PRIMARY KEY,
+    name       text NOT NULL,
+    manager_id integer REFERENCES org (emp_id),
+    dept       text NOT NULL,
+    salary     integer NOT NULL
+);
+
+INSERT INTO org VALUES
+    (1, 'CEO', NULL, 'Exec', 300),
+    (2, 'VP Eng', 1, 'Eng', 220),
+    (3, 'Asha', 2, 'Eng', 160),
+    (4, 'Bilal', 2, 'Eng', 160),
+    (5, 'Cara', 3, 'Eng', 130),
+    (6, 'Dev', 1, 'Sales', 180);
+
+-- Ex1: top 2 distinct salary tiers per dept
+WITH ranked AS (
+    SELECT name, dept, salary,
+           DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dr
+    FROM org
+)
+SELECT dept, name, salary, dr FROM ranked WHERE dr <= 2 ORDER BY dept, dr, name;
+
+-- Ex5: recursive subtree under VP Eng (emp_id = 2)
+WITH RECURSIVE sub AS (
+    SELECT emp_id, name, salary, 0 AS level FROM org WHERE emp_id = 2
+    UNION ALL
+    SELECT o.emp_id, o.name, o.salary, s.level + 1
+    FROM org o JOIN sub s ON o.manager_id = s.emp_id
+)
+SELECT COUNT(*) AS headcount, SUM(salary) AS subtree_payroll FROM sub;
+
+=== SaaS analytics reference solution [m10-l05-a1]  ===
+CREATE TABLE subscriptions (
+    sub_id      integer PRIMARY KEY,
+    customer    text    NOT NULL,
+    plan        text    NOT NULL,
+    month_start date    NOT NULL,
+    mrr_cents   integer NOT NULL
+);
+
+CREATE TABLE plan_tiers (
+    tier_id      integer PRIMARY KEY,
+    name         text NOT NULL,
+    base_tier_id integer REFERENCES plan_tiers (tier_id)
+);
+
+INSERT INTO plan_tiers VALUES (1, 'Free', NULL), (2, 'Pro', 1), (3, 'Team', 2), (4, 'Enterprise', 3);
+
+INSERT INTO subscriptions VALUES
+    (1, 'Acme', 'Pro', DATE '2026-10-01', 5000),
+    (2, 'Beta', 'Pro', DATE '2026-10-01', 3000),
+    (3, 'Acme', 'Pro', DATE '2026-11-01', 5000),
+    (4, 'Cara', 'Pro', DATE '2026-12-01', 9000),
+    (5, 'Delta', 'Enterprise', DATE '2026-10-01', 20000),
+    (6, 'Delta', 'Enterprise', DATE '2026-11-01', 25000),
+    (7, 'Echo', 'Enterprise', DATE '2026-12-01', 30000);
+
+-- Report 1: monthly plan MRR, MoM delta and cumulative running MRR
+WITH monthly AS (
+    SELECT plan, month_start, SUM(mrr_cents) AS mrr
+    FROM subscriptions
+    GROUP BY plan, month_start
+)
+SELECT plan,
+       month_start,
+       mrr,
+       LAG(mrr) OVER (PARTITION BY plan ORDER BY month_start) AS prev_mrr,
+       mrr - LAG(mrr) OVER (PARTITION BY plan ORDER BY month_start) AS mom_delta,
+       SUM(mrr) OVER (PARTITION BY plan ORDER BY month_start ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_mrr
+FROM monthly
+ORDER BY plan, month_start;
+
+-- Report 2: top customer per plan
+WITH cust_totals AS (
+    SELECT plan, customer, SUM(mrr_cents) AS total_mrr
+    FROM subscriptions
+    GROUP BY plan, customer
+),
+ranked AS (
+    SELECT plan, customer, total_mrr,
+           ROW_NUMBER() OVER (PARTITION BY plan ORDER BY total_mrr DESC, customer) AS rn
+    FROM cust_totals
+)
+SELECT plan, customer, total_mrr FROM ranked WHERE rn = 1 ORDER BY plan;
+
+-- Report 3: tier upgrade path via WITH RECURSIVE
+WITH RECURSIVE paths AS (
+    SELECT tier_id, name, 0 AS step, name::text AS chain FROM plan_tiers WHERE base_tier_id IS NULL
+    UNION ALL
+    SELECT p.tier_id, p.name, c.step + 1, c.chain || ' -> ' || p.name
+    FROM plan_tiers p JOIN paths c ON p.base_tier_id = c.tier_id
+)
+SELECT step, chain FROM paths ORDER BY step;

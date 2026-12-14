@@ -1,0 +1,6 @@
+    name    |   title   
+------------+-----------
+ Asha Rao   | Databases
+ Asha Rao   | Mechanics
+ Ben Okafor | Databases
+(3 rows)

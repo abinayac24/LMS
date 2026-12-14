@@ -1,0 +1,3 @@
+([{}]): true, ([)]: false
+Reversed list: 4 3 2 1
+Merge sorted: 3 9 10 27 38 43 82

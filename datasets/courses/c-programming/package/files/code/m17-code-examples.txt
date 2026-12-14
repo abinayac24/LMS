@@ -1,0 +1,178 @@
+C Programming (C-101), module 17: Debugging and Practical Applications
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int sum_of_evens(const int *a, size_t n) {
+    int total = 0;
+    for (size_t i = 0; i < n; i++) {
+        if (a[i] % 2 == 0) {
+            total += a[i];
+            fprintf(stderr, "trace: added a[%zu]=%d total=%d\n", i, a[i], total);
+        }
+    }
+    return total;
+}
+
+int main(void) {
+    int data[] = {3, 8, 5, 6, 7};
+    printf("Sum of evens: %d\n", sum_of_evens(data, 5));
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <assert.h>
+#include <stdio.h>
+
+double average(const int *values, size_t n) {
+    assert(values != NULL);
+    assert(n > 0);
+    long total = 0;
+    for (size_t i = 0; i < n; i++) {
+        total += values[i];
+    }
+    return (double)total / (double)n;
+}
+
+int main(void) {
+    int v[] = {10, 20, 30};
+    printf("Average: %.1f\n", average(v, 3));
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define NAME_MAX_LEN 32
+#define PHONE_MAX_LEN 16
+
+typedef struct {
+    char name[NAME_MAX_LEN];
+    char phone[PHONE_MAX_LEN];
+} Contact;
+
+typedef struct {
+    Contact *items;
+    size_t size;
+    size_t capacity;
+} ContactBook;
+
+static void book_init(ContactBook *book) {
+    book->items = NULL;
+    book->size = 0;
+    book->capacity = 0;
+}
+
+static void book_free(ContactBook *book) {
+    free(book->items);
+    book_init(book);
+}
+
+static int book_add(ContactBook *book, const char *name, const char *phone) {
+    if (strlen(name) >= NAME_MAX_LEN || strlen(phone) >= PHONE_MAX_LEN) {
+        return 0;
+    }
+    if (book->size == book->capacity) {
+        size_t new_capacity = (book->capacity == 0) ? 4 : book->capacity * 2;
+        Contact *bigger = realloc(book->items, new_capacity * sizeof *bigger);
+        if (bigger == NULL) {
+            return 0;
+        }
+        book->items = bigger;
+        book->capacity = new_capacity;
+    }
+    Contact *slot = &book->items[book->size];
+    snprintf(slot->name, sizeof slot->name, "%s", name);
+    snprintf(slot->phone, sizeof slot->phone, "%s", phone);
+    book->size++;
+    return 1;
+}
+
+static const Contact *book_find(const ContactBook *book, const char *name) {
+    for (size_t i = 0; i < book->size; i++) {
+        if (strcmp(book->items[i].name, name) == 0) {
+            return &book->items[i];
+        }
+    }
+    return NULL;
+}
+
+static void book_print(const ContactBook *book) {
+    for (size_t i = 0; i < book->size; i++) {
+        printf("%-12s %s\n", book->items[i].name, book->items[i].phone);
+    }
+}
+
+static int book_save(const ContactBook *book, const char *path) {
+    FILE *f = fopen(path, "w");
+    if (f == NULL) {
+        return 0;
+    }
+    for (size_t i = 0; i < book->size; i++) {
+        fprintf(f, "%s,%s\n", book->items[i].name, book->items[i].phone);
+    }
+    return fclose(f) == 0;
+}
+
+static int book_load(ContactBook *book, const char *path) {
+    FILE *f = fopen(path, "r");
+    if (f == NULL) {
+        return 0;
+    }
+    char line[NAME_MAX_LEN + PHONE_MAX_LEN + 4];
+    while (fgets(line, sizeof line, f) != NULL) {
+        line[strcspn(line, "\n")] = '\0';
+        char *comma = strchr(line, ',');
+        if (comma == NULL) {
+            continue;                       /* not a valid line: skip it */
+        }
+        *comma = '\0';
+        if (!book_add(book, line, comma + 1)) {
+            fclose(f);
+            return 0;
+        }
+    }
+    fclose(f);
+    return 1;
+}
+
+int main(void) {
+    ContactBook book;
+    book_init(&book);
+
+    book_add(&book, "Asha", "98450-11111");
+    book_add(&book, "Ravi", "98450-22222");
+    book_add(&book, "Meera", "98450-33333");
+
+    printf("Contacts: %zu\n", book.size);
+    book_print(&book);
+
+    const Contact *found = book_find(&book, "Ravi");
+    printf("Found Ravi: %s\n", found != NULL ? found->phone : "(none)");
+    printf("Found Zoya: %s\n", book_find(&book, "Zoya") != NULL ? "yes" : "no");
+
+    if (!book_save(&book, "contacts.txt")) {
+        fprintf(stderr, "Could not save contacts.txt\n");
+        book_free(&book);
+        return 1;
+    }
+
+    ContactBook copy;
+    book_init(&copy);
+    if (!book_load(&copy, "contacts.txt")) {
+        fprintf(stderr, "Could not load contacts.txt\n");
+        book_free(&book);
+        book_free(&copy);
+        return 1;
+    }
+    printf("Reloaded: %zu contacts\n", copy.size);
+
+    book_free(&book);
+    book_free(&copy);
+    return 0;
+}

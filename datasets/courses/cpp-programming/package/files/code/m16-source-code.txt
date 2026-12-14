@@ -1,0 +1,239 @@
+CPP-101 C++ Programming - Module 16: Data Structures and Algorithms in C++
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Unique-ptr Binary Search Tree with insert, search and in-order traversal [m16-l01-c1]  ===
+#include <iostream>
+#include <memory>
+
+class IntBST {
+    struct Node {
+        int key;
+        std::unique_ptr<Node> left;
+        std::unique_ptr<Node> right;
+        explicit Node(int k) : key(k) {}
+    };
+
+    std::unique_ptr<Node> root_;
+
+    static void insert_node(std::unique_ptr<Node>& cur, int key) {
+        if (!cur) {
+            cur = std::make_unique<Node>(key);
+            return;
+        }
+        if (key < cur->key) insert_node(cur->left, key);
+        else if (key > cur->key) insert_node(cur->right, key);
+    }
+
+    static bool contains_node(const Node* cur, int key) {
+        while (cur) {
+            if (key == cur->key) return true;
+            cur = (key < cur->key) ? cur->left.get() : cur->right.get();
+        }
+        return false;
+    }
+
+    static void inorder_node(const Node* cur) {
+        if (!cur) return;
+        inorder_node(cur->left.get());
+        std::cout << cur->key << ' ';
+        inorder_node(cur->right.get());
+    }
+
+public:
+    void insert(int key) { insert_node(root_, key); }
+    bool contains(int key) const { return contains_node(root_.get(), key); }
+    void print_sorted() const {
+        inorder_node(root_.get());
+        std::cout << '\n';
+    }
+};
+
+int main() {
+    IntBST bst;
+    for (int k : {50, 30, 70, 20, 40, 60, 80, 30}) bst.insert(k);
+    std::cout << "In-order: ";
+    bst.print_sorted();
+    std::cout << std::boolalpha << "contains 40: " << bst.contains(40)
+              << ", contains 55: " << bst.contains(55) << '\n';
+}
+
+=== BFS shortest path and DFS traversal on an adjacency list [m16-l02-c1]  ===
+#include <iostream>
+#include <queue>
+#include <vector>
+
+std::vector<int> bfs_distances(const std::vector<std::vector<int>>& adj, int start) {
+    std::vector<int> dist(adj.size(), -1);
+    std::queue<int> q;
+    dist[start] = 0;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+        }
+    }
+    return dist;
+}
+
+void dfs(const std::vector<std::vector<int>>& adj, int u, std::vector<bool>& vis) {
+    vis[u] = true;
+    std::cout << u << ' ';
+    for (int v : adj[u]) {
+        if (!vis[v]) dfs(adj, v, vis);
+    }
+}
+
+int main() {
+    std::vector<std::vector<int>> adj(6);
+    auto add_edge = [&](int a, int b) { adj[a].push_back(b); adj[b].push_back(a); };
+    add_edge(0, 1); add_edge(0, 2); add_edge(1, 3); add_edge(2, 4); add_edge(4, 5);
+
+    auto dist = bfs_distances(adj, 0);
+    std::cout << "BFS distances from 0:";
+    for (int d : dist) std::cout << ' ' << d;
+    std::cout << '\n';
+
+    std::vector<bool> vis(adj.size(), false);
+    std::cout << "DFS order from 0: ";
+    dfs(adj, 0, vis);
+    std::cout << '\n';
+}
+
+=== B1/I1/I2 solutions: bracket checker, list reversal, merge sort [m16-l03-c1]  ===
+#include <iostream>
+#include <memory>
+#include <stack>
+#include <string_view>
+#include <vector>
+
+bool balanced(std::string_view s) {
+    std::stack<char> st;
+    for (char ch : s) {
+        if (ch == '(' || ch == '[' || ch == '{') st.push(ch);
+        else {
+            if (st.empty()) return false;
+            char top = st.top();
+            st.pop();
+            if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{'))
+                return false;
+        }
+    }
+    return st.empty();
+}
+
+struct ListNode {
+    int val;
+    std::unique_ptr<ListNode> next;
+};
+
+std::unique_ptr<ListNode> reverse_list(std::unique_ptr<ListNode> head) {
+    std::unique_ptr<ListNode> prev;
+    while (head) {
+        auto nxt = std::move(head->next);
+        head->next = std::move(prev);
+        prev = std::move(head);
+        head = std::move(nxt);
+    }
+    return prev;
+}
+
+void merge_sort(std::vector<int>& a, std::size_t l, std::size_t r) {
+    if (r - l <= 1) return;
+    std::size_t m = l + (r - l) / 2;
+    merge_sort(a, l, m);
+    merge_sort(a, m, r);
+    std::vector<int> tmp;
+    tmp.reserve(r - l);
+    std::size_t i = l, j = m;
+    while (i < m && j < r) tmp.push_back(a[i] <= a[j] ? a[i++] : a[j++]);
+    while (i < m) tmp.push_back(a[i++]);
+    while (j < r) tmp.push_back(a[j++]);
+    for (std::size_t k = 0; k < tmp.size(); ++k) a[l + k] = tmp[k];
+}
+
+int main() {
+    std::cout << std::boolalpha << "([{}]): " << balanced("([{}])")
+              << ", ([)]: " << balanced("([)]") << '\n';
+
+    std::unique_ptr<ListNode> head;
+    for (int x : {4, 3, 2, 1}) head = std::make_unique<ListNode>(ListNode{x, std::move(head)});
+    head = reverse_list(std::move(head));
+    std::cout << "Reversed list:";
+    for (auto* p = head.get(); p; p = p->next.get()) std::cout << ' ' << p->val;
+    std::cout << '\n';
+
+    std::vector<int> v{38, 27, 43, 3, 9, 82, 10};
+    merge_sort(v, 0, v.size());
+    std::cout << "Merge sorted:";
+    for (int x : v) std::cout << ' ' << x;
+    std::cout << '\n';
+}
+
+=== Dijkstra router reference solution [m16-l05-a1]  ===
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <queue>
+#include <utility>
+#include <vector>
+
+struct DijkstraResult {
+    std::vector<int> dist;
+    std::vector<int> parent;
+};
+
+DijkstraResult dijkstra(const std::vector<std::vector<std::pair<int, int>>>& adj, int src) {
+    constexpr int INF = std::numeric_limits<int>::max();
+    std::vector<int> dist(adj.size(), INF);
+    std::vector<int> parent(adj.size(), -1);
+    using State = std::pair<int, int>;
+    std::priority_queue<State, std::vector<State>, std::greater<State>> pq;
+
+    dist[src] = 0;
+    pq.push({0, src});
+
+    while (!pq.empty()) {
+        auto [d, u] = pq.top();
+        pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : adj[u]) {
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                parent[v] = u;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return {dist, parent};
+}
+
+int main() {
+    std::vector<std::vector<std::pair<int, int>>> adj(7); // node 6 isolated
+    auto link = [&](int a, int b, int w) {
+        adj[a].push_back({b, w});
+        adj[b].push_back({a, w});
+    };
+    link(0, 1, 4); link(0, 2, 2); link(2, 1, 1);
+    link(1, 3, 5); link(2, 3, 8); link(2, 4, 10);
+    link(3, 4, 2); link(3, 5, 6); link(4, 5, 2);
+
+    auto res = dijkstra(adj, 0);
+    constexpr int INF = std::numeric_limits<int>::max();
+    for (std::size_t i = 0; i < res.dist.size(); ++i) {
+        std::cout << "0 -> " << i << ": ";
+        if (res.dist[i] == INF) std::cout << "unreachable\n";
+        else std::cout << res.dist[i] << '\n';
+    }
+
+    std::vector<int> path;
+    for (int cur = 5; cur != -1; cur = res.parent[cur]) path.push_back(cur);
+    std::reverse(path.begin(), path.end());
+    std::cout << "Shortest path 0->5:";
+    for (int n : path) std::cout << ' ' << n;
+    std::cout << '\n';
+}

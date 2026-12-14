@@ -1,0 +1,582 @@
+Python 3.13.17: 37/37 lesson snippet groups ran without error
+
+OK   package/lessons/m01/l01-what-is-python.md (1 blocks)
+--- stdout ---
+Hello, Python!
+
+OK   package/lessons/m01/l02-install-and-first-program.md (1 blocks)
+--- stdout ---
+Hello, Asha
+Welcome to Python Fundamentals.
+
+OK   package/lessons/m01/l03-syntax-basics.md (5 blocks)
+--- stdout ---
+Good morning
+It is hot
+Drink water
+Done
+300
+2026-12-01
+Loading...done
+Tab	separated
+Line one
+Line two
+100
+
+OK   package/lessons/m01/l04-hands-on-exercises.md (6 blocks)
+--- stdout ---
+Hello, Asha! Welcome to Python.
+Receipt
+----------
+Total: 250
+31/12/2026
+Python is fun
+Positive
+Finished
+78.53975
+
+OK   package/lessons/m02/l01-variables-and-assignment.md (4 blocks)
+--- stdout ---
+21 Chennai 99.5 True
+<class 'int'>
+<class 'str'>
+15
+20
+1 2 3 0 0
+right left
+
+OK   package/lessons/m02/l02-numbers-and-strings.md (7 blocks)
+--- stdout ---
+50 143.0
+<class 'int'> <class 'float'>
+True
+False
+<class 'bool'>
+Python It's easy
+Line one
+Line two
+P
+g
+Program
+gramming
+gnimmargorP
+11
+Data Science
+------------
+Learn Python Fast
+learn python fast
+LEARN PYTHON FAST
+Learn Python Well
+['a', 'b', 'c']
+2026-12-01
+True 2
+Ravi scored 87.5 out of 100
+'Ravi' has 4 letters
+1,234,567
+
+OK   package/lessons/m02/l03-type-conversion-and-input.md (3 blocks)
+--- stdout ---
+50
+7.0
+100 points
+7
+8
+False True True
+False True
+False True
+False
+True
+True
+True
+
+OK   package/lessons/m02/l04-hands-on-exercises.md (8 blocks)
+--- stdout ---
+9 5
+GH
+LEVEL
+True
+Notebook x 3 = 136.50
+python | java | go
+42
+False True False True
+20
+
+OK   package/lessons/m03/l01-arithmetic-and-precedence.md (6 blocks)
+--- stdout ---
+9 5 14
+3.5 3 1 49
+4.0
+-4 1
+2 h 15 min
+even
+14
+20
+512
+-4
+3
+36
+9 3.14 1024
+(3, 2)
+2 9 6
+0.30000000000000004
+0.3
+True
+
+OK   package/lessons/m03/l02-comparison-logical-membership.md (6 blocks)
+--- stdout ---
+False True
+True False
+True False
+True
+False
+True
+True
+False
+0
+5
+default
+name
+False
+True
+True
+True
+True
+True False True
+True
+
+OK   package/lessons/m03/l03-hands-on-exercises.md (8 blocks)
+--- stdout ---
+1 h 23 m 20 s
+odd
+7.0
+82.3
+True
+True
+False
+True
+
+OK   package/lessons/m04/l01-if-elif-else.md (5 blocks)
+--- stdout ---
+It is hot today
+Have a good day
+You cannot vote yet
+Marks 74: grade C
+Entry allowed
+Weekend
+Please enter a username
+You have 2 items
+
+OK   package/lessons/m04/l02-nested-conditions-and-match.md (6 blocks)
+--- stdout ---
+You may drive
+You may drive
+negative zero positive
+adult
+odd
+Stopping
+on the y-axis at 5
+
+OK   package/lessons/m04/l03-hands-on-exercises.md (7 blocks)
+--- stdout ---
+negative
+150
+D
+Welcome
+27
+weekend
+28
+
+OK   package/lessons/m05/l01-while-loops.md (4 blocks)
+--- stdout ---
+Count is 1
+Count is 2
+Count is 3
+Count is 4
+Count is 5
+Finished
+5050
+10 7 4 1 
+9
+Total before the zero: 49
+
+OK   package/lessons/m05/l02-for-loops-and-range.md (6 blocks)
+--- stdout ---
+APPLE
+BANANA
+CHERRY
+H
+i
+!
+1 squared is 1
+2 squared is 4
+3 squared is 9
+4 squared is 16
+5 squared is 25
+5050
+[10, 7, 4, 1]
+1. Asha
+2. Ravi
+3. Meena
+Asha: 88
+Ravi: 72
+Meena: 95
+[8, 12]
+3
+pen
+book
+pen costs 10
+book costs 120
+
+OK   package/lessons/m05/l03-break-continue-else-nested.md (6 blocks)
+--- stdout ---
+First multiple of 5: 15
+8
+1 2 4 5 7 8 10 
+29 is prime
+1	2	3	
+2	4	6	
+3	6	9	
+*
+**
+***
+****
+
+OK   package/lessons/m05/l04-hands-on-exercises.md (9 blocks)
+--- stdout ---
+5 4 3 2 1 
+Liftoff!
+650
+720
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+5
+-2 at position 3
+1 2 3 5 6 7 9 10 11 13 14 15 
+1
+12
+123
+1234
+1. Asha
+2. Ravi
+3. Meena
+
+OK   package/lessons/m06/l01-defining-and-calling.md (6 blocks)
+--- stdout ---
+Hello from a function
+Hello from a function
+Hello, Asha!
+Hello, Ravi!
+49
+25
+None
+1 9
+Average 70.50 -> grade B
+
+OK   package/lessons/m06/l02-arguments-defaults-args-kwargs.md (8 blocks)
+--- stdout ---
+Rex is a dog
+Tom is a cat
+25
+1024
+8
+['pen']
+['pen', 'book']
+['pen']
+['book']
+6
+100
+0
+Asha
+  city: Chennai
+  role: Student
+81
+32
+example.org:443 secure=True
+
+OK   package/lessons/m06/l03-scope-lambda-recursion.md (7 blocks)
+--- stdout ---
+created inside
+118.0
+2
+16
+7
+[('Ravi', 72), ('Asha', 88), ('Meena', 95)]
+('Meena', 95)
+16
+120
+3
+2
+1
+Go!
+
+OK   package/lessons/m06/l04-hands-on-exercises.md (8 blocks)
+--- stdout ---
+True False
+20
+6
+4 42 18.0
+165.0
+Meena Kumar
+6
+['fig', 'pear', 'kiwi', 'banana']
+1024
+
+OK   package/lessons/m07/l01-lists.md (6 blocks)
+--- stdout ---
+[72, 85, 90, 64] 4
+3
+red purple
+['green', 'blue']
+['red', 'green']
+['red', 'blue', 'purple']
+['purple', 'yellow', 'blue', 'green', 'red']
+['plan', 'email', 'presentation', 'call', 'lunch']
+['plan', 'email', 'presentation'] lunch
+['email', 'presentation']
+[1, 2, 5, 7, 9]
+[9, 7, 5, 2, 1]
+[5, 2, 9, 1, 7]
+[1, 2, 5, 7, 9]
+5 1 9 24
+True
+[1, 2, 3, 4]
+[1, 2, 3, 4] [1, 2, 3, 4, 5]
+[1, 4, 9, 16, 25]
+[2, 4, 6, 8, 10]
+[3, 6, 4]
+
+OK   package/lessons/m07/l02-tuples-and-sets.md (6 blocks)
+--- stdout ---
+3 blue 3
+<class 'tuple'>
+7
+Asha Chennai
+10 [20, 30, 40]
+2 1
+3
+3
+('a', 'b', 'a', 'c', 'a', 'd')
+3
+True
+[1, 2, 3]
+['go', 'python']
+[1, 2, 3, 4, 5, 6]
+[3, 4]
+[1, 2]
+[1, 2, 5, 6]
+
+OK   package/lessons/m07/l03-dictionaries.md (8 blocks)
+--- stdout ---
+Asha
+3
+True
+{'brand': 'Tata', 'year': 2022, 'colour': 'blue'}
+blue {'brand': 'Tata', 'year': 2022}
+{'brand': 'Tata'}
+40
+None
+0
+tea
+coffee
+milk
+15
+25
+30
+tea -> 15
+coffee -> 25
+milk -> 30
+['tea', 'coffee', 'milk']
+{'b': 1, 'a': 3, 'n': 2}
+{'theme': 'light', 'font': 14}
+{'theme': 'light', 'font': 14}
+Variables
+Dr. Rao
+4
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+{'Asha': 88, 'Meena': 95}
+
+OK   package/lessons/m07/l04-hands-on-exercises.md (9 blocks)
+--- stdout ---
+10 50 [20, 30, 40]
+[3, 1, 2, 4]
+[1, 9, 25, 49, 81]
+right left
+['Meena', 'Ravi']
+['Asha', 'Kiran']
+{'to': 2, 'be': 2, 'or': 1, 'not': 1}
+0
+Meena
+{1: 'a', 2: 'b', 3: 'c'}
+
+OK   package/lessons/m08/l01-classes-and-objects.md (5 blocks)
+--- stdout ---
+Asha 101
+90.0
+0
+Asha K Chennai
+True False
+12.57 78.54
+True
+1
+0
+False
+True
+450
+
+OK   package/lessons/m08/l02-inheritance-and-polymorphism.md (5 blocks)
+--- stdout ---
+Hi, I am Dr. Rao
+Dr. Rao teaches Physics
+True True
+...
+Woof
+Meow
+Rex: Woof
+Tom: Meow
+Generic: ...
+Rectangle with area 12.00
+Circle with area 12.57
+Engine started
+
+OK   package/lessons/m08/l03-encapsulation-and-special-methods.md (4 blocks)
+--- stdout ---
+150
+25 77.0
+212.0
+Python Basics (320 pages)
+Book('Python Basics', 320)
+320
+True
+True
+['Python Basics (320 pages)', 'Algorithms (540 pages)']
+Asha
+True False
+
+OK   package/lessons/m08/l04-hands-on-exercises.md (7 blocks)
+--- stdout ---
+24 20
+2
+Car by Tata with 4 doors
+Woof
+Meow
+(2, 3)
+True False
+300
+Error: Insufficient funds
+28.27
+
+OK   package/lessons/m09/l01-errors-and-try-except.md (5 blocks)
+--- stdout ---
+That is not a whole number
+The program continues
+5.0
+None
+12 -1 -1
+Missing key: 'age'
+Problem: list index out of range
+Invalid (invalid literal for int() with base 10: 'abc'). Try again.
+Invalid (age cannot be negative). Try again.
+Age accepted: 42
+
+OK   package/lessons/m09/l02-else-finally-raise-custom.md (6 blocks)
+--- stdout ---
+Division worked
+Done with 8 and 2
+4.0
+Cannot divide by zero
+Done with 1 and 0
+None
+OK: 30
+Rejected: age must be between 0 and 150
+Rejected: age must be an integer
+Invalid port setting: 'eighty'
+Caused by: ValueError
+Cannot withdraw 250; balance is 100
+Short by 150
+IndexError
+4.0
+
+OK   package/lessons/m09/l03-hands-on-exercises.md (7 blocks)
+--- stdout ---
+42 None None
+2.5 undefined
+b no such position
+Meena not found
+ok 3.5
+checked
+bad value
+checked
+85
+Error: percentage must be between 0 and 100
+Sorry, pen is out of stock
+
+OK   package/lessons/m10/l01-reading-and-writing-text.md (6 blocks)
+--- stdout ---
+File written
+First line
+Second line
+Third line
+
+34
+'First line\n'
+['Second line\n', 'Third line\n']
+1 First line
+2 Second line
+3 Third line
+4 Fourth line
+['milk', 'bread', 'eggs', 'tea', 'sugar']
+Average of 3 students: 85.0
+
+OK   package/lessons/m10/l02-paths-csv-json.md (5 blocks)
+--- stdout ---
+data\report.txt
+report.txt .txt report
+True True True
+Quarterly report
+['report.txt']
+data
+report.csv
+['report.txt']
+['name', 'course', 'mark']
+['Asha', 'Python', '88']
+['Ravi', 'Python', '72']
+['Meena', 'Data, Basics', '95']
+Meena 95
+['name,mark', 'Asha,88', 'Meena,95']
+python 11
+True
+{"ok": true, "items": [1, 2]}
+[1, 2]
+
+OK   package/lessons/m10/l03-file-errors-and-best-practice.md (5 blocks)
+--- stdout ---
+does_not_exist.txt was not found
+[]
+not found
+created
+config already exists, left unchanged
+Total: 60 Skipped: 1
+False
+
+OK   package/lessons/m10/l04-hands-on-exercises.md (8 blocks)
+--- stdout ---
+3
+red,green,blue,yellow
+1: red
+2: green
+3: blue
+4: yellow
+yellow
+True
+85.0
+sql
+'red\ngreen\nblue\nyellow\n'
+missing

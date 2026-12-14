@@ -1,0 +1,5 @@
+Summary: ok=2, failed=2
+  J1: fulfilled -> ok (10ms)
+  J2: rejected -> job J2 crashed
+  J3: rejected -> job J3 timed out after 35ms
+  J4: fulfilled -> ok (15ms)

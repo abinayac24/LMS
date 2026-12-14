@@ -1,0 +1,6 @@
+string 9
+true 2026
+{ ok: true, value: { a: 1 } }
+{ ok: false, error: 'SyntaxError' }
+{ ok: false, error: 'SyntaxError' }
+{ ok: true, value: null }

@@ -1,0 +1,17 @@
+Java Basics, module 1: Introduction to Java and the JDK, JRE and JVM
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class Welcome {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Java!");
+    }
+}
+
+// ---- Example 2 ----
+public class Sum {
+    public static void main(String[] args) {
+        int total = 2 + 3;
+        System.out.println("2 + 3 = " + total);
+    }
+}

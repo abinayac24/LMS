@@ -1,0 +1,14 @@
+ id | full_name | code |      phone       | status 
+----+-----------+------+------------------+--------
+  1 | Asha      |   42 | +44 20 7946 0000 | new
+  2 | Ben       |  107 |                  | new
+(2 rows)
+
+ column_name | data_type | is_nullable 
+-------------+-----------+-------------
+ id          | integer   | NO
+ full_name   | text      | NO
+ code        | integer   | YES
+ phone       | text      | YES
+ status      | text      | NO
+(5 rows)

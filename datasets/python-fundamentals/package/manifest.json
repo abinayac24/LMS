@@ -1,0 +1,1010 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "Python Fundamentals",
+    "description": "A beginner course covering core Python 3: syntax, data types, control flow, functions, collections, object-oriented programming, exceptions and files.",
+    "generator": "agnohire-python-fundamentals-builder 1.0",
+    "exportedAt": "2026-12-01T00:00:00Z"
+  },
+  "course": {
+    "code": "PYF-101",
+    "title": "Python Fundamentals",
+    "summary": "A complete beginner course in Python 3. Ten modules take you from your first program to classes, exceptions and file handling, with worked examples, exercises with solutions and a knowledge check in every module.",
+    "description": "Python Fundamentals teaches programming from the ground up using Python 3. No previous programming experience is needed. Each of the ten modules has the same rhythm: short explanations with runnable examples, a set of hands-on exercises with worked solutions, a knowledge check with an answer key, and a quick-reference sheet you can print.\n\nYou will start by installing Python and running your first program, then learn variables and data types, operators and expressions, conditional statements, loops and functions. You will store data in lists, tuples and dictionaries, model real things with classes, handle errors gracefully with exceptions and read and write files.\n\nEverything in the course was written for this course. Code examples target Python 3.10 or newer (the match statement in Module 4 needs 3.10). All examples can be run unchanged.",
+    "learningObjectives": [
+      "Install Python, run programs and use the interactive interpreter",
+      "Use variables and the core data types: numbers, strings and booleans",
+      "Write expressions with arithmetic, comparison and logical operators",
+      "Make decisions in code with if, elif, else and match",
+      "Repeat work with while and for loops, range, break and continue",
+      "Write reusable functions with parameters, return values and sensible scope",
+      "Store and process data with lists, tuples, sets and dictionaries",
+      "Model real-world things with classes, inheritance and special methods",
+      "Handle errors safely with try, except, else, finally and custom exceptions",
+      "Read, write and organise data in text, CSV and JSON files"
+    ],
+    "duration": "About 26 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "1. Introduction to Python",
+        "description": "Meet Python: what it is, what it is used for, how to install it and run programs, and the basic rules of Python syntax (statements, indentation, comments and print).",
+        "sections": [
+          {
+            "key": "m01-concepts",
+            "title": "Core concepts",
+            "description": "What Python is, how to set it up and run code, and the syntax rules every program follows.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "What is Python?",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-what-is-python.md",
+                "durationMinutes": 12
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing Python and running your first program",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-install-and-first-program.md",
+                "durationMinutes": 20
+              },
+              {
+                "key": "m01-l03",
+                "title": "Python syntax basics: statements, indentation and comments",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-syntax-basics.md",
+                "durationMinutes": 20
+              }
+            ]
+          },
+          {
+            "key": "m01-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Hands-on exercises: Introduction to Python",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-hands-on-exercises.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m01-l05",
+                "title": "Knowledge check: Introduction to Python",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m01-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m01-l06",
+                "title": "Quick reference and code examples: Introduction to Python",
+                "type": "document",
+                "bodyFile": "lessons/m01/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m01-quick-reference.pdf",
+                    "title": "Introduction to Python - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m01-code-examples.txt",
+                    "title": "Module 1 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m01-l07",
+                "title": "Official documentation: Introduction to Python",
+                "type": "link",
+                "bodyFile": "lessons/m01/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/introduction.html",
+                    "title": "Python Tutorial: An Informal Introduction to Python (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "2. Variables and Data Types",
+        "description": "Store and name values with variables, work with the core data types (integers, floats, booleans and strings) and convert between types safely.",
+        "sections": [
+          {
+            "key": "m02-concepts",
+            "title": "Core concepts",
+            "description": "Variables and assignment, numbers and strings, and converting between types.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables and assignment",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-and-assignment.md",
+                "durationMinutes": 20
+              },
+              {
+                "key": "m02-l02",
+                "title": "Numbers, booleans and strings",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-numbers-and-strings.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m02-l03",
+                "title": "Type conversion, truthiness and user input",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-type-conversion-and-input.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m02-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Hands-on exercises: Variables and Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-hands-on-exercises.md",
+                "durationMinutes": 40
+              },
+              {
+                "key": "m02-l05",
+                "title": "Knowledge check: Variables and Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m02-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m02-l06",
+                "title": "Quick reference and code examples: Variables and Data Types",
+                "type": "document",
+                "bodyFile": "lessons/m02/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m02-quick-reference.pdf",
+                    "title": "Variables and Data Types - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m02-code-examples.txt",
+                    "title": "Module 2 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m02-l07",
+                "title": "Official documentation: Variables and Data Types",
+                "type": "link",
+                "bodyFile": "lessons/m02/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/library/stdtypes.html",
+                    "title": "Python Library Reference: Built-in Types (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "3. Operators and Expressions",
+        "description": "Combine values with arithmetic, assignment, comparison, logical and membership operators and learn how Python decides the order of evaluation.",
+        "sections": [
+          {
+            "key": "m03-concepts",
+            "title": "Core concepts",
+            "description": "Arithmetic and assignment operators with precedence, then comparison, logical and membership operators.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Arithmetic operators and precedence",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-arithmetic-and-precedence.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m03-l02",
+                "title": "Comparison, logical and membership operators",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-comparison-logical-membership.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m03-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m03-l03",
+                "title": "Hands-on exercises: Operators and Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-hands-on-exercises.md",
+                "durationMinutes": 40
+              },
+              {
+                "key": "m03-l04",
+                "title": "Knowledge check: Operators and Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m03-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quick reference and code examples: Operators and Expressions",
+                "type": "document",
+                "bodyFile": "lessons/m03/l05-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m03-quick-reference.pdf",
+                    "title": "Operators and Expressions - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m03-code-examples.txt",
+                    "title": "Module 3 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m03-l06",
+                "title": "Official documentation: Operators and Expressions",
+                "type": "link",
+                "bodyFile": "lessons/m03/l06-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/reference/expressions.html#operator-precedence",
+                    "title": "Python Language Reference: Expressions and operator precedence (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "4. Conditional Statements",
+        "description": "Make programs decide: if, elif and else, nested conditions, conditional expressions and the match statement.",
+        "sections": [
+          {
+            "key": "m04-concepts",
+            "title": "Core concepts",
+            "description": "Choosing between actions with if, elif and else, then nested decisions, one-line conditional expressions and match.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "if, elif and else",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-if-elif-else.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m04-l02",
+                "title": "Nested conditions, conditional expressions and match",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-nested-conditions-and-match.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m04-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Hands-on exercises: Conditional Statements",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-hands-on-exercises.md",
+                "durationMinutes": 40
+              },
+              {
+                "key": "m04-l04",
+                "title": "Knowledge check: Conditional Statements",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m04-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m04-l05",
+                "title": "Quick reference and code examples: Conditional Statements",
+                "type": "document",
+                "bodyFile": "lessons/m04/l05-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m04-quick-reference.pdf",
+                    "title": "Conditional Statements - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m04-code-examples.txt",
+                    "title": "Module 4 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m04-l06",
+                "title": "Official documentation: Conditional Statements",
+                "type": "link",
+                "bodyFile": "lessons/m04/l06-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+                    "title": "Python Tutorial: if statements (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "5. Loops",
+        "description": "Repeat work with while and for loops, generate sequences with range, and control loops with break, continue, else and nesting.",
+        "sections": [
+          {
+            "key": "m05-concepts",
+            "title": "Core concepts",
+            "description": "while loops, for loops with range, enumerate and zip, and loop control with break, continue and nested loops.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "while loops",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-while-loops.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m05-l02",
+                "title": "for loops, range, enumerate and zip",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-for-loops-and-range.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m05-l03",
+                "title": "break, continue, loop else and nested loops",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-break-continue-else-nested.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m05-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Hands-on exercises: Loops",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-hands-on-exercises.md",
+                "durationMinutes": 45
+              },
+              {
+                "key": "m05-l05",
+                "title": "Knowledge check: Loops",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m05-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m05-l06",
+                "title": "Quick reference and code examples: Loops",
+                "type": "document",
+                "bodyFile": "lessons/m05/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m05-quick-reference.pdf",
+                    "title": "Loops - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m05-code-examples.txt",
+                    "title": "Module 5 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m05-l07",
+                "title": "Official documentation: Loops",
+                "type": "link",
+                "bodyFile": "lessons/m05/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements",
+                    "title": "Python Tutorial: for statements and range (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "6. Functions",
+        "description": "Package code into reusable functions: parameters, return values, default and keyword arguments, *args and **kwargs, scope, lambda expressions and recursion.",
+        "sections": [
+          {
+            "key": "m06-concepts",
+            "title": "Core concepts",
+            "description": "Defining and calling functions, flexible arguments, and scope, lambda and recursion.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "Defining and calling functions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-defining-and-calling.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m06-l02",
+                "title": "Arguments: defaults, keywords, *args and **kwargs",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-arguments-defaults-args-kwargs.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m06-l03",
+                "title": "Scope, lambda expressions and recursion",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-scope-lambda-recursion.md",
+                "durationMinutes": 30
+              }
+            ]
+          },
+          {
+            "key": "m06-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Hands-on exercises: Functions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-hands-on-exercises.md",
+                "durationMinutes": 45
+              },
+              {
+                "key": "m06-l05",
+                "title": "Knowledge check: Functions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m06-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m06-l06",
+                "title": "Quick reference and code examples: Functions",
+                "type": "document",
+                "bodyFile": "lessons/m06/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m06-quick-reference.pdf",
+                    "title": "Functions - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m06-code-examples.txt",
+                    "title": "Module 6 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m06-l07",
+                "title": "Official documentation: Functions",
+                "type": "link",
+                "bodyFile": "lessons/m06/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+                    "title": "Python Tutorial: Defining functions and more on defining functions (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "7. Lists, Tuples and Dictionaries",
+        "description": "Store collections of data with lists, tuples, sets and dictionaries; learn indexing, slicing, common methods, comprehensions and when to choose each type.",
+        "sections": [
+          {
+            "key": "m07-concepts",
+            "title": "Core concepts",
+            "description": "Lists and comprehensions, tuples and sets, and dictionaries.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Lists",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-lists.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m07-l02",
+                "title": "Tuples and sets",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-tuples-and-sets.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m07-l03",
+                "title": "Dictionaries",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-dictionaries.md",
+                "durationMinutes": 30
+              }
+            ]
+          },
+          {
+            "key": "m07-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Hands-on exercises: Lists, Tuples and Dictionaries",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-hands-on-exercises.md",
+                "durationMinutes": 45
+              },
+              {
+                "key": "m07-l05",
+                "title": "Knowledge check: Lists, Tuples and Dictionaries",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m07-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m07-l06",
+                "title": "Quick reference and code examples: Lists, Tuples and Dictionaries",
+                "type": "document",
+                "bodyFile": "lessons/m07/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m07-quick-reference.pdf",
+                    "title": "Lists, Tuples and Dictionaries - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m07-code-examples.txt",
+                    "title": "Module 7 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m07-l07",
+                "title": "Official documentation: Lists, Tuples and Dictionaries",
+                "type": "link",
+                "bodyFile": "lessons/m07/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "title": "Python Tutorial: Data Structures (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "8. Object-Oriented Programming",
+        "description": "Model real-world things with classes and objects: attributes, methods, inheritance, polymorphism, encapsulation, properties and special methods.",
+        "sections": [
+          {
+            "key": "m08-concepts",
+            "title": "Core concepts",
+            "description": "Classes and objects, inheritance and polymorphism, and encapsulation with special methods.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Classes and objects",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-classes-and-objects.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m08-l02",
+                "title": "Inheritance and polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-inheritance-and-polymorphism.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m08-l03",
+                "title": "Encapsulation, properties and special methods",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-encapsulation-and-special-methods.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m08-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Hands-on exercises: Object-Oriented Programming",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-hands-on-exercises.md",
+                "durationMinutes": 50
+              },
+              {
+                "key": "m08-l05",
+                "title": "Knowledge check: Object-Oriented Programming",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-knowledge-check.md",
+                "durationMinutes": 20
+              }
+            ]
+          },
+          {
+            "key": "m08-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m08-l06",
+                "title": "Quick reference and code examples: Object-Oriented Programming",
+                "type": "document",
+                "bodyFile": "lessons/m08/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m08-quick-reference.pdf",
+                    "title": "Object-Oriented Programming - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m08-code-examples.txt",
+                    "title": "Module 8 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m08-l07",
+                "title": "Official documentation: Object-Oriented Programming",
+                "type": "link",
+                "bodyFile": "lessons/m08/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "title": "Python Tutorial: Classes (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "9. Exception Handling",
+        "description": "Understand Python errors and handle them with try, except, else and finally; raise your own exceptions and define custom exception classes.",
+        "sections": [
+          {
+            "key": "m09-concepts",
+            "title": "Core concepts",
+            "description": "Reading errors and catching them with try/except, then else, finally, raise and custom exceptions.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Errors and try/except",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-errors-and-try-except.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m09-l02",
+                "title": "else, finally, raise and custom exceptions",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-else-finally-raise-custom.md",
+                "durationMinutes": 30
+              }
+            ]
+          },
+          {
+            "key": "m09-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Hands-on exercises: Exception Handling",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-hands-on-exercises.md",
+                "durationMinutes": 40
+              },
+              {
+                "key": "m09-l04",
+                "title": "Knowledge check: Exception Handling",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m09-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m09-l05",
+                "title": "Quick reference and code examples: Exception Handling",
+                "type": "document",
+                "bodyFile": "lessons/m09/l05-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m09-quick-reference.pdf",
+                    "title": "Exception Handling - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m09-code-examples.txt",
+                    "title": "Module 9 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m09-l06",
+                "title": "Official documentation: Exception Handling",
+                "type": "link",
+                "bodyFile": "lessons/m09/l06-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "title": "Python Tutorial: Errors and Exceptions (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "10. File Handling",
+        "description": "Read and write text files safely with open and the with statement, work with paths using pathlib, process CSV and JSON data and handle common file errors.",
+        "sections": [
+          {
+            "key": "m10-concepts",
+            "title": "Core concepts",
+            "description": "Reading and writing text files, paths with CSV and JSON, and handling file errors safely.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "Reading and writing text files",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-reading-and-writing-text.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m10-l02",
+                "title": "Paths, CSV and JSON",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-paths-csv-json.md",
+                "durationMinutes": 35
+              },
+              {
+                "key": "m10-l03",
+                "title": "Handling file errors and good practice",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-file-errors-and-best-practice.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m10-practice",
+            "title": "Practice and assessment",
+            "description": "Coding exercises with worked solutions, then a short knowledge check (multiple choice, true/false and short answer) with an answer key.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Hands-on exercises: File Handling",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-hands-on-exercises.md",
+                "durationMinutes": 45
+              },
+              {
+                "key": "m10-l05",
+                "title": "Knowledge check: File Handling",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-knowledge-check.md",
+                "durationMinutes": 15
+              }
+            ]
+          },
+          {
+            "key": "m10-resources",
+            "title": "Learning resources",
+            "description": "A printable quick-reference PDF, the module's code examples as plain text, and a pointer to the official Python documentation.",
+            "lessons": [
+              {
+                "key": "m10-l06",
+                "title": "Quick reference and code examples: File Handling",
+                "type": "document",
+                "bodyFile": "lessons/m10/l06-quick-reference-and-code.md",
+                "durationMinutes": 10,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/m10-quick-reference.pdf",
+                    "title": "File Handling - quick reference (PDF)",
+                    "primary": true,
+                    "downloadable": true
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/m10-code-examples.txt",
+                    "title": "Module 10 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              },
+              {
+                "key": "m10-l07",
+                "title": "Official documentation: File Handling",
+                "type": "link",
+                "bodyFile": "lessons/m10/l07-official-documentation.md",
+                "durationMinutes": 15,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files",
+                    "title": "Python Tutorial: Reading and Writing Files (python.org)",
+                    "primary": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

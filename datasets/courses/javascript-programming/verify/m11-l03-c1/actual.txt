@@ -1,0 +1,8 @@
+Ex1: { ok: true, value: { a: 1 } } {
+  ok: false,
+  error: "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+  value: null
+}
+Ex2: Config load failed -> cause: port out of range
+Ex3 lock active after throw: false
+Ex5 valid: [ { id: 'O1', total: 30 } ] errors: [ 'row 1: qty must be positive integer', 'row 2: invalid unitPrice' ]

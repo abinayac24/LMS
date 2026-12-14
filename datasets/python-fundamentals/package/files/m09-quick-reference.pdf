@@ -1,0 +1,75 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Exception Handling - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 1985 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Exception Handling - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 9) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (try statement) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (try:) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (    risky\(\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (except ValueError as error:   # specific first) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (    print\(error\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 657.50 Tm (except \(TypeError, KeyError\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 646.00 Tm (    ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 634.50 Tm (else:) Tj
+/F2 9 Tf 1 0 0 1 64.00 623.00 Tm (    ...   # only if no exception) Tj
+/F2 9 Tf 1 0 0 1 64.00 611.50 Tm (finally:) Tj
+/F2 9 Tf 1 0 0 1 64.00 600.00 Tm (    ...   # always runs) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 571.00 Tm (Raising) Tj
+/F2 9 Tf 1 0 0 1 64.00 556.50 Tm (raise ValueError\("age must be positive"\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 545.00 Tm (raise RuntimeError\("config invalid"\) from error) Tj
+/F2 9 Tf 1 0 0 1 64.00 533.50 Tm (raise   # inside except: re-raise the same error) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 504.50 Tm (Custom exception) Tj
+/F2 9 Tf 1 0 0 1 64.00 490.00 Tm (class OutOfStockError\(Exception\):) Tj
+/F2 9 Tf 1 0 0 1 64.00 478.50 Tm (    pass) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 449.50 Tm (Common exceptions) Tj
+/F2 9 Tf 1 0 0 1 64.00 435.00 Tm (ValueError  TypeError  KeyError  IndexError  NameError) Tj
+/F2 9 Tf 1 0 0 1 64.00 423.50 Tm (ZeroDivisionError  FileNotFoundError  AttributeError) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 394.50 Tm (Good practice) Tj
+/F1 10 Tf 1 0 0 1 56.00 381.00 Tm (- Catch specific exceptions. Never use a bare except: with pass.) Tj
+/F1 10 Tf 1 0 0 1 56.00 367.50 Tm (- Keep try blocks small; put dependent code in else.) Tj
+/F1 10 Tf 1 0 0 1 56.00 354.00 Tm (- Use finally \(or with\) for clean-up.) Tj
+/F1 10 Tf 1 0 0 1 56.00 340.50 Tm (- assert is for developer checks, not for user input.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000532 00000 n 
+0000002569 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+2715
+%%EOF

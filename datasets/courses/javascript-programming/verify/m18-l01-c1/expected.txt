@@ -1,0 +1,5 @@
+Counter: 5 10
+Paid total: 100
+Order: sync
+Order: microtask
+Order: macrotask

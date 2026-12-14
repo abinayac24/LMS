@@ -1,0 +1,4 @@
+Node.js is installed: true
+Major version at least 18: true
+typeof document: undefined
+typeof require: function

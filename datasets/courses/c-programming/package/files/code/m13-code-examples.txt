@@ -1,0 +1,170 @@
+C Programming (C-101), module 13: Structures and Unions
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+struct Student {
+    char name[20];
+    int roll;
+    double gpa;
+};
+
+int main(void) {
+    struct Student s = {"Asha", 12, 8.7};
+
+    printf("%s (roll %d) has GPA %.1f\n", s.name, s.roll, s.gpa);
+
+    s.gpa = 9.1;
+    printf("Updated GPA: %.1f\n", s.gpa);
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+struct Student {
+    char name[20];
+    int roll;
+    double gpa;
+};
+
+void add_bonus(struct Student *s, double bonus) {
+    s->gpa += bonus;
+}
+
+void print_student(const struct Student *s) {
+    printf("%-6s roll %2d GPA %.1f\n", s->name, s->roll, s->gpa);
+}
+
+int main(void) {
+    struct Student s = {"Meera", 3, 7.5};
+    add_bonus(&s, 0.4);
+    print_student(&s);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+struct Student {
+    char name[20];
+    int roll;
+    double gpa;
+};
+
+int main(void) {
+    struct Student class_list[] = {
+        {"Asha", 1, 8.7},
+        {"Ravi", 2, 7.2},
+        {"Meera", 3, 9.1}
+    };
+    size_t n = sizeof class_list / sizeof class_list[0];
+    double best = 0.0;
+    size_t best_index = 0;
+
+    for (size_t i = 0; i < n; i++) {
+        if (class_list[i].gpa > best) {
+            best = class_list[i].gpa;
+            best_index = i;
+        }
+    }
+    printf("Top student: %s (%.1f)\n", class_list[best_index].name, best);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+typedef struct {
+    double x;
+    double y;
+} Point;
+
+double squared_distance(Point a, Point b) {
+    double dx = a.x - b.x;
+    double dy = a.y - b.y;
+    return dx * dx + dy * dy;
+}
+
+int main(void) {
+    Point p = {0.0, 0.0};
+    Point q = {3.0, 4.0};
+    printf("Squared distance: %.1f\n", squared_distance(p, q));
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+enum Status { PENDING, ACTIVE, CLOSED };
+
+const char *status_name(enum Status s) {
+    switch (s) {
+    case PENDING:
+        return "pending";
+    case ACTIVE:
+        return "active";
+    case CLOSED:
+        return "closed";
+    }
+    return "unknown";
+}
+
+int main(void) {
+    enum Status s = ACTIVE;
+    printf("Status: %s (value %d)\n", status_name(s), (int)s);
+    return 0;
+}
+
+/* ---- Example 6 ---- */
+#include <stdio.h>
+
+union Number {
+    int whole;
+    double decimal;
+};
+
+int main(void) {
+    union Number n;
+
+    n.whole = 42;
+    printf("whole: %d\n", n.whole);
+
+    n.decimal = 2.5;               // overwrites the same memory
+    printf("decimal: %.1f\n", n.decimal);
+
+    printf("size: %zu\n", sizeof(union Number));
+    return 0;
+}
+
+/* ---- Example 7 ---- */
+#include <stdio.h>
+
+enum Kind { KIND_INT, KIND_DOUBLE };
+
+struct Value {
+    enum Kind kind;
+    union {
+        int whole;
+        double decimal;
+    } data;
+};
+
+void print_value(const struct Value *v) {
+    if (v->kind == KIND_INT) {
+        printf("int %d\n", v->data.whole);
+    } else {
+        printf("double %.2f\n", v->data.decimal);
+    }
+}
+
+int main(void) {
+    struct Value a = {KIND_INT, {.whole = 7}};
+    struct Value b = {KIND_DOUBLE, {.decimal = 3.14159}};
+    print_value(&a);
+    print_value(&b);
+    return 0;
+}

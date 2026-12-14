@@ -1,0 +1,212 @@
+SQL-101 SQL and Database Programming - Module 12: Triggers and Event-Driven Integrity
+Every example of this module. Save each block under the file name shown and run it.
+
+=== BEFORE auto-timestamp trigger and AFTER audit log trigger [m12-l01-c1]  ===
+CREATE TABLE items (
+    item_id    integer PRIMARY KEY,
+    name       text    NOT NULL,
+    price      integer NOT NULL,
+    updated_at integer NOT NULL DEFAULT 1
+);
+
+CREATE TABLE price_audit (
+    audit_id  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    item_id   integer NOT NULL,
+    op        text    NOT NULL,
+    old_price integer,
+    new_price integer
+);
+
+CREATE FUNCTION trg_normalize_item() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.name := btrim(NEW.name);
+    IF TG_OP = 'UPDATE' THEN
+        NEW.updated_at := OLD.updated_at + 1;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE FUNCTION trg_log_price() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO price_audit (item_id, op, old_price, new_price) VALUES (NEW.item_id, TG_OP, NULL, NEW.price);
+    ELSIF TG_OP = 'UPDATE' AND NEW.price IS DISTINCT FROM OLD.price THEN
+        INSERT INTO price_audit (item_id, op, old_price, new_price) VALUES (NEW.item_id, TG_OP, OLD.price, NEW.price);
+    ELSIF TG_OP = 'DELETE' THEN
+        INSERT INTO price_audit (item_id, op, old_price, new_price) VALUES (OLD.item_id, TG_OP, OLD.price, NULL);
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER biu_items BEFORE INSERT OR UPDATE ON items
+FOR EACH ROW EXECUTE FUNCTION trg_normalize_item();
+
+CREATE TRIGGER aiud_items AFTER INSERT OR UPDATE OR DELETE ON items
+FOR EACH ROW EXECUTE FUNCTION trg_log_price();
+
+INSERT INTO items (item_id, name, price) VALUES (1, '  Keyboard  ', 8500);
+UPDATE items SET name = 'Mechanical Keyboard' WHERE item_id = 1;  -- price unchanged: no audit row!
+UPDATE items SET price = 7900 WHERE item_id = 1;                 -- price changed: logged!
+
+SELECT item_id, name, price, updated_at FROM items;
+SELECT audit_id, item_id, op, old_price, new_price FROM price_audit ORDER BY audit_id;
+
+=== Append-only ledger guard and order state-transition trigger [m12-l02-c1]  ===
+CREATE TABLE orders (
+    order_id integer PRIMARY KEY,
+    status   text NOT NULL CHECK (status IN ('draft', 'paid', 'shipped', 'cancelled'))
+);
+
+CREATE TABLE trigger_blocks (
+    msg text NOT NULL
+);
+
+CREATE FUNCTION trg_check_order_transition() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF OLD.status = 'shipped' AND NEW.status <> 'shipped' THEN
+        RAISE EXCEPTION 'cannot change shipped order % to %', OLD.order_id, NEW.status;
+    END IF;
+    IF OLD.status = 'cancelled' AND NEW.status = 'paid' THEN
+        RAISE EXCEPTION 'cannot pay cancelled order %', OLD.order_id;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER bu_orders_status
+BEFORE UPDATE ON orders
+FOR EACH ROW
+WHEN (OLD.status IS DISTINCT FROM NEW.status)
+EXECUTE FUNCTION trg_check_order_transition();
+
+INSERT INTO orders VALUES (1, 'draft'), (2, 'shipped');
+UPDATE orders SET status = 'paid' WHERE order_id = 1;
+
+DO $$
+BEGIN
+    UPDATE orders SET status = 'cancelled' WHERE order_id = 2;
+EXCEPTION
+    WHEN OTHERS THEN
+        INSERT INTO trigger_blocks VALUES (SQLERRM);
+END;
+$$;
+
+SELECT order_id, status FROM orders ORDER BY order_id;
+SELECT msg FROM trigger_blocks;
+
+=== Solutions 1 & 2: immutable audit protection and stock-sync trigger [m12-l03-c1]  ===
+CREATE TABLE inventory (sku text PRIMARY KEY, qty integer NOT NULL CHECK (qty >= 0));
+CREATE TABLE order_lines (line_id integer PRIMARY KEY, sku text REFERENCES inventory (sku), qty integer NOT NULL CHECK (qty > 0));
+CREATE TABLE audit_events (id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, note text NOT NULL);
+
+INSERT INTO inventory VALUES ('USB-1', 10);
+
+CREATE FUNCTION trg_sync_stock() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        UPDATE inventory SET qty = qty - NEW.qty WHERE sku = NEW.sku;
+        INSERT INTO audit_events (note) VALUES ('sold ' || NEW.qty || ' of ' || NEW.sku);
+    ELSIF TG_OP = 'DELETE' THEN
+        UPDATE inventory SET qty = qty + OLD.qty WHERE sku = OLD.sku;
+        INSERT INTO audit_events (note) VALUES ('restored ' || OLD.qty || ' of ' || OLD.sku);
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE FUNCTION trg_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'audit_events is append-only';
+END;
+$$;
+
+CREATE TRIGGER ai_d_order_lines AFTER INSERT OR DELETE ON order_lines
+FOR EACH ROW EXECUTE FUNCTION trg_sync_stock();
+
+CREATE TRIGGER bu_d_audit BEFORE UPDATE OR DELETE ON audit_events
+FOR EACH ROW EXECUTE FUNCTION trg_append_only();
+
+INSERT INTO order_lines VALUES (1, 'USB-1', 4);
+DELETE FROM order_lines WHERE line_id = 1;
+
+SELECT sku, qty FROM inventory;
+SELECT id, note FROM audit_events ORDER BY id;
+
+=== Catalog triggers reference solution [m12-l05-a1]  ===
+CREATE TABLE catalog_items (
+    item_id     integer PRIMARY KEY,
+    title       text    NOT NULL,
+    price_cents integer NOT NULL CHECK (price_cents > 0),
+    version     integer NOT NULL DEFAULT 1
+);
+
+CREATE TABLE catalog_audit (
+    audit_id  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    item_id   integer NOT NULL,
+    op        text    NOT NULL,
+    old_price integer,
+    new_price integer
+);
+
+CREATE TABLE blocked_ops (note text NOT NULL);
+
+CREATE FUNCTION trg_guard_catalog() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.title := btrim(NEW.title);
+    IF TG_OP = 'UPDATE' THEN
+        IF NEW.price_cents * 2 < OLD.price_cents THEN
+            RAISE EXCEPTION 'price drop > 50%% rejected for item %', OLD.item_id;
+        END IF;
+        NEW.version := OLD.version + 1;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE FUNCTION trg_audit_catalog() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO catalog_audit (item_id, op, old_price, new_price) VALUES (NEW.item_id, TG_OP, NULL, NEW.price_cents);
+    ELSIF TG_OP = 'UPDATE' AND NEW.price_cents IS DISTINCT FROM OLD.price_cents THEN
+        INSERT INTO catalog_audit (item_id, op, old_price, new_price) VALUES (NEW.item_id, TG_OP, OLD.price_cents, NEW.price_cents);
+    ELSIF TG_OP = 'DELETE' THEN
+        INSERT INTO catalog_audit (item_id, op, old_price, new_price) VALUES (OLD.item_id, TG_OP, OLD.price_cents, NULL);
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE FUNCTION trg_readonly_audit() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'catalog_audit is immutable';
+END;
+$$;
+
+CREATE TRIGGER biu_catalog BEFORE INSERT OR UPDATE ON catalog_items FOR EACH ROW EXECUTE FUNCTION trg_guard_catalog();
+CREATE TRIGGER aiud_catalog AFTER INSERT OR UPDATE OR DELETE ON catalog_items FOR EACH ROW EXECUTE FUNCTION trg_audit_catalog();
+CREATE TRIGGER bud_audit BEFORE UPDATE OR DELETE ON catalog_audit FOR EACH ROW EXECUTE FUNCTION trg_readonly_audit();
+
+INSERT INTO catalog_items (item_id, title, price_cents) VALUES (1, '  SSD 1TB  ', 10000), (2, 'RAM 32GB', 8000);
+UPDATE catalog_items SET price_cents = 8000 WHERE item_id = 1; -- valid 20% drop
+
+DO $$
+BEGIN
+    UPDATE catalog_items SET price_cents = 3000 WHERE item_id = 1; -- 70% drop blocked
+EXCEPTION WHEN OTHERS THEN
+    INSERT INTO blocked_ops VALUES (SQLERRM);
+END;
+$$;
+
+DO $$
+BEGIN
+    DELETE FROM catalog_audit WHERE audit_id = 1; -- immutable guard
+EXCEPTION WHEN OTHERS THEN
+    INSERT INTO blocked_ops VALUES (SQLERRM);
+END;
+$$;
+
+SELECT item_id, title, price_cents, version FROM catalog_items ORDER BY item_id;
+SELECT audit_id, item_id, op, old_price, new_price FROM catalog_audit ORDER BY audit_id;
+SELECT note FROM blocked_ops ORDER BY note;

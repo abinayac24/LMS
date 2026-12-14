@@ -1,0 +1,8 @@
+Enrol S02: { ok: true }
+Dup S02: { ok: false, reason: 'already enrolled' }
+Enrol S01: { ok: true }
+Full S03: { ok: false, reason: 'course full' }
+JS-101 (0 seats left): S01:Asha, S02:Bilal
+Drop S02: { ok: true }
+Enrol S03: { ok: true }
+JS-101 (0 seats left): S01:Asha, S03:Cara

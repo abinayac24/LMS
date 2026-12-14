@@ -1,0 +1,10 @@
+console.log(0.1 + 0.2);
+console.log((0.1 + 0.2).toFixed(2));
+console.log(10 + 20 === 30);
+console.log(Math.abs(0.1 + 0.2 - 0.3) < 1e-9);
+console.log(1 / 0, -1 / 0);
+console.log(Number("abc"), Number.isNaN(Number("abc")));
+console.log(NaN === NaN);
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(9007199254740993n + 1n);
+console.log(7 / 2, Math.floor(7 / 2), Math.round(2.5), Math.round(-2.5));

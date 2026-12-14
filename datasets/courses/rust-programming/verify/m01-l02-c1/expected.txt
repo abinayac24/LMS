@@ -1,0 +1,4 @@
+Rust is installed and working.
+usize is 64 bits wide on this target.
+An i32 takes 4 bytes.
+A char takes 4 bytes.

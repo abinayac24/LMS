@@ -1,0 +1,142 @@
+C Programming (C-101), module 8: Loops and Iteration
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int n = 1;
+    while (n <= 5) {
+        printf("%d ", n);
+        n++;
+    }
+    printf("\n");
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int sum = 0;
+    for (int i = 1; i <= 10; i++) {
+        sum += i;
+    }
+    printf("Sum of 1..10 = %d\n", sum);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    do {
+        printf("Enter a number from 1 to 10: ");
+        if (scanf("%d", &n) != 1) {
+            return 1;
+        }
+    } while (n < 1 || n > 10);
+    printf("You chose %d\n", n);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 10; i > 0; i -= 3) {
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+            continue;       // skip even numbers
+        }
+        if (i > 7) {
+            break;          // stop after 7
+        }
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+
+/* ---- Example 6 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int values[] = {4, 9, 15, 22, 31};
+    int count = (int)(sizeof values / sizeof values[0]);
+    int target = 22;
+    int found_at = -1;
+
+    for (int i = 0; i < count; i++) {
+        if (values[i] == target) {
+            found_at = i;
+            break;
+        }
+    }
+    if (found_at >= 0) {
+        printf("%d found at index %d\n", target, found_at);
+    } else {
+        printf("%d not found\n", target);
+    }
+    return 0;
+}
+
+/* ---- Example 7 ---- */
+#include <stdio.h>
+
+int main(void) {
+    for (int row = 1; row <= 4; row++) {
+        for (int col = 1; col <= row; col++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+/* ---- Example 8 ---- */
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 3; i++) {
+        for (int j = 1; j <= 5; j++) {
+            printf("%4d", i * j);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+/* ---- Example 9 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int marks[] = {56, 78, 91, 45, 67};
+    int n = (int)(sizeof marks / sizeof marks[0]);
+    int total = 0, passed = 0, best = marks[0];
+
+    for (int i = 0; i < n; i++) {
+        total += marks[i];
+        if (marks[i] >= 50) {
+            passed++;
+        }
+        if (marks[i] > best) {
+            best = marks[i];
+        }
+    }
+    printf("Total %d, average %.1f, passed %d, best %d\n", total, (double)total / n, passed, best);
+    return 0;
+}

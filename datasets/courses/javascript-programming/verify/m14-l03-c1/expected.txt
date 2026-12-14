@@ -1,0 +1,4 @@
+Ex1: &lt;b onclick=&quot;x&quot;&gt;Hi &amp; Bye&lt;/b&gt;
+Ex2: [ 'Learn DOM' ]
+Ex3 corrupt fallback: { theme: 'light' }
+Ex5 toast: Saved!

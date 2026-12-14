@@ -1,0 +1,4 @@
+42 5 hi
+{ x: 1, y: 2 }
+undefined
+7 is odd

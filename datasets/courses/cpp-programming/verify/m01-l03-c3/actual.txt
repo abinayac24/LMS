@@ -1,0 +1,7 @@
+main.cpp: In function 'int main()':
+main.cpp:4:37: error: expected ';' before 'return'
+    4 |     std::cout << "Missing semicolon"
+      |                                     ^
+      |                                     ;
+    5 |     return 0;
+      |     ~~~~~~                           

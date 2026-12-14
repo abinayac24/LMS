@@ -1,0 +1,18 @@
+ item_id |  title   | price_cents | version 
+---------+----------+-------------+---------
+       1 | SSD 1TB  |        8000 |       2
+       2 | RAM 32GB |        8000 |       1
+(2 rows)
+
+ audit_id | item_id |   op   | old_price | new_price 
+----------+---------+--------+-----------+-----------
+        1 |       1 | INSERT |           |     10000
+        2 |       2 | INSERT |           |      8000
+        3 |       1 | UPDATE |     10000 |      8000
+(3 rows)
+
+                 note                 
+--------------------------------------
+ catalog_audit is immutable
+ price drop > 50% rejected for item 1
+(2 rows)

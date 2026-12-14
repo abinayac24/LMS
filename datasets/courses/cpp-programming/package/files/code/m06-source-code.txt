@@ -1,0 +1,224 @@
+CPP-101 C++ Programming - Module 6: References, Pointers and Dynamic Memory
+Every example of this module. Save each block under the file name shown and run it.
+
+=== References and nullable search pointers [m06-l01-c1]  ===
+#include <iostream>
+#include <string>
+#include <vector>
+
+void swap_ints(int& a, int& b) {
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+
+const std::string* find_first_long(const std::vector<std::string>& words, std::size_t min_len) {
+    for (const std::string& w : words) {
+        if (w.size() >= min_len) return &w;
+    }
+    return nullptr;
+}
+
+int main() {
+    int x = 10, y = 25;
+    int& alias = x;
+    alias = 15;
+    std::cout << "x=" << x << " y=" << y << '\n';
+    swap_ints(x, y);
+    std::cout << "after swap: x=" << x << " y=" << y << '\n';
+
+    std::vector<std::string> items{"hi", "cpp", "systems", "ok"};
+    if (const std::string* found = find_first_long(items, 5)) {
+        std::cout << "found: " << *found << " (len " << found->size() << ")\n";
+    }
+    const std::string* missing = find_first_long(items, 20);
+    std::cout << "missing is null: " << std::boolalpha << (missing == nullptr) << '\n';
+}
+
+=== Pointer arithmetic on contiguous buffers [m06-l01-c2]  ===
+#include <array>
+#include <iostream>
+
+int sum_range(const int* begin, const int* end) {
+    int total = 0;
+    for (const int* p = begin; p != end; ++p) {
+        total += *p;
+    }
+    return total;
+}
+
+int main() {
+    std::array<int, 5> nums{10, 20, 30, 40, 50};
+    const int* start = nums.data();
+    const int* finish = start + nums.size();
+    std::cout << "Total: " << sum_range(start, finish) << '\n';
+    std::cout << "Middle three: " << sum_range(start + 1, finish - 1) << '\n';
+}
+
+=== Manual new/delete and setting pointers to nullptr [m06-l02-c1]  ===
+#include <iostream>
+
+int main() {
+    int* single = new int(42);
+    std::cout << "Heap int: " << *single << '\n';
+    delete single;
+    single = nullptr;
+
+    std::size_t n = 4;
+    int* arr = new int[n];
+    for (std::size_t i = 0; i < n; ++i) {
+        arr[i] = static_cast<int>((i + 1) * 100);
+    }
+    int sum = 0;
+    for (std::size_t i = 0; i < n; ++i) sum += arr[i];
+    std::cout << "Heap array sum: " << sum << '\n';
+
+    delete[] arr;
+    arr = nullptr;
+}
+
+=== Const correctness with pointers [m06-l02-c2]  ===
+#include <iostream>
+
+int main() {
+    int a = 5;
+    int b = 10;
+
+    const int* ptr_to_const = &a;   // value read-only, pointer can move
+    std::cout << *ptr_to_const << ' ';
+    ptr_to_const = &b;
+    std::cout << *ptr_to_const << '\n';
+
+    int* const const_ptr = &a;      // pointer fixed, value writable
+    *const_ptr = 99;
+    std::cout << "a is now " << a << '\n';
+}
+
+=== B1/B2/I1 solutions: references and two-pointer reversal [m06-l03-c1]  ===
+#include <array>
+#include <iostream>
+#include <vector>
+
+void min_max(const std::vector<int>& v, int& out_min, int& out_max) {
+    out_min = out_max = v[0];
+    for (int x : v) {
+        if (x < out_min) out_min = x;
+        if (x > out_max) out_max = x;
+    }
+}
+
+bool try_increment(int* p) {
+    if (!p) return false;
+    ++(*p);
+    return true;
+}
+
+int main() {
+    int lo = 0, hi = 0;
+    min_max({8, 3, 15, 2, 11}, lo, hi);
+    std::cout << "min=" << lo << " max=" << hi << '\n';
+
+    int v = 41;
+    std::cout << std::boolalpha << try_increment(&v) << " v=" << v
+              << ", null=" << try_increment(nullptr) << '\n';
+
+    std::array<int, 6> a{1, 2, 3, 4, 5, 6};
+    int* left = a.data();
+    int* right = a.data() + a.size() - 1;
+    while (left < right) {
+        int tmp = *left;
+        *left = *right;
+        *right = tmp;
+        ++left;
+        --right;
+    }
+    for (int x : a) std::cout << x << ' ';
+    std::cout << '\n';
+}
+
+=== I2/A1 solutions: manual resize and mutable search pointer [m06-l03-c2]  ===
+#include <iostream>
+
+int* find_value(int* begin, int* end, int target) {
+    for (int* p = begin; p != end; ++p) {
+        if (*p == target) return p;
+    }
+    return nullptr;
+}
+
+int main() {
+    int* buf = new int[3]{10, 20, 30};
+    int* grown = new int[5]{};
+    for (int i = 0; i < 3; ++i) grown[i] = buf[i];
+    grown[3] = 40;
+    grown[4] = 50;
+    delete[] buf;
+    buf = grown;
+
+    if (int* hit = find_value(buf, buf + 5, 30)) {
+        *hit = 35;
+    }
+    for (int i = 0; i < 5; ++i) std::cout << buf[i] << ' ';
+    std::cout << '\n';
+    delete[] buf;
+}
+
+=== Dynamic IntBuffer reference solution [m06-l05-a1]  ===
+#include <iostream>
+
+struct IntBuffer {
+    int* data = nullptr;
+    std::size_t size = 0;
+    std::size_t capacity = 0;
+};
+
+void init(IntBuffer& buf, std::size_t initial_cap) {
+    buf.data = new int[initial_cap];
+    buf.size = 0;
+    buf.capacity = initial_cap;
+}
+
+void push(IntBuffer& buf, int value) {
+    if (buf.size == buf.capacity) {
+        std::size_t new_cap = buf.capacity == 0 ? 2 : buf.capacity * 2;
+        int* fresh = new int[new_cap];
+        for (std::size_t i = 0; i < buf.size; ++i) fresh[i] = buf.data[i];
+        delete[] buf.data;
+        buf.data = fresh;
+        buf.capacity = new_cap;
+        std::cout << "grew capacity -> " << buf.capacity << '\n';
+    }
+    buf.data[buf.size++] = value;
+}
+
+int* at_ptr(IntBuffer& buf, std::size_t idx) {
+    return idx < buf.size ? &buf.data[idx] : nullptr;
+}
+
+void pop_back(IntBuffer& buf) {
+    if (buf.size > 0) --buf.size;
+}
+
+void destroy(IntBuffer& buf) {
+    delete[] buf.data;
+    buf.data = nullptr;
+    buf.size = 0;
+    buf.capacity = 0;
+}
+
+int main() {
+    IntBuffer buf;
+    init(buf, 2);
+    for (int i = 1; i <= 7; ++i) push(buf, i * 10);
+
+    if (int* p = at_ptr(buf, 3)) *p = 999;
+    std::cout << "oob null: " << std::boolalpha << (at_ptr(buf, 99) == nullptr) << '\n';
+
+    pop_back(buf);
+    std::cout << "size=" << buf.size << " cap=" << buf.capacity << ":";
+    for (std::size_t i = 0; i < buf.size; ++i) std::cout << ' ' << buf.data[i];
+    std::cout << '\n';
+
+    destroy(buf);
+    std::cout << "destroyed: data==null? " << (buf.data == nullptr) << '\n';
+}

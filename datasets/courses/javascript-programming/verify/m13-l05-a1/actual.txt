@@ -1,0 +1,12 @@
+User 1 (healthy): {
+  user: { id: 1, name: 'Asha' },
+  orders: [ 'ORD-101', 'ORD-102' ],
+  recommendations: [ 'Book A', 'Book B' ],
+  warnings: []
+}
+User 2 (degraded): {
+  user: { id: 2, name: 'Bilal' },
+  orders: [ 'ORD-101', 'ORD-102' ],
+  recommendations: [],
+  warnings: [ 'HTTP 500 for /recs/2' ]
+}

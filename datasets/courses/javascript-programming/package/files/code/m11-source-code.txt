@@ -1,0 +1,198 @@
+JS-101 JavaScript Programming - Module 11: Error Handling, Debugging and Code Quality
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Custom Error hierarchy, error cause and finally cleanup [m11-l01-c1]  ===
+class AppError extends Error {
+  constructor(message, code, options) {
+    super(message, options);
+    this.name = this.constructor.name;
+    this.code = code;
+  }
+}
+
+class ValidationError extends AppError {
+  constructor(field, message) {
+    super(message, "VALIDATION_ERROR");
+    this.field = field;
+  }
+}
+
+function parsePort(raw) {
+  let cleaned = false;
+  try {
+    const n = Number(raw);
+    if (!Number.isInteger(n) || n < 1 || n > 65535) {
+      throw new ValidationError("port", `Invalid port "${raw}"`);
+    }
+    return n;
+  } finally {
+    cleaned = true;
+    void cleaned;
+  }
+}
+
+for (const input of ["8080", "abc", "70000"]) {
+  try {
+    console.log("Port ok:", parsePort(input));
+  } catch (err) {
+    if (err instanceof ValidationError) {
+      console.log(`${err.name} [${err.field}]: ${err.message}`);
+    } else {
+      throw err;
+    }
+  }
+}
+
+=== Structured debugging logs, assertions and defensive guards [m11-l02-c1]  ===
+function computeAverage(scores) {
+  if (!Array.isArray(scores)) {
+    throw new TypeError("scores must be an array");
+  }
+  if (scores.length === 0) return null;
+  let sum = 0;
+  for (const s of scores) {
+    if (typeof s !== "number" || Number.isNaN(s)) {
+      throw new RangeError(`Invalid score value: ${s}`);
+    }
+    sum += s;
+  }
+  return Number((sum / scores.length).toFixed(2));
+}
+
+const cohorts = [
+  { name: "Cohort A", scores: [80, 90, 85] },
+  { name: "Cohort B", scores: [] },
+  { name: "Cohort C", scores: [70, "bad"] },
+];
+
+for (const c of cohorts) {
+  try {
+    console.log(c.name, "-> avg:", computeAverage(c.scores));
+  } catch (err) {
+    console.log(c.name, "-> error:", `${err.name}: ${err.message}`);
+  }
+}
+
+=== Solutions 1-5: safe JSON, cause chains, finally guard and batch validator [m11-l03-c1]  ===
+function parseJsonSafe(text, fallback = null) {
+  try {
+    return { ok: true, value: JSON.parse(text) };
+  } catch (err) {
+    return { ok: false, error: err.message, value: fallback };
+  }
+}
+console.log("Ex1:", parseJsonSafe('{"a":1}'), parseJsonSafe("{bad}"));
+
+function loadUserConfig(raw) {
+  try {
+    const cfg = JSON.parse(raw);
+    if (!Number.isInteger(cfg.port) || cfg.port < 1 || cfg.port > 65535) {
+      throw new RangeError("port out of range");
+    }
+    return cfg;
+  } catch (err) {
+    throw new Error("Config load failed", { cause: err });
+  }
+}
+try {
+  loadUserConfig('{"port":99999}');
+} catch (err) {
+  console.log("Ex2:", err.message, "-> cause:", err.cause.message);
+}
+
+const lock = { active: false };
+function withLock(fn) {
+  lock.active = true;
+  try {
+    return fn();
+  } finally {
+    lock.active = false;
+  }
+}
+try {
+  withLock(() => { throw new Error("boom"); });
+} catch {}
+console.log("Ex3 lock active after throw:", lock.active);
+
+class OrderError extends Error {
+  constructor(idx, msg) { super(msg); this.name = "OrderError"; this.idx = idx; }
+}
+const rawOrders = [
+  { id: "O1", qty: 2, unitPrice: 15 },
+  { id: "O2", qty: -1, unitPrice: 10 },
+  { id: "O3", qty: 3, unitPrice: "bad" },
+];
+const valid = [], errors = [];
+rawOrders.forEach((o, i) => {
+  try {
+    if (!Number.isInteger(o.qty) || o.qty <= 0) throw new OrderError(i, "qty must be positive integer");
+    if (typeof o.unitPrice !== "number" || o.unitPrice < 0) throw new OrderError(i, "invalid unitPrice");
+    valid.push({ id: o.id, total: o.qty * o.unitPrice });
+  } catch (err) {
+    errors.push(`row ${err.idx}: ${err.message}`);
+  }
+});
+console.log("Ex5 valid:", valid, "errors:", errors);
+
+=== CSV importer reference solution [m11-l05-a1]  ===
+class CsvFormatError extends Error {
+  constructor(msg) { super(msg); this.name = "CsvFormatError"; }
+}
+class RowValidationError extends Error {
+  constructor(line, field, msg) {
+    super(msg);
+    this.name = "RowValidationError";
+    this.line = line;
+    this.field = field;
+  }
+}
+
+function importCsvUsers(csvText) {
+  const audit = { started: true, closed: false, totalLines: 0 };
+  const imported = [];
+  const errors = [];
+  try {
+    const lines = csvText.trim().split(/\r?\n/);
+    if (lines[0] !== "id,name,email,age") {
+      throw new CsvFormatError(`Bad header: "${lines[0]}"`);
+    }
+    for (let i = 1; i < lines.length; i++) {
+      const raw = lines[i].trim();
+      if (!raw) continue;
+      audit.totalLines++;
+      try {
+        const parts = raw.split(",");
+        if (parts.length !== 4) throw new RowValidationError(i + 1, "row", "expected 4 columns");
+        const [id, name, email, ageStr] = parts.map((s) => s.trim());
+        if (!name) throw new RowValidationError(i + 1, "name", "empty name");
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new RowValidationError(i + 1, "email", "invalid email");
+        const age = Number(ageStr);
+        if (!Number.isInteger(age) || age < 13 || age > 120) throw new RowValidationError(i + 1, "age", "age out of 13..120");
+        imported.push({ id, name, email, age });
+      } catch (err) {
+        if (err instanceof RowValidationError) {
+          errors.push({ line: err.line, field: err.field, message: err.message });
+        } else {
+          throw err;
+        }
+      }
+    }
+    return { imported, errors, audit };
+  } finally {
+    audit.closed = true;
+  }
+}
+
+const sample = `id,name,email,age
+1,Asha,asha@test.com,24
+2,,bad-email,20
+3,Bilal,bilal@test.com,9
+4,Cara,cara@test.com,31`;
+
+console.log("Batch 1:", importCsvUsers(sample));
+
+try {
+  importCsvUsers("wrong,header\n1,a,b,20");
+} catch (err) {
+  console.log("Batch 2 fatal:", err.name, err.message);
+}

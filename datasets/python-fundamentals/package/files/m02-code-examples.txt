@@ -1,0 +1,188 @@
+# Module 2: Variables and Data Types - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Variables and assignment - example 1
+# ======================================================================
+age = 21
+city = "Chennai"
+price = 99.5
+is_member = True
+print(age, city, price, is_member)
+
+# ======================================================================
+# Variables and assignment - example 2
+# ======================================================================
+x = 10
+print(type(x))
+x = "ten"
+print(type(x))
+
+# ======================================================================
+# Variables and assignment - example 3
+# ======================================================================
+score = 10
+score = score + 5
+print(score)
+score += 5
+print(score)
+
+# ======================================================================
+# Variables and assignment - example 4
+# ======================================================================
+a, b, c = 1, 2, 3
+x = y = 0
+print(a, b, c, x, y)
+
+first, second = "left", "right"
+first, second = second, first
+print(first, second)
+
+# ======================================================================
+# Numbers, booleans and strings - example 1
+# ======================================================================
+students = 42
+average = 71.5
+print(students + 8, average * 2)
+print(type(students), type(average))
+
+# ======================================================================
+# Numbers, booleans and strings - example 2
+# ======================================================================
+print(5 > 3)
+print(5 == 3)
+print(type(True))
+
+# ======================================================================
+# Numbers, booleans and strings - example 3
+# ======================================================================
+single = 'Python'
+double = "It's easy"
+multi = """Line one
+Line two"""
+print(single, double)
+print(multi)
+
+# ======================================================================
+# Numbers, booleans and strings - example 4
+# ======================================================================
+word = "Programming"
+print(word[0])
+print(word[-1])
+print(word[0:7])
+print(word[3:])
+print(word[::-1])
+print(len(word))
+
+# ======================================================================
+# Numbers, booleans and strings - example 5
+# ======================================================================
+first = "Data"
+second = "Science"
+print(first + " " + second)
+print("-" * 12)
+
+# ======================================================================
+# Numbers, booleans and strings - example 6
+# ======================================================================
+text = "  Learn Python Fast  "
+print(text.strip())
+print(text.strip().lower())
+print(text.strip().upper())
+print(text.replace("Fast", "Well").strip())
+print("a,b,c".split(","))
+print("-".join(["2026", "12", "01"]))
+print("python".startswith("py"), "python".find("th"))
+
+# ======================================================================
+# Numbers, booleans and strings - example 7
+# ======================================================================
+name = "Ravi"
+marks = 87.456
+print(f"{name} scored {marks:.1f} out of 100")
+print(f"{name!r} has {len(name)} letters")
+print(f"{1234567:,}")
+
+# ======================================================================
+# Type conversion, truthiness and user input - example 1
+# ======================================================================
+print(int("42") + 8)
+print(float("3.5") * 2)
+print(str(100) + " points")
+print(int(7.9))
+print(round(7.9))
+
+# ======================================================================
+# Type conversion, truthiness and user input - example 2
+# ======================================================================
+print(bool(0), bool(1), bool(-5))
+print(bool(""), bool("False"))
+print(bool([]), bool([0]))
+print(bool(None))
+
+# ======================================================================
+# Type conversion, truthiness and user input - example 3
+# ======================================================================
+value = 3.0
+print(type(value) is float)
+print(isinstance(value, float))
+print(isinstance(True, int))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+a = 5
+b = 9
+a, b = b, a
+print(a, b)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+first = "Grace"
+last = "Hopper"
+print(first[0].upper() + last[0].upper())
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+word = "level"
+reversed_word = word[::-1]
+print(reversed_word.upper())
+print(reversed_word == word)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+item = "Notebook"
+qty = 3
+price = 45.5
+print(f"{item} x {qty} = {qty * price:.2f}")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+text = "  python,java,go  "
+languages = text.strip().split(",")
+print(" | ".join(languages))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+a = "12"
+b = "30"
+print(int(a) + int(b))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+print(bool(""), bool(" "), bool(0.0), bool("0"))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 8
+# ======================================================================
+entered = "19"
+age_next_year = int(entered) + 1
+print(age_next_year)
+

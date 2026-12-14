@@ -1,0 +1,160 @@
+CPP-101 C++ Programming - Module 11: STL Algorithms and Lambda Expressions
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Sorting, searching, transforming and accumulating [m11-l01-c1]  ===
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <string>
+#include <vector>
+
+struct Product {
+    std::string name;
+    double price;
+};
+
+int main() {
+    std::vector<Product> catalog{
+        {"Keyboard", 79.50},
+        {"Mouse", 29.00},
+        {"Monitor", 249.99},
+        {"Cable", 12.50},
+    };
+
+    std::sort(catalog.begin(), catalog.end(),
+              [](const Product& a, const Product& b) { return a.price < b.price; });
+
+    for (const auto& p : catalog) {
+        std::cout << p.name << ": " << p.price << '\n';
+    }
+
+    std::vector<double> prices;
+    std::transform(catalog.begin(), catalog.end(), std::back_inserter(prices),
+                   [](const Product& p) { return p.price; });
+
+    double total = std::accumulate(prices.begin(), prices.end(), 0.0);
+    int under_50 = static_cast<int>(std::count_if(prices.begin(), prices.end(),
+                                                  [](double x) { return x < 50.0; }));
+    std::cout << "Total=" << total << ", under 50=" << under_50 << '\n';
+}
+
+=== Captures, generic lambdas and std::function callbacks [m11-l02-c1]  ===
+#include <algorithm>
+#include <functional>
+#include <iostream>
+#include <string>
+#include <vector>
+
+int main() {
+    int threshold = 5;
+    std::vector<std::string> names{"Ada", "Bjarne", "Grace", "Linus", "Ken"};
+
+    auto long_count = std::count_if(names.begin(), names.end(),
+                                    [threshold](const std::string& s) {
+                                        return static_cast<int>(s.size()) >= threshold;
+                                    });
+    std::cout << "Names >= " << threshold << " chars: " << long_count << '\n';
+
+    // Generic lambda (C++14) + mutable init-capture
+    auto make_counter = [n = 0]() mutable { return ++n; };
+    std::cout << "Counter: " << make_counter() << ' ' << make_counter() << ' ' << make_counter() << '\n';
+
+    // Storing callables in std::function
+    std::vector<std::function<int(int)>> pipeline{
+        [](int x) { return x + 10; },
+        [](int x) { return x * 2; },
+    };
+    int val = 5;
+    for (const auto& fn : pipeline) val = fn(val);
+    std::cout << "Pipeline result: " << val << '\n';
+}
+
+=== B1/I1/I2/A1 solutions: STL algorithm pipeline [m11-l03-c1]  ===
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
+
+int main() {
+    std::vector<int> nums{1, 2, 3, 4, 5, 6};
+    std::vector<int> evens;
+    std::copy_if(nums.begin(), nums.end(), std::back_inserter(evens),
+                 [](int x) { return x % 2 == 0; });
+    std::transform(evens.begin(), evens.end(), evens.begin(),
+                   [](int x) { return x * x; });
+    std::cout << "Squared evens:";
+    for (int x : evens) std::cout << ' ' << x;
+    std::cout << '\n';
+
+    std::vector<int> dup{5, 2, 8, 2, 5, 1, 8};
+    std::sort(dup.begin(), dup.end());
+    dup.erase(std::unique(dup.begin(), dup.end()), dup.end());
+    std::cout << "Unique sorted:";
+    for (int x : dup) std::cout << ' ' << x;
+    std::cout << '\n';
+
+    std::vector<int> scores{45, 82, 59, 91, 70, 30};
+    auto split = std::stable_partition(scores.begin(), scores.end(),
+                                       [](int s) { return s >= 60; });
+    std::cout << "Passing count: " << (split - scores.begin()) << '\n';
+
+    std::vector<int> lat{18, 120, 42, 310, 95, 205, 64, 150};
+    std::partial_sort(lat.begin(), lat.begin() + 3, lat.end(), std::greater<int>{});
+    std::cout << "Top 3 latencies: " << lat[0] << ' ' << lat[1] << ' ' << lat[2] << '\n';
+}
+
+=== Sales analytics reference solution [m11-l05-a1]  ===
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <string>
+#include <vector>
+
+struct Sale {
+    std::string region;
+    std::string item;
+    int units;
+    double unit_price;
+
+    double revenue() const { return units * unit_price; }
+};
+
+int main() {
+    std::vector<Sale> sales{
+        {"North", "Router", 4, 120.00},
+        {"South", "Switch", 3, 210.00},
+        {"North", "Cable", 15, 12.50},
+        {"North", "Firewall", 2, 340.00},
+        {"East", "Router", 5, 120.00},
+        {"North", "Adapter", 10, 18.75},
+    };
+
+    std::vector<Sale> north;
+    std::copy_if(sales.begin(), sales.end(), std::back_inserter(north),
+                 [](const Sale& s) { return s.region == "North"; });
+
+    std::sort(north.begin(), north.end(), [](const Sale& a, const Sale& b) {
+        if (a.revenue() != b.revenue()) return a.revenue() > b.revenue();
+        return a.item < b.item;
+    });
+
+    std::vector<double> revs;
+    std::transform(north.begin(), north.end(), std::back_inserter(revs),
+                   [](const Sale& s) { return s.revenue(); });
+
+    double total = std::accumulate(revs.begin(), revs.end(), 0.0);
+    double avg = north.empty() ? 0.0 : total / static_cast<double>(north.size());
+    bool has_large = std::any_of(north.begin(), north.end(),
+                                 [](const Sale& s) { return s.revenue() > 500.0; });
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "North orders: " << north.size() << ", total=" << total << ", avg=" << avg << '\n';
+    std::cout << "Top 2 North orders:\n";
+    for (std::size_t i = 0; i < std::min<std::size_t>(2, north.size()); ++i) {
+        std::cout << "  " << north[i].item << ": " << north[i].revenue() << '\n';
+    }
+    std::cout << "Any order > 500.00: " << std::boolalpha << has_large << '\n';
+}

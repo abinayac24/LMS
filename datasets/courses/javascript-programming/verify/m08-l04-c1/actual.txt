@@ -1,0 +1,5 @@
+Ex1: 3 0 false
+Ex2: [ [ 'Eng', [ 'Asha', 'Cara' ] ], [ 'Ops', [ 'Ben' ] ] ]
+Ex3 overlap: [ 'node' ]
+Ex4 base token: dev
+Ex5: [ [ 'darkMode', false ], [ 'beta', true ], [ 'sso', false ] ]

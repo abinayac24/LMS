@@ -1,0 +1,78 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Loops - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2284 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Loops - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 5) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (while) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (count = 1) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (while count <= 5:      # test, then run) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (    print\(count\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (    count += 1        # update, or it never ends) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 640.00 Tm (for and range) Tj
+/F2 9 Tf 1 0 0 1 64.00 625.50 Tm (for item in sequence: ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 614.00 Tm (range\(5\)          -> 0 1 2 3 4) Tj
+/F2 9 Tf 1 0 0 1 64.00 602.50 Tm (range\(2, 6\)       -> 2 3 4 5) Tj
+/F2 9 Tf 1 0 0 1 64.00 591.00 Tm (range\(0, 10, 2\)   -> 0 2 4 6 8) Tj
+/F2 9 Tf 1 0 0 1 64.00 579.50 Tm (range\(5, 0, -1\)   -> 5 4 3 2 1       \(stop is excluded\)) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 550.50 Tm (enumerate and zip) Tj
+/F2 9 Tf 1 0 0 1 64.00 536.00 Tm (for i, x in enumerate\(items, start=1\): ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 524.50 Tm (for a, b in zip\(list1, list2\): ...        # stops at the shortest) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 495.50 Tm (Loop control) Tj
+/F2 9 Tf 1 0 0 1 64.00 481.00 Tm (break       # leave the nearest loop) Tj
+/F2 9 Tf 1 0 0 1 64.00 469.50 Tm (continue    # skip to the next pass) Tj
+/F2 9 Tf 1 0 0 1 64.00 458.00 Tm (for ...:) Tj
+/F2 9 Tf 1 0 0 1 64.00 446.50 Tm (    ...) Tj
+/F2 9 Tf 1 0 0 1 64.00 435.00 Tm (else:       # runs if the loop did NOT break) Tj
+/F2 9 Tf 1 0 0 1 64.00 423.50 Tm (    ...) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 394.50 Tm (Choosing a loop) Tj
+/F1 10 Tf 1 0 0 1 56.00 381.00 Tm (- Known sequence: for. Known count: for _ in range\(n\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 367.50 Tm (- Until something changes: while. Menu or retry: while True plus break.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 341.50 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 328.00 Tm (- Forgetting to update the loop variable in a while loop \(infinite loop\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 314.50 Tm (- Expecting range\(n\) to include n.) Tj
+/F1 10 Tf 1 0 0 1 56.00 301.00 Tm (- Changing a list while looping over it.) Tj
+/F1 10 Tf 1 0 0 1 56.00 287.50 Tm (- Expecting break to leave all nested loops.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000519 00000 n 
+0000002855 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+3001
+%%EOF

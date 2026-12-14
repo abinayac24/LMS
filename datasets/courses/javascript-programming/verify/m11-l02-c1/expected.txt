@@ -1,0 +1,3 @@
+Cohort A -> avg: 85
+Cohort B -> avg: null
+Cohort C -> error: RangeError: Invalid score value: bad

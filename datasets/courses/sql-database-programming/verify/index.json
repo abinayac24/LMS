@@ -1,0 +1,599 @@
+{
+ "course": "SQL-101",
+ "ext": "sql",
+ "stats": {
+  "modules": 16,
+  "sections": 47,
+  "lessons": 83,
+  "code_blocks": 83,
+  "runnable": 83,
+  "not_runnable": 0,
+  "links": 58,
+  "quiz_questions": 124,
+  "assignments": 16,
+  "files": 16
+ },
+ "examples": [
+  {
+   "id": "m01-l01-c1",
+   "name": "A first query without tables",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c1",
+   "name": "Students, courses and a many-to-many relationship",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c2",
+   "name": "Referential integrity refuses an orphan row",
+   "lang": "sql",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l03-c1",
+   "name": "Check the server major version",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Create, fill and query a table",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "name": "Reading a syntax error",
+   "lang": "sql",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l05-c1",
+   "name": "Solution: expressions",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c2",
+   "name": "Solution: product catalogue sorted by price",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c3",
+   "name": "Solution: gym bookings",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l07-a1",
+   "name": "Reference solution: book collection",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Identifier case folding and quoted names",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "String literals and integer division",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Schema, identity column and defaults",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "Search path and a database created and dropped",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Evolving a table with ALTER TABLE",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "name": "DROP TABLE is refused while a foreign key depends on it",
+   "lang": "sql",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution: tricky literals",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution: events with identity and default",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution: converting text prices",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "name": "Solution: two schemas with the same table name",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Reference solution: clinic schema migration",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Exact numeric versus floating point",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "name": "Text comparison, lengths and booleans",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "Date arithmetic, extract and to_char",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "timestamptz across time zones and monthly truncation",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "Casting and an enumerated type",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "Arrays and jsonb documents",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c3",
+   "name": "Value too long for a varchar column",
+   "lang": "sql",
+   "runnable": true,
+   "check": "lines"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "Solution: date calculations",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "Solution: invoices with due date and tax",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "Solution: device specifications in jsonb",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "Reference solution: typed event bookings",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "name": "Table and column constraints with named CHECKs",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "name": "Foreign keys with CASCADE and SET NULL",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "name": "Solutions 1-3 & 5: constraints, composite UNIQUE and multi-tenant SaaS users",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l05-a1",
+   "name": "E-commerce constraints reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "name": "Multi-row INSERT, RETURNING and ON CONFLICT upsert",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "name": "UPDATE FROM, DELETE RETURNING and conditional updates",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "name": "Solutions 2, 3 & 5: upsert counters, CTE move-delete and conditional upsert",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l05-a1",
+   "name": "Inventory sync reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "name": "Filtering, ILIKE, IS DISTINCT FROM and COALESCE",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "name": "Multi-column ORDER BY NULLS LAST, FETCH FIRST and keyset page 2",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: filtering, NOT IN trap, keyset pagination",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l05-a1",
+   "name": "Ticket triage reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "name": "Aggregates, COUNT(*) vs COUNT(col), STRING_AGG and FILTER",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "name": "GROUP BY, HAVING and ROLLUP subtotals",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "name": "Solutions 2, 3 & 5: HAVING, FILTER pivot and GROUPING/ROLLUP",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l05-a1",
+   "name": "Sales analytics reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "name": "LEFT JOIN ON condition, anti-join and self-join",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "name": "3-table join and UNION ALL / EXCEPT reconciliation",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "name": "Solutions 1, 3 & 5: anti-join, 2-level self-join and bidirectional EXCEPT diff",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l05-a1",
+   "name": "University joins reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "name": "EXISTS anti-join, scalar comparison and LATERAL top-N per group",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "name": "Creating a live view and a refreshable materialized view",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "name": "Solutions 1, 3 & 5: correlated average, safe view and LATERAL latest order",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l05-a1",
+   "name": "Subqueries and views reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "name": "Chained CTEs and WITH RECURSIVE category tree",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "name": "ROW_NUMBER, DENSE_RANK, LAG and running total with ROWS frame",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "name": "Solutions 1, 3 & 5: top-2 per dept, moving average and recursive org subtree",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l05-a1",
+   "name": "SaaS analytics reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "name": "SQL function, PL/pgSQL RETURNS TABLE and EXCEPTION handling",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "name": "Stored procedure with validation and CALL execution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "name": "Solutions 1, 3 & 5: IMMUTABLE helper, IF NOT FOUND procedure and idempotent function",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l05-a1",
+   "name": "Bank transfer procedure reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "name": "BEFORE auto-timestamp trigger and AFTER audit log trigger",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "name": "Append-only ledger guard and order state-transition trigger",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "name": "Solutions 1 & 2: immutable audit protection and stock-sync trigger",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l05-a1",
+   "name": "Catalog triggers reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "name": "Atomic BEGIN/COMMIT/ROLLBACK and SAVEPOINT partial undo",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "name": "Atomic stock decrement and FOR UPDATE SKIP LOCKED job claim",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "name": "Solutions 1, 2 & 3: transactional DDL, atomic reserve and SAVEPOINT recovery",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l05-a1",
+   "name": "Ticket booking transaction reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "name": "Refactoring an unnormalized flat table into 3NF tables",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c1",
+   "name": "Generated column, partial unique index for soft-delete and jsonb metadata",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "name": "Solutions 1 & 2: 3NF normalization of tags and university schema",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-a1",
+   "name": "Clinic 3NF schema reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "name": "Composite, expression, and GIN indexes with EXPLAIN",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "name": "Least-privilege role demo and safe parameterized PREPARE / EXECUTE",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c1",
+   "name": "Solutions 2, 3, 4 & 5: partial/GIN indexes, EXPLAIN check and safe dynamic SQL",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l05-a1",
+   "name": "Indexing & security reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "name": "Interview synthesis: CTE + window top-1 + EXISTS + FILTER",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "name": "Fan-out-safe multi-child customer summary with CTEs",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-a1",
+   "name": "Capstone library database reference solution",
+   "lang": "sql",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

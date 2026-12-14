@@ -1,0 +1,2 @@
+sum before the zero (negatives skipped): 13
+sum of everything: 33

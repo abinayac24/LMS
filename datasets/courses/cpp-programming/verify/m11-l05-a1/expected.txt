@@ -1,0 +1,5 @@
+North orders: 4, total=1535.00, avg=383.75
+Top 2 North orders:
+  Firewall: 680.00
+  Router: 480.00
+Any order > 500.00: true

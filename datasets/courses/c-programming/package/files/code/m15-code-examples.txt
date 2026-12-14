@@ -1,0 +1,140 @@
+C Programming (C-101), module 15: File Handling
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("scores.txt", "w");
+    if (f == NULL) {
+        perror("Cannot open scores.txt");
+        return 1;
+    }
+    fprintf(f, "Asha 88\n");
+    fprintf(f, "Ravi 72\n");
+    fprintf(f, "Meera 95\n");
+
+    if (fclose(f) != 0) {
+        perror("Error closing scores.txt");
+        return 1;
+    }
+    printf("Saved 3 scores\n");
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("scores.txt", "r");
+    if (f == NULL) {
+        perror("Cannot open scores.txt");
+        return 1;
+    }
+
+    char line[64];
+    int number = 1;
+    while (fgets(line, sizeof line, f) != NULL) {
+        printf("%d: %s", number, line);     // line already ends with \n
+        number++;
+    }
+    fclose(f);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("scores.txt", "r");
+    if (f == NULL) {
+        perror("Cannot open scores.txt");
+        return 1;
+    }
+
+    char name[32];
+    int score;
+    int total = 0, count = 0;
+    while (fscanf(f, "%31s %d", name, &score) == 2) {
+        total += score;
+        count++;
+    }
+    fclose(f);
+
+    if (count > 0) {
+        printf("%d scores, average %.1f\n", count, (double)total / count);
+    }
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+struct Record {
+    int id;
+    double score;
+};
+
+int main(void) {
+    struct Record out[3] = {{1, 88.5}, {2, 72.0}, {3, 95.25}};
+
+    FILE *f = fopen("records.bin", "wb");
+    if (f == NULL) {
+        perror("Cannot create records.bin");
+        return 1;
+    }
+    if (fwrite(out, sizeof out[0], 3, f) != 3) {
+        perror("Write failed");
+        fclose(f);
+        return 1;
+    }
+    fclose(f);
+
+    struct Record in[3];
+    f = fopen("records.bin", "rb");
+    if (f == NULL) {
+        perror("Cannot open records.bin");
+        return 1;
+    }
+    size_t got = fread(in, sizeof in[0], 3, f);
+    fclose(f);
+
+    printf("read %zu records\n", got);
+    for (size_t i = 0; i < got; i++) {
+        printf("id %d score %.2f\n", in[i].id, in[i].score);
+    }
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+struct Record {
+    int id;
+    double score;
+};
+
+int main(void) {
+    FILE *f = fopen("records.bin", "rb");
+    if (f == NULL) {
+        perror("Cannot open records.bin");
+        return 1;
+    }
+
+    struct Record r;
+    if (fseek(f, (long)sizeof r * 1, SEEK_SET) != 0) {      // skip to the second record
+        perror("Seek failed");
+        fclose(f);
+        return 1;
+    }
+    if (fread(&r, sizeof r, 1, f) == 1) {
+        printf("second record: id %d score %.2f\n", r.id, r.score);
+    }
+
+    fseek(f, 0, SEEK_END);
+    printf("file size: %ld bytes, %ld records\n", ftell(f), ftell(f) / (long)sizeof r);
+    fclose(f);
+    return 0;
+}

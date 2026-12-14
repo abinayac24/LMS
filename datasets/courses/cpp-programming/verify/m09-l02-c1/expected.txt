@@ -1,0 +1,3 @@
+int sum: 20
+double sum: 7
+popped: second, remaining: 1

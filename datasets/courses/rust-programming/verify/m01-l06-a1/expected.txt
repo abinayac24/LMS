@@ -1,0 +1,9 @@
++--------------------------------------+
+|               RUST-101               |
+|           Rust Programming           |
++--------------------------------------+
+ 1 Getting Started                3.0
+ 2 Cargo and the Toolchain        3.5
+ 3 Variables and Data Types       4.0
+ 4 Functions and Control Flow     4.5
+                          Total  15.0

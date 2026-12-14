@@ -1,0 +1,236 @@
+RUST-101 Rust Programming - Module 3: Variables, Mutability and Data Types
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Mutability, constants and shadowing [m03-l01-c1]  ===
+const MAX_LEVEL: u32 = 3;
+
+fn main() {
+    let name = "Ada";
+    let mut level = 1;
+    println!("{name} starts at level {level}");
+
+    while level < MAX_LEVEL {
+        level += 1;
+        println!("{name} reached level {level}");
+    }
+
+    let points = "120";
+    let points: u32 = points.parse().unwrap();
+    let points = points + 30;
+    println!("Points after bonus: {points}");
+
+    let message = "outer";
+    {
+        let message = "inner";
+        println!("In the block: {message}");
+    }
+    println!("After the block: {message}");
+}
+
+=== Assigning twice to an immutable variable [m03-l01-c2]  ===
+fn main() {
+    let total = 10;
+    println!("Total: {total}");
+    total = 20;
+    println!("Total: {total}");
+}
+
+=== Integer types, overflow handling and conversions [m03-l02-c1]  ===
+fn main() {
+    let small: u8 = 250;
+    println!("u8 range: {} to {}", u8::MIN, u8::MAX);
+    println!("i32 max: {}", i32::MAX);
+    println!("checked:    {:?}", small.checked_add(10));
+    println!("checked ok: {:?}", small.checked_add(5));
+    println!("wrapping:   {}", small.wrapping_add(10));
+    println!("saturating: {}", small.saturating_add(10));
+    println!("overflowing: {:?}", small.overflowing_add(10));
+
+    println!("7 / 2 = {}, -7 / 2 = {}, 7 % 3 = {}", 7 / 2, -7 / 2, 7 % 3);
+    println!("literals: {} {} {} {}", 1_000_000, 0xff, 0o17, 0b1010);
+
+    let wide: i64 = i64::from(small);
+    let narrowed = 300i32 as u8;
+    println!("widened: {wide}, 300 as u8: {narrowed}");
+    println!("u8::try_from(300): {:?}", u8::try_from(300i32).is_err());
+    println!("3.99 as i32: {}", 3.99_f64 as i32);
+}
+
+=== Floats, booleans and characters [m03-l02-c2]  ===
+fn main() {
+    let a = 0.1 + 0.2;
+    println!("0.1 + 0.2 = {a}");
+    println!("equal to 0.3? {}", a == 0.3);
+    println!("close to 0.3? {}", (a - 0.3).abs() < 1e-12);
+
+    let radius = 2.0_f64;
+    let area = std::f64::consts::PI * radius.powi(2);
+    println!("area = {:.3}, sqrt(2) = {:.4}", area, 2.0_f64.sqrt());
+    println!("rounding 2.5: round={} floor={} ceil={}", 2.5_f64.round(), 2.5_f64.floor(), 2.5_f64.ceil());
+    println!("1.0 / 0.0 = {}", 1.0_f64 / 0.0);
+
+    let logged_in = true;
+    let is_admin = false;
+    println!("can edit: {}", logged_in && is_admin);
+    println!("can view: {}", logged_in || is_admin);
+
+    let letters = ['R', 'u', '7', ' ', 'é'];
+    for c in letters {
+        println!("{:?}: alphabetic={} numeric={} upper={}", c, c.is_alphabetic(), c.is_numeric(), c.to_uppercase());
+    }
+    println!("digit value of '7': {:?}", '7'.to_digit(10));
+}
+
+=== Tuples and destructuring [m03-l03-c1]  ===
+fn min_max(values: [i32; 5]) -> (i32, i32) {
+    let mut lo = values[0];
+    let mut hi = values[0];
+    for v in values {
+        if v < lo {
+            lo = v;
+        }
+        if v > hi {
+            hi = v;
+        }
+    }
+    (lo, hi)
+}
+
+fn main() {
+    let employee = ("Grace", 42, 5150.75);
+    println!("{} is {} years old", employee.0, employee.1);
+
+    let (name, _, salary) = employee;
+    println!("{name} earns {salary:.2}");
+
+    let (lo, hi) = min_max([7, -3, 12, 0, 5]);
+    println!("min = {lo}, max = {hi}, range = {}", hi - lo);
+
+    let nothing = ();
+    println!("unit value: {:?}", nothing);
+}
+
+=== Arrays, safe access and iteration [m03-l03-c2]  ===
+fn main() {
+    let temps = [18.5, 21.0, 19.25, 23.5, 20.0];
+    let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+    let mut total = 0.0;
+    for (i, t) in temps.iter().enumerate() {
+        println!("{:<3} {:>6.2}", days[i], t);
+        total += t;
+    }
+    println!("average: {:.2}", total / temps.len() as f64);
+
+    let index = 7;
+    match days.get(index) {
+        Some(day) => println!("day {index} is {day}"),
+        None => println!("there is no day {index}"),
+    }
+
+    let mut scores = [40, 95, 72, 88];
+    scores.sort();
+    println!("sorted: {:?}", scores);
+    println!("contains 72? {}", scores.contains(&72));
+
+    let grid = [[1, 2, 3], [4, 5, 6]];
+    println!("grid[1][2] = {}, rows = {}, cols = {}", grid[1][2], grid.len(), grid[0].len());
+}
+
+=== Solution: seconds to days, hours, minutes and seconds [m03-l04-c1]  ===
+const SECS_PER_MIN: u64 = 60;
+const SECS_PER_HOUR: u64 = 60 * SECS_PER_MIN;
+const SECS_PER_DAY: u64 = 24 * SECS_PER_HOUR;
+
+fn main() {
+    let total: u64 = 98_765;
+    let days = total / SECS_PER_DAY;
+    let hours = total % SECS_PER_DAY / SECS_PER_HOUR;
+    let minutes = total % SECS_PER_HOUR / SECS_PER_MIN;
+    let seconds = total % SECS_PER_MIN;
+    println!("{total} s = {days} d {hours:02}:{minutes:02}:{seconds:02}");
+}
+
+=== Solution: safe percentage and byte statistics [m03-l04-c2]  ===
+fn percentage(correct: u32, total: u32) -> f64 {
+    if total == 0 {
+        0.0
+    } else {
+        f64::from(correct) * 100.0 / f64::from(total)
+    }
+}
+
+fn main() {
+    println!("{:.1}%", percentage(17, 20));
+    println!("{:.1}%", percentage(2, 3));
+    println!("{:.1}%", percentage(0, 0));
+
+    let readings: [u8; 6] = [200, 255, 180, 240, 90, 201];
+    let mut sum: u32 = 0;
+    let mut high = 0;
+    for r in readings {
+        sum += u32::from(r);
+        if r > 200 {
+            high += 1;
+        }
+    }
+    println!("sum = {sum}, average = {:.2}, above 200 = {high}", f64::from(sum) / readings.len() as f64);
+}
+
+=== Solution: tax on integer cents [m03-l04-c3]  ===
+fn main() {
+    let prices: [u64; 3] = [1999, 250, 1];
+    let mut subtotal = 0;
+    for p in prices {
+        subtotal += p;
+    }
+    let tax = (subtotal * 8 + 50) / 100;
+    let total = subtotal + tax;
+    println!("subtotal {}.{:02} EUR", subtotal / 100, subtotal % 100);
+    println!("tax      {}.{:02} EUR", tax / 100, tax % 100);
+    println!("total    {}.{:02} EUR", total / 100, total % 100);
+}
+
+=== Weather station summary [m03-l06-a1]  ===
+fn deg(tenths: i32) -> f64 {
+    f64::from(tenths) / 10.0
+}
+
+fn main() {
+    let week: [(&str, i32, i32, u16); 7] = [
+        ("Mon", 52, 141, 0),
+        ("Tue", 61, 158, 3),
+        ("Wed", 44, 120, 12),
+        ("Thu", -8, 97, 0),
+        ("Fri", 15, 133, 1),
+        ("Sat", 70, 189, 0),
+        ("Sun", 66, 175, 5),
+    ];
+
+    println!("{:<4}{:>7}{:>7}{:>7}{:>6}", "Day", "Min", "Max", "Range", "Rain");
+    let mut warmest = week[0];
+    let mut coldest = week[0];
+    let mut rain_total: u32 = 0;
+    let mut dry_days = 0;
+    let mut max_sum = 0;
+    for day in week {
+        let (name, min, max, rain) = day;
+        println!("{:<4}{:>7.1}{:>7.1}{:>7.1}{:>6}", name, deg(min), deg(max), deg(max - min), rain);
+        if max > warmest.2 {
+            warmest = day;
+        }
+        if min < coldest.1 {
+            coldest = day;
+        }
+        rain_total += u32::from(rain);
+        if rain == 0 {
+            dry_days += 1;
+        }
+        max_sum += max;
+    }
+    println!();
+    println!("Warmest day:  {} ({:.1})", warmest.0, deg(warmest.2));
+    println!("Coldest night: {} ({:.1})", coldest.0, deg(coldest.1));
+    println!("Total rain: {rain_total} mm, dry days: {dry_days}");
+    println!("Average maximum: {:.2}", f64::from(max_sum) / 10.0 / week.len() as f64);
+}

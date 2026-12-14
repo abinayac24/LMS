@@ -1,0 +1,178 @@
+SQL-101 SQL and Database Programming - Module 3: Data Types
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Exact numeric versus floating point [m03-l01-c1]  ===
+SELECT 0.1::numeric + 0.2::numeric                   AS numeric_sum,
+       (0.1::numeric + 0.2::numeric) = 0.3           AS numeric_equal,
+       0.1::double precision + 0.2::double precision = 0.3::double precision AS float_equal;
+
+CREATE TABLE prices (item text, amount numeric(8,2), weight_kg real);
+INSERT INTO prices VALUES ('Tea', 3.456, 0.25), ('Rice', 12, 5);
+SELECT item, amount, weight_kg, amount * 3 AS three_items
+FROM prices
+ORDER BY item;
+
+=== Text comparison, lengths and booleans [m03-l01-c2]  ===
+SELECT '10' < '9'               AS text_compare,
+       10 < 9                   AS number_compare,
+       length('héllo')          AS characters,
+       octet_length('héllo')    AS bytes,
+       'ab'::char(4) || '|'     AS char_padding,
+       true AND NULL            AS and_null,
+       true OR NULL             AS or_null;
+
+CREATE TABLE flags (name text, enabled boolean);
+INSERT INTO flags VALUES ('dark_mode', 'yes'), ('beta', 'off'), ('legacy', NULL);
+SELECT name, enabled FROM flags WHERE enabled ORDER BY name;
+SELECT name FROM flags WHERE enabled IS NOT TRUE ORDER BY name;
+
+=== Date arithmetic, extract and to_char [m03-l02-c1]  ===
+SELECT DATE '2026-03-15' + 30                         AS plus_30_days,
+       DATE '2026-12-25' - DATE '2026-03-15'           AS days_until,
+       DATE '2026-01-31' + INTERVAL '1 month'          AS month_later,
+       extract(year FROM DATE '2026-03-15')            AS yr,
+       extract(dow  FROM DATE '2026-03-15')            AS day_of_week,
+       to_char(DATE '2026-03-15', 'Dy DD Mon YYYY')    AS formatted;
+
+SELECT age(DATE '2026-03-15', DATE '2001-07-20')       AS age_interval,
+       extract(year FROM age(DATE '2026-03-15', DATE '2001-07-20')) AS age_years,
+       to_date('15/03/2026', 'DD/MM/YYYY')             AS parsed;
+
+=== timestamptz across time zones and monthly truncation [m03-l02-c2]  ===
+SET TIME ZONE 'UTC';
+
+CREATE TABLE logins (user_name text, at timestamptz);
+INSERT INTO logins VALUES
+    ('asha', '2026-03-15 09:00:00+05:30'),
+    ('ben',  '2026-03-15 09:00:00+00'),
+    ('carl', '2026-04-02 18:45:00-04');
+
+SELECT user_name, at FROM logins ORDER BY at;
+
+SET TIME ZONE 'Asia/Kolkata';
+SELECT user_name, at FROM logins ORDER BY at;
+
+SET TIME ZONE 'UTC';
+SELECT date_trunc('month', at) AS month, count(*) AS logins
+FROM logins
+GROUP BY date_trunc('month', at)
+ORDER BY month;
+
+=== Casting and an enumerated type [m03-l03-c1]  ===
+SELECT CAST('42' AS integer) + 1   AS cast_standard,
+       '3.7'::numeric::integer      AS rounded,
+       '2026-05-01'::date           AS a_date,
+       123::text || ' items'        AS number_as_text;
+
+CREATE TYPE order_status AS ENUM ('new', 'paid', 'shipped', 'cancelled');
+CREATE TABLE orders (order_id integer PRIMARY KEY, status order_status NOT NULL);
+INSERT INTO orders VALUES (1, 'shipped'), (2, 'new'), (3, 'paid'), (4, 'cancelled');
+
+-- Enums sort in declaration order, not alphabetically.
+SELECT order_id, status FROM orders ORDER BY status;
+
+SELECT order_id FROM orders WHERE status > 'paid' ORDER BY order_id;
+
+=== Arrays and jsonb documents [m03-l03-c2]  ===
+CREATE TABLE articles (
+    article_id integer PRIMARY KEY,
+    title      text NOT NULL,
+    tags       text[] NOT NULL DEFAULT '{}',
+    meta       jsonb
+);
+
+INSERT INTO articles VALUES
+    (1, 'Intro to SQL',  ARRAY['sql', 'beginner'], '{"words": 1200, "author": {"name": "Asha"}}'),
+    (2, 'Indexing',      '{sql,performance}',      '{"words": 2400, "author": {"name": "Ben"}, "draft": true}'),
+    (3, 'Python basics', '{python}',               '{"words": 900}');
+
+SELECT title, tags[1] AS first_tag, array_length(tags, 1) AS n_tags
+FROM articles
+WHERE 'sql' = ANY (tags)
+ORDER BY article_id;
+
+SELECT title,
+       (meta ->> 'words')::integer       AS words,
+       meta #>> '{author,name}'          AS author,
+       meta ? 'draft'                    AS has_draft_flag
+FROM articles
+ORDER BY article_id;
+
+SELECT article_id, unnest(tags) AS tag
+FROM articles
+ORDER BY article_id, tag;
+
+=== Value too long for a varchar column [m03-l03-c3]  ===
+CREATE TABLE countries (code varchar(2) PRIMARY KEY, name text NOT NULL);
+INSERT INTO countries VALUES ('IN', 'India'), ('NG', 'Nigeria');
+SELECT code, name FROM countries ORDER BY code;
+
+INSERT INTO countries VALUES ('GBR', 'United Kingdom');
+
+=== Solution: date calculations [m03-l04-c1]  ===
+SELECT DATE '2026-07-01' - DATE '2026-01-01'        AS days_between,
+       DATE '2026-11-15' + 90                         AS plus_90,
+       to_char(DATE '2026-07-04', 'FMDay')            AS day_name;
+
+=== Solution: invoices with due date and tax [m03-l04-c2]  ===
+CREATE TABLE invoices (invoice_no text, issued date, due_days integer, amount numeric(10,2));
+INSERT INTO invoices VALUES
+    ('INV-001', '2026-02-10', 30, 1000.00),
+    ('INV-002', '2026-02-20', 15,  249.99),
+    ('INV-003', '2026-03-01', 45,   80.50);
+
+SELECT invoice_no,
+       issued + due_days          AS due_date,
+       amount,
+       round(amount * 1.18, 2)    AS amount_with_tax
+FROM invoices
+ORDER BY invoice_no;
+
+=== Solution: device specifications in jsonb [m03-l04-c3]  ===
+CREATE TABLE devices (device_id integer PRIMARY KEY, specs jsonb NOT NULL);
+INSERT INTO devices VALUES
+    (1, '{"ram_gb": 16, "ports": ["usb-c", "usb-c", "hdmi"]}'),
+    (2, '{"ram_gb": 8}'),
+    (3, '{"ram_gb": 32, "ports": ["thunderbolt"]}');
+
+SELECT device_id,
+       (specs ->> 'ram_gb')::integer                        AS ram_gb,
+       COALESCE(jsonb_array_length(specs -> 'ports'), 0)    AS ports
+FROM devices
+ORDER BY device_id;
+
+=== Reference solution: typed event bookings [m03-l06-a1]  ===
+SET TIME ZONE 'UTC';
+
+CREATE TYPE ticket_type AS ENUM ('standard', 'student', 'vip');
+
+CREATE TABLE bookings (
+    booking_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email      text          NOT NULL,
+    ticket     ticket_type   NOT NULL,
+    price      numeric(8,2)  NOT NULL,
+    booked_at  timestamptz   NOT NULL,
+    event_date date          NOT NULL,
+    extras     jsonb
+);
+
+INSERT INTO bookings (email, ticket, price, booked_at, event_date, extras) VALUES
+    ('zara@example.com',  'vip',      450.00, '2026-05-01 10:00+01',    '2026-06-20', '{"meal": "vegan"}'),
+    ('amit@example.com',  'student',   60.00, '2026-05-30 23:30+05:30', '2026-06-20', NULL),
+    ('lena@example.com',  'standard', 180.00, '2026-06-01 08:15-04',    '2026-06-20', '{"meal": "standard", "tshirt": "M"}'),
+    ('chen@example.com',  'standard', 180.00, '2026-06-10 12:00+08',    '2026-06-20', '{"tshirt": "L"}'),
+    ('ola@example.com',   'vip',      450.00, '2026-06-18 16:45+00',    '2026-06-20', '{"meal": "halal"}');
+
+-- Report 1
+SELECT email,
+       ticket,
+       price,
+       event_date - (booked_at AT TIME ZONE 'UTC')::date AS days_before_event,
+       COALESCE(extras ->> 'meal', 'none')               AS meal
+FROM bookings
+ORDER BY booking_id;
+
+-- Report 2
+SELECT ticket, email, price
+FROM bookings
+ORDER BY ticket, email;

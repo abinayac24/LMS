@@ -1,0 +1,70 @@
+Java Basics, module 5: Conditional statements
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+int marks = 82;
+if (marks >= 90) {
+    System.out.println("Grade: A");
+} else if (marks >= 80) {
+    System.out.println("Grade: B");
+} else if (marks >= 70) {
+    System.out.println("Grade: C");
+} else {
+    System.out.println("Grade: D");
+}
+
+// ---- Example 2 ----
+int age = 20;
+boolean hasId = true;
+if (age >= 18 && hasId) {
+    System.out.println("Entry allowed");
+} else {
+    System.out.println("Entry denied");
+}
+
+// ---- Example 3 ----
+int number = -4;
+if (number != 0) {
+    if (number > 0) {
+        System.out.println("positive");
+    } else {
+        System.out.println("negative");
+    }
+} else {
+    System.out.println("zero");
+}
+
+// ---- Example 4 ----
+int day = 3;
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    default:
+        System.out.println("Another day");
+}
+
+// ---- Example 5 ----
+String day = "SAT";
+String type = switch (day) {
+    case "SAT", "SUN" -> "Weekend";
+    default -> "Weekday";
+};
+System.out.println(type);
+
+// ---- Example 6 ----
+int n = 7;
+String parity = (n % 2 == 0) ? "even" : "odd";
+System.out.println(n + " is " + parity);
+
+// ---- Example 7 ----
+String answer = "Yes";
+System.out.println(answer.equals("Yes"));
+System.out.println(answer.equals("yes"));
+System.out.println(answer.equalsIgnoreCase("yes"));

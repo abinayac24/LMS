@@ -1,0 +1,2 @@
+Found: summary.json isFile: true ext: .json
+Parsed: { course: 'JS-101', ok: true }

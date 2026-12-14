@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Title (Introduction to Python - quick reference) /Author (AgnoHire LMS) /Producer (course builder) >>
+endobj
+7 0 obj
+<< /Length 2181 >>
+stream
+BT
+/F3 19 Tf 1 0 0 1 56.00 764.00 Tm (Introduction to Python - quick reference) Tj
+/F1 10 Tf 1 0 0 1 56.00 750.00 Tm (Python Fundamentals - Module 1) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 718.00 Tm (Running Python) Tj
+/F2 9 Tf 1 0 0 1 64.00 703.50 Tm (python --version      # show the installed version) Tj
+/F2 9 Tf 1 0 0 1 64.00 692.00 Tm (python              # start the interactive interpreter \(>>>\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 680.50 Tm (python hello.py     # run a script file) Tj
+/F2 9 Tf 1 0 0 1 64.00 669.00 Tm (exit\(\)              # leave the interpreter) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 640.00 Tm (Syntax rules) Tj
+/F1 10 Tf 1 0 0 1 56.00 626.50 Tm (- One statement per line. A line ending in a colon opens an indented block.) Tj
+/F1 10 Tf 1 0 0 1 56.00 613.00 Tm (- Indent with four spaces. Never mix tabs and spaces.) Tj
+/F1 10 Tf 1 0 0 1 56.00 599.50 Tm (- Names are case sensitive: score and Score are different.) Tj
+/F1 10 Tf 1 0 0 1 56.00 586.00 Tm (- Comments start with # and run to the end of the line.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 560.00 Tm (print\(\)) Tj
+/F2 9 Tf 1 0 0 1 64.00 545.50 Tm (print\("Hello"\)                  # Hello) Tj
+/F2 9 Tf 1 0 0 1 64.00 534.00 Tm (print\("a", "b", sep="-"\)        # a-b) Tj
+/F2 9 Tf 1 0 0 1 64.00 522.50 Tm (print\("Loading", end="..."\)     # no newline at the end) Tj
+/F2 9 Tf 1 0 0 1 64.00 511.00 Tm (print\("Tab\\there\\nNew line"\)    # escape sequences) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 482.00 Tm (Reading error messages) Tj
+/F1 10 Tf 1 0 0 1 56.00 468.50 Tm (- The last line names the problem \(SyntaxError, IndentationError, NameError\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 455.00 Tm (- The line above points to where it happened. Fix the first error first.) Tj
+/F3 12.5 Tf 1 0 0 1 56.00 429.00 Tm (Common mistakes) Tj
+/F1 10 Tf 1 0 0 1 56.00 415.50 Tm (- Forgetting the colon after if, for, while or def.) Tj
+/F1 10 Tf 1 0 0 1 56.00 402.00 Tm (- Unbalanced quotes or brackets.) Tj
+/F1 10 Tf 1 0 0 1 56.00 388.50 Tm (- Calling Print instead of print \(wrong capital letter\).) Tj
+/F1 10 Tf 1 0 0 1 56.00 375.00 Tm (- Running the script from a different folder from the file.) Tj
+ET
+BT /F1 8.5 Tf 1 0 0 1 479 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000313 00000 n 
+0000000415 00000 n 
+0000000536 00000 n 
+0000002769 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+2915
+%%EOF

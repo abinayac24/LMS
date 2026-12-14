@@ -1,0 +1,4 @@
+42 0 NaN 1 0
+42 3.75
+123! null undefined
+false true false true true false false false true true

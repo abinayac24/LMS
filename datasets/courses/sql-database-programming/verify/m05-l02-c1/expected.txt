@@ -1,0 +1,16 @@
+ acct_id | owner | balance 
+---------+-------+---------
+       1 | Asha  |    1250
+       2 | Bilal |     450
+(2 rows)
+
+ acct_id | owner 
+---------+-------
+       3 | Cara
+(1 row)
+
+ acct_id | owner |  tier  | balance 
+---------+-------+--------+---------
+       1 | Asha  | gold   |    1250
+       2 | Bilal | silver |     450
+(2 rows)

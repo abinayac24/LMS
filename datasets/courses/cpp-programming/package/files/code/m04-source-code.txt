@@ -1,0 +1,300 @@
+CPP-101 C++ Programming - Module 4: Functions, Scope and Recursion
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Functions with parameters, return values and void [m04-l01-c1]  ===
+#include <iostream>
+#include <string>
+
+double average(double a, double b) { return (a + b) / 2; }
+
+bool is_leap_year(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+}
+
+void print_banner(const std::string& title) {
+    std::cout << "== " << title << " ==\n";
+}
+
+int main() {
+    print_banner("Results");
+    std::cout << "average(7, 10) = " << average(7, 10) << '\n';
+    for (int y : {1900, 2000, 2024, 2025}) {
+        std::cout << y << (is_leap_year(y) ? " is" : " is not") << " a leap year\n";
+    }
+}
+
+=== Pass by value does not change the caller [m04-l01-c2]  ===
+#include <iostream>
+
+void try_to_change(int n) {
+    n = 99;
+    std::cout << "inside: " << n << '\n';
+}
+
+int main() {
+    int value = 5;
+    try_to_change(value);
+    std::cout << "outside: " << value << '\n';
+}
+
+=== Default arguments and overloading [m04-l01-c3]  ===
+#include <iostream>
+#include <string>
+
+std::string greet(const std::string& name, const std::string& greeting = "Hello") {
+    return greeting + ", " + name + "!";
+}
+
+int max_of(int a, int b) { return a > b ? a : b; }
+double max_of(double a, double b) { return a > b ? a : b; }
+std::string max_of(const std::string& a, const std::string& b) { return a > b ? a : b; }
+
+int main() {
+    std::cout << greet("Ana") << '\n';
+    std::cout << greet("Ben", "Good morning") << '\n';
+    std::cout << max_of(3, 8) << ' ' << max_of(2.5, 1.5) << ' ' << max_of(std::string("pear"), std::string("apple")) << '\n';
+}
+
+=== constexpr and [[nodiscard]] [m04-l01-c4]  ===
+#include <iostream>
+
+constexpr int square(int x) { return x * x; }
+
+[[nodiscard]] bool in_range(int value, int lo, int hi) { return value >= lo && value <= hi; }
+
+int main() {
+    constexpr int area = square(12);       // computed by the compiler
+    static_assert(area == 144, "square is broken");
+    std::cout << area << '\n';
+    if (in_range(7, 1, 10)) std::cout << "7 is in range\n";
+    // in_range(7, 1, 10);  // warning: ignoring return value of a [[nodiscard]] function
+}
+
+=== Scope, shadowing and static locals [m04-l02-c1]  ===
+#include <iostream>
+
+int counter() {
+    static int calls = 0;     // initialised once, kept between calls
+    return ++calls;
+}
+
+int main() {
+    int x = 10;
+    {
+        int x = 20;           // shadows the outer x inside this block
+        std::cout << "inner x = " << x << '\n';
+    }
+    std::cout << "outer x = " << x << '\n';
+    std::cout << counter() << counter() << counter() << '\n';
+}
+
+=== Recursion: factorial, power and digit sum [m04-l02-c2]  ===
+#include <iostream>
+
+long long factorial(int n) {
+    if (n <= 1) return 1;                 // base case
+    return n * factorial(n - 1);          // recursive step
+}
+
+long long power(long long base, int exp) {
+    if (exp == 0) return 1;
+    long long half = power(base, exp / 2);
+    return exp % 2 == 0 ? half * half : half * half * base;
+}
+
+int digit_sum(int n) {
+    return n < 10 ? n : n % 10 + digit_sum(n / 10);
+}
+
+int main() {
+    std::cout << "10! = " << factorial(10) << '\n';
+    std::cout << "2^30 = " << power(2, 30) << '\n';
+    std::cout << "digit_sum(90417) = " << digit_sum(90417) << '\n';
+}
+
+=== Fibonacci: naive recursion versus memoisation [m04-l02-c3]  ===
+#include <iostream>
+#include <vector>
+
+long long calls_naive = 0;
+
+long long fib_naive(int n) {
+    ++calls_naive;
+    return n < 2 ? n : fib_naive(n - 1) + fib_naive(n - 2);
+}
+
+long long fib_memo(int n, std::vector<long long>& memo) {
+    if (n < 2) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo);
+}
+
+int main() {
+    std::cout << "fib(25) naive = " << fib_naive(25) << " using " << calls_naive << " calls\n";
+    std::vector<long long> memo(91, -1);
+    std::cout << "fib(90) memo  = " << fib_memo(90, memo) << '\n';
+}
+
+=== Recursion: binary search and Euclid [m04-l02-c4]  ===
+#include <iostream>
+#include <vector>
+
+int binary_search(const std::vector<int>& v, int target, int lo, int hi) {
+    if (lo > hi) return -1;
+    int mid = lo + (hi - lo) / 2;
+    if (v[mid] == target) return mid;
+    return v[mid] < target ? binary_search(v, target, mid + 1, hi) : binary_search(v, target, lo, mid - 1);
+}
+
+int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+
+int main() {
+    std::vector<int> sorted{2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    std::cout << binary_search(sorted, 23, 0, static_cast<int>(sorted.size()) - 1) << ' '
+              << binary_search(sorted, 7, 0, static_cast<int>(sorted.size()) - 1) << '\n';
+    std::cout << gcd(1071, 462) << '\n';
+}
+
+=== B1/B2 solution [m04-l03-c1]  ===
+#include <iostream>
+
+bool is_even(int n) { return n % 2 == 0; }
+
+int max3(int a, int b, int c) {
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    return m;
+}
+
+int main() {
+    for (int i = 1; i <= 10; ++i) {
+        if (is_even(i)) std::cout << i << ' ';
+    }
+    std::cout << '\n' << max3(3, 9, 5) << ' ' << max3(9, 3, 5) << ' ' << max3(5, 3, 9) << '\n';
+}
+
+=== I1/I2 solution: digits and palindromes [m04-l03-c2]  ===
+#include <iostream>
+
+int digits_loop(int n) {
+    int count = 1;
+    while (n >= 10) {
+        n /= 10;
+        ++count;
+    }
+    return count;
+}
+
+int digits_rec(int n) { return n < 10 ? 1 : 1 + digits_rec(n / 10); }
+
+bool is_palindrome(int n) {
+    int original = n, reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + n % 10;
+        n /= 10;
+    }
+    return original == reversed;
+}
+
+int main() {
+    std::cout << digits_loop(90417) << ' ' << digits_rec(90417) << ' ' << digits_rec(7) << '\n';
+    for (int n : {121, 1331, 123, 10}) {
+        std::cout << n << (is_palindrome(n) ? " palindrome" : " not a palindrome") << '\n';
+    }
+}
+
+=== A1 solution: permutations by backtracking [m04-l03-c3]  ===
+#include <iostream>
+#include <string>
+#include <utility>
+
+void permute(std::string& s, std::size_t start) {
+    if (start == s.size()) {
+        std::cout << s << ' ';
+        return;
+    }
+    for (std::size_t i = start; i < s.size(); ++i) {
+        std::swap(s[start], s[i]);
+        permute(s, start + 1);
+        std::swap(s[start], s[i]);   // undo (backtrack)
+    }
+}
+
+int main() {
+    std::string s = "abc";
+    permute(s, 0);
+    std::cout << '\n';
+}
+
+=== Scenario solution: loan instalment in small functions [m04-l03-c4]  ===
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+
+double monthly_rate(double annual_percent) { return annual_percent / 12.0 / 100.0; }
+
+double emi(double principal, double annual_percent, int months) {
+    double r = monthly_rate(annual_percent);
+    double growth = std::pow(1.0 + r, months);
+    return principal * r * growth / (growth - 1.0);
+}
+
+int main() {
+    std::cout << std::fixed << std::setprecision(2);
+    double m = emi(500000, 9.0, 60);
+    std::cout << "EMI: " << m << '\n';
+    std::cout << "Total paid: " << m * 60 << '\n';
+    std::cout << "Interest: " << m * 60 - 500000 << '\n';
+}
+
+=== Statistics reference solution [m04-l05-a1]  ===
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <vector>
+
+int sum(const std::vector<int>& v);
+double mean(const std::vector<int>& v);
+int value_range(const std::vector<int>& v);
+bool contains(const std::vector<int>& v, int x);
+long long product(const std::vector<int>& v, std::size_t from);
+void describe(int n);
+void describe(double d);
+
+int main() {
+    std::vector<int> data{3, 8, 1, 9, 4};
+    std::cout << "sum " << sum(data) << ", mean " << mean(data) << ", range " << value_range(data) << '\n';
+    std::cout << "contains 9: " << std::boolalpha << contains(data, 9) << ", contains 5: " << contains(data, 5) << '\n';
+    std::cout << "product " << product(data, 0) << '\n';
+    describe(7);
+    describe(3.14159);
+}
+
+int sum(const std::vector<int>& v) {
+    int total = 0;
+    for (int x : v) total += x;
+    return total;
+}
+
+double mean(const std::vector<int>& v) {
+    return v.empty() ? 0.0 : static_cast<double>(sum(v)) / static_cast<double>(v.size());
+}
+
+int value_range(const std::vector<int>& v) {
+    if (v.empty()) return 0;
+    auto [lo, hi] = std::minmax_element(v.begin(), v.end());
+    return *hi - *lo;
+}
+
+bool contains(const std::vector<int>& v, int x) {
+    return std::find(v.begin(), v.end(), x) != v.end();
+}
+
+long long product(const std::vector<int>& v, std::size_t from) {
+    if (from == v.size()) return 1;
+    return v[from] * product(v, from + 1);
+}
+
+void describe(int n) { std::cout << n << (n % 2 == 0 ? " is even" : " is odd") << '\n'; }
+void describe(double d) { std::cout << "about " << std::lround(d) << '\n'; }

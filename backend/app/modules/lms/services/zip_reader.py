@@ -83,6 +83,8 @@ class ZipLimits:
     max_path_chars: int = 240
     max_central_directory_bytes: int = 4 * 1024 * 1024
     max_manifest_bytes: int = 1024 * 1024
+    max_video_bytes: int = 50 * 1024 * 1024  # a bundled video file (resource category "video")
+    allow_http_links: bool = False  # package link resources must be https:// unless enabled
 
     @classmethod
     def from_settings(cls, settings: Settings) -> "ZipLimits":
@@ -91,6 +93,8 @@ class ZipLimits:
             max_file_bytes=settings.import_max_file_mb * 1024 * 1024,
             max_total_bytes=settings.import_max_total_mb * 1024 * 1024,
             max_ratio=settings.import_max_ratio,
+            max_video_bytes=settings.import_max_video_mb * 1024 * 1024,
+            allow_http_links=settings.import_allow_http_links,
         )
 
 

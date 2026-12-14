@@ -42,5 +42,17 @@ def test_backend_selection() -> None:
         "jwt_refresh_secret": "b" * 40,
     }
     assert isinstance(get_storage(Settings(**base)), LocalDiskStorage)  # type: ignore[arg-type]
-    with pytest.raises(NotImplementedError):
+    # the S3 adapter exists now: an incomplete configuration is refused (never a silent fall-back to local disk) ...
+    with pytest.raises(RuntimeError, match="STORAGE_S3_BUCKET"):
         get_storage(Settings(**base, storage_backend="s3"))  # type: ignore[arg-type]
+    # ... and a complete one selects it
+    from app.core.storage_s3 import S3Storage
+
+    configured = Settings(
+        **base,  # type: ignore[arg-type]
+        storage_backend="s3",
+        storage_s3_bucket="bkt",
+        storage_s3_access_key="ak",  # type: ignore[arg-type]
+        storage_s3_secret_key="sk",  # type: ignore[arg-type]
+    )
+    assert isinstance(get_storage(configured), S3Storage)

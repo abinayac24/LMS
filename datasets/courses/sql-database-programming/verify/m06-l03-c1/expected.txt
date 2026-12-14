@@ -1,0 +1,10 @@
+ user_id | name |  city   
+---------+------+---------
+       3 | Cara | Unknown
+(1 row)
+
+ user_id |   name   | score 
+---------+----------+-------
+       3 | Cara     |    90
+       1 | Asha Rao |    90
+(2 rows)

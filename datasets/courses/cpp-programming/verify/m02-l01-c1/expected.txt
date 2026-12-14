@@ -1,0 +1,7 @@
+age: 21
+height: 1.75
+grade: A
+enrolled: 1
+enrolled (boolalpha): true
+population: 8100000000
+sizeof(char) = 1, sizeof(int) = 4, sizeof(double) = 8, sizeof(long long) = 8

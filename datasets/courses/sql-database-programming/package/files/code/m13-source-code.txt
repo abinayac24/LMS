@@ -1,0 +1,136 @@
+SQL-101 SQL and Database Programming - Module 13: Transactions, ACID, Concurrency and Locking
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Atomic BEGIN/COMMIT/ROLLBACK and SAVEPOINT partial undo [m13-l01-c1]  ===
+CREATE TABLE seats (
+    seat_no text PRIMARY KEY,
+    holder  text
+);
+
+INSERT INTO seats VALUES ('1A', NULL), ('1B', NULL);
+
+-- Failed transaction rolled back completely
+BEGIN;
+UPDATE seats SET holder = 'Asha' WHERE seat_no = '1A';
+ROLLBACK;
+
+-- Transaction using SAVEPOINT for partial undo
+BEGIN;
+UPDATE seats SET holder = 'Bilal' WHERE seat_no = '1A';
+SAVEPOINT after_1a;
+UPDATE seats SET holder = 'Temp' WHERE seat_no = '1B';
+ROLLBACK TO SAVEPOINT after_1a;
+UPDATE seats SET holder = 'Cara' WHERE seat_no = '1B';
+COMMIT;
+
+SELECT seat_no, holder FROM seats ORDER BY seat_no;
+
+=== Atomic stock decrement and FOR UPDATE SKIP LOCKED job claim [m13-l02-c1]  ===
+CREATE TABLE job_queue (
+    job_id integer PRIMARY KEY,
+    status text NOT NULL CHECK (status IN ('queued', 'running', 'done')),
+    worker text
+);
+
+INSERT INTO job_queue VALUES (1, 'queued', NULL), (2, 'queued', NULL), (3, 'done', 'w0');
+
+-- Claim the next queued job atomically using FOR UPDATE SKIP LOCKED
+BEGIN;
+WITH next_job AS (
+    SELECT job_id
+    FROM job_queue
+    WHERE status = 'queued'
+    ORDER BY job_id
+    FOR UPDATE SKIP LOCKED
+    LIMIT 1
+)
+UPDATE job_queue q
+SET status = 'running', worker = 'worker-1'
+FROM next_job
+WHERE q.job_id = next_job.job_id
+RETURNING q.job_id, q.status, q.worker;
+COMMIT;
+
+SELECT job_id, status, worker FROM job_queue ORDER BY job_id;
+
+=== Solutions 1, 2 & 3: transactional DDL, atomic reserve and SAVEPOINT recovery [m13-l03-c1]  ===
+-- Ex1: transactional DDL in PostgreSQL
+BEGIN;
+CREATE TABLE tmp_test (x integer);
+ROLLBACK;
+SELECT to_regclass('tmp_test') IS NULL AS ddl_rolled_back;
+
+-- Ex2: atomic conditional stock decrement
+CREATE TABLE stock (sku text PRIMARY KEY, qty integer NOT NULL CHECK (qty >= 0));
+INSERT INTO stock VALUES ('SSD', 3);
+
+UPDATE stock SET qty = qty - 2 WHERE sku = 'SSD' AND qty >= 2 RETURNING sku, qty;
+UPDATE stock SET qty = qty - 5 WHERE sku = 'SSD' AND qty >= 5 RETURNING sku, qty; -- 0 rows affected
+
+-- Ex3: SAVEPOINT recovery inside one transaction
+CREATE TABLE members (id integer PRIMARY KEY, name text NOT NULL);
+BEGIN;
+INSERT INTO members VALUES (1, 'Asha');
+SAVEPOINT before_dup;
+INSERT INTO members VALUES (2, 'TempWrong');
+ROLLBACK TO SAVEPOINT before_dup;
+INSERT INTO members VALUES (2, 'Bilal');
+COMMIT;
+
+SELECT id, name FROM members ORDER BY id;
+
+=== Ticket booking transaction reference solution [m13-l05-a1]  ===
+CREATE TABLE events (
+    event_id   integer PRIMARY KEY,
+    title      text    NOT NULL,
+    seats_left integer NOT NULL CHECK (seats_left >= 0)
+);
+
+CREATE TABLE bookings (
+    booking_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    event_id   integer NOT NULL REFERENCES events (event_id),
+    customer   text    NOT NULL,
+    seats      integer NOT NULL CHECK (seats > 0),
+    status     text    NOT NULL CHECK (status IN ('confirmed', 'cancelled'))
+);
+
+CREATE TABLE addons (
+    addon_id    integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    booking_id  integer NOT NULL REFERENCES bookings (booking_id),
+    item        text    NOT NULL,
+    price_cents integer NOT NULL CHECK (price_cents > 0)
+);
+
+INSERT INTO events VALUES (1, 'PostgreSQL Conf', 5);
+
+BEGIN;
+DO $$
+DECLARE
+    v_seats integer;
+    v_bid   integer;
+BEGIN
+    SELECT seats_left INTO v_seats FROM events WHERE event_id = 1 FOR UPDATE;
+    IF v_seats < 2 THEN RAISE EXCEPTION 'sold out'; END IF;
+    UPDATE events SET seats_left = seats_left - 2 WHERE event_id = 1;
+    INSERT INTO bookings (event_id, customer, seats, status)
+    VALUES (1, 'Asha', 2, 'confirmed') RETURNING booking_id INTO v_bid;
+    INSERT INTO addons (booking_id, item, price_cents) VALUES (v_bid, 'Workshop Pass', 5000);
+END;
+$$;
+SAVEPOINT before_extra_addon;
+INSERT INTO addons (booking_id, item, price_cents) VALUES (1, 'VIP Parking', 2000);
+ROLLBACK TO SAVEPOINT before_extra_addon;
+COMMIT;
+
+-- Attempt oversell of 10 seats cleanly rolled back
+DO $$
+BEGIN
+    UPDATE events SET seats_left = seats_left - 10 WHERE event_id = 1;
+EXCEPTION WHEN check_violation THEN
+    INSERT INTO bookings (event_id, customer, seats, status) VALUES (1, 'Oversell-Cancelled', 10, 'cancelled');
+END;
+$$;
+
+SELECT event_id, title, seats_left FROM events;
+SELECT booking_id, event_id, customer, seats, status FROM bookings ORDER BY booking_id;
+SELECT addon_id, booking_id, item, price_cents FROM addons ORDER BY addon_id;

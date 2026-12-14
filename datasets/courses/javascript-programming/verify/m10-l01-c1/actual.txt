@@ -1,0 +1,3 @@
+Transfer 200 ok? true
+Transfer 900 ok? false
+#101 Asha: 300, #102 Bilal: 300

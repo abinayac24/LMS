@@ -1,0 +1,6 @@
+Asha: avg=91.67 grade=A
+Bilal: avg=80.67 grade=B
+Clara: avg=67.67 grade=D
+Dev: avg=93.67 grade=A
+Quiz averages: 82.75, 84.00, 83.50
+Top student: Dev (93.67)

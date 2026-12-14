@@ -1,0 +1,11 @@
+ flight_id | seat_code | passenger 
+-----------+-----------+-----------
+       101 | 12A       | Asha
+       102 | 12A       | Bilal
+(2 rows)
+
+ tenant_id |      email      
+-----------+-----------------
+         1 | admin@acme.test
+         2 | admin@acme.test
+(2 rows)

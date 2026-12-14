@@ -1,0 +1,89 @@
+Java Basics, module 8: Methods
+Code examples from the lessons, collected for copy and paste.
+
+// ---- Example 1 ----
+public class Methods {
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    static void greet(String name) {
+        System.out.println("Hello, " + name + "!");
+    }
+
+    public static void main(String[] args) {
+        int total = add(2, 3);
+        System.out.println(total);
+        greet("Ana");
+    }
+}
+
+// ---- Example 2 ----
+static double area(double radius) {
+    return 3.0 * radius * radius;      // rough circle area
+}
+
+static double area(double width, double height) {
+    return width * height;
+}
+
+public static void main(String[] args) {
+    System.out.println(area(3, 4));
+    System.out.println(area(2));
+}
+
+// ---- Example 3 ----
+static int sum(int... nums) {
+    int total = 0;
+    for (int n : nums) {
+        total += n;
+    }
+    return total;
+}
+
+public static void main(String[] args) {
+    System.out.println(sum());
+    System.out.println(sum(1, 2, 3));
+}
+
+// ---- Example 4 ----
+static void change(int x) {
+    x = 99;
+}
+
+public static void main(String[] args) {
+    int n = 5;
+    change(n);
+    System.out.println(n);
+}
+
+// ---- Example 5 ----
+static void fill(int[] data) {
+    data[0] = 99;
+}
+
+public static void main(String[] args) {
+    int[] values = {1, 2, 3};
+    fill(values);
+    System.out.println(values[0]);
+}
+
+// ---- Example 6 ----
+static long factorial(int n) {
+    if (n <= 1) {
+        return 1;                       // base case
+    }
+    return n * factorial(n - 1);       // recursive case
+}
+
+static int fib(int n) {
+    if (n < 2) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+public static void main(String[] args) {
+    System.out.println(factorial(5));
+    System.out.println(fib(7));
+}

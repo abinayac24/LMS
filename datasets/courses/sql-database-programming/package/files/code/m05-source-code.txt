@@ -1,0 +1,126 @@
+SQL-101 SQL and Database Programming - Module 5: CRUD Operations: INSERT, UPDATE, DELETE and Upsert
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Multi-row INSERT, RETURNING and ON CONFLICT upsert [m05-l01-c1]  ===
+CREATE TABLE inventory (
+    item_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku     text    NOT NULL UNIQUE,
+    name    text    NOT NULL,
+    qty     integer NOT NULL CHECK (qty >= 0)
+);
+
+INSERT INTO inventory (sku, name, qty)
+VALUES ('A100', 'USB Cable', 10), ('B200', 'HDMI Adapter', 5)
+RETURNING item_id, sku, qty;
+
+-- Idempotent restock / upsert using EXCLUDED
+INSERT INTO inventory (sku, name, qty)
+VALUES ('A100', 'USB Cable', 15), ('C300', 'Webcam', 8)
+ON CONFLICT (sku) DO UPDATE
+SET qty = inventory.qty + EXCLUDED.qty
+RETURNING item_id, sku, qty;
+
+=== UPDATE FROM, DELETE RETURNING and conditional updates [m05-l02-c1]  ===
+CREATE TABLE accounts (
+    acct_id integer PRIMARY KEY,
+    owner   text    NOT NULL,
+    tier    text    NOT NULL,
+    balance integer NOT NULL
+);
+
+CREATE TABLE bonuses (
+    tier  text PRIMARY KEY,
+    bonus integer NOT NULL
+);
+
+INSERT INTO accounts VALUES (1, 'Asha', 'gold', 1000), (2, 'Bilal', 'silver', 400), (3, 'Cara', 'closed', 0);
+INSERT INTO bonuses VALUES ('gold', 250), ('silver', 50);
+
+UPDATE accounts a
+SET balance = a.balance + b.bonus
+FROM bonuses b
+WHERE a.tier = b.tier
+RETURNING a.acct_id, a.owner, a.balance;
+
+DELETE FROM accounts
+WHERE tier = 'closed'
+RETURNING acct_id, owner;
+
+SELECT acct_id, owner, tier, balance FROM accounts ORDER BY acct_id;
+
+=== Solutions 2, 3 & 5: upsert counters, CTE move-delete and conditional upsert [m05-l03-c1]  ===
+CREATE TABLE daily_hits (
+    day  date NOT NULL,
+    path text NOT NULL,
+    hits integer NOT NULL,
+    PRIMARY KEY (day, path)
+);
+
+INSERT INTO daily_hits VALUES (DATE '2026-12-10', '/home', 120), (DATE '2026-12-10', '/docs', 45);
+INSERT INTO daily_hits VALUES (DATE '2026-12-10', '/home', 30), (DATE '2026-12-10', '/pricing', 18)
+ON CONFLICT (day, path) DO UPDATE SET hits = daily_hits.hits + EXCLUDED.hits;
+
+SELECT day, path, hits FROM daily_hits ORDER BY path;
+
+CREATE TABLE live_orders (order_id integer PRIMARY KEY, status text NOT NULL);
+CREATE TABLE archived_orders (order_id integer PRIMARY KEY, status text NOT NULL);
+INSERT INTO live_orders VALUES (1, 'paid'), (2, 'cancelled'), (3, 'cancelled');
+
+WITH moved AS (
+    DELETE FROM live_orders WHERE status = 'cancelled' RETURNING order_id, status
+)
+INSERT INTO archived_orders SELECT order_id, status FROM moved;
+
+SELECT order_id, status FROM live_orders ORDER BY order_id;
+SELECT order_id, status FROM archived_orders ORDER BY order_id;
+
+=== Inventory sync reference solution [m05-l05-a1]  ===
+CREATE TABLE stock (
+    sku          text    PRIMARY KEY,
+    name         text    NOT NULL,
+    qty          integer NOT NULL CHECK (qty >= 0),
+    unit_cents   integer NOT NULL CHECK (unit_cents > 0),
+    discontinued boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE archived_stock (
+    sku        text PRIMARY KEY,
+    name       text NOT NULL,
+    unit_cents integer NOT NULL
+);
+
+CREATE TABLE discounts (
+    sku        text PRIMARY KEY,
+    minus_cents integer NOT NULL
+);
+
+INSERT INTO stock (sku, name, qty, unit_cents, discontinued) VALUES
+    ('S-01', 'Desk Lamp', 5, 3200, false),
+    ('S-02', 'VGA Adapter', 0, 1200, true),
+    ('S-03', 'Laptop Stand', 4, 4500, false);
+
+INSERT INTO stock (sku, name, qty, unit_cents)
+VALUES
+    ('S-01', 'Desk Lamp', 10, 3200),
+    ('S-04', 'Webcam HD', 8, 6000)
+ON CONFLICT (sku) DO UPDATE
+SET qty = stock.qty + EXCLUDED.qty,
+    unit_cents = EXCLUDED.unit_cents;
+
+INSERT INTO discounts VALUES ('S-03', 500);
+
+UPDATE stock s
+SET unit_cents = s.unit_cents - d.minus_cents
+FROM discounts d
+WHERE s.sku = d.sku;
+
+WITH archived AS (
+    DELETE FROM stock
+    WHERE qty = 0 AND discontinued = true
+    RETURNING sku, name, unit_cents
+)
+INSERT INTO archived_stock (sku, name, unit_cents)
+SELECT sku, name, unit_cents FROM archived;
+
+SELECT sku, name, qty, unit_cents FROM stock ORDER BY sku;
+SELECT sku, name, unit_cents FROM archived_stock ORDER BY sku;

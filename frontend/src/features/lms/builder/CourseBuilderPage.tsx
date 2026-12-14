@@ -93,6 +93,15 @@ export function CourseBuilderPage() {
 
   const refresh = () => qc.invalidateQueries({ queryKey: outlineKey });
 
+  // Below the lg breakpoint the editor is stacked UNDER the outline: bring it into view when a lesson is chosen,
+  // otherwise tapping a lesson on a phone appears to do nothing.
+  const editorRef = React.useRef<HTMLElement | null>(null);
+  React.useEffect(() => {
+    if (!selectedLessonId || typeof window === "undefined" || !window.matchMedia) return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    editorRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [selectedLessonId]);
+
   // ---- structure mutations
   const [form, setForm] = React.useState<FormState | null>(null);
   const [moveTarget, setMoveTarget] = React.useState<{ lesson: OutlineLesson; module: OutlineModule; section: OutlineSection | null } | null>(null);
@@ -337,7 +346,7 @@ export function CourseBuilderPage() {
         <aside className="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-lg border border-border bg-card p-3 lg:sticky lg:top-4">
           <OutlineTree outline={outline} actions={actions} dirtyLessonId={dirtyLessonId} />
         </aside>
-        <section aria-label="Lesson editor" className="min-w-0 rounded-lg border border-border bg-card p-5">
+        <section ref={editorRef} aria-label="Lesson editor" className="min-w-0 scroll-mt-4 rounded-lg border border-border bg-card p-5">
           {selectedExists && selectedLessonId ? (
             <LessonEditor
               key={selectedLessonId}

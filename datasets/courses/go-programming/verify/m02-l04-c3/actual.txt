@@ -1,0 +1,6 @@
+bytes: 6 runes: 5
+offset 0: n (1 byte(s))
+offset 1: a (1 byte(s))
+offset 2: ï (2 byte(s))
+offset 4: v (1 byte(s))
+offset 5: e (1 byte(s))

@@ -2,7 +2,9 @@
 
 import uuid
 
+from sqlalchemy import delete
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.authz.context import AuthContext
 from app.authz.permissions import P
@@ -10,8 +12,28 @@ from app.core.errors import ForbiddenError, ValidationFailedError
 from app.entitlements import limits
 from app.modules.crud.toolkit import audit, integrity_to_conflict
 from app.modules.institution.models import Campus, Department
-from app.modules.lms.models import Course, CourseCategory
+from app.modules.lms.models import Course, CourseCategory, CourseModule
 from app.modules.lms.schemas import CourseCreate
+
+
+async def delete_course_tree(db: AsyncSession, course: Course) -> None:
+    """Delete a DRAFT course and everything under it. Flushes; the caller commits.
+
+    ``DELETE FROM courses`` cascades down two routes: the lesson tree (modules -> lessons ->
+    revisions -> resources) and ``content_files``. Resources reference ``content_files`` by a
+    foreign key that is checked when the ``content_files`` cascade runs, and PostgreSQL orders the
+    two cascades by trigger name, so file rows could be removed while a resource still pointed at
+    them (an imported course, whose lessons always reference files, could not be deleted). The
+    lesson tree therefore goes first, in its own statement; the course delete that follows finds
+    no resource left and removes the file rows, the assignments and the rest.
+
+    Callers have already refused courses that are not drafts or have published content (the
+    revision guard triggers refuse deleting a published revision on its own). Both statements run
+    under the caller's tenant-bound session, so RLS limits them to this institution.
+    """
+    await db.execute(delete(CourseModule).where(CourseModule.course_id == course.id))
+    await db.delete(course)
+    await db.flush()
 
 
 async def check_placement_scope(

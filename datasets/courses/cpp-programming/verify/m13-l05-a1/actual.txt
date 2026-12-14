@@ -1,0 +1,6 @@
+Skipping line 4: score out of range
+Report non-empty: true
+Asha        88.33  PASS
+Bilal       55.00  FAIL
+Clara       77.33  PASS
+Valid: 3, Skipped: 1

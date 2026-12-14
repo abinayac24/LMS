@@ -1,0 +1,10 @@
+Execution order:
+  [P5] alert_oncall (ops)
+  [P5] fix_crash (backend)
+  [P3] patch_api (backend)
+  [P3] sync_metrics (internal)
+  [P2] backup_db (ops)
+  [P1] cleanup_logs (ops)
+Tag totals:
+  backend: 2
+  ops: 3

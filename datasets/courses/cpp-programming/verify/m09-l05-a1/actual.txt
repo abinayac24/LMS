@@ -1,0 +1,4 @@
+full push 5: false
+dequeued: 1, 2
+q1 = [3, 4, 5, 6], q2 = [3, 4, 5, 6], equal? true
+jobs = [build, test], top = build

@@ -1,0 +1,14 @@
+console.log(1 == "1", 1 === "1");
+console.log(0 == "", 0 === "");
+console.log(null == undefined, null === undefined);
+console.log("5" + 1, "5" - 1, 1 + 2 + "3", "1" + 2 + 3);
+console.log("10" < "9", 10 < 9, Number("10") < Number("9"));
+console.log("Zebra" < "apple");
+const count = 0;
+console.log(count || 10, count ?? 10);
+const user = null;
+console.log(user && user.name);
+console.log("" || "default", "set" || "default");
+const age = 17;
+console.log(age >= 18 ? "adult" : "minor");
+console.log(2 + 3 * 4, (2 + 3) * 4, true || false && false);

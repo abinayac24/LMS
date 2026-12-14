@@ -1,0 +1,4 @@
+Paid orders: 3, revenue: 400
+{ Ana: 180, Cy: 220 }
+{ paid: 3, pending: 1, cancelled: 1 }
+#1 Ana, #3 Ana, #4 Cy

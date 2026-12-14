@@ -1,0 +1,11 @@
+number     
+number     
+string     
+boolean    
+undefined  
+object     
+bigint     
+symbol     
+object     
+object     (array)
+function   

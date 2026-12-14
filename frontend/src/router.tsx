@@ -19,6 +19,7 @@ import { StaffCalendarPage, StudentCalendarPage } from "@/features/lms/coursewor
 import { CourseAssignmentsPage } from "@/features/lms/coursework/CourseAssignmentsPage";
 import { CourseProgressPage } from "@/features/lms/progress/CourseProgressPage";
 import { CoursesPage } from "@/features/lms/CoursesPage";
+import { DatasetSetupPage } from "@/features/lms/DatasetSetupPage";
 import { AuditPage } from "@/features/institution/AuditPage";
 import { BillingPage, InvoicePage } from "@/features/plan/BillingPage";
 import { MyPlanPage } from "@/features/plan/MyPlanPage";
@@ -30,6 +31,7 @@ import { ImportPage } from "@/features/people/ImportPage";
 import { FacultyPage, HeadsPage, OfficersPage, TrainersPage, UsersPage } from "@/features/people/StaffPages";
 import { EnrollmentPage, StudentsPage } from "@/features/people/StudentPages";
 import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
+import { LibraryPage } from "@/features/library/LibraryPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
 import { LessonPage } from "@/features/learning/LessonPage";
@@ -97,6 +99,8 @@ export const router = createBrowserRouter([
           { index: true, element: <StaffDashboard /> },
           guarded([P.INSTITUTION_VIEW], <InstitutionProfilePage />, "institution/profile"),
           guarded([P.INSTITUTION_EMAIL_MANAGE], <EmailSettingsPage />, "institution/email-settings"),
+          guarded([P.COURSE_CREATE], <DatasetSetupPage />, "institution/dataset-setup"),
+          guarded([P.COURSE_CREATE], <LibraryPage />, "institution/course-library"),
           guarded([P.CAMPUS_VIEW], <CampusesPage />, "institution/campuses"),
           guarded([P.CAMPUS_VIEW], <DetailPage config={campusDetail} />, "institution/campuses/:id"),
           guarded([P.DEPARTMENT_VIEW], <DepartmentsPage />, "institution/departments"),

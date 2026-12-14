@@ -1,0 +1,2 @@
+maya at example.com
+invalid-address has no @ (find returned npos)

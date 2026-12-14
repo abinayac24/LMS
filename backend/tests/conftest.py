@@ -73,3 +73,12 @@ async def client(settings: Settings) -> AsyncIterator[AsyncClient]:
     transport = ASGITransport(app=app, raise_app_exceptions=False)
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
+
+
+@pytest.fixture
+def empty_trust() -> Any:
+    """Catalogue unit tests that run without a database: nothing registered, nothing approved."""
+    from app.modules.lms.services import dataset_trust
+
+    with dataset_trust.override(dataset_trust.Trust()):
+        yield

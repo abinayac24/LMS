@@ -1,0 +1,3 @@
+[copy ctor]
+[move ctor]
+a.size=0 b.size=100 c.size=100

@@ -1,0 +1,5 @@
+visitors: 3
+site: Book Corner
+shelf: [ 'novel', 'atlas' ]
+notSetYet: undefined
+TypeError: Assignment to constant variable.

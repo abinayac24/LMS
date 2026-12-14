@@ -1,0 +1,6 @@
+    ok 1 - splits evenly when divisible
+    ok 2 - distributes remainder cents to first shares
+    ok 3 - throws RangeError on zero people
+# tests 3
+# pass 3
+# fail 0

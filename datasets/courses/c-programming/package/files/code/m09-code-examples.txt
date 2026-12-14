@@ -1,0 +1,112 @@
+C Programming (C-101), module 9: Functions
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int square(int n) {
+    return n * n;
+}
+
+int main(void) {
+    int a = square(5);
+    printf("5 squared is %d\n", a);
+    printf("9 squared is %d\n", square(9));
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+double average(int a, int b);     // prototype
+
+int main(void) {
+    printf("Average: %.1f\n", average(7, 10));
+    return 0;
+}
+
+double average(int a, int b) {
+    return (a + b) / 2.0;
+}
+
+/* ---- Example 3 ---- */
+#include <stdio.h>
+
+void print_line(char symbol, int length) {
+    for (int i = 0; i < length; i++) {
+        putchar(symbol);
+    }
+    putchar('\n');
+}
+
+int main(void) {
+    print_line('=', 20);
+    printf("Report\n");
+    print_line('=', 20);
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+void try_to_change(int n) {
+    n = 99;
+    printf("inside the function n is %d\n", n);
+}
+
+int main(void) {
+    int x = 5;
+    try_to_change(x);
+    printf("x is still %d\n", x);
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+int next_ticket(void) {
+    static int last = 0;     // initialised once
+    last++;
+    return last;
+}
+
+int main(void) {
+    int first = next_ticket();
+    int second = next_ticket();
+    int third = next_ticket();
+    printf("%d %d %d\n", first, second, third);
+    return 0;
+}
+
+/* ---- Example 6 ---- */
+#include <stdio.h>
+
+unsigned long long factorial(unsigned int n) {
+    if (n <= 1) {
+        return 1;                       // base case
+    }
+    return n * factorial(n - 1);        // smaller problem
+}
+
+int main(void) {
+    printf("5! = %llu\n", factorial(5));
+    printf("10! = %llu\n", factorial(10));
+    return 0;
+}
+
+/* ---- Example 7 ---- */
+#include <stdio.h>
+
+int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+
+int main(void) {
+    printf("gcd(48, 18) = %d\n", gcd(48, 18));
+    return 0;
+}

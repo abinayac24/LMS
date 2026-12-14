@@ -1,0 +1,17 @@
+    day     |   path   | hits 
+------------+----------+------
+ 2026-12-10 | /docs    |   45
+ 2026-12-10 | /home    |  150
+ 2026-12-10 | /pricing |   18
+(3 rows)
+
+ order_id | status 
+----------+--------
+        1 | paid
+(1 row)
+
+ order_id |  status   
+----------+-----------
+        2 | cancelled
+        3 | cancelled
+(2 rows)

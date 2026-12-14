@@ -1,0 +1,6 @@
+ wallet_id |                           owner                            | balance 
+-----------+------------------------------------------------------------+---------
+         1 | Asha                                                       |     750
+         2 | Bilal                                                      |     550
+        99 | AUDIT:insufficient funds in wallet 1 (has 750, needs 9999) |       0
+(3 rows)

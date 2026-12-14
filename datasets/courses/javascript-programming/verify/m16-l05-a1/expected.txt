@@ -1,0 +1,4 @@
+Blank title: 400 { error: 'title is required' }
+Filter work: [ { id: 1, title: 'Ship API', tag: 'work', pinned: false } ]
+Patched: { id: 1, title: 'Ship API', tag: 'work', pinned: true }
+Delete statuses: 204 404

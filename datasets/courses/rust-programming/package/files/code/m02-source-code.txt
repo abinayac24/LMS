@@ -1,0 +1,181 @@
+RUST-101 Rust Programming - Module 2: Cargo and the Rust Toolchain
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Which build profile am I? [m02-l01-c1]  ===
+fn main() {
+    if cfg!(debug_assertions) {
+        println!("This is a debug build: overflow checks are on.");
+    } else {
+        println!("This is a release build: optimised for speed.");
+    }
+    let os = std::env::consts::OS;
+    let family = std::env::consts::FAMILY;
+    println!("Compiled for the {family} family ({} characters in the OS name).", os.len());
+}
+
+=== Reading command-line arguments [m02-l01-c2]  ===
+use std::env;
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    println!("Received {} extra argument(s).", args.len() - 1);
+    for (i, arg) in args.iter().enumerate().skip(1) {
+        println!("  {i}: {arg}");
+    }
+}
+
+=== Rolling dice with the rand crate [m02-l02-c1]  ===
+use rand::Rng;
+
+fn main() {
+    let mut rng = rand::thread_rng();
+    for roll in 1..=3 {
+        let value: u8 = rng.gen_range(1..=6);
+        println!("Roll {roll}: {value}");
+    }
+}
+
+=== A deterministic pseudo-random generator with the standard library [m02-l02-c2]  ===
+struct Lcg {
+    state: u64,
+}
+
+impl Lcg {
+    fn new(seed: u64) -> Lcg {
+        Lcg { state: seed }
+    }
+
+    fn next(&mut self) -> u64 {
+        self.state = self.state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.state >> 33
+    }
+
+    fn roll(&mut self) -> u64 {
+        self.next() % 6 + 1
+    }
+}
+
+fn main() {
+    let mut a = Lcg::new(42);
+    let mut b = Lcg::new(42);
+    let first: Vec<u64> = (0..5).map(|_| a.roll()).collect();
+    let second: Vec<u64> = (0..5).map(|_| b.roll()).collect();
+    println!("Same seed gives the same rolls: {}", first == second);
+    println!("All rolls between 1 and 6: {}", first.iter().all(|r| (1..=6).contains(r)));
+}
+
+=== Checking functions with assertions from main [m02-l03-c1]  ===
+fn celsius_to_fahrenheit(c: f64) -> f64 {
+    c * 9.0 / 5.0 + 32.0
+}
+
+fn is_leap_year(year: u32) -> bool {
+    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+}
+
+fn main() {
+    assert_eq!(celsius_to_fahrenheit(0.0), 32.0);
+    assert_eq!(celsius_to_fahrenheit(100.0), 212.0);
+    assert!((celsius_to_fahrenheit(37.0) - 98.6).abs() < 1e-9);
+
+    assert!(is_leap_year(2024));
+    assert!(!is_leap_year(1900));
+    assert!(is_leap_year(2000));
+    assert_ne!(is_leap_year(2023), true);
+
+    println!("37 C = {:.1} F", celsius_to_fahrenheit(37.0));
+    println!("All checks passed.");
+}
+
+=== Solution: greeting every argument [m02-l04-c1]  ===
+fn main() {
+    let names: Vec<String> = std::env::args().skip(1).collect();
+    if names.is_empty() {
+        println!("Hello, world!");
+    }
+    for name in &names {
+        println!("Hello, {name}!");
+    }
+}
+
+=== Solution: a tested word counter [m02-l04-c2]  ===
+fn word_count(text: &str) -> usize {
+    text.split_whitespace().count()
+}
+
+fn main() {
+    assert_eq!(word_count(""), 0);
+    assert_eq!(word_count("rust"), 1);
+    assert_eq!(word_count("fast   and   safe"), 3);
+    assert_eq!(word_count("  leading and trailing  "), 3);
+    println!("word_count passed 4 checks");
+}
+
+=== Solution: caret requirement checker [m02-l04-c3]  ===
+fn satisfies_caret(version: (u64, u64, u64), req: (u64, u64, u64)) -> bool {
+    let compatible = if req.0 > 0 {
+        version.0 == req.0
+    } else {
+        version.0 == 0 && version.1 == req.1
+    };
+    compatible && version >= req
+}
+
+fn main() {
+    let checks = [
+        ((1, 4, 0), (1, 2, 3)),
+        ((2, 0, 0), (1, 2, 3)),
+        ((1, 2, 2), (1, 2, 3)),
+        ((0, 8, 5), (0, 8, 0)),
+        ((0, 9, 0), (0, 8, 0)),
+    ];
+    for (v, r) in checks {
+        println!("{}.{}.{} matches ^{}.{}.{}: {}", v.0, v.1, v.2, r.0, r.1, r.2, satisfies_caret(v, r));
+    }
+}
+
+=== Unit converter [m02-l06-a1]  ===
+const KM_PER_MILE: f64 = 1.609344;
+const LB_PER_KG: f64 = 2.20462262;
+
+fn c_to_f(c: f64) -> f64 { c * 9.0 / 5.0 + 32.0 }
+fn f_to_c(f: f64) -> f64 { (f - 32.0) * 5.0 / 9.0 }
+fn km_to_miles(km: f64) -> f64 { km / KM_PER_MILE }
+fn miles_to_km(mi: f64) -> f64 { mi * KM_PER_MILE }
+fn kg_to_lb(kg: f64) -> f64 { kg * LB_PER_KG }
+fn lb_to_kg(lb: f64) -> f64 { lb / LB_PER_KG }
+
+fn close(a: f64, b: f64) -> bool {
+    (a - b).abs() < 1e-9
+}
+
+fn run_checks() -> usize {
+    let checks = [
+        close(c_to_f(100.0), 212.0),
+        close(c_to_f(-40.0), -40.0),
+        close(f_to_c(32.0), 0.0),
+        close(f_to_c(c_to_f(21.5)), 21.5),
+        close(miles_to_km(1.0), 1.609344),
+        close(km_to_miles(miles_to_km(26.2)), 26.2),
+        close(km_to_miles(0.0), 0.0),
+        close(kg_to_lb(1.0), 2.20462262),
+        close(lb_to_kg(kg_to_lb(70.0)), 70.0),
+        close(lb_to_kg(0.0), 0.0),
+        close(miles_to_km(km_to_miles(5.0)), 5.0),
+        close(c_to_f(f_to_c(98.6)), 98.6),
+    ];
+    for (i, ok) in checks.iter().enumerate() {
+        assert!(*ok, "check {} failed", i + 1);
+    }
+    checks.len()
+}
+
+fn main() {
+    let passed = run_checks();
+    println!("{passed} checks passed");
+    println!("{:>6} {:>8} {:>8} {:>8} {:>8} {:>8} {:>8}", "x", "C->F", "F->C", "km->mi", "mi->km", "kg->lb", "lb->kg");
+    for x in [0.0, 10.0, 25.0, 100.0] {
+        println!("{:>6.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2} {:>8.2}",
+                 x, c_to_f(x), f_to_c(x), km_to_miles(x), miles_to_km(x), kg_to_lb(x), lb_to_kg(x));
+    }
+}

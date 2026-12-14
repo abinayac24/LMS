@@ -1,0 +1,5 @@
+Cable: 12.5
+Mouse: 29
+Keyboard: 79.5
+Monitor: 249.99
+Total=370.99, under 50=2

@@ -1,0 +1,321 @@
+# Module 6: Functions - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Defining and calling functions - example 1
+# ======================================================================
+def greet():
+    print("Hello from a function")
+
+
+greet()
+greet()
+
+# ======================================================================
+# Defining and calling functions - example 2
+# ======================================================================
+def greet_person(name):
+    print(f"Hello, {name}!")
+
+
+greet_person("Asha")
+greet_person("Ravi")
+
+# ======================================================================
+# Defining and calling functions - example 3
+# ======================================================================
+def square(number):
+    return number * number
+
+
+result = square(7)
+print(result)
+print(square(3) + square(4))
+
+# ======================================================================
+# Defining and calling functions - example 4
+# ======================================================================
+def no_result():
+    x = 1
+
+
+print(no_result())
+
+# ======================================================================
+# Defining and calling functions - example 5
+# ======================================================================
+def min_max(values):
+    return min(values), max(values)
+
+
+lowest, highest = min_max([4, 9, 1, 7])
+print(lowest, highest)
+
+# ======================================================================
+# Defining and calling functions - example 6
+# ======================================================================
+def average(numbers):
+    """Return the mean of a non-empty list of numbers."""
+    return sum(numbers) / len(numbers)
+
+
+def grade(mark):
+    """Return a letter grade for a mark from 0 to 100."""
+    if mark >= 75:
+        return "A"
+    if mark >= 50:
+        return "B"
+    return "C"
+
+
+marks = [82, 64, 91, 45]
+mean = average(marks)
+print(f"Average {mean:.2f} -> grade {grade(mean)}")
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 1
+# ======================================================================
+def describe_pet(animal, name):
+    return f"{name} is a {animal}"
+
+
+print(describe_pet("dog", "Rex"))
+print(describe_pet(name="Tom", animal="cat"))
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 2
+# ======================================================================
+def power(base, exponent=2):
+    return base ** exponent
+
+
+print(power(5))
+print(power(2, 10))
+print(power(exponent=3, base=2))
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 3
+# ======================================================================
+def add_item(item, basket=[]):
+    basket.append(item)
+    return basket
+
+
+print(add_item("pen"))
+print(add_item("book"))
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 4
+# ======================================================================
+def add_item(item, basket=None):
+    if basket is None:
+        basket = []
+    basket.append(item)
+    return basket
+
+
+print(add_item("pen"))
+print(add_item("book"))
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 5
+# ======================================================================
+def total(*numbers):
+    return sum(numbers)
+
+
+print(total(1, 2, 3))
+print(total(10, 20, 30, 40))
+print(total())
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 6
+# ======================================================================
+def show_profile(name, **details):
+    print(name)
+    for key, value in details.items():
+        print(f"  {key}: {value}")
+
+
+show_profile("Asha", city="Chennai", role="Student")
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 7
+# ======================================================================
+numbers = [3, 4]
+print(power(*numbers))
+
+options = {"base": 2, "exponent": 5}
+print(power(**options))
+
+# ======================================================================
+# Arguments: defaults, keywords, *args and **kwargs - example 8
+# ======================================================================
+def connect(host, *, port=80, secure=False):
+    return f"{host}:{port} secure={secure}"
+
+
+print(connect("example.org", port=443, secure=True))
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 1
+# ======================================================================
+def make_message():
+    message = "created inside"
+    return message
+
+
+print(make_message())
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 2
+# ======================================================================
+tax_rate = 0.18
+
+
+def add_tax(price):
+    return price * (1 + tax_rate)
+
+
+print(round(add_tax(100), 2))
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 3
+# ======================================================================
+counter = 0
+
+
+def increase():
+    global counter
+    counter += 1
+
+
+increase()
+increase()
+print(counter)
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 4
+# ======================================================================
+double = lambda x: x * 2
+print(double(8))
+
+add = lambda a, b: a + b
+print(add(3, 4))
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 5
+# ======================================================================
+students = [("Asha", 88), ("Ravi", 72), ("Meena", 95)]
+print(sorted(students, key=lambda s: s[1]))
+print(max(students, key=lambda s: s[1]))
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 6
+# ======================================================================
+def apply_twice(func, value):
+    return func(func(value))
+
+
+def add_three(n):
+    return n + 3
+
+
+print(apply_twice(add_three, 10))
+
+# ======================================================================
+# Scope, lambda expressions and recursion - example 7
+# ======================================================================
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+
+print(factorial(5))
+
+
+def countdown(n):
+    if n == 0:
+        print("Go!")
+        return
+    print(n)
+    countdown(n - 1)
+
+
+countdown(3)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+def is_even(n):
+    return n % 2 == 0
+
+
+print(is_even(10), is_even(7))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+def rectangle(width, height=1):
+    return width * height
+
+
+print(rectangle(4, 5))
+print(rectangle(6))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+def stats(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+
+
+low, high, mean = stats([4, 8, 15, 16, 23, 42])
+print(low, high, mean)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+def total_price(*prices, tax=0):
+    return sum(prices) * (1 + tax)
+
+
+print(round(total_price(100, 50, tax=0.1), 2))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+def fix_name(name):
+    return name.strip().title()
+
+
+print(fix_name("  mEENA kumar "))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+def word_count(text):
+    return len(text.split())
+
+
+print(word_count("to be or not to be"))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+words = ["pear", "fig", "banana", "kiwi"]
+print(sorted(words, key=lambda w: len(w)))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 8
+# ======================================================================
+def power_of_two(n):
+    if n == 0:
+        return 1
+    return 2 * power_of_two(n - 1)
+
+
+print(power_of_two(10))
+

@@ -1,0 +1,7 @@
+load asset 7
+same ptr? true
+unload asset 7
+load asset 7
+h1.fd=-1 h2.fd=42
+close fd 42
+unload asset 7

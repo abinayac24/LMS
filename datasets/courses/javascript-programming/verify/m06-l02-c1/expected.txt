@@ -1,0 +1,5 @@
+{ theme: 'light', fontSize: 16, plugins: [ 'spell' ] }
+[ 'spell', 'grammar' ]
+Paris Lyon false
+2 3
+{ a: 3, b: 2 } true

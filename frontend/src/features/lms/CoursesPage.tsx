@@ -100,6 +100,7 @@ export function CoursesPage() {
 
   // Dependents / Delete state
   const [deletingCourse, setDeletingCourse] = React.useState<CourseRow | null>(null);
+  const [unpublishingCourse, setUnpublishingCourse] = React.useState<CourseRow | null>(null);
   const [dependentsData, setDependentsData] = React.useState<{
     canDelete: boolean;
     blockers: string[];
@@ -378,7 +379,8 @@ export function CoursesPage() {
     {
       id: "actions",
       header: "",
-      className: "w-10 text-right",
+      // sticky on the right so the row menu stays reachable on a narrow (mobile) screen where the table scrolls sideways
+      className: "sticky right-0 z-10 w-10 bg-card text-right shadow-[-6px_0_6px_-6px_rgba(0,0,0,0.12)]",
       cell: (r) => (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -429,7 +431,7 @@ export function CoursesPage() {
                 </DropdownMenuItem>
               )}
               {r.status === "published" && (
-                <DropdownMenuItem onSelect={() => publishMutation.mutate({ id: r.id, publish: false })}>
+                <DropdownMenuItem onSelect={() => setUnpublishingCourse(r)}>
                   <RotateCcw className="h-4 w-4 mr-2" />
                   Unpublish course
                 </DropdownMenuItem>
@@ -664,6 +666,20 @@ export function CoursesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Unpublishing hides the course from students at once, so it is confirmed first */}
+      <ConfirmDialog
+        open={!!unpublishingCourse}
+        onOpenChange={(o) => !o && setUnpublishingCourse(null)}
+        title={`Unpublish ${unpublishingCourse?.title ?? "this course"}?`}
+        description="Students will stop seeing this course immediately. Its content, assignments and learner progress are kept, and you can publish it again at any time."
+        confirmLabel="Unpublish course"
+        loading={publishMutation.isPending}
+        onConfirm={() =>
+          unpublishingCourse &&
+          publishMutation.mutate({ id: unpublishingCourse.id, publish: false }, { onSettled: () => setUnpublishingCourse(null) })
+        }
+      />
 
       {/* Delete Confirmation with Dependents Impact */}
       <ConfirmDialog

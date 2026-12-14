@@ -1,0 +1,24 @@
+{
+  "title": "C++ Programming",
+  "courseCode": "CPP-101",
+  "subject": "C++",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "c++",
+    "cpp",
+    "modern c++",
+    "c++20",
+    "stl",
+    "object-oriented programming",
+    "data structures",
+    "beginner",
+    "intermediate",
+    "advanced"
+  ],
+  "description": "A complete, hands-on C++20 course from your first program to modern production C++: data types, control flow, functions, vectors and strings, references and pointers, OOP, inheritance, operator overloading, templates, STL containers, algorithms, lambdas, exceptions, file I/O, smart pointers, move semantics, concurrency, data structures, CLI design, and a capstone inventory system verified with GCC 13.",
+  "package": "cpp-programming-agnohire-course-package-v1.0.zip"
+}

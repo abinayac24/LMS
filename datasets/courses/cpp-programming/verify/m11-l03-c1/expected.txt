@@ -1,0 +1,4 @@
+Squared evens: 4 16 36
+Unique sorted: 1 2 5 8
+Passing count: 3
+Top 3 latencies: 310 205 150

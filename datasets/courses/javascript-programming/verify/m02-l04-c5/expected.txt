@@ -1,0 +1,2 @@
+{ timeout: 0, retries: 3, name: '' }
+{ timeout: 30, name: 'service' }

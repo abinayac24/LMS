@@ -1,0 +1,6 @@
+red blue undefined blue 3
+[ 'black', 'red', 'green', 'blue', 'yellow' ]
+black yellow [ 'red', 'green', 'blue' ]
+[ 'green' ] [ 'red', 'lime', 'teal', 'blue' ]
+[ 'lime', 'teal' ] 4
+[ 0, 10, 20, 30, 40 ] [ 0, 0, 0 ]

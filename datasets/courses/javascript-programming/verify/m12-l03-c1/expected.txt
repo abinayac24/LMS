@@ -1,0 +1,6 @@
+Ex2 fast: fast-ok
+Ex2 slow: Timed out
+Ex3 retry: recovered! tries: 3
+Ex5: UP auth
+Ex5: DOWN (billing unreachable)
+Ex5: UP search

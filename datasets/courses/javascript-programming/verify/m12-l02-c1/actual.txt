@@ -1,0 +1,4 @@
+settled: fulfilled Cara
+settled: rejected Dan unavailable
+all: [ 'Asha', 'Bilal' ]
+Chained: { user: 'Asha', score: 40 }

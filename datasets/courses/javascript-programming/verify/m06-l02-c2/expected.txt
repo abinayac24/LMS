@@ -1,0 +1,4 @@
+Ana: Paris, title Dr
+Ben: unknown, title -
+[ '7', '9' ] Ben undefined
+TypeError - Cannot read properties of undefined (reading 'city')

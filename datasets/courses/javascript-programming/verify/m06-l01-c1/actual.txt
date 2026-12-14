@@ -1,0 +1,11 @@
+Dune 412 undefined
+{
+  title: 'Dune',
+  author: 'Frank Herbert',
+  year: 1966,
+  'page count': 412,
+  rating: 4.5
+}
+Frank Herbert undefined
+{ name: 'Ana', age: 30, email: 'ana@example.com' }
+true false true

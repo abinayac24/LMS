@@ -1,0 +1,3 @@
+Ana: 18 (underweight)
+Ben: 24.7 (normal)
+Cy: 31 (obese)

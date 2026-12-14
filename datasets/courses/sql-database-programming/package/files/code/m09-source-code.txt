@@ -1,0 +1,140 @@
+SQL-101 SQL and Database Programming - Module 9: Subqueries, Views and Materialized Views
+Every example of this module. Save each block under the file name shown and run it.
+
+=== EXISTS anti-join, scalar comparison and LATERAL top-N per group [m09-l01-c1]  ===
+CREATE TABLE customers (cid integer PRIMARY KEY, name text NOT NULL);
+CREATE TABLE orders (oid integer PRIMARY KEY, cid integer REFERENCES customers (cid), amount integer NOT NULL);
+
+INSERT INTO customers VALUES (1, 'Asha'), (2, 'Bilal'), (3, 'Cara');
+INSERT INTO orders VALUES (10, 1, 50), (11, 1, 200), (12, 1, 120), (13, 2, 90);
+
+-- Above-average orders
+SELECT oid, cid, amount
+FROM orders
+WHERE amount > (SELECT AVG(amount) FROM orders)
+ORDER BY oid;
+
+-- Customers with zero orders via NOT EXISTS
+SELECT c.cid, c.name
+FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cid = c.cid)
+ORDER BY c.cid;
+
+-- Top 2 highest orders per customer via LEFT JOIN LATERAL
+SELECT c.name, t.oid, t.amount
+FROM customers c
+LEFT JOIN LATERAL (
+    SELECT o.oid, o.amount
+    FROM orders o
+    WHERE o.cid = c.cid
+    ORDER BY o.amount DESC, o.oid
+    LIMIT 2
+) t ON true
+ORDER BY c.cid, t.amount DESC NULLS LAST;
+
+=== Creating a live view and a refreshable materialized view [m09-l02-c1]  ===
+CREATE TABLE invoices (
+    inv_id  integer PRIMARY KEY,
+    client  text    NOT NULL,
+    cents   integer NOT NULL,
+    paid    boolean NOT NULL
+);
+
+INSERT INTO invoices VALUES (1, 'Acme', 5000, true), (2, 'Acme', 3000, false), (3, 'Beta', 9000, true);
+
+CREATE VIEW v_open_invoices AS
+SELECT inv_id, client, cents
+FROM invoices
+WHERE paid = false;
+
+CREATE MATERIALIZED VIEW mv_client_paid AS
+SELECT client, SUM(cents) AS paid_cents
+FROM invoices
+WHERE paid = true
+GROUP BY client;
+
+-- Insert a new paid invoice: live view updates immediately, matview needs REFRESH
+INSERT INTO invoices VALUES (4, 'Beta', 1500, true), (5, 'Gamma', 2200, false);
+
+SELECT inv_id, client, cents FROM v_open_invoices ORDER BY inv_id;
+SELECT client, paid_cents FROM mv_client_paid ORDER BY client;
+
+REFRESH MATERIALIZED VIEW mv_client_paid;
+SELECT client, paid_cents FROM mv_client_paid ORDER BY client;
+
+=== Solutions 1, 3 & 5: correlated average, safe view and LATERAL latest order [m09-l03-c1]  ===
+CREATE TABLE items (item_id integer PRIMARY KEY, cat text NOT NULL, price integer NOT NULL);
+INSERT INTO items VALUES (1, 'A', 100), (2, 'A', 200), (3, 'B', 50), (4, 'B', 70);
+
+-- Ex1: above own-category average
+SELECT i.item_id, i.cat, i.price
+FROM items i
+WHERE i.price > (SELECT AVG(i2.price) FROM items i2 WHERE i2.cat = i.cat)
+ORDER BY i.item_id;
+
+-- Ex3: restricted public view
+CREATE TABLE users (user_id integer PRIMARY KEY, display_name text, email text, password_hash text);
+INSERT INTO users VALUES (1, 'Asha', 'asha@x.test', 'hash123');
+CREATE VIEW v_public_profiles AS SELECT user_id, display_name FROM users;
+SELECT user_id, display_name FROM v_public_profiles;
+
+-- Ex5: latest order per customer
+CREATE TABLE buyers (bid integer PRIMARY KEY, name text NOT NULL);
+CREATE TABLE purchases (pid integer PRIMARY KEY, bid integer REFERENCES buyers (bid), day date, total integer);
+INSERT INTO buyers VALUES (1, 'Asha'), (2, 'Bilal');
+INSERT INTO purchases VALUES (10, 1, DATE '2026-12-01', 40), (11, 1, DATE '2026-12-05', 75);
+
+SELECT b.name, lat.day AS last_order_day, lat.total
+FROM buyers b
+LEFT JOIN LATERAL (
+    SELECT p.day, p.total FROM purchases p WHERE p.bid = b.bid ORDER BY p.day DESC, p.pid DESC LIMIT 1
+) lat ON true
+ORDER BY b.bid;
+
+=== Subqueries and views reference solution [m09-l05-a1]  ===
+CREATE TABLE customers (cid integer PRIMARY KEY, name text NOT NULL);
+CREATE TABLE orders (
+    oid          integer PRIMARY KEY,
+    cid          integer NOT NULL REFERENCES customers (cid),
+    category     text    NOT NULL,
+    amount_cents integer NOT NULL
+);
+
+INSERT INTO customers VALUES (1, 'Asha'), (2, 'Bilal'), (3, 'Cara'), (4, 'Dev');
+INSERT INTO orders VALUES
+    (1, 1, 'Books', 3500),
+    (2, 1, 'Tech', 12000),
+    (3, 2, 'Books', 2200),
+    (4, 3, 'Tech', 8000),
+    (5, 3, 'Tech', 9500);
+
+-- Customers with zero orders
+SELECT cid, name FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cid = c.cid)
+ORDER BY cid;
+
+-- Highest single order per customer via LATERAL
+SELECT c.name, top.oid, top.amount_cents
+FROM customers c
+LEFT JOIN LATERAL (
+    SELECT o.oid, o.amount_cents FROM orders o WHERE o.cid = c.cid ORDER BY o.amount_cents DESC, o.oid LIMIT 1
+) top ON true
+ORDER BY c.cid;
+
+CREATE VIEW v_customer_summary AS
+SELECT c.cid, c.name, COUNT(o.oid) AS order_count, COALESCE(SUM(o.amount_cents), 0) AS spend_cents
+FROM customers c
+LEFT JOIN orders o ON o.cid = c.cid
+GROUP BY c.cid, c.name;
+
+CREATE MATERIALIZED VIEW mv_category_totals AS
+SELECT category, SUM(amount_cents) AS total_cents
+FROM orders
+GROUP BY category;
+
+INSERT INTO orders VALUES (6, 4, 'Books', 4000);
+
+SELECT cid, name, order_count, spend_cents FROM v_customer_summary ORDER BY cid;
+SELECT category, total_cents FROM mv_category_totals ORDER BY category;
+REFRESH MATERIALIZED VIEW mv_category_totals;
+SELECT category, total_cents FROM mv_category_totals ORDER BY category;

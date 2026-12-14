@@ -1,0 +1,116 @@
+SQL-101 SQL and Database Programming - Module 15: Indexes, Query Optimization and Security
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Composite, expression, and GIN indexes with EXPLAIN [m15-l01-c1]  ===
+CREATE TABLE events (
+    event_id integer PRIMARY KEY,
+    email    text NOT NULL,
+    day      date NOT NULL,
+    tags     text[] NOT NULL
+);
+
+INSERT INTO events
+SELECT g, 'User' || g || '@Example.COM', DATE '2026-01-01' + (g % 30),
+       CASE WHEN g % 10 = 0 THEN ARRAY['urgent', 'billing'] ELSE ARRAY['info'] END
+FROM generate_series(1, 5000) AS g;
+
+CREATE INDEX idx_events_email_lower ON events (lower(email));
+CREATE INDEX idx_events_tags_gin ON events USING gin (tags);
+ANALYZE events;
+
+-- Query planner uses expression index and GIN index
+SELECT event_id, email FROM events WHERE lower(email) = 'user42@example.com';
+SELECT COUNT(*) AS urgent_count FROM events WHERE tags @> ARRAY['urgent'];
+
+=== Least-privilege role demo and safe parameterized PREPARE / EXECUTE [m15-l02-c1]  ===
+CREATE TABLE customers (
+    cid    integer PRIMARY KEY,
+    name   text NOT NULL,
+    secret text NOT NULL
+);
+
+INSERT INTO customers VALUES (1, 'Asha', 'tok_aaa'), (2, 'Bilal', 'tok_bbb');
+
+CREATE VIEW v_customer_names AS SELECT cid, name FROM customers;
+
+-- Parameterized prepared statement prevents SQL injection completely
+PREPARE find_customer (text) AS
+    SELECT cid, name FROM v_customer_names WHERE name = $1;
+
+EXECUTE find_customer('Asha');
+EXECUTE find_customer(''' OR ''1''=''1'); -- safely treated as literal string, returns 0 rows!
+
+DEALLOCATE find_customer;
+
+=== Solutions 2, 3, 4 & 5: partial/GIN indexes, EXPLAIN check and safe dynamic SQL [m15-l03-c1]  ===
+CREATE TABLE orders (
+    order_id   integer PRIMARY KEY,
+    status     text NOT NULL,
+    created_at date NOT NULL,
+    meta       jsonb NOT NULL
+);
+
+INSERT INTO orders
+SELECT g,
+       CASE WHEN g % 50 = 0 THEN 'pending' ELSE 'shipped' END,
+       DATE '2026-01-01' + (g % 365),
+       CASE WHEN g % 25 = 0 THEN '{"express": true}'::jsonb ELSE '{}'::jsonb END
+FROM generate_series(1, 3000) AS g;
+
+CREATE INDEX idx_orders_pending ON orders (created_at) WHERE status = 'pending';
+CREATE INDEX idx_orders_meta_gin ON orders USING gin (meta);
+ANALYZE orders;
+
+-- Ex4: safe dynamic PL/pgSQL helper using format('%I') + USING
+CREATE FUNCTION count_by_status(p_tbl text, p_status text) RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE v_cnt bigint;
+BEGIN
+    EXECUTE format('SELECT count(*) FROM %I WHERE status = $1', p_tbl) INTO v_cnt USING p_status;
+    RETURN v_cnt;
+END;
+$$;
+
+SELECT count_by_status('orders', 'pending') AS pending_orders;
+SELECT COUNT(*) AS express_orders FROM orders WHERE meta @> '{"express": true}'::jsonb;
+
+=== Indexing & security reference solution [m15-l05-a1]  ===
+CREATE TABLE audit_logs (
+    log_id     integer PRIMARY KEY,
+    tenant_id  integer NOT NULL,
+    severity   text    NOT NULL CHECK (severity IN ('INFO', 'WARN', 'ERROR')),
+    created_at date    NOT NULL,
+    payload    jsonb   NOT NULL
+);
+
+INSERT INTO audit_logs
+SELECT g,
+       1 + (g % 20),
+       CASE WHEN g % 40 = 0 THEN 'ERROR' WHEN g % 10 = 0 THEN 'WARN' ELSE 'INFO' END,
+       DATE '2026-01-01' + (g % 180),
+       CASE WHEN g % 50 = 0 THEN '{"code": 503}'::jsonb ELSE '{"code": 200}'::jsonb END
+FROM generate_series(1, 5000) AS g;
+
+CREATE INDEX idx_logs_tenant_date ON audit_logs (tenant_id, created_at);
+CREATE INDEX idx_logs_errors_date ON audit_logs (created_at) WHERE severity = 'ERROR';
+CREATE INDEX idx_logs_payload_gin ON audit_logs USING gin (payload);
+ANALYZE audit_logs;
+
+CREATE FUNCTION recent_tenant_errors(p_tenant integer, p_since date)
+RETURNS bigint LANGUAGE sql STABLE AS $$
+    SELECT COUNT(*)
+    FROM audit_logs
+    WHERE tenant_id = p_tenant
+      AND severity = 'ERROR'
+      AND created_at >= p_since;
+$$;
+
+PREPARE find_by_code (jsonb) AS
+    SELECT COUNT(*) AS matched FROM audit_logs WHERE payload @> $1;
+
+SELECT recent_tenant_errors(1, DATE '2026-05-01') AS tenant1_errors;
+EXECUTE find_by_code('{"code": 503}'::jsonb);
+DEALLOCATE find_by_code;
+
+-- Verify planner uses partial/index scan (non-Seq Scan) on selective ERROR query
+EXPLAIN (COSTS OFF)
+SELECT log_id, tenant_id FROM audit_logs WHERE severity = 'ERROR' AND created_at >= DATE '2026-06-01';

@@ -1,0 +1,10 @@
+ item_id |        name         | price | updated_at 
+---------+---------------------+-------+------------
+       1 | Mechanical Keyboard |  7900 |          3
+(1 row)
+
+ audit_id | item_id |   op   | old_price | new_price 
+----------+---------+--------+-----------+-----------
+        1 |       1 | INSERT |           |      8500
+        2 |       1 | UPDATE |      8500 |      7900
+(2 rows)

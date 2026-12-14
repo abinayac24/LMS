@@ -1,0 +1,12 @@
+u8 range: 0 to 255
+i32 max: 2147483647
+checked:    None
+checked ok: Some(255)
+wrapping:   4
+saturating: 255
+overflowing: (4, true)
+7 / 2 = 3, -7 / 2 = -3, 7 % 3 = 1
+literals: 1000000 255 15 10
+widened: 250, 300 as u8: 44
+u8::try_from(300): true
+3.99 as i32: 3

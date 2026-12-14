@@ -58,7 +58,16 @@ from app.modules.lms.import_format import (
     LessonM,
     Manifest,
     all_lessons,
+    declared_file_paths,
     parse_manifest,
+)
+from app.modules.lms.markdown_images import (
+    FILE_SCHEME,
+    ImageRef,
+    ImageRefError,
+    base_dir_of,
+    resolve_image_path,
+    rewrite_images,
 )
 from app.modules.lms.models import (
     ContentFile,
@@ -76,6 +85,7 @@ from app.modules.lms.schemas import (
     SectionCreate,
 )
 from app.modules.lms.services import courses as course_service
+from app.modules.lms.services import dataset_runs
 from app.modules.lms.services import import_packages as packages
 from app.modules.lms.services import lessons as lesson_service
 from app.modules.lms.services import revisions as revision_service
@@ -250,8 +260,7 @@ async def discard_partial_course(
             )
         ).scalars()
     ]
-    await db.delete(course)
-    await db.flush()
+    await course_service.delete_course_tree(db, course)  # lesson tree first (file FK ordering)
     return keys
 
 
@@ -351,6 +360,7 @@ class _Importer:
     limits: ZipLimits
     chunk_lessons: int = CHUNK_LESSONS
     course_id: uuid.UUID | None = None
+    course_code: str | None = None  # the code the course was created with (see create_course)
     files: dict[str, uuid.UUID] = field(default_factory=dict)
     copied: list[str] = field(default_factory=list)
     modules: dict[str, str] = field(default_factory=dict)
@@ -445,10 +455,14 @@ class _Importer:
                     "path": "$.package",
                 }
             )
+        # A newer dataset version imported as a separate course (Dataset Setup update_copy) carries
+        # a server-chosen, already unique code; every other import uses the package's own code.
+        code = await dataset_runs.code_override_for_import(ctx.db, self.row_id) or course.code
+        self.course_code = code
         try:
             body = CourseCreate(
                 title=course.title,
-                code=course.code,
+                code=code,
                 summary=course.summary,
                 description=course.description,
                 category_id=category_id,
@@ -464,7 +478,7 @@ class _Importer:
         except ConflictError as exc:
             raise ImportFailure(
                 "COURSE_CODE_EXISTS",
-                f"A course with code {course.code!r} already exists.",
+                f"A course with code {code!r} already exists.",
                 "$.course.code",
             ) from exc
         except ForbiddenError as exc:
@@ -565,7 +579,7 @@ class _Importer:
             body = DraftIn(
                 title=lesson.title,
                 lesson_type=lesson.type,
-                body_markdown=await self._body(lesson),
+                body_markdown=self._link_images(lesson, await self._body(lesson)),
                 duration_minutes=lesson.duration_minutes,
                 resources=resources,
                 version=draft.version,
@@ -597,6 +611,30 @@ class _Importer:
             raise ImportFailure(
                 "IMPORT_INVALID_CONTENT", "A lesson body file is not valid Markdown.", entry.path
             ) from exc
+
+    def _link_images(self, lesson: LessonM, text: str) -> str:
+        """Rewrite package image paths to ``lms-file:<file id>``. Validation already guaranteed
+        that every reference is one of THIS lesson's file resources; it is checked again here
+        because the importer must never trust what an earlier step promised."""
+        declared = declared_file_paths(lesson, self.limits)
+        base = base_dir_of(lesson.body_file)
+
+        def target(ref: ImageRef) -> str:
+            where = f"lesson:{lesson.key}"
+            try:
+                path = resolve_image_path(ref.dest, base, self.limits).casefold()
+            except ImageRefError as exc:
+                raise ImportFailure("IMPORT_INVALID_CONTENT", exc.message, where) from exc
+            file_id = self.files.get(path) if path in declared else None
+            if file_id is None:
+                raise ImportFailure(
+                    "IMPORT_INVALID_CONTENT",
+                    "A lesson image is not one of the lesson's file resources.",
+                    where,
+                )
+            return f"{FILE_SCHEME}{file_id}"
+
+        return rewrite_images(text, target)
 
     async def _register_file(self, raw_path: str, where: str) -> uuid.UUID:
         """Register one staged file as a course-owned, ``ready`` ``content_files`` row (once per
@@ -835,7 +873,7 @@ async def _complete(job: JobAuthorization, importer: _Importer) -> ContentImport
         row,
         status="completed",
         courseId=str(importer.course_id),
-        courseCode=course.code.strip().upper(),
+        courseCode=(importer.course_code or course.code).strip().upper(),
         courseStatus="draft",
         counts=counts,
         warnings=importer.warnings,

@@ -1,0 +1,20 @@
+{
+  "title": "SQL and Database Programming",
+  "courseCode": "SQL-101",
+  "subject": "SQL",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "sql",
+    "postgresql",
+    "databases",
+    "plpgsql",
+    "database-design",
+    "data"
+  ],
+  "description": "A complete, hands-on SQL and database programming course using PostgreSQL 16: relational concepts, tables, types, constraints, CRUD and upsert, filtering, grouping, joins, subqueries, views, CTEs, window functions, PL/pgSQL functions and procedures, triggers, transactions, ACID, normalisation, indexing, EXPLAIN ANALYZE, security, backup, and a capstone library database verified on PostgreSQL 16.",
+  "package": "sql-database-programming-agnohire-course-package-v1.0.zip"
+}

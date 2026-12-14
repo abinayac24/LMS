@@ -1,0 +1,12 @@
+Batch 1: {
+  imported: [
+    { id: '1', name: 'Asha', email: 'asha@test.com', age: 24 },
+    { id: '4', name: 'Cara', email: 'cara@test.com', age: 31 }
+  ],
+  errors: [
+    { line: 3, field: 'name', message: 'empty name' },
+    { line: 4, field: 'age', message: 'age out of 13..120' }
+  ],
+  audit: { started: true, closed: true, totalLines: 4 }
+}
+Batch 2 fatal: CsvFormatError Bad header: "wrong,header"

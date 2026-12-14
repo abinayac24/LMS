@@ -1,0 +1,9 @@
+********************************
+Learner: Ravi Kumar
+Course:  CPP-101 C++ Programming
+Hours per week: 6
+Weeks: 10
+Total study hours: 60
+Motto: "Compile early, compile often"
+Work folder: C:\dev\cpp-course
+********************************

@@ -1,0 +1,7 @@
++ acquire Config
+u is null after move: true
+root use_count: 1
+child parent: root
+~Node root
+~Node child
+- release Config

@@ -1,0 +1,66 @@
+C Programming (C-101), module 4: Variables and Data Types
+Complete programs from the lessons, collected for copy and paste.
+Save each example in its own file ending in .c (for a multi-file example use the file name in its first-line comment),
+then compile, for example:  gcc -std=c17 -Wall -Wextra -o example example.c
+
+/* ---- Example 1 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int age = 19;            // declare and initialise
+    double height = 1.72;    // a number with decimals
+    char grade = 'A';        // one character, in single quotes
+
+    printf("Age: %d\n", age);
+    printf("Height: %.2f\n", height);
+    printf("Grade: %c\n", grade);
+    return 0;
+}
+
+/* ---- Example 2 ---- */
+#include <stdio.h>
+
+int main(void) {
+    int score = 10;
+    score = 25;
+    score = score + 5;
+    printf("%d\n", score);
+    return 0;
+}
+
+/* ---- Example 3 ---- */
+#include <limits.h>
+#include <stdio.h>
+
+int main(void) {
+    printf("char      : %zu byte(s)\n", sizeof(char));
+    printf("int       : %zu byte(s), max %d\n", sizeof(int), INT_MAX);
+    printf("long long : %zu byte(s)\n", sizeof(long long));
+    printf("double    : %zu byte(s)\n", sizeof(double));
+    return 0;
+}
+
+/* ---- Example 4 ---- */
+#include <stdio.h>
+
+int main(void) {
+    unsigned char counter = 250;
+    for (int i = 0; i < 10; i++) {
+        counter++;
+    }
+    printf("%u\n", (unsigned)counter);
+    return 0;
+}
+
+/* ---- Example 5 ---- */
+#include <stdio.h>
+
+#define DAYS_IN_WEEK 7          /* a macro, replaced by the preprocessor */
+
+int main(void) {
+    const double pi = 3.14159;  /* a typed constant */
+    double radius = 2.0;
+    printf("Weeks have %d days\n", DAYS_IN_WEEK);
+    printf("Area: %.2f\n", pi * radius * radius);
+    return 0;
+}

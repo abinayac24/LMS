@@ -13,6 +13,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1, // the login endpoint is rate limited per IP; tests log in once each
   retries: 0,
+  expect: { timeout: 30_000 }, // cold dev servers and catalogue scans are slow on first load
   reporter: [["list"]],
   outputDir: "./test-results",
   use: {

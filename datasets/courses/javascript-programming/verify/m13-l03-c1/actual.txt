@@ -1,0 +1,4 @@
+Ex3 parallel users: [ { id: 1 }, { id: 2 }, { id: 3 } ]
+Ex4 fixed: [ 10, 20, 30 ]
+Ex5 retry 503->200: { ok: true, attempts: 2 }
+Ex5 404 did not retry: HTTP 404

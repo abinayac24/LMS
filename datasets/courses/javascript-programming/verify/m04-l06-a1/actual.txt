@@ -1,0 +1,5 @@
+a**            1/5 weak
+p********      3/5 medium
+P********      4/5 medium
+P***********   5/5 strong
+S******        3/5 medium

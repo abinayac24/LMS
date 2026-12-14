@@ -7,6 +7,7 @@ x-backend-env: &backend-env
   REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
   JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret-min-32-chars-long}
   JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-refresh-secret-min-32-chars-long}
+  SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY:-}
   ACCESS_TTL_MIN: ${ACCESS_TTL_MIN:-15}
   REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
   COOKIE_SECURE: ${COOKIE_SECURE:-true}
@@ -35,6 +36,21 @@ x-backend-env: &backend-env
   CONSOLE_URL: ${CONSOLE_URL:-http://agnohire-lms-platform-api-1:8000}
   # Student invitations link to the separate Student Portal (HTTPS gateway port 8443 in development).
   STUDENT_LOGIN_URL_TEMPLATE: ${STUDENT_LOGIN_URL_TEMPLATE:-https://localhost:8443/login}
+  # Dataset governance: the backend sends package contents to the clamav service (clamd INSTREAM over the
+  # internal network); an unreachable scanner means "unavailable", never "clean" (fail closed).
+  MALWARE_SCANNER: ${MALWARE_SCANNER:-clamd}
+  MALWARE_CLAMD_HOST: ${MALWARE_CLAMD_HOST:-clamav}
+  MALWARE_CLAMD_PORT: ${MALWARE_CLAMD_PORT:-3310}
+  # Strict source classification (OFF unless the owner approves it; see docs/MOODLE_INTEGRATION_READINESS.md 19.3).
+  DATASET_CLASSIFICATION_STRICT: ${DATASET_CLASSIFICATION_STRICT:-false}
+  # Moodle .mbz backups (see docs/MOODLE_DATASET_PRODUCTION_HANDOVER.md). The default is DISABLED. "enabled" additionally
+  # needs MOODLE_D6_APPROVAL_REFERENCE (the owner's written D6 decision) and database migration 0024; without both the server
+  # refuses every upload. "synthetic_test" is accepted only when ENV is development/test.
+  MOODLE_UPLOAD_MODE: ${MOODLE_UPLOAD_MODE:-disabled}
+  MOODLE_D6_APPROVAL_REFERENCE: ${MOODLE_D6_APPROVAL_REFERENCE:-}
+  MOODLE_UPLOAD_MAX_MB: ${MOODLE_UPLOAD_MAX_MB:-200}
+  # The converter runs inside the WORKER (offline, no network); both services mount ./datasets read-only.
+  CONVERTER_TOOLS_DIR: ${CONVERTER_TOOLS_DIR:-/srv/datasets/tools}
 
 services:
   caddy:
@@ -104,6 +120,31 @@ services:
       timeout: 3s
       retries: 10
 
+  # ClamAV (official maintained image; clamd + freshclam). Virus definitions persist in the clamav_db volume
+  # and are refreshed by freshclam inside the container (see docs/MOODLE_INTEGRATION_READINESS.md section 19).
+  # Not published on any host port: only containers on this compose network can reach clamd (3310).
+  clamav:
+    image: clamav/clamav:${CLAMAV_TAG:-1.4}
+    restart: unless-stopped
+    environment:
+      CLAMAV_NO_FRESHCLAMD: "false"
+      CLAMD_CONF_StreamMaxLength: 256M
+      CLAMD_CONF_MaxFileSize: 256M
+      CLAMD_CONF_MaxScanSize: 512M
+      CLAMD_CONF_ReadTimeout: "120"
+      FRESHCLAM_CONF_Checks: "12"      # definition update checks per day
+    volumes:
+      - clamav_db:/var/lib/clamav
+    networks:
+      - default
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
   backend:
     build: ./backend
     restart: unless-stopped
@@ -119,6 +160,7 @@ services:
       - ./backend/alembic:/srv/alembic
       - ./backend/tests:/srv/tests
       - ./backend/pyproject.toml:/srv/pyproject.toml:ro
+      - ./datasets:/srv/datasets:ro   # platform-managed DEFAULT datasets (Dataset Setup); read-only
       - lms_files:/srv/var/storage   # uploaded learning resources (STORAGE_LOCAL_ROOT=./var/storage); survives container re-creation
     depends_on:
       postgres:
@@ -134,6 +176,7 @@ services:
     volumes:
       - ./backend/app:/srv/app
       - lms_files:/srv/var/storage   # the SAME volume as the backend: jobs read/write uploaded files (STORAGE_LOCAL_ROOT=./var/storage)
+      - ./datasets:/srv/datasets:ro   # converter tools + shared catalogue (Moodle conversion and dataset jobs run in the worker); read-only
     depends_on:
       postgres:
         condition: service_healthy
@@ -292,6 +335,7 @@ networks:
 volumes:
   pgdata:
   lms_files:
+  clamav_db:
   caddy_data:
   caddy_config:
   platform_portal_node_modules:

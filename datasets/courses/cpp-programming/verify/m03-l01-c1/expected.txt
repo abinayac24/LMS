@@ -1,0 +1,4 @@
+Age 4 pays 0
+Age 12 pays 6.5
+Age 35 pays 12
+Age 70 pays 7

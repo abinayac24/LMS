@@ -1,0 +1,11 @@
+{
+  "port": 9000,
+  "debug": true,
+  "database": {
+    "host": "db.internal",
+    "port": 5432,
+    "pool": 20
+  }
+}
+warning: invalid settings file, using defaults
+localhost

@@ -1,0 +1,3 @@
+EMI: 10379.18
+Total paid: 622750.66
+Interest: 122750.66

@@ -4,7 +4,7 @@ import uuid
 from typing import Any
 
 from fastapi import APIRouter, Depends, Request, Response, status
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 
 from app.authz.context import AuthContext
@@ -189,6 +189,34 @@ async def _apply_filters_and_scope(
     stmt = apply_search(stmt, lp.q, [Course.title, Course.code])
     stmt = apply_sort(stmt, lp.sort, _SORT_FIELDS, default="title")
     return stmt, lp
+
+
+
+async def _ensure_not_quarantined(ctx: AuthContext, course_id: uuid.UUID) -> None:
+    """Refuse a course that a platform administrator quarantined (revoked dataset).
+
+    The database trigger is the real guard; this gives a readable 409. A database
+    without the quarantine table (migration 0023 pending) has nothing quarantined.
+    """
+    try:
+        async with ctx.db.begin_nested():
+            row = (
+                await ctx.db.execute(
+                    text(
+                        "SELECT action FROM dataset_quarantines WHERE course_id = :c "
+                        "ORDER BY seq DESC LIMIT 1"
+                    ),
+                    {"c": course_id},
+                )
+            ).first()
+    except Exception:  # noqa: BLE001 - table not present yet
+        return
+    if row is not None and row[0] == "quarantined":
+        raise ConflictError(
+            "This course came from a dataset that was revoked and is quarantined. "
+            "Only a platform administrator can release it.",
+            code="COURSE_QUARANTINED",
+        )
 
 
 @router.get(
@@ -542,6 +570,7 @@ async def restore_course(
         raise NotFoundError("Course not found")
     await ctx.authz.authorize(P.COURSE_ARCHIVE, ResourceRef("course", course_id))
     await ensure_not_importing(ctx, course_id)
+    await _ensure_not_quarantined(ctx, course_id)
 
     if course.status != "archived":
         raise ConflictError("Course is not archived", code="NOT_ARCHIVED")
@@ -665,7 +694,7 @@ async def delete_course(
     ]
 
     before = {"title": course.title, "code": course.code, "status": course.status}
-    await ctx.db.delete(course)
+    await course_service.delete_course_tree(ctx.db, course)
     await audit(ctx, "lms.course.deleted", "course", course_id, before_state=before)
     await ctx.db.commit()
     storage = storage_for(request)
@@ -692,6 +721,7 @@ async def publish_course(
         raise NotFoundError("Course not found")
     await ctx.authz.authorize(P.COURSE_PUBLISH, ResourceRef("course", course_id))
     await ensure_not_importing(ctx, course_id)
+    await _ensure_not_quarantined(ctx, course_id)
     if course.status == "archived":
         raise ConflictError(
             "Restore the archived course before publishing it", code="COURSE_ARCHIVED"

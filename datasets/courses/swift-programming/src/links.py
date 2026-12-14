@@ -1,0 +1,70 @@
+"""Every external link used by the course. Each URL was checked with curl (HTTP 200) or, for videos,
+confirmed through YouTube oEmbed (title and channel recorded in the link title)."""
+
+BOOK = "https://docs.swift.org/swift-book/documentation/the-swift-programming-language"
+
+INSTALL = ("https://www.swift.org/install/", "Install Swift (Swift.org)")
+INSTALL_WIN = ("https://www.swift.org/install/windows/", "Install Swift on Windows (Swift.org)")
+INSTALL_LINUX = ("https://www.swift.org/install/linux/", "Install Swift on Linux (Swift.org)")
+API_GUIDELINES = ("https://www.swift.org/documentation/api-design-guidelines/", "Swift API Design Guidelines (Swift.org)")
+SWIFTPM = ("https://www.swift.org/documentation/package-manager/", "Swift Package Manager (Swift.org)")
+
+FUNCTIONS = (f"{BOOK}/functions/", "The Swift Programming Language: Functions")
+CLOSURES = (f"{BOOK}/closures/", "The Swift Programming Language: Closures")
+ENUMS = (f"{BOOK}/enumerations/", "The Swift Programming Language: Enumerations")
+STRUCTS_CLASSES = (f"{BOOK}/classesandstructures/", "The Swift Programming Language: Structures and Classes")
+PROPERTIES = (f"{BOOK}/properties/", "The Swift Programming Language: Properties")
+METHODS = (f"{BOOK}/methods/", "The Swift Programming Language: Methods")
+INHERITANCE = (f"{BOOK}/inheritance/", "The Swift Programming Language: Inheritance")
+INITIALIZATION = (f"{BOOK}/initialization/", "The Swift Programming Language: Initialization")
+DEINIT = (f"{BOOK}/deinitialization/", "The Swift Programming Language: Deinitialization")
+OPTIONAL_CHAINING = (f"{BOOK}/optionalchaining/", "The Swift Programming Language: Optional Chaining")
+ERRORS = (f"{BOOK}/errorhandling/", "The Swift Programming Language: Error Handling")
+CONCURRENCY = (f"{BOOK}/concurrency/", "The Swift Programming Language: Concurrency")
+TYPECASTING = (f"{BOOK}/typecasting/", "The Swift Programming Language: Type Casting")
+EXTENSIONS = (f"{BOOK}/extensions/", "The Swift Programming Language: Extensions")
+PROTOCOLS = (f"{BOOK}/protocols/", "The Swift Programming Language: Protocols")
+GENERICS = (f"{BOOK}/generics/", "The Swift Programming Language: Generics")
+ARC = (f"{BOOK}/automaticreferencecounting/", "The Swift Programming Language: Automatic Reference Counting")
+
+XCODE = ("https://developer.apple.com/xcode/", "Xcode (Apple Developer)")
+SWIFTUI_DOC = ("https://developer.apple.com/documentation/swiftui", "SwiftUI documentation (Apple Developer)")
+SWIFTUI_TUT = ("https://developer.apple.com/tutorials/swiftui", "SwiftUI tutorials (Apple Developer)")
+
+VID_FCC = ("https://www.youtube.com/watch?v=8Xg7E9shq0U",
+           "Video: Swift Programming Tutorial - Full Course for Beginners (freeCodeCamp.org)")
+VID_CHRIS = ("https://www.youtube.com/watch?v=F2ojC6TNwws",
+             "Video: SwiftUI Tutorial for Beginners (3.5 hour FULL COURSE) (CodeWithChris)")
+VID_SEAN = ("https://www.youtube.com/watch?v=b1oC7sLIgpI",
+            "Video: SwiftUI Fundamentals | FULL COURSE | Beginner Friendly (Sean Allen)")
+
+INSTALL_MAC = ("https://www.swift.org/install/macos/", "Install Swift on macOS (Swift.org)")
+GETTING_STARTED = ("https://www.swift.org/getting-started/", "Getting Started with Swift (Swift.org)")
+SWIFT_DOCS = ("https://www.swift.org/documentation/", "Swift documentation (Swift.org)")
+BOOK_HOME = (f"{BOOK}/", "The Swift Programming Language (Swift.org)")
+TOUR = (f"{BOOK}/guidedtour/", "The Swift Programming Language: A Swift Tour")
+BASICS = (f"{BOOK}/thebasics/", "The Swift Programming Language: The Basics")
+OPERATORS = (f"{BOOK}/basicoperators/", "The Swift Programming Language: Basic Operators")
+STRINGS = (f"{BOOK}/stringsandcharacters/", "The Swift Programming Language: Strings and Characters")
+COLLECTIONS = (f"{BOOK}/collectiontypes/", "The Swift Programming Language: Collection Types")
+CONTROL_FLOW = (f"{BOOK}/controlflow/", "The Swift Programming Language: Control Flow")
+ACCESS = (f"{BOOK}/accesscontrol/", "The Swift Programming Language: Access Control")
+OPAQUE = (f"{BOOK}/opaquetypes/", "The Swift Programming Language: Opaque and Boxed Protocol Types")
+XCTEST = ("https://developer.apple.com/documentation/xctest", "XCTest documentation (Apple Developer)")
+SWIFT_TESTING = ("https://developer.apple.com/documentation/testing", "Swift Testing documentation (Apple Developer)")
+STDLIB = ("https://developer.apple.com/documentation/swift", "Swift Standard Library documentation (Apple Developer)")
+APP_REVIEW = ("https://developer.apple.com/app-store/review/guidelines/", "App Store Review Guidelines (Apple Developer)")
+DEV_PROGRAM = ("https://developer.apple.com/programs/", "Apple Developer Program (Apple Developer)")
+FOUNDATION = ("https://developer.apple.com/documentation/foundation", "Foundation documentation (Apple Developer)")
+ARRAY_DOC = ("https://developer.apple.com/documentation/swift/array", "Array (Swift Standard Library)")
+DICT_DOC = ("https://developer.apple.com/documentation/swift/dictionary", "Dictionary (Swift Standard Library)")
+SET_DOC = ("https://developer.apple.com/documentation/swift/set", "Set (Swift Standard Library)")
+JSONENCODER = ("https://developer.apple.com/documentation/foundation/jsonencoder", "JSONEncoder (Foundation)")
+CODABLE = ("https://developer.apple.com/documentation/swift/codable", "Codable (Swift Standard Library)")
+RESULT_DOC = ("https://developer.apple.com/documentation/swift/result", "Result (Swift Standard Library)")
+SIMULATOR = ("https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device",
+             "Running your app in Simulator or on a device (Apple Developer)")
+APP_DEV_TRAINING = ("https://developer.apple.com/tutorials/app-dev-training", "Develop in Swift tutorials (Apple Developer)")
+SWIFTUI_OVERVIEW = ("https://developer.apple.com/xcode/swiftui/", "SwiftUI overview (Apple Developer)")
+SERVER = ("https://www.swift.org/documentation/server/", "Swift on Server (Swift.org)")
+XCODE_SUPPORT = ("https://developer.apple.com/support/xcode/", "Xcode support and system requirements (Apple Developer)")

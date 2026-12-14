@@ -1,0 +1,3 @@
+min=2 max=15
+true v=42, null=false
+6 5 4 3 2 1 

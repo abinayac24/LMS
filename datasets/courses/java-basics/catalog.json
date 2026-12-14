@@ -1,0 +1,12 @@
+{
+  "title": "Java Basics",
+  "courseCode": "JAV-101",
+  "subject": "Programming",
+  "level": "Beginner",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": ["java", "programming", "oop", "beginner"],
+  "description": "A complete beginner course in Java in 17 modules, from installing the JDK to classes, inheritance, interfaces, exceptions, collections and files, with exercises, knowledge checks and a final project.",
+  "package": "java-basics-agnohire-course-package-v1.0.zip"
+}

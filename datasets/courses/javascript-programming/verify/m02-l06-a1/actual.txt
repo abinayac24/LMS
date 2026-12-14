@@ -1,0 +1,9 @@
+Units used: 422
+Tier 1: 100 units = 12.00
+Tier 2: 200 units = 30.00
+Tier 3: 122 units = 24.40
+Service charge: 4.50
+Subtotal: 70.90
+Tax (5%): 3.55
+Total: 74.45
+Usage level: high

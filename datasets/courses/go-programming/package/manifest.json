@@ -1,0 +1,431 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "Go Programming",
+    "description": "A complete, hands-on Go course from the first program to a tested, concurrent REST API. You learn the language (types, control flow, functions, slices, maps, structs, methods, interfaces, pointers, errors), the toolchain (modules, packages, go test), concurrency with goroutines, channels, select and context, and practical work with files, JSON and HTTP servers. Every example is a complete program whose output is shown and was checked by running it. The course ends with a capstone URL-shortener API and a final assessment.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "GO-101",
+    "title": "Go Programming",
+    "summary": "A complete, hands-on Go course from the first program to a tested, concurrent REST API. You learn the language (types, control flow, functions, slices, maps, structs, methods, interfaces, pointers, errors), the toolchain (modules, packages, go test), concurrency with goroutines, channels, select and context, and practical work with files, JSON and HTTP servers. Every example is a complete program whose output is shown and was checked by running it. The course ends with a capstone URL-shortener API and a final assessment.",
+    "description": "\n## About this course\n\nGo is a small, fast, statically typed language designed at Google for building reliable software: command-line\ntools, network services, cloud infrastructure (Docker, Kubernetes and Terraform are written in Go) and backend APIs.\nThis course teaches Go from zero to the level where you can design, build and test a concurrent HTTP service.\n\n## Who it is for\n\n- Beginners who know how to use a computer and a text editor and want a first serious programming language.\n- Developers coming from Python, Java, JavaScript, C or C# who want to learn idiomatic Go.\n\nNo prior Go knowledge is needed. Basic familiarity with the command line (changing directories, running a\ncommand) helps; Module 1 explains everything you need.\n\n## How the course is organised\n\nThe course has 18 modules that move from **Beginner** (modules 1-5) through **Intermediate** (6-10) and\n**Advanced** (11-14) to **Practical projects** (15-16), a **Capstone project** (17) and a **Final assessment** (18).\nEvery module has three sections:\n\n1. **Concepts**: explanations with complete, runnable example programs, their exact output and a line-by-line explanation.\n2. **Practice**: graded exercises (beginner, intermediate, advanced), a debugging exercise and a real-world scenario, with solutions.\n3. **Assessment**: a quiz with an answer key and an assignment with requirements, a 100-point rubric and a reference solution.\n\n## Installation in short\n\nInstall Go from the official download page (go.dev/dl) for Windows, macOS or Linux, then check it with\n`go version`. Module 1 walks through each operating system, editor setup (VS Code with the official Go extension)\nand creating your first module.\n\n## Running the examples\n\nEach module ends with a downloadable text file containing every example of that module. Save an example as\n`main.go` in a folder that has a `go.mod` (create one with `go mod init example`) and run `go run main.go`.\nAll examples use only the Go standard library and were verified with Go 1.22.\n",
+    "learningObjectives": [
+      "Install the Go toolchain on Windows, macOS or Linux, create modules and run, build and format Go programs.",
+      "Use Go's types, variables, constants, operators, conditions, loops and functions correctly.",
+      "Choose between arrays, slices and maps and use them idiomatically, including append, copy and sorting.",
+      "Model data with structs, methods and interfaces, and explain value versus pointer semantics.",
+      "Handle errors the Go way: returning, wrapping, inspecting with errors.Is/errors.As, defer, panic and recover.",
+      "Organise code into packages and modules and manage dependencies with go.mod.",
+      "Write concurrent programs with goroutines, channels, select, sync and context without data races.",
+      "Read and write files, encode and decode JSON, and build HTTP servers and REST APIs with net/http.",
+      "Write table-driven unit tests, HTTP handler tests with httptest, and benchmarks.",
+      "Design, implement and test a complete concurrent REST service as a capstone project."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with Go",
+        "description": "Course overview, installing the Go toolchain on Windows, macOS and Linux, modules versus GOPATH, VS Code setup and your first programs.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Getting Started",
+            "description": "Explanations with complete, runnable examples.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Welcome to Go: Course Overview and Prerequisites",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-welcome-to-go-course-overview-and-prerequisites.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/faq",
+                    "title": "Frequently Asked Questions (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/tour/welcome/1",
+                    "title": "A Tour of Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=YS4e4q9oBaU",
+                    "title": "Video: Learn Go Programming - Golang Tutorial for Beginners (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing Go and Setting Up Your Toolchain",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-installing-go-and-setting-up-your-toolchain.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/install",
+                    "title": "Download and install Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/languages/go",
+                    "title": "Go in Visual Studio Code (Visual Studio Code docs)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/blog/using-go-modules",
+                    "title": "Using Go Modules (Go blog)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/gopath_code",
+                    "title": "How to Write Go Code (with GOPATH) (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/cmd/go",
+                    "title": "Command go (pkg.go.dev)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Your First Go Program and the go Command",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-your-first-go-program-and-the-go-command.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/tutorial/getting-started",
+                    "title": "Tutorial: Get started with Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/fmt",
+                    "title": "Package fmt (pkg.go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/code",
+                    "title": "How to Write Go Code (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=yyUHQIec83I",
+                    "title": "Video: Golang Tutorial for Beginners | Full Go Course (TechWorld with Nana)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario with solutions.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Hands-on Practice: First Programs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-hands-on-practice-first-programs.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/tour/welcome/1",
+                    "title": "A Tour of Go (go.dev)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and an assignment with a rubric and reference solution.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Quiz: Getting Started with Go",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-quiz-getting-started-with-go.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m01-l06",
+                "title": "Assignment: Personal Profile Printer",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-assignment-personal-profile-printer.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Variables, Data Types and Constants",
+        "description": "Declarations, zero values, numeric types, conversions, strings and runes, strconv, constants and iota.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts: Values and Types",
+            "description": "Explanations with complete, runnable examples.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables, Declarations and Zero Values",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-declarations-and-zero-values.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/tour/welcome/1",
+                    "title": "A Tour of Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/blog/declaration-syntax",
+                    "title": "Go's Declaration Syntax (Go blog)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/ref/spec",
+                    "title": "The Go Programming Language Specification (go.dev)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Basic Data Types: Numbers, Booleans, Strings and Runes",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-basic-data-types-numbers-booleans-strings-and-ru.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/blog/strings",
+                    "title": "Strings, bytes, runes and characters in Go (Go blog)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/strconv",
+                    "title": "Package strconv (pkg.go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/unicode/utf8",
+                    "title": "Package utf8 (pkg.go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/math",
+                    "title": "Package math (pkg.go.dev)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Constants, iota and Typed vs Untyped Values",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-constants-iota-and-typed-vs-untyped-values.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/blog/constants",
+                    "title": "Constants (Go blog)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/ref/spec",
+                    "title": "The Go Programming Language Specification (go.dev)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario with solutions.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Hands-on Practice: Variables and Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-hands-on-practice-variables-and-types.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://pkg.go.dev/strconv",
+                    "title": "Package strconv (pkg.go.dev)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and an assignment with a rubric and reference solution.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: Variables, Types and Constants",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-variables-types-and-constants.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Unit Converter with Typed Constants",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-unit-converter-with-typed-constants.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Operators, Conditions and Loops",
+        "description": "Operators and precedence, if/else, switch, the for loop in all its forms, range, break/continue and labels.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts: Control Flow",
+            "description": "Explanations with complete, runnable examples.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Operators and Expressions in Go",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-operators-and-expressions-in-go.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/ref/spec",
+                    "title": "The Go Programming Language Specification (go.dev)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Conditions: if, else and switch",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-conditions-if-else-and-switch.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/tour/welcome/1",
+                    "title": "A Tour of Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/effective_go",
+                    "title": "Effective Go (go.dev)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Loops with for, range, break, continue and Labels",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-loops-with-for-range-break-continue-and-labels.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/tour/welcome/1",
+                    "title": "A Tour of Go (go.dev)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://go.dev/doc/go1.22",
+                    "title": "Go 1.22 Release Notes (go.dev)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Graded exercises, a debugging task and a real-world scenario with solutions.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Hands-on Practice: Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-hands-on-practice-control-flow.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz with answer key and an assignment with a rubric and reference solution.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Operators and Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-operators-and-control-flow.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: Grade Report Generator",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-grade-report-generator.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

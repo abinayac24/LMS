@@ -1,0 +1,164 @@
+SQL-101 SQL and Database Programming - Module 14: Database Design and Normalization
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Refactoring an unnormalized flat table into 3NF tables [m14-l01-c1]  ===
+-- Normalized 3NF design for orders: customers, products, orders, order_items
+CREATE TABLE customers (
+    customer_id integer PRIMARY KEY,
+    name        text NOT NULL,
+    email       text NOT NULL UNIQUE
+);
+
+CREATE TABLE products (
+    product_id  integer PRIMARY KEY,
+    name        text    NOT NULL,
+    list_cents  integer NOT NULL CHECK (list_cents > 0)
+);
+
+CREATE TABLE orders (
+    order_id    integer PRIMARY KEY,
+    customer_id integer NOT NULL REFERENCES customers (customer_id),
+    ordered_on  date    NOT NULL
+);
+
+CREATE TABLE order_items (
+    order_id         integer NOT NULL REFERENCES orders (order_id),
+    product_id       integer NOT NULL REFERENCES products (product_id),
+    qty              integer NOT NULL CHECK (qty > 0),
+    paid_unit_cents  integer NOT NULL CHECK (paid_unit_cents > 0),
+    PRIMARY KEY (order_id, product_id)
+);
+
+INSERT INTO customers VALUES (1, 'Asha', 'asha@shop.test');
+INSERT INTO products VALUES (10, 'Keyboard', 8000);
+INSERT INTO orders VALUES (100, 1, DATE '2026-12-01');
+INSERT INTO order_items VALUES (100, 10, 2, 8000);
+
+-- Updating product catalog price tomorrow leaves historical order_items.paid_unit_cents accurate!
+UPDATE products SET list_cents = 9500 WHERE product_id = 10;
+
+SELECT o.order_id, c.name, p.name AS product, oi.qty, oi.paid_unit_cents, p.list_cents AS current_list
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+JOIN products p ON p.product_id = oi.product_id;
+
+=== Generated column, partial unique index for soft-delete and jsonb metadata [m14-l02-c1]  ===
+CREATE TABLE users (
+    user_id    integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email      text NOT NULL,
+    prefs      jsonb NOT NULL DEFAULT '{}'::jsonb,
+    deleted_at timestamptz
+);
+
+-- Allow re-registering an email once the previous row was soft-deleted
+CREATE UNIQUE INDEX uq_users_active_email ON users (email) WHERE deleted_at IS NULL;
+
+CREATE TABLE invoice_lines (
+    line_id    integer PRIMARY KEY,
+    qty        integer NOT NULL CHECK (qty > 0),
+    unit_cents integer NOT NULL CHECK (unit_cents > 0),
+    line_cents integer GENERATED ALWAYS AS (qty * unit_cents) STORED
+);
+
+INSERT INTO users (email, prefs) VALUES ('asha@app.test', '{"theme": "dark"}');
+UPDATE users SET deleted_at = now() WHERE email = 'asha@app.test';
+INSERT INTO users (email, prefs) VALUES ('asha@app.test', '{"theme": "light"}'); -- succeeds!
+
+INSERT INTO invoice_lines (line_id, qty, unit_cents) VALUES (1, 3, 1500), (2, 2, 4200);
+
+SELECT user_id, email, prefs->>'theme' AS theme, deleted_at IS NOT NULL AS is_deleted
+FROM users ORDER BY user_id;
+SELECT line_id, qty, unit_cents, line_cents FROM invoice_lines ORDER BY line_id;
+
+=== Solutions 1 & 2: 3NF normalization of tags and university schema [m14-l03-c1]  ===
+CREATE TABLE departments (
+    dept_code text PRIMARY KEY,
+    dept_name text NOT NULL UNIQUE
+);
+
+CREATE TABLE students (
+    student_id integer PRIMARY KEY,
+    name       text NOT NULL
+);
+
+CREATE TABLE courses (
+    course_code text PRIMARY KEY,
+    title       text NOT NULL,
+    dept_code   text NOT NULL REFERENCES departments (dept_code)
+);
+
+CREATE TABLE enrolments (
+    student_id  integer NOT NULL REFERENCES students (student_id),
+    course_code text    NOT NULL REFERENCES courses (course_code),
+    grade       text,
+    PRIMARY KEY (student_id, course_code)
+);
+
+INSERT INTO departments VALUES ('CS', 'Computer Science');
+INSERT INTO students VALUES (1, 'Asha'), (2, 'Bilal');
+INSERT INTO courses VALUES ('SQL-101', 'Databases', 'CS');
+INSERT INTO enrolments VALUES (1, 'SQL-101', 'A'), (2, 'SQL-101', 'B+');
+
+SELECT e.student_id, s.name, c.title, d.dept_name, e.grade
+FROM enrolments e
+JOIN students s ON s.student_id = e.student_id
+JOIN courses c ON c.course_code = e.course_code
+JOIN departments d ON d.dept_code = c.dept_code
+ORDER BY e.student_id;
+
+=== Clinic 3NF schema reference solution [m14-l05-a1]  ===
+CREATE TABLE specialties (
+    specialty_id integer PRIMARY KEY,
+    name         text NOT NULL UNIQUE
+);
+
+CREATE TABLE doctors (
+    doctor_id    integer PRIMARY KEY,
+    name         text    NOT NULL,
+    specialty_id integer NOT NULL REFERENCES specialties (specialty_id)
+);
+
+CREATE TABLE patients (
+    patient_id integer PRIMARY KEY,
+    name       text NOT NULL,
+    phone      text NOT NULL UNIQUE
+);
+
+CREATE TABLE appointments (
+    appt_id      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    doctor_id    integer NOT NULL REFERENCES doctors (doctor_id),
+    patient_id   integer NOT NULL REFERENCES patients (patient_id),
+    appt_date    date    NOT NULL,
+    slot_code    text    NOT NULL,
+    fee_cents    integer NOT NULL CHECK (fee_cents > 0),
+    total_cents  integer GENERATED ALWAYS AS (fee_cents + fee_cents / 10) STORED,
+    cancelled_at timestamptz
+);
+
+CREATE UNIQUE INDEX uq_active_doctor_slot
+ON appointments (doctor_id, appt_date, slot_code)
+WHERE cancelled_at IS NULL;
+
+INSERT INTO specialties VALUES (1, 'Cardiology'), (2, 'Dermatology');
+INSERT INTO doctors VALUES (10, 'Dr. Mehta', 1), (11, 'Dr. Lin', 2);
+INSERT INTO patients VALUES (100, 'Asha', '555-0101'), (101, 'Bilal', '555-0102');
+
+INSERT INTO appointments (doctor_id, patient_id, appt_date, slot_code, fee_cents)
+VALUES (10, 100, DATE '2026-12-15', '09:00', 5000);
+
+-- Cancel Asha's slot and re-book the exact same doctor/date/slot for Bilal
+UPDATE appointments SET cancelled_at = now() WHERE appt_id = 1;
+
+INSERT INTO appointments (doctor_id, patient_id, appt_date, slot_code, fee_cents)
+VALUES (10, 101, DATE '2026-12-15', '09:00', 5000),
+       (11, 100, DATE '2026-12-15', '10:00', 4000);
+
+SELECT a.appt_id, d.name AS doctor, sp.name AS specialty, p.name AS patient,
+       a.appt_date, a.slot_code, a.total_cents,
+       (a.cancelled_at IS NOT NULL) AS cancelled
+FROM appointments a
+JOIN doctors d ON d.doctor_id = a.doctor_id
+JOIN specialties sp ON sp.specialty_id = d.specialty_id
+JOIN patients p ON p.patient_id = a.patient_id
+ORDER BY a.appt_date, a.slot_code, a.appt_id;

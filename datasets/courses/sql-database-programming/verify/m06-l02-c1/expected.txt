@@ -1,0 +1,12 @@
+ player_id | handle | points 
+-----------+--------+--------
+         1 | nova   |     95
+         3 | zephyr |     95
+         4 | apex   |     80
+(3 rows)
+
+ player_id | handle | points 
+-----------+--------+--------
+         1 | nova   |     95
+         4 | apex   |     80
+(2 rows)

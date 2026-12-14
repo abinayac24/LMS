@@ -1,0 +1,80 @@
+GO-101 Go Programming - Module 1: Getting Started with Go
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Hello, Go [m01-l03-c1]  ===
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello, Go!")
+	fmt.Println("Go was released in", 2009)
+}
+
+=== Formatted output with Printf [m01-l03-c2]  ===
+package main
+
+import "fmt"
+
+func main() {
+	name := "Asha"
+	age := 21
+	gpa := 3.456
+
+	fmt.Printf("Name: %s, age: %d\n", name, age)
+	fmt.Printf("GPA (2 decimals): %.2f\n", gpa)
+	fmt.Printf("Padded: [%6d] [%-6s] [%8.3f]\n", age, name, gpa)
+	fmt.Printf("Types: %T %T %T\n", name, age, gpa)
+	fmt.Printf("Quoted: %q, any value: %v\n", name, []int{1, 2, 3})
+	fmt.Print("Print ", "adds no newline", "\n")
+	fmt.Println("Println", "adds spaces", 3, "and a newline")
+}
+
+=== Solution: aligned receipt with total [m01-l04-c1]  ===
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Printf("%-10s%8.2f\n", "Pen", 1.50)
+	fmt.Printf("%-10s%8.2f\n", "Notebook", 3.25)
+	fmt.Printf("%-10s%8.2f\n", "Backpack", 24.99)
+	total := 1.50 + 3.25 + 24.99
+	fmt.Printf("%-10s%8.2f\n", "Total", total)
+}
+
+=== Solution: deployment banner [m01-l04-c2]  ===
+package main
+
+import "fmt"
+
+func main() {
+	service := "orders"
+	version := "1.4.2"
+	env := "staging"
+
+	line := "=============================="
+	fmt.Println(line)
+	fmt.Printf("= %-26s =\n", "service: "+service)
+	fmt.Printf("= %-26s =\n", "version: "+version)
+	fmt.Printf("= %-26s =\n", "env:     "+env)
+	fmt.Println(line)
+}
+
+=== Profile printer [m01-l06-a1]  ===
+package main
+
+import "fmt"
+
+func main() {
+	name := "Ravi Kumar"
+	id := "S1024"
+	fmt.Printf("Student: %s (%s)\n", name, id)
+	fmt.Println("-----------------")
+	fmt.Printf("%-12s%5d\n", "Go", 88)
+	fmt.Printf("%-12s%5d\n", "Databases", 75)
+	fmt.Printf("%-12s%5d\n", "Networks", 92)
+	total := 88 + 75 + 92
+	fmt.Println("-----------------")
+	fmt.Printf("%-12s%5.1f\n", "Average", float64(total)/3)
+}

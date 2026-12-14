@@ -1,0 +1,3 @@
+GET /api/ping: 200 { ok: true, service: 'js-101' }
+POST /api/echo: 201 { received: 'HELLO FETCH' }
+Handled HTTP error: 404 { error: 'Not found' }

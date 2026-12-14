@@ -1,0 +1,10 @@
+1) deposit  2) withdraw  3) show  0) quit
+1) deposit  2) withdraw  3) show  0) quit
+insufficient funds
+1) deposit  2) withdraw  3) show  0) quit
+1) deposit  2) withdraw  3) show  0) quit
+balance 120
+1) deposit  2) withdraw  3) show  0) quit
+unknown option
+1) deposit  2) withdraw  3) show  0) quit
+bye

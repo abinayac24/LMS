@@ -1,0 +1,7 @@
+42 -> 42
+-5 -> none
+abc -> none
+event: 200
+event: connected
+event: 404
+Ranges pipeline: 20 40 60

@@ -1,0 +1,5 @@
+mon -> weekday
+fri -> almost weekend
+sun -> weekend
+xyz -> unknown day
+no match: switch uses ===

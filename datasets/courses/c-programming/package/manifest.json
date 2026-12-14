@@ -1,0 +1,1358 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "C Programming",
+    "description": "A beginner course covering core C: syntax, control flow, functions, arrays, strings, pointers, structures, dynamic memory and files, ending in a practical project.",
+    "generator": "agnohire-dataset-builder 1.0 (c-programming)",
+    "exportedAt": "2026-12-04T00:00:00Z"
+  },
+  "course": {
+    "code": "C-101",
+    "title": "C Programming",
+    "summary": "A complete beginner course in C. Seventeen modules take you from installing a compiler and your first program to pointers, structures, dynamic memory and files, with complete worked examples, exercises with solutions, a knowledge check in every module, a debugging module and a final project.",
+    "description": "C Programming teaches programming with C from the ground up. No previous programming experience is needed. Every module follows the same rhythm: short explanations with complete, compilable examples and their expected output, hands-on exercises with worked solutions, and a knowledge check with an answer key.\n\nYou will install a compiler and write your first program, learn how source code becomes an executable, then study variables, data types, operators, input and output, decisions and loops. You will organise code into functions, store data in arrays and strings, and then meet the features that make C distinctive: pointers, structures and unions, and dynamic memory allocation. You will read and write files, split a program into header and source files, and learn to find bugs with warnings, assertions, a debugger and sanitizers. A final practical project, a contact book, brings everything together.\n\nC gives you direct control of memory, and the course teaches the safe habits that go with it: bounded input and string handling, checked allocations, one owner for every block of memory, and tools that find buffer overflows, invalid memory access and leaks. Everything in the course was written for this course. Examples target the C17 standard and use only the standard library, so GCC or Clang and any text editor are enough.",
+    "learningObjectives": [
+      "Explain how a C program is preprocessed, compiled, linked and run, and build one with GCC or Clang",
+      "Use variables, data types, operators, conditions and loops to write working programs",
+      "Read input and format output safely with printf, scanf and fgets",
+      "Organise code into functions, including recursion, and into header and source files",
+      "Work with arrays and null-terminated strings without overflowing a buffer",
+      "Use pointers and pointer arithmetic, and pass data to functions by address",
+      "Model data with structures, unions, enumerations and typedef",
+      "Allocate, resize and free heap memory, and recognise leaks, dangling pointers and invalid access",
+      "Read and write text and binary files with error checking",
+      "Debug with warnings, assertions, gdb and sanitizers, and build and extend a complete console application"
+    ],
+    "duration": "About 34 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "1. Introduction to C Programming",
+        "description": "What C is, where it is used, how the language is standardised, and what to expect from a language that trusts the programmer.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "What is C?",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-what-is-c.md",
+                "durationMinutes": 20,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/c",
+                    "title": "C reference (cppreference.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.open-std.org/jtc1/sc22/wg14/",
+                    "title": "ISO/IEC JTC1/SC22/WG14: the C standardisation working group"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0",
+                    "title": "Video: C Programming Tutorial for Beginners, full course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "The C standards, strengths and risks",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-the-c-standards-strengths-and-risks.md",
+                "durationMinutes": 20,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=87SH2Cn0s9A",
+                    "title": "Video: C Programming Full Course for free (Bro Code)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m01-l03",
+                "title": "Hands-on exercises: first programs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-hands-on-exercises-first-programs.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-code-examples.txt",
+                    "title": "Module 1 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Knowledge check: introduction",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-knowledge-check-introduction.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "2. Setting Up the C Environment",
+        "description": "Install a compiler and an editor, compile your first program and learn to read compiler messages.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Install a compiler and compile your first program",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-install-a-compiler-and-compile-your-first-progra.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://gcc.gnu.org/onlinedocs/",
+                    "title": "GCC online documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.msys2.org/",
+                    "title": "MSYS2: GCC toolchain for Windows"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/languages/cpp",
+                    "title": "Visual Studio Code: C/C++ support"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=gq_ZXCuRhU4",
+                    "title": "Video: How to set up a C programming environment on Windows (Portfolio Courses)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=RCsfDcvREzU",
+                    "title": "Video: How to set up a C programming environment on a Mac (Portfolio Courses)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m02-l02",
+                "title": "Hands-on exercises: your toolchain",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-hands-on-exercises-your-toolchain.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-code-examples.txt",
+                    "title": "Module 2 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m02-l03",
+                "title": "Knowledge check: environment",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-knowledge-check-environment.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "3. C Program Structure and Compilation",
+        "description": "The parts of a C program, comments, the exit status, and the four stages that turn source code into an executable.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "The structure of a C program",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-the-structure-of-a-c-program.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m03-l02",
+                "title": "How compilation works",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-how-compilation-works.md",
+                "durationMinutes": 25,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/compile-pipeline.png",
+                    "title": "Diagram: compile pipeline"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=cwtpLIWylAw",
+                    "title": "Video: CS50x 2024, Lecture 1: C, compiling and running programs (CS50)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m03-l03",
+                "title": "Hands-on exercises: structure and compilation",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-hands-on-exercises-structure-and-compilation.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-code-examples.txt",
+                    "title": "Module 3 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Knowledge check: structure and compilation",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-knowledge-check-structure-and-compilation.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "4. Variables and Data Types",
+        "description": "Declare and initialise variables, choose data types, understand sizes, limits and overflow, and define constants.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Variables and initialisation",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-variables-and-initialisation.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m04-l02",
+                "title": "Data types, sizes, limits and constants",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-data-types-sizes-limits-and-constants.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=Fc9htmvVZ9U",
+                    "title": "Video: Data types (CS50 Shorts)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Hands-on exercises: variables and types",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-hands-on-exercises-variables-and-types.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-code-examples.txt",
+                    "title": "Module 4 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Knowledge check: variables and types",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-knowledge-check-variables-and-types.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "5. Operators and Expressions",
+        "description": "Arithmetic, relational, logical and bitwise operators, precedence, and conversions between types.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Arithmetic, relational and logical operators",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-arithmetic-relational-and-logical-operators.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=f1xZf4iJDWE",
+                    "title": "Video: Operators (CS50 Shorts)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Precedence, casts and bitwise operators",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-precedence-casts-and-bitwise-operators.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m05-l03",
+                "title": "Hands-on exercises: operators",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-hands-on-exercises-operators.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-code-examples.txt",
+                    "title": "Module 5 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Knowledge check: operators",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-knowledge-check-operators.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "6. Input and Output",
+        "description": "Format output with printf, read numbers and lines safely with scanf, fgets and strtol, and avoid the classic input mistakes.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "Formatted output with printf",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-formatted-output-with-printf.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/c/io",
+                    "title": "C reference: input/output library"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Reading input safely",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-reading-input-safely.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m06-l03",
+                "title": "Hands-on exercises: input and output",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-hands-on-exercises-input-and-output.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-code-examples.txt",
+                    "title": "Module 6 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Knowledge check: input and output",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-knowledge-check-input-and-output.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "7. Conditional Statements",
+        "description": "Make decisions with if, else if, switch and the conditional operator.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "if, else if and else",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-if-else-if-and-else.md",
+                "durationMinutes": 25
+              },
+              {
+                "key": "m07-l02",
+                "title": "switch and the conditional operator",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-switch-and-the-conditional-operator.md",
+                "durationMinutes": 25
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Hands-on exercises: decisions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-hands-on-exercises-decisions.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-code-examples.txt",
+                    "title": "Module 7 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Knowledge check: decisions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-knowledge-check-decisions.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "8. Loops and Iteration",
+        "description": "Repeat work with while, do-while and for, control loops with break and continue, and use nested loops and common patterns.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "while, do-while and for loops",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-while-do-while-and-for-loops.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m08-l02",
+                "title": "break, continue, nested loops and patterns",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-break-continue-nested-loops-and-patterns.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m08-l03",
+                "title": "Hands-on exercises: loops",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-hands-on-exercises-loops.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-code-examples.txt",
+                    "title": "Module 8 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Knowledge check: loops",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-knowledge-check-loops.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "9. Functions",
+        "description": "Split programs into functions, understand parameters, scope and lifetime, and write recursive functions.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Defining and calling functions",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-defining-and-calling-functions.md",
+                "durationMinutes": 30
+              },
+              {
+                "key": "m09-l02",
+                "title": "Scope, static variables and recursion",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-scope-static-variables-and-recursion.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Hands-on exercises: functions",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-hands-on-exercises-functions.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-code-examples.txt",
+                    "title": "Module 9 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Knowledge check: functions",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-knowledge-check-functions.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "10. Arrays",
+        "description": "Store sequences of values in arrays, pass them to functions, use two-dimensional arrays, and sort and search.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "One-dimensional arrays",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-one-dimensional-arrays.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/array-memory.png",
+                    "title": "Diagram: array memory"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=YdSycMcxvY0",
+                    "title": "Video: Arrays (CS50 Shorts)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Arrays, functions, sorting and searching",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-arrays-functions-sorting-and-searching.md",
+                "durationMinutes": 40
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Hands-on exercises: arrays",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-hands-on-exercises-arrays.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-code-examples.txt",
+                    "title": "Module 10 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Knowledge check: arrays",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-knowledge-check-arrays.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "11. Strings",
+        "description": "Work with C strings as null-terminated character arrays, use the string library, and copy text without overflowing a buffer.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "C strings",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-c-strings.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/string-memory.png",
+                    "title": "Diagram: string memory"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/c/string/byte",
+                    "title": "C reference: null-terminated byte strings"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "The string library and safe copying",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-the-string-library-and-safe-copying.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Hands-on exercises: strings",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-hands-on-exercises-strings.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-code-examples.txt",
+                    "title": "Module 11 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Knowledge check: strings",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-knowledge-check-strings.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "12. Pointers",
+        "description": "Understand addresses and pointers, pass variables by pointer, use pointer arithmetic, and avoid the classic pointer errors.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Addresses and pointers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-addresses-and-pointers.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/pointer-memory.png",
+                    "title": "Diagram: pointer memory"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=XISnO2YhnsY",
+                    "title": "Video: Pointers (CS50 Shorts)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=2GDiXG5RfNE",
+                    "title": "Video: Introduction to pointers (Portfolio Courses)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=MIL2BK02X8A",
+                    "title": "Video: Pointers in C for absolute beginners, full course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Pointers and functions",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-pointers-and-functions.md",
+                "durationMinutes": 35
+              },
+              {
+                "key": "m12-l03",
+                "title": "Pointer arithmetic, arrays and strings",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-pointer-arithmetic-arrays-and-strings.md",
+                "durationMinutes": 40
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Hands-on exercises: pointers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-hands-on-exercises-pointers.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-code-examples.txt",
+                    "title": "Module 12 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m12-l05",
+                "title": "Knowledge check: pointers",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-knowledge-check-pointers.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "13. Structures and Unions",
+        "description": "Group related data with structures, name types with typedef, and use enumerations and unions.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Structures",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-structures.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/struct-layout.png",
+                    "title": "Diagram: struct layout"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=E4lb2gkyXr8",
+                    "title": "Video: Structures (CS50 Shorts)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=e9OXqEPF-5M",
+                    "title": "Video: Structs in C are easy (Bro Code)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "typedef, enumerations and unions",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-typedef-enumerations-and-unions.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Hands-on exercises: structures and unions",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-hands-on-exercises-structures-and-unions.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-code-examples.txt",
+                    "title": "Module 13 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Knowledge check: structures and unions",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-knowledge-check-structures-and-unions.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "14. Dynamic Memory Allocation",
+        "description": "Allocate and release heap memory with malloc, calloc, realloc and free, and learn the memory bugs that C programmers must avoid.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "malloc, calloc and free",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-malloc-calloc-and-free.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/memory-layout.png",
+                    "title": "Diagram: memory layout"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "files/img/malloc-free.png",
+                    "title": "Diagram: malloc free"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/c/memory",
+                    "title": "C reference: dynamic memory management"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://man7.org/linux/man-pages/man3/malloc.3.html",
+                    "title": "Linux man page: malloc, free, calloc, realloc"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=9uhSYDY4sxA",
+                    "title": "Video: Dynamic memory allocation (CS50)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "realloc, memory bugs and the tools that find them",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-realloc-memory-bugs-and-the-tools-that-find-them.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=SCkynYVIkRU",
+                    "title": "Video: Dynamic memory allocation in C (Intellipaat)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Hands-on exercises: dynamic memory",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-hands-on-exercises-dynamic-memory.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-code-examples.txt",
+                    "title": "Module 14 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m14-l04",
+                "title": "Knowledge check: dynamic memory",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-knowledge-check-dynamic-memory.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "15. File Handling",
+        "description": "Read and write text and binary files, move around a file, and handle errors.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Text files",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-text-files.md",
+                "durationMinutes": 35,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/img/file-io.png",
+                    "title": "Diagram: file io"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://man7.org/linux/man-pages/man3/fopen.3.html",
+                    "title": "Linux man page: fopen"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=HQNsriyMhtY",
+                    "title": "Video: File access basics (Portfolio Courses)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "Binary files, seeking and error handling",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-binary-files-seeking-and-error-handling.md",
+                "durationMinutes": 40
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Hands-on exercises: files",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-hands-on-exercises-files.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-code-examples.txt",
+                    "title": "Module 15 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Knowledge check: files",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-knowledge-check-files.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "16. Preprocessor and Header Files",
+        "description": "Use the preprocessor, write safe macros, and organise a program into header and source files.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Core concepts",
+            "description": "The ideas of the module, each with complete programs and expected output.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "The preprocessor and macros",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-the-preprocessor-and-macros.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://en.cppreference.com/w/c/preprocessor",
+                    "title": "C reference: preprocessor"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "Header files and multi-file programs",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-header-files-and-multi-file-programs.md",
+                "durationMinutes": 35
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Hands-on practice",
+            "description": "Exercises to type, compile and extend, with worked solutions.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Hands-on exercises: preprocessor and headers",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-hands-on-exercises-preprocessor-and-headers.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-code-examples.txt",
+                    "title": "Module 16 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Knowledge check",
+            "description": "Questions to test your understanding, with an answer key.",
+            "lessons": [
+              {
+                "key": "m16-l04",
+                "title": "Knowledge check: preprocessor and headers",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-knowledge-check-preprocessor-and-headers.md",
+                "durationMinutes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "17. Debugging and Practical Applications",
+        "description": "Find and fix bugs with warnings, assertions, gdb and sanitizers, then design and build a complete Contact Book application.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Debug, plan and build",
+            "description": "Debugging techniques, then the design and implementation of a complete program.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Debugging techniques",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-debugging-techniques.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://sourceware.org/gdb/documentation/",
+                    "title": "GDB documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://valgrind.org/docs/manual/quick-start.html",
+                    "title": "Valgrind quick start guide"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+                    "title": "AddressSanitizer documentation"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=G4OIp_5fF1A",
+                    "title": "Video: GDB (CS50 Shorts)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=VtkMZjvvKaU",
+                    "title": "Video: Debugging (CS50 Shorts)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "Project brief and design: Contact Book",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-project-brief-and-design-contact-book.md",
+                "durationMinutes": 35
+              },
+              {
+                "key": "m17-l03",
+                "title": "Build the Contact Book",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-build-the-contact-book.md",
+                "durationMinutes": 60
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Extend",
+            "description": "Extension tasks that add features and practise new skills.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Extension tasks",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-extension-tasks.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-code-examples.txt",
+                    "title": "Module 17 code examples (text)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Review",
+            "description": "Check your work against a checklist and reflect on what you learned.",
+            "lessons": [
+              {
+                "key": "m17-l05",
+                "title": "Project review checklist",
+                "type": "text",
+                "bodyFile": "lessons/m17/l05-project-review-checklist.md",
+                "durationMinutes": 20
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

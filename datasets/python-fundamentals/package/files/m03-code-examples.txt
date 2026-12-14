@@ -1,0 +1,164 @@
+# Module 3: Operators and Expressions - code examples
+# Python Fundamentals (AgnoHire). Original material written for this course.
+# Save a block as a .py file (for example example.py) and run: python example.py
+
+# ======================================================================
+# Arithmetic operators and precedence - example 1
+# ======================================================================
+print(7 + 2, 7 - 2, 7 * 2)
+print(7 / 2, 7 // 2, 7 % 2, 7 ** 2)
+print(8 / 2)
+print(-7 // 2, -7 % 2)
+
+# ======================================================================
+# Arithmetic operators and precedence - example 2
+# ======================================================================
+total_minutes = 135
+hours = total_minutes // 60
+minutes = total_minutes % 60
+print(f"{hours} h {minutes} min")
+
+number = 14
+print("even" if number % 2 == 0 else "odd")
+
+# ======================================================================
+# Arithmetic operators and precedence - example 3
+# ======================================================================
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 ** 3 ** 2)
+print(-2 ** 2)
+print(10 - 4 - 3)
+
+# ======================================================================
+# Arithmetic operators and precedence - example 4
+# ======================================================================
+count = 10
+count += 5
+count -= 3
+count *= 2
+count //= 4
+count **= 2
+print(count)
+
+# ======================================================================
+# Arithmetic operators and precedence - example 5
+# ======================================================================
+print(abs(-9), round(3.14159, 2), pow(2, 10))
+print(divmod(17, 5))
+print(min(4, 9, 2), max(4, 9, 2), sum([1, 2, 3]))
+
+# ======================================================================
+# Arithmetic operators and precedence - example 6
+# ======================================================================
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))
+print(abs((0.1 + 0.2) - 0.3) < 1e-9)
+
+# ======================================================================
+# Comparison, logical and membership operators - example 1
+# ======================================================================
+a = 12
+b = 20
+print(a == b, a != b)
+print(a < b, a > b)
+print(a <= 12, b >= 21)
+
+# ======================================================================
+# Comparison, logical and membership operators - example 2
+# ======================================================================
+age = 25
+print(18 <= age < 30)
+print(1 < 5 < 3)
+
+# ======================================================================
+# Comparison, logical and membership operators - example 3
+# ======================================================================
+age = 20
+has_id = True
+print(age >= 18 and has_id)
+print(age < 18 or has_id)
+print(not has_id)
+
+# ======================================================================
+# Comparison, logical and membership operators - example 4
+# ======================================================================
+print(0 and 5)
+print(3 and 5)
+print("" or "default")
+print("name" or "default")
+
+values = []
+print(len(values) > 0 and values[0] > 10)
+
+# ======================================================================
+# Comparison, logical and membership operators - example 5
+# ======================================================================
+print("py" in "python")
+print("z" not in "python")
+print(3 in [1, 2, 3])
+print("b" in {"a": 1, "b": 2})
+
+# ======================================================================
+# Comparison, logical and membership operators - example 6
+# ======================================================================
+x = [1, 2]
+y = [1, 2]
+z = x
+print(x == y, x is y, x is z)
+
+value = None
+print(value is None)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 1
+# ======================================================================
+seconds = 5000
+hours = seconds // 3600
+minutes = (seconds % 3600) // 60
+secs = seconds % 60
+print(f"{hours} h {minutes} m {secs} s")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 2
+# ======================================================================
+n = 27
+print("even" if n % 2 == 0 else "odd")
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 3
+# ======================================================================
+print(2 + 3 * 4 ** 2 / 8 - 1)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 4
+# ======================================================================
+marks = [72, 85, 90]
+average = sum(marks) / len(marks)
+print(round(average, 1))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 5
+# ======================================================================
+year = 2024
+print(year % 4 == 0 and (year % 100 != 0 or year % 400 == 0))
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 6
+# ======================================================================
+score = 73
+print(0 <= score <= 100)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 7
+# ======================================================================
+items = []
+print(len(items) > 0 and items[0] > 10)
+
+# ======================================================================
+# Hands-on exercises (solutions) - example 8
+# ======================================================================
+vowels = "aeiou"
+letter = "E"
+print(letter.lower() in vowels)
+

@@ -1,0 +1,193 @@
+SQL-101 SQL and Database Programming - Module 1: Getting Started with Databases and PostgreSQL
+Every example of this module. Save each block under the file name shown and run it.
+
+=== A first query without tables [m01-l01-c1]  ===
+-- SQL can evaluate expressions directly.
+SELECT 'Hello, database!' AS greeting,
+       2 + 3 * 4          AS arithmetic,
+       upper('sql')       AS shouting;
+
+=== Students, courses and a many-to-many relationship [m01-l02-c1]  ===
+CREATE TABLE students (
+    student_id integer PRIMARY KEY,          -- surrogate primary key
+    name       text NOT NULL,
+    email      text NOT NULL UNIQUE          -- natural candidate key
+);
+
+CREATE TABLE courses (
+    course_code text PRIMARY KEY,            -- natural primary key
+    title       text NOT NULL
+);
+
+-- Junction table: one row per (student, course) pair.
+CREATE TABLE enrolments (
+    student_id  integer REFERENCES students (student_id),
+    course_code text    REFERENCES courses (course_code),
+    PRIMARY KEY (student_id, course_code)
+);
+
+INSERT INTO students VALUES
+    (1, 'Asha Rao',   'asha@example.edu'),
+    (2, 'Ben Okafor', 'ben@example.edu');
+
+INSERT INTO courses VALUES
+    ('DB101', 'Databases'),
+    ('PH110', 'Mechanics');
+
+INSERT INTO enrolments VALUES
+    (1, 'DB101'), (1, 'PH110'), (2, 'DB101');
+
+-- Who takes which course?
+SELECT s.name, c.title
+FROM enrolments e
+JOIN students s ON s.student_id = e.student_id
+JOIN courses  c ON c.course_code = e.course_code
+ORDER BY s.name, c.title;
+
+=== Referential integrity refuses an orphan row [m01-l02-c2]  ===
+CREATE TABLE students (
+    student_id integer PRIMARY KEY,
+    name       text NOT NULL
+);
+
+CREATE TABLE enrolments (
+    student_id  integer NOT NULL REFERENCES students (student_id),
+    course_code text    NOT NULL
+);
+
+INSERT INTO students VALUES (1, 'Asha Rao');
+INSERT INTO enrolments VALUES (1, 'DB101');
+
+SELECT * FROM enrolments;
+
+-- Student 99 does not exist: the foreign key rejects the row.
+INSERT INTO enrolments VALUES (99, 'DB101');
+
+=== Check the server major version [m01-l03-c1]  ===
+-- server_version_num is e.g. 160004 for 16.4; dividing by 10000 keeps the major version.
+SELECT current_setting('server_version_num')::integer / 10000 AS major_version;
+
+-- The database encoding should be UTF8 so any language's text can be stored.
+SELECT pg_encoding_to_char(encoding) AS encoding
+FROM pg_database
+WHERE datname = current_database();
+
+=== Create, fill and query a table [m01-l04-c1]  ===
+/* My first script: a tiny course catalogue. */
+CREATE TABLE courses (
+    code    text,
+    title   text,
+    credits integer
+);
+
+INSERT INTO courses (code, title, credits) VALUES
+    ('DB101', 'Databases', 4),
+    ('PH110', 'Mechanics', 3),
+    ('HI120', 'World History', 2);
+
+SELECT code, title, credits
+FROM courses
+ORDER BY code;
+
+SELECT title
+FROM courses
+WHERE credits >= 3
+ORDER BY title;
+
+=== Reading a syntax error [m01-l04-c2]  ===
+CREATE TABLE courses (code text, title text);
+INSERT INTO courses VALUES ('DB101', 'Databases');
+
+-- Typo: FORM instead of FROM.
+SELECT title FORM courses;
+
+SELECT 'this line never runs';
+
+=== Solution: expressions [m01-l05-c1]  ===
+SELECT upper('Maya Lin')   AS name_upper,
+       length('Maya Lin')  AS name_length,
+       17 % 5              AS remainder;
+
+=== Solution: product catalogue sorted by price [m01-l05-c2]  ===
+CREATE TABLE products (sku text, name text, price numeric(8,2));
+
+INSERT INTO products VALUES
+    ('KB-01', 'Keyboard', 49.90),
+    ('MS-02', 'Mouse',    19.50),
+    ('MN-03', 'Monitor', 189.00);
+
+SELECT sku, name, price
+FROM products
+ORDER BY price DESC;
+
+=== Solution: gym bookings [m01-l05-c3]  ===
+CREATE TABLE members (
+    member_id integer PRIMARY KEY,
+    name      text NOT NULL
+);
+
+CREATE TABLE gym_classes (
+    class_id integer PRIMARY KEY,
+    name     text NOT NULL
+);
+
+CREATE TABLE bookings (
+    member_id integer REFERENCES members (member_id),
+    class_id  integer REFERENCES gym_classes (class_id),
+    PRIMARY KEY (member_id, class_id)
+);
+
+INSERT INTO members VALUES (1, 'Leila'), (2, 'Tom');
+INSERT INTO gym_classes VALUES (10, 'Spin'), (20, 'Yoga');
+INSERT INTO bookings VALUES (1, 10), (1, 20), (2, 20);
+
+SELECT m.name AS member, c.name AS class
+FROM bookings b
+JOIN members m     ON m.member_id = b.member_id
+JOIN gym_classes c ON c.class_id = b.class_id
+ORDER BY m.name, c.name;
+
+=== Reference solution: book collection [m01-l07-a1]  ===
+-- Books I own.
+CREATE TABLE books (
+    book_id        integer PRIMARY KEY,
+    title          text    NOT NULL,
+    author         text    NOT NULL,
+    published_year integer
+);
+
+-- Friends who borrow books.
+CREATE TABLE friends (
+    friend_id integer PRIMARY KEY,
+    name      text    NOT NULL
+);
+
+-- One row per loan; both columns reference the tables above.
+CREATE TABLE loans (
+    book_id   integer NOT NULL REFERENCES books (book_id),
+    friend_id integer NOT NULL REFERENCES friends (friend_id),
+    PRIMARY KEY (book_id, friend_id)
+);
+
+-- Sample data.
+INSERT INTO books VALUES
+    (1, 'Pride and Prejudice', 'Jane Austen', 1813),
+    (2, 'Emma', 'Jane Austen', 1815),
+    (3, 'Things Fall Apart', 'Chinua Achebe', 1958),
+    (4, 'The Left Hand of Darkness', 'Ursula K. Le Guin', 1969);
+
+INSERT INTO friends VALUES (1, 'Priya'), (2, 'Daniel');
+
+INSERT INTO loans VALUES (1, 1), (3, 1), (4, 2);
+
+-- Report 1: the collection, by author and title.
+SELECT author, title, published_year
+FROM books
+ORDER BY author, title;
+
+-- Report 2: who has which book.
+SELECT f.name AS friend, b.title
+FROM loans l
+JOIN friends f ON f.friend_id = l.friend_id
+JOIN books   b ON b.book_id = l.book_id
+ORDER BY f.name, b.title;
