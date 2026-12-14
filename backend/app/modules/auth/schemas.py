@@ -49,6 +49,8 @@ class ProfileOut(CamelModel):
     roles: list[RoleOut]
     permissions: list[str]
     must_change_password: bool = False
+    # The plan summary (informational in Phase 1: nothing is hidden or refused because of it).
+    entitlements: dict[str, Any] | None = None
 
 
 class SessionData(ProfileOut):

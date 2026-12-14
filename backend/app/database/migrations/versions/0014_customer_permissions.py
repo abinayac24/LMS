@@ -93,4 +93,3 @@ def downgrade() -> None:
         WHERE code LIKE 'customer.%';
         """
     )
-

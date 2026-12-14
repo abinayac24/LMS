@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from app.authz.context import AuthContext
 from app.authz.permissions import P
 from app.core.errors import ForbiddenError, ValidationFailedError
+from app.entitlements import limits
 from app.modules.crud.toolkit import audit, integrity_to_conflict
 from app.modules.institution.models import Campus, Department
 from app.modules.lms.models import Course, CourseCategory
@@ -33,6 +34,7 @@ async def check_placement_scope(
 
 async def create_course(ctx: AuthContext, body: CourseCreate) -> Course:
     """Create a draft course. Flushes and audits; the caller commits."""
+    await limits.ensure_capacity(ctx.db, ctx.tenant_id, ctx.user_type, "max_courses")
     # Validate ABAC scope on creation (e.g. Department Head cannot create outside their department)
     await check_placement_scope(ctx, body.department_id, body.campus_id)
 

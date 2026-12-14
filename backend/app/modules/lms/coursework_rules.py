@@ -89,7 +89,8 @@ async def staff_submission_file_allowed(ctx: AuthContext, file: ContentFile) -> 
     student_id = await ctx.db.scalar(
         select(AssignmentSubmission.student_id)
         .join(
-            AssignmentSubmissionFile, AssignmentSubmissionFile.submission_id == AssignmentSubmission.id
+            AssignmentSubmissionFile,
+            AssignmentSubmissionFile.submission_id == AssignmentSubmission.id,
         )
         .where(AssignmentSubmissionFile.file_id == file.id)
     )

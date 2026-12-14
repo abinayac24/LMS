@@ -62,7 +62,7 @@ async def bind_platform(session: AsyncSession) -> None:
     Sets the transaction-local ``app.platform`` flag that the platform tables' RLS policies and the
     tenant-provisioning functions require. It does NOT select a tenant: tenant tables stay
     invisible until ``switch_tenant`` / ``bind_tenant`` names one explicitly. Only call this after
-    authenticating a platform administrator (``modules/platform/deps.py``) or from the bootstrap
+    authenticating the Super Admin console's service call (``modules/console/deps.py``) or from the bootstrap
     script.
     """
     session.sync_session.info[_PLATFORM_KEY] = True

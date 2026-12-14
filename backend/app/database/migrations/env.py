@@ -1,10 +1,9 @@
 """Alembic environment. RLS policies are versioned as SQL inside migrations (ADR-0004)."""
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
-
 from app.core.config import get_settings
 from app.database.base import Base
+from sqlalchemy import engine_from_config, pool
 
 config = context.config
 _migration_url = get_settings().migration_database_url

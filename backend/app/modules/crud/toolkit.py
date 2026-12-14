@@ -123,7 +123,11 @@ def integrity_to_conflict(
     text = str(exc.orig)
     match = _CONSTRAINT.search(text)
     name = match.group(1) if match else ""
+    if name == "tenant_plan_limit":  # people limit backstop, migration 0027
+        return ConflictError("This is not available right now.", code="PLAN_LIMIT_REACHED")
     if name in messages:
+        if name == "tenant_campus_limit":  # set by the Super Admin console; see migration 0024
+            return ConflictError(messages[name], code="CAMPUS_LIMIT_REACHED")
         return ConflictError(
             messages[name], code="DUPLICATE" if name.startswith("uq_") else "CONFLICT"
         )

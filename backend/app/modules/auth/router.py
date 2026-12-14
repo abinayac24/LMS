@@ -16,6 +16,8 @@ from app.authz.context import AuthContext
 from app.authz.dependencies import public_endpoint, require_authenticated
 from app.core.config import Settings
 from app.core.responses import Envelope, ok
+from app.entitlements import profile as entitlements_profile
+from app.entitlements import resolver as entitlements_resolver
 from app.modules.audit.service import RequestMeta
 from app.modules.auth import service
 from app.modules.auth.cookies import clear_refresh_cookie, set_refresh_cookie
@@ -72,6 +74,9 @@ async def login(
         portal=portal_of(request),
     )
     set_refresh_cookie(response, settings, refresh_token, portal_of(request))
+    data.entitlements = entitlements_profile.build_block(
+        await entitlements_resolver.load(request.app, tenant.id), data.user.user_type
+    )
     return ok(data.model_dump(by_alias=True))
 
 
@@ -95,6 +100,9 @@ async def refresh(
         db, request.app.state.redis, settings, tenant, meta, refresh_token=token, portal=portal
     )
     set_refresh_cookie(response, settings, new_token, portal)
+    data.entitlements = entitlements_profile.build_block(
+        await entitlements_resolver.load(request.app, tenant.id), data.user.user_type
+    )
     return ok(data.model_dump(by_alias=True))
 
 
@@ -121,7 +129,7 @@ async def logout(
 
 
 @router.get("/me", response_model=Envelope[ProfileOut], summary="Current user, roles, permissions")
-async def me(ctx: AuthContext = Depends(require_authenticated)) -> dict[str, Any]:
+async def me(request: Request, ctx: AuthContext = Depends(require_authenticated)) -> dict[str, Any]:
     profile = await service.build_profile(
         ctx.db,
         ctx.authz,
@@ -132,6 +140,8 @@ async def me(ctx: AuthContext = Depends(require_authenticated)) -> dict[str, Any
         user_type=ctx.user_type,
         must_change_password=ctx.must_change_password,
     )
+    snapshot = await entitlements_resolver.load(request.app, ctx.tenant.id)
+    profile.entitlements = entitlements_profile.build_block(snapshot, ctx.user_type)
     return ok(profile.model_dump(by_alias=True))
 
 

@@ -56,7 +56,11 @@ def upgrade() -> None:
         " ALTER TABLE role_permissions NO FORCE ROW LEVEL SECURITY"
     )
     for code, description in NEW_PERMISSIONS:
-        _run("INSERT INTO permissions (code, description) VALUES (:code, :d)", code=code, d=description)
+        _run(
+            "INSERT INTO permissions (code, description) VALUES (:code, :d)",
+            code=code,
+            d=description,
+        )
         result = _run(
             "INSERT INTO role_permissions (role_id, permission_id)"
             " SELECT r.id, p.id FROM roles r, permissions p"

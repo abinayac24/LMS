@@ -19,6 +19,7 @@ from app.core.config import Settings
 from app.core.context import get_correlation_id
 from app.core.errors import ForbiddenError, TenantError, UnauthorizedError
 from app.db.tenant_context import bind_tenant
+from app.entitlements.enforce import enforce_request
 from app.modules.audit.service import RequestMeta
 from app.modules.auth.tokens import AccessClaims, decode_access_token
 from app.modules.identity.repository import load_active_member
@@ -139,6 +140,11 @@ async def build_auth_context(
                 "You must change your temporary password before continuing",
                 code="PASSWORD_CHANGE_REQUIRED",
             )
+
+    # Plan enforcement (Phase 4): a no-op unless the institution's enforcement switch is on. Runs here
+    # because the rule depends on who is asking (staff or student). Sign-in, /auth/me and the other
+    # ungated routes are never refused (see entitlements.catalog.features_for).
+    await enforce_request(request, tenant, member.user_type)
 
     structlog.contextvars.bind_contextvars(tenant_id=str(tenant.id), user_id=str(claims.user_id))
     authz = build_authorizer(

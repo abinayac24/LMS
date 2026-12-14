@@ -376,6 +376,10 @@ SPECS: list[Spec] = [
         messages={
             "uq_campuses_tenant_code": "A campus with this code already exists",
             "uq_campuses_one_primary": "Another campus is already the primary campus",
+            "tenant_campus_limit": (
+                "This institution has reached the number of campuses its plan allows. "
+                "Ask the platform administrator to raise the limit."
+            ),
         },
         perms={
             "read": P.CAMPUS_VIEW,

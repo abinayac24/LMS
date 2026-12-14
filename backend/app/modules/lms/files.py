@@ -31,6 +31,7 @@ from app.core.errors import (
 )
 from app.core.responses import Envelope, ok
 from app.core.storage import ObjectStorage, StorageLimitExceeded, get_storage, tenant_key
+from app.entitlements import limits
 from app.modules.crud.ratelimit import write_rate_limit
 from app.modules.crud.toolkit import audit
 from app.modules.lms.common import course_for, user_names
@@ -48,8 +49,8 @@ from app.modules.lms.models import (
     ContentFilePart,
     CourseLessonResource,
 )
-from app.modules.people.models import StudentProfile
 from app.modules.lms.schemas import FileAccessIn, FileAccessOut, FileDeclareIn, FileOut, PartOut
+from app.modules.people.models import StudentProfile
 
 router = APIRouter(tags=["lms-files"])
 
@@ -216,6 +217,7 @@ async def declare_file(
             f"{kind.category.capitalize()} files can be at most {limit // (1024 * 1024)} MB.",
             code="FILE_TOO_LARGE",
         )
+    await limits.ensure_upload(ctx.db, ctx.tenant_id, ctx.user_type, body.size_bytes)  # plan limits
     storage = storage_for(request)
     await _purge_stale(ctx, storage, course_id)
 

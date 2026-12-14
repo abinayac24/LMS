@@ -1,0 +1,605 @@
+/*
+ * Payment stage styles, ported from the approved "payment v2" prototype.
+ *
+ * Everything is scoped under .ps-root / .ps-overlay so nothing leaks into the rest of the app
+ * (the prototype used a global reset). The card, wave and receipt colours are the prototype's own
+ * brand visuals and are kept as local --ps-* variables on purpose; page chrome (text, borders,
+ * surfaces) reuses the Arctic theme tokens. Font: Inter, already bundled (@fontsource-variable/inter).
+ */
+.ps-root,
+.ps-overlay {
+  --ps-blue: #3b82f6;
+  --ps-blue-dark: #2563eb;
+  --ps-green: #22c55e;
+  --ps-red: #ef4444;
+  --ps-amber: #f59e0b;
+  --ps-card-from: #5b8dfa;
+  --ps-card-to: #3864f1;
+  --ps-ink: #111827;
+  --ps-grey: #6b7280;
+  --ps-line: #e5e7eb;
+  font-family: "Inter Variable", "Inter", sans-serif;
+}
+.ps-root *,
+.ps-overlay * {
+  box-sizing: border-box;
+}
+.ps-root h2,
+.ps-overlay h2 {
+  margin: 0;
+}
+.ps-root p,
+.ps-overlay p {
+  margin: 0;
+}
+
+/* ---------- Layout ---------- */
+.ps-root {
+  display: flex;
+  gap: 48px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+.ps-left {
+  width: 450px;
+}
+.ps-right {
+  width: 380px;
+}
+.ps-h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px !important;
+  color: var(--ps-ink);
+}
+
+/* Method tabs (display of what the hosted window offers) */
+.ps-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ps-tab {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--ps-line);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  height: 84px;
+}
+.ps-tab-icon {
+  color: var(--ps-blue);
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+}
+.ps-tab-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ps-ink);
+}
+.ps-subtitle {
+  font-size: 13px;
+  color: var(--ps-grey);
+  margin-bottom: 16px !important;
+}
+
+/* Order form box */
+.ps-form {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #f3f4f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ps-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: #4b5563;
+}
+.ps-line-total {
+  border-top: 1px dashed #d1d5db;
+  padding-top: 14px;
+  font-weight: 600;
+  color: var(--ps-ink);
+  font-size: 16px;
+}
+.ps-note {
+  font-size: 12px;
+  color: var(--ps-grey);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Buttons */
+.ps-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+.ps-btn-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 24px;
+  background: transparent;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ps-btn-back:hover {
+  background: #f3f4f6;
+}
+.ps-btn-finish {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 32px;
+  border: none;
+  border-radius: 24px;
+  background: var(--ps-blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+}
+.ps-btn-finish:hover {
+  background: var(--ps-blue-dark);
+}
+.ps-btn-back:focus-visible,
+.ps-btn-finish:focus-visible {
+  outline: 2px solid var(--ps-blue-dark);
+  outline-offset: 2px;
+}
+
+/* Accordions (right column) */
+.ps-accordion {
+  border: 1px solid #f3f4f6;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: white;
+  overflow: hidden;
+}
+.ps-accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 14px;
+}
+.ps-accordion-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ps-grey);
+}
+.ps-accordion-body {
+  padding: 0 16px 24px 16px;
+  border-top: 1px solid #f3f4f6;
+}
+.ps-pm-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+.ps-pm-icon {
+  color: #9ca3af;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Card ---------- */
+.ps-card-scene {
+  width: 100%;
+  max-width: 420px;
+  height: 200px;
+  perspective: 1000px;
+}
+.ps-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+.ps-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.15) 35%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(135deg, var(--ps-card-from), var(--ps-card-to));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+.ps-card-face::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -50px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+}
+.ps-card-face::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  left: -40px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+}
+.ps-card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+.ps-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.ps-chip {
+  width: 44px;
+  height: 32px;
+  background: linear-gradient(135deg, #e4c466 0%, #b78e2a 100%);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+.ps-chip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.3);
+  transform: translateY(-50%);
+}
+.ps-chip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28%;
+  right: 28%;
+  border-left: 1px solid rgba(0, 0, 0, 0.3);
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+}
+.ps-wifi {
+  width: 24px;
+  height: 24px;
+  opacity: 0.8;
+  transform: rotate(90deg);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+.ps-card-logo {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.ps-card-number {
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4), -1px -1px 1px rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+  font-family: monospace;
+  white-space: nowrap;
+}
+.ps-card-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ps-card-group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.ps-card-group:first-child {
+  flex: 1;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.ps-card-label {
+  font-size: 9px;
+  opacity: 0.5;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ps-card-value {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Overlay (card travels here) ---------- */
+.ps-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 249, 253, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.ps-centered-card {
+  width: 420px;
+  height: 240px;
+  margin-bottom: 40px;
+  perspective: 1000px;
+  filter: drop-shadow(0 20px 40px rgba(59, 130, 246, 0.3));
+}
+.ps-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ps-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ps-ink);
+  margin-bottom: 12px !important;
+}
+.ps-subtitle-lg {
+  font-size: 15px;
+  color: var(--ps-grey);
+}
+.ps-spinner {
+  animation: ps-spin 1s linear infinite;
+  color: var(--ps-blue);
+  margin-bottom: 20px;
+}
+@keyframes ps-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animated wifi */
+.ps-wifi.animating .ps-wave-1 {
+  animation: ps-wifi-blink 1.2s infinite 0.2s;
+}
+.ps-wifi.animating .ps-wave-2 {
+  animation: ps-wifi-blink 1.2s infinite 0.4s;
+}
+.ps-wifi.animating .ps-wave-3 {
+  animation: ps-wifi-blink 1.2s infinite 0.6s;
+}
+.ps-wifi.animating .ps-wave-dot {
+  animation: ps-wifi-blink 1.2s infinite 0s;
+}
+@keyframes ps-wifi-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Radar pulse (processing) */
+.ps-radar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 14px;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  animation: ps-pulse 1.5s infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes ps-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 40px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* One-shot result waves: green = paid, red = failed, amber = cancelled */
+.ps-wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 14px;
+  z-index: -1;
+  pointer-events: none;
+}
+.ps-wave-green {
+  animation: ps-pulse-green 1s ease-out forwards;
+}
+.ps-wave-red {
+  animation: ps-pulse-red 1s ease-out forwards;
+}
+.ps-wave-amber {
+  animation: ps-pulse-amber 1s ease-out forwards;
+}
+@keyframes ps-pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+  }
+}
+@keyframes ps-pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+  }
+}
+@keyframes ps-pulse-amber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+  }
+}
+
+/* ---------- Receipt ---------- */
+.ps-success-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  z-index: 1; /* under the card (z-index 10) */
+}
+.ps-receipt-mask {
+  position: absolute;
+  bottom: 0;
+  left: -160px;
+  width: 320px;
+  height: 400px;
+  overflow: hidden;
+  z-index: 1;
+}
+.ps-receipt {
+  background: #fdfdfd;
+  width: 320px;
+  padding: 32px 24px 80px 24px;
+  box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  left: 0;
+  bottom: -450px;
+  font-family: "Courier New", Courier, monospace;
+  color: #333;
+}
+.ps-receipt::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: radial-gradient(circle, transparent, transparent 50%, #fdfdfd 50%, #fdfdfd 100%) 0 0 / 12px 6px repeat-x;
+}
+.ps-receipt-logo {
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.ps-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.ps-receipt-row span:last-child,
+.ps-receipt-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ps-receipt-dashed {
+  border-top: 1px dashed #999;
+  margin: 12px 0;
+}
+.ps-receipt-barcode {
+  font-family: monospace;
+  font-size: 26px;
+  text-align: center;
+  color: #111;
+  letter-spacing: 4px;
+  margin-top: 16px;
+  font-weight: bold;
+}
+.ps-receipt-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  margin-top: 12px;
+  font-style: italic;
+  font-family: "Inter Variable", "Inter", sans-serif;
+}
+
+/* ---------- Continue / Retry buttons on the overlay ---------- */
+.ps-result-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ---------- Reduced motion: no pulses, blinking, spinning or flipping ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ps-radar,
+  .ps-wave,
+  .ps-wifi.animating path,
+  .ps-wifi.animating circle {
+    animation: none !important;
+  }
+  .ps-spinner {
+    animation-duration: 3s;
+  }
+  .ps-card-inner {
+    transition: none;
+  }
+}

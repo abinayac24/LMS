@@ -15,15 +15,24 @@ x-backend-env: &backend-env
   BASE_DOMAIN: ${BASE_DOMAIN:-lms.localhost}
   DEV_TENANT_HEADER_ENABLED: ${DEV_TENANT_HEADER_ENABLED:-true}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
-  # Outgoing mail. Dev default: the Mailpit container below (inbox UI at http://localhost:8025).
-  SMTP_HOST: ${SMTP_HOST-mailpit}
-  SMTP_PORT: ${SMTP_PORT:-1025}
+  # Outgoing mail: real SMTP only (no Mailpit). Normally set per institution in the app
+  # (Institution > Email settings); SMTP_* here is the platform-wide fallback. Empty host = no mail,
+  # the admin sees a new account's temporary password once instead.
+  SMTP_HOST: ${SMTP_HOST-}
+  SMTP_PORT: ${SMTP_PORT:-587}
   SMTP_USERNAME: ${SMTP_USERNAME:-}
   SMTP_PASSWORD: ${SMTP_PASSWORD:-}
   SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
   SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
   MAIL_FROM: ${MAIL_FROM:-AgnoHire LMS <no-reply@lms.localhost>}
   LOGIN_URL_TEMPLATE: ${LOGIN_URL_TEMPLATE:-https://172.22.32.1/login}
+  # Shared secret of the Super Admin console's server-to-server link (/api/v1/internal/console).
+  # Empty = the link is closed (every call refused). Must equal AGNOHIRE_LMS_SERVICE_KEY in
+  # platform-console/.env.
+  PLATFORM_SERVICE_KEY: ${PLATFORM_SERVICE_KEY:-}
+  # The console API the "My plan" page asks for the plan list and requests (same key). A console that
+  # is down only hides those parts of the page.
+  CONSOLE_URL: ${CONSOLE_URL:-http://agnohire-lms-platform-api-1:8000}
   # Student invitations link to the separate Student Portal (HTTPS gateway port 8443 in development).
   STUDENT_LOGIN_URL_TEMPLATE: ${STUDENT_LOGIN_URL_TEMPLATE:-https://localhost:8443/login}
 
@@ -85,12 +94,6 @@ services:
       timeout: 5s
       retries: 10
 
-  mailpit:
-    image: axllent/mailpit:v1.21
-    ports:
-      - "127.0.0.1:8025:8025"   # web inbox
-      - "127.0.0.1:1025:1025"   # SMTP
-
   redis:
     image: redis:7-alpine
     ports:
@@ -122,8 +125,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-      mailpit:
-        condition: service_started
 
   worker:
     build: ./backend
@@ -138,8 +139,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-      mailpit:
-        condition: service_started
 
   frontend:
     build: ./frontend
@@ -184,6 +183,105 @@ services:
     depends_on:
       - backend
 
+  # ---- Super Admin console (port 5172) ------------------------------------------------------
+  # The code lives in ./platform-console (its own backend + frontend: different Python / React /
+  # router versions and same-named packages, so it is NOT merged into ./backend or ./frontend).
+  # It shares this Postgres (schema `platform`, roles agnohire_*) and reaches the LMS through the
+  # signed link (PLATFORM_SERVICE_KEY == AGNOHIRE_LMS_SERVICE_KEY). Its secrets: ./platform-console/.env
+  platform-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:16390:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  platform-api:
+    build:
+      context: ./platform-console/backend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    working_dir: /app
+    env_file: ./platform-console/.env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "127.0.0.1:8011:8000"
+    volumes:
+      - ./platform-console/backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      platform-redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+  platform-worker:
+    build:
+      context: ./platform-console/backend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    working_dir: /app
+    env_file: ./platform-console/.env
+    command: python -m app.workers.runner
+    volumes:
+      - ./platform-console/backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      platform-redis:
+        condition: service_healthy
+
+  platform-portal:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      VITE_API_PROXY_TARGET: http://platform-api:8000
+    # Reinstall only when package-lock.json changed since the last install (stamp kept in the volume).
+    command: sh -c "cmp -s package-lock.json node_modules/.lock || (npm ci --no-audit --no-fund && cp package-lock.json node_modules/.lock); npm run dev -- --host 0.0.0.0 --port 5172 --strictPort"
+    ports:
+      - "5172:5172"
+    volumes:
+      - ./platform-console/frontend:/app
+      - platform_portal_node_modules:/app/node_modules
+    depends_on:
+      - platform-api
+
+  # One-off tools (docker compose --profile tools run --rm <service> ...):
+  #   platform-migrate    upgrade head   builds ONLY schema `platform` (separate Alembic chain)
+  #   platform-bootstrap                 issues the first Super Admin's one-time setup link
+  platform-migrate:
+    profiles: ["tools"]
+    build:
+      context: ./platform-console/backend
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    env_file: ./platform-console/.env
+    entrypoint: ["alembic", "-c", "platform_schema/alembic.ini"]
+    volumes:
+      - ./platform-console/backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  platform-bootstrap:
+    profiles: ["tools"]
+    build:
+      context: ./platform-console/backend
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    env_file: ./platform-console/.env
+    entrypoint: ["python", "-m", "scripts.bootstrap_super_admin"]
+    volumes:
+      - ./platform-console/backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 networks:
   default:
     ipam:
@@ -196,3 +294,4 @@ volumes:
   lms_files:
   caddy_data:
   caddy_config:
+  platform_portal_node_modules:

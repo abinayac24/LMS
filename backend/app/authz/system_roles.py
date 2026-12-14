@@ -335,7 +335,12 @@ AUDITOR = SystemRole(
     permissions=tuple(
         p.key
         for p in PERMISSIONS
-        if p.key.endswith((".read", ".view")) or p.key == P.DASHBOARD_VIEW
+        if (p.key.endswith((".read", ".view")) or p.key == P.DASHBOARD_VIEW)
+        and p.key
+        not in (
+            P.PLAN_VIEW,
+            P.PLAN_PURCHASE,
+        )  # the plan and its billing are for the institution admin only
     ),
     assignable_scope="tenant",
     user_type="staff",

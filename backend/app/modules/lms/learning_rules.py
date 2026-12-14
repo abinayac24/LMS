@@ -67,7 +67,9 @@ async def student_may_see_course(ctx: AuthContext, course: Course) -> bool:
 ACCESS_WRITE_THROTTLE = "10 seconds"
 
 
-async def record_lesson_access(ctx: AuthContext, student_id: uuid.UUID, lesson_id: uuid.UUID) -> None:
+async def record_lesson_access(
+    ctx: AuthContext, student_id: uuid.UUID, lesson_id: uuid.UUID
+) -> None:
     """Upsert the student's last-accessed time. Callers must have passed the visibility checks.
     Writes into ``student_lesson_activity`` only; never touches ``lesson_progress``."""
     stmt = insert(StudentLessonActivity).values(

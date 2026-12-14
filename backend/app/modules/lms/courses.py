@@ -13,6 +13,7 @@ from app.authz.permissions import P
 from app.authz.types import ResourceRef
 from app.core.errors import ConflictError, NotFoundError, ValidationFailedError
 from app.core.responses import Envelope, ok
+from app.entitlements import limits
 from app.modules.crud import idempotency as idem
 from app.modules.crud.export import export_csv
 from app.modules.crud.ratelimit import write_rate_limit
@@ -544,6 +545,9 @@ async def restore_course(
 
     if course.status != "archived":
         raise ConflictError("Course is not archived", code="NOT_ARCHIVED")
+
+    # An archived course does not count against the plan; restoring it does.
+    await limits.ensure_capacity(ctx.db, ctx.tenant_id, ctx.user_type, "max_courses")
 
     course.status = "draft"
     course.version += 1

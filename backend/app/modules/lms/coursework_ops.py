@@ -80,13 +80,18 @@ async def _transition(
     await ctx.db.flush()
     await ctx.db.refresh(a)
     await audit(
-        ctx, audit_action, "assignment", a.id,
+        ctx,
+        audit_action,
+        "assignment",
+        a.id,
         {"courseId": str(a.course_id), **(details or {})},
         before_state={"status": before},
         after_state={"status": to},
         reason=reason,
     )
-    await log_event(ctx, a, event, before, to, {**(details or {}), **({"reason": reason} if reason else {})})
+    await log_event(
+        ctx, a, event, before, to, {**(details or {}), **({"reason": reason} if reason else {})}
+    )
     out = await full_out(ctx, a)
     await ctx.db.commit()
     return out
@@ -102,11 +107,15 @@ async def close_assignment(
     assignment_id: uuid.UUID,
     ctx: AuthContext = Depends(require_permission(P.COURSE_CONTENT_MANAGE)),
 ) -> dict[str, Any]:
-    a, _ = await staff_assignment(ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True)
+    a, _ = await staff_assignment(
+        ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True
+    )
     if effective_status(a, _now()) != "published":
         raise ConflictError("Only a published assignment can be closed.", code="INVALID_STATE")
     a.closed_at = _now()
-    return ok(await _transition(ctx, a, to="closed", event="closed", audit_action="lms.assignment.closed"))
+    return ok(
+        await _transition(ctx, a, to="closed", event="closed", audit_action="lms.assignment.closed")
+    )
 
 
 @router.post(
@@ -120,7 +129,9 @@ async def extend_deadline(
     body: ExtendIn,
     ctx: AuthContext = Depends(require_permission(P.COURSE_CONTENT_MANAGE)),
 ) -> dict[str, Any]:
-    a, _ = await staff_assignment(ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True)
+    a, _ = await staff_assignment(
+        ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True
+    )
     if effective_status(a, _now()) != "published":
         raise ConflictError(
             "Only a published assignment's deadline can be extended. Reopen a closed one instead.",
@@ -138,7 +149,10 @@ async def extend_deadline(
     reason = (body.reason or "").strip() or None
     return ok(
         await _transition(
-            ctx, a, to="published", event="deadline_extended",
+            ctx,
+            a,
+            to="published",
+            event="deadline_extended",
             audit_action="lms.assignment.deadline_extended",
             details={"from": old.isoformat(), "to": body.due_at.isoformat()},
             reason=reason,
@@ -157,21 +171,33 @@ async def reopen_assignment(
     body: ReopenIn,
     ctx: AuthContext = Depends(require_permission(P.COURSE_CONTENT_MANAGE)),
 ) -> dict[str, Any]:
-    a, _ = await staff_assignment(ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True)
+    a, _ = await staff_assignment(
+        ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True
+    )
     await require_publish(ctx, a.course_id)
     if a.status != "closed":
         raise ConflictError("Only a closed assignment can be reopened.", code="INVALID_STATE")
     details: dict[str, Any] = {}
     if body.due_at is not None:
         if body.due_at <= _now():
-            raise BusinessRuleError("The new deadline must be in the future.", code="DEADLINE_NOT_LATER")
-        details = {"from": a.due_at.isoformat() if a.due_at else None, "to": body.due_at.isoformat()}
+            raise BusinessRuleError(
+                "The new deadline must be in the future.", code="DEADLINE_NOT_LATER"
+            )
+        details = {
+            "from": a.due_at.isoformat() if a.due_at else None,
+            "to": body.due_at.isoformat(),
+        }
         a.due_at = body.due_at
     a.closed_at = None
     return ok(
         await _transition(
-            ctx, a, to="published", event="reopened", audit_action="lms.assignment.reopened",
-            details=details, reason=body.reason.strip(),
+            ctx,
+            a,
+            to="published",
+            event="reopened",
+            audit_action="lms.assignment.reopened",
+            details=details,
+            reason=body.reason.strip(),
         )
     )
 
@@ -186,11 +212,17 @@ async def archive_assignment(
     assignment_id: uuid.UUID,
     ctx: AuthContext = Depends(require_permission(P.COURSE_CONTENT_MANAGE)),
 ) -> dict[str, Any]:
-    a, _ = await staff_assignment(ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True)
+    a, _ = await staff_assignment(
+        ctx, assignment_id, P.COURSE_CONTENT_MANAGE, write=True, lock=True
+    )
     if a.status == "archived":
         raise ConflictError("This assignment is already archived.", code="INVALID_STATE")
     a.archived_at = _now()
-    return ok(await _transition(ctx, a, to="archived", event="archived", audit_action="lms.assignment.archived"))
+    return ok(
+        await _transition(
+            ctx, a, to="archived", event="archived", audit_action="lms.assignment.archived"
+        )
+    )
 
 
 @router.post(
@@ -213,7 +245,11 @@ async def restore_assignment(
     target = "draft" if a.published_at is None else "closed"
     if target == "closed":
         a.closed_at = _now()
-    return ok(await _transition(ctx, a, to=target, event="restored", audit_action="lms.assignment.restored"))
+    return ok(
+        await _transition(
+            ctx, a, to=target, event="restored", audit_action="lms.assignment.restored"
+        )
+    )
 
 
 @router.get(
@@ -240,8 +276,12 @@ async def assignment_history(
     return ok(
         [
             EventOut(
-                id=r.id, event=r.event, from_status=r.from_status, to_status=r.to_status,
-                details=r.details, actor_name=names.get(r.actor_user_id) if r.actor_user_id else None,
+                id=r.id,
+                event=r.event,
+                from_status=r.from_status,
+                to_status=r.to_status,
+                details=r.details,
+                actor_name=names.get(r.actor_user_id) if r.actor_user_id else None,
                 created_at=r.created_at,
             )
             for r in rows

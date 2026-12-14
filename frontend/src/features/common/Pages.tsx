@@ -32,6 +32,16 @@ export function Forbidden() {
   );
 }
 
+export function FeatureUnavailable() {
+  return (
+    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 p-6 text-center">
+      <p className="text-lg font-medium">This feature is not available</p>
+      <p className="max-w-md text-sm text-muted-foreground">It is not available for your institution right now.</p>
+      <Button asChild variant="outline"><Link to="/">Back to home</Link></Button>
+    </div>
+  );
+}
+
 export function Splash() {
   return (
     <div className="flex min-h-screen items-center justify-center" role="status" aria-live="polite">

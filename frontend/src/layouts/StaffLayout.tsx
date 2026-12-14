@@ -4,6 +4,8 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { NotificationBell } from "@/features/notifications/NotificationBell";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { PlanBanner } from "@/features/plan/PlanBanner";
+import { levelForPath } from "@/lib/planAccess";
 import { filterGroups, isSection, staffNavFor, type NavEntry, type NavItem } from "@/navigation/nav";
 import { cn, initials } from "@/lib/utils";
 import { useAuth } from "@/stores/authStore";
@@ -35,7 +37,8 @@ function Sidebar({ onNavigate, collapsed = false }: { onNavigate?: () => void; c
   const session = useAuth((s) => s.session)!;
   const can = useAuth((s) => s.can);
   const { pathname } = useLocation();
-  const groups = filterGroups(staffNavFor(session.roles), can);
+  const featureAccess = session.entitlements?.featureAccess;
+  const groups = filterGroups(staffNavFor(session.roles), can, (to) => levelForPath(featureAccess, to) === "hidden");
   // Keys the user explicitly toggled; anything else follows "contains the active page".
   const [toggled, setToggled] = React.useState<Record<string, boolean>>({});
   const isOpen = (key: string, active: boolean) => toggled[key] ?? active;
@@ -228,6 +231,7 @@ export function StaffLayout() {
           </DropdownMenu>
           </div>
         </header>
+        <PlanBanner />
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
           <Outlet />
         </main>

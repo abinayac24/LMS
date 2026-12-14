@@ -20,10 +20,14 @@ function App({ router }: { router: ReturnType<typeof createBrowserRouter> }) {
   );
 }
 
-// The Student Portal is built with VITE_PORTAL=student: the admin and platform routes are then
-// not part of the bundle at all (the condition is resolved at build time).
+// Each portal is its own build: VITE_PORTAL=student (Student Portal, port 5174) contains only its own
+// routes; the default build is the institution admin/staff app (port 5173). The Super Admin console
+// (port 5172) is a separate app in ../platform-console.
 async function start() {
-  const { router } = await (import.meta.env.VITE_PORTAL === "student" ? import("@/router.student") : import("@/router"));
+  const portal = import.meta.env.VITE_PORTAL;
+  const { router } = await (portal === "student"
+    ? import("@/router.student")
+    : import("@/router"));
   createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <App router={router} />

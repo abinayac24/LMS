@@ -59,7 +59,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         f"{settings.api_prefix}/auth/login",
         f"{settings.api_prefix}/auth/refresh",
         f"{settings.api_prefix}/auth/accept-invitation",
-        f"{settings.api_prefix}/platform/auth/login",
     ]
     app.add_middleware(
         RateLimitMiddleware,

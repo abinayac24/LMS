@@ -148,7 +148,9 @@ async def _send_once(
                 AssignmentNotificationLog.dedupe_key.in_(failed),
             )
         )
-        logger.warning("assignment_email_partial_failure", failed=len(failed), sent=len(claimed) - len(failed))
+        logger.warning(
+            "assignment_email_partial_failure", failed=len(failed), sent=len(claimed) - len(failed)
+        )
 
 
 # ----------------------------------------------------------------------------- outbox handler
@@ -176,19 +178,22 @@ async def notify_coursework(session: AsyncSession, settings: Settings, event: Ou
             return  # nothing for students to open
         extended = kind == "lms.assignment.deadline_extended"
         for _sid, email, name in await _cohort(session, a.course_id):
-            subject = (
-                f"Deadline extended: {a.title}" if extended else f"New assignment: {a.title}"
-            )
+            subject = f"Deadline extended: {a.title}" if extended else f"New assignment: {a.title}"
             lead = (
-                f"The deadline for \"{a.title}\" ({course_title}) was extended to {_when(a.due_at)}."
+                f'The deadline for "{a.title}" ({course_title}) was extended to {_when(a.due_at)}.'
                 if extended
-                else f"A new assignment, \"{a.title}\", was published for {course_title}."
+                else f'A new assignment, "{a.title}", was published for {course_title}.'
             )
             text = (
                 f"Hello {name},\n\n{lead}\n\nMaximum marks: {a.max_marks:g}\n"
                 f"Deadline: {_when(a.due_at)}\n\nOpen it: {_link(settings, tenant, a.id)}\n"
             )
-            notices.append((f"{kind}:{event.id}:{email.lower()}", OutgoingEmail(to=email, subject=subject, text=text)))
+            notices.append(
+                (
+                    f"{kind}:{event.id}:{email.lower()}",
+                    OutgoingEmail(to=email, subject=subject, text=text),
+                )
+            )
     else:
         row = (
             await session.execute(
@@ -207,19 +212,24 @@ async def notify_coursework(session: AsyncSession, settings: Settings, event: Ou
         if kind == "lms.assignment.submitted":
             subject = f"Submission received: {a.title}"
             body = (
-                f"Your submission (attempt {sub.attempt_no}) for \"{a.title}\" ({course_title}) was "
+                f'Your submission (attempt {sub.attempt_no}) for "{a.title}" ({course_title}) was '
                 f"received on {_when(sub.submitted_at)}"
                 + (" and is marked late." if sub.is_late else ".")
             )
         else:
             subject = f"Result available: {a.title}"
             body = (
-                f"Your submission for \"{a.title}\" ({course_title}) has been evaluated.\n"
+                f'Your submission for "{a.title}" ({course_title}) has been evaluated.\n'
                 f"Marks: {sub.marks:g} / {a.max_marks:g}"
                 + (f"\nFaculty feedback: {sub.feedback}" if sub.feedback else "")
             )
         text = f"Hello {name},\n\n{body}\n\nOpen it: {_link(settings, tenant, a.id)}\n"
-        notices.append((f"{kind}:{event.id}:{email.lower()}", OutgoingEmail(to=email, subject=subject, text=text)))
+        notices.append(
+            (
+                f"{kind}:{event.id}:{email.lower()}",
+                OutgoingEmail(to=email, subject=subject, text=text),
+            )
+        )
 
     await _send_once(session, settings, tenant, notices)
 
@@ -252,14 +262,22 @@ async def activate_scheduled(factory: SessionFactory) -> int:
                 a.status, a.published_at = "published", a.publish_at
                 session.add(
                     AssignmentEvent(
-                        tenant_id=tenant_id, assignment_id=a.id, event="published",
-                        from_status="scheduled", to_status="published",
-                        details={"scheduled": True}, actor_user_id=None,
+                        tenant_id=tenant_id,
+                        assignment_id=a.id,
+                        event="published",
+                        from_status="scheduled",
+                        to_status="published",
+                        details={"scheduled": True},
+                        actor_user_id=None,
                     )
                 )
                 await emit_event(
-                    session, tenant_id=tenant_id, event_type="lms.assignment.published",
-                    entity_type="assignment", entity_id=a.id, payload={"scheduled": True},
+                    session,
+                    tenant_id=tenant_id,
+                    event_type="lms.assignment.published",
+                    entity_type="assignment",
+                    entity_id=a.id,
+                    payload={"scheduled": True},
                 )
             await session.commit()
             total += len(due)
@@ -305,11 +323,18 @@ async def remind_due_soon(factory: SessionFactory, settings: Settings) -> int:
                         continue
                     key = f"due_soon:{a.id}:{int(a.due_at.timestamp())}:{sid}"
                     text = (
-                        f"Hello {name},\n\nThe deadline for \"{a.title}\" ({course_title}) is "
+                        f'Hello {name},\n\nThe deadline for "{a.title}" ({course_title}) is '
                         f"{_when(a.due_at)} and you have not submitted yet.\n\n"
                         f"Open it: {_link(settings, tenant, a.id)}\n"
                     )
-                    notices.append((key, OutgoingEmail(to=email, subject=f"Deadline approaching: {a.title}", text=text)))
+                    notices.append(
+                        (
+                            key,
+                            OutgoingEmail(
+                                to=email, subject=f"Deadline approaching: {a.title}", text=text
+                            ),
+                        )
+                    )
             try:
                 await _send_once(session, settings, tenant, notices)
                 sent += len(notices)

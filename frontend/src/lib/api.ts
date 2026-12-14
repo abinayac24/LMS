@@ -26,6 +26,8 @@ export class ApiError extends Error {
     message: string,
     public details: ErrorDetail[] = [],
     public correlationId?: string,
+    /** Seconds the server asked us to wait (the Retry-After header of a 429). */
+    public retryAfter?: number,
   ) {
     super(message);
     this.name = "ApiError";
@@ -36,11 +38,48 @@ const BASE = import.meta.env.VITE_API_URL || "/api/v1";
 const DEV_TENANT = import.meta.env.DEV ? (import.meta.env.VITE_DEV_TENANT_SLUG as string | undefined) : undefined;
 /** Development only: the invitation page names its institution (production resolves it from the host). */
 let tenantOverride: string | undefined;
-export function setTenantOverride(slug: string | undefined) {
-  tenantOverride = import.meta.env.DEV ? slug : undefined;
+const TENANT_KEY = "lms.devTenant";
+const SLUG_RE = /^[a-z0-9-]{1,63}$/;
+
+/** Trim + lowercase; undefined when the text cannot be an institution code. */
+export function normalizeTenantSlug(value: string | null | undefined): string | undefined {
+  const slug = value?.trim().toLowerCase();
+  return slug && SLUG_RE.test(slug) ? slug : undefined;
+}
+function storedTenant(): string | undefined {
+  try {
+    return normalizeTenantSlug(window.localStorage.getItem(TENANT_KEY));
+  } catch {
+    return undefined;
+  }
+}
+/** Development only. Sets the institution for this page load; `persist` also remembers it in this browser. */
+export function setTenantOverride(slug: string | undefined, persist = false) {
+  if (!import.meta.env.DEV) {
+    tenantOverride = undefined;
+    return;
+  }
+  tenantOverride = normalizeTenantSlug(slug);
+  if (!persist) return;
+  try {
+    if (tenantOverride) window.localStorage.setItem(TENANT_KEY, tenantOverride);
+    else window.localStorage.removeItem(TENANT_KEY);
+  } catch {
+    /* storage blocked: the in-memory value still works for this page load */
+  }
+}
+/** Forget the remembered institution (development only). */
+export function clearStoredTenant() {
+  tenantOverride = undefined;
+  try {
+    window.localStorage.removeItem(TENANT_KEY);
+  } catch {
+    /* ignore */
+  }
 }
 export function getDevTenantSlug(): string | undefined {
-  return tenantOverride ?? DEV_TENANT;
+  if (!import.meta.env.DEV) return undefined;
+  return tenantOverride ?? storedTenant() ?? DEV_TENANT;
 }
 
 interface AuthHooks {
@@ -69,9 +108,14 @@ export const PORTAL: "student" | "admin" = import.meta.env.VITE_PORTAL === "stud
 
 function baseHeaders(extra?: Record<string, string>) {
   const headers: Record<string, string> = { Accept: "application/json", "X-Portal": PORTAL, ...extra };
-  const tenantSlug = tenantOverride ?? DEV_TENANT;
+  const tenantSlug = getDevTenantSlug();
   if (tenantSlug) headers["X-Tenant-Slug"] = tenantSlug;
   return headers;
+}
+
+function retryAfterSeconds(response: Response): number | undefined {
+  const n = Number(response.headers.get("Retry-After"));
+  return Number.isFinite(n) && n > 0 ? Math.ceil(n) : undefined;
 }
 
 async function parse<T>(response: Response): Promise<{ data: T; meta: Meta }> {
@@ -90,6 +134,7 @@ async function parse<T>(response: Response): Promise<{ data: T; meta: Meta }> {
       err?.message ?? `Request failed (${response.status})`,
       err?.details ?? [],
       err?.correlationId,
+      retryAfterSeconds(response),
     );
   }
   return { data: body?.data as T, meta: body?.meta ?? {} };
@@ -124,10 +169,12 @@ interface Options {
   params?: Query;
   auth?: boolean;
   signal?: AbortSignal;
+  /** Extra request headers (e.g. `Idempotency-Key` for a payment start). */
+  headers?: Record<string, string>;
 }
 
 export async function request<T>(path: string, opts: Options = {}): Promise<{ data: T; meta: Meta }> {
-  const { method = "GET", body, params, auth = true, signal } = opts;
+  const { method = "GET", body, params, auth = true, signal, headers } = opts;
   const send = () => {
     const token = hooks.getToken();
     return fetch(buildUrl(path, params), {
@@ -138,6 +185,7 @@ export async function request<T>(path: string, opts: Options = {}): Promise<{ da
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...(auth && token ? { Authorization: `Bearer ${token}` } : {}),
         ...(method !== "GET" ? { "X-Requested-With": "XMLHttpRequest" } : {}),
+        ...headers,
       }),
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
@@ -205,7 +253,8 @@ export async function putBinary<T>(
 
 export const api = {
   get: <T>(path: string, params?: Query) => request<T>(path, { params }),
-  post: <T>(path: string, body?: unknown) => request<T>(path, { method: "POST", body: body ?? {} }),
+  post: <T>(path: string, body?: unknown, headers?: Record<string, string>) =>
+    request<T>(path, { method: "POST", body: body ?? {}, headers }),
   put: <T>(path: string, body: unknown) => request<T>(path, { method: "PUT", body }),
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: "PATCH", body }),
   del: <T = void>(path: string) => request<T>(path, { method: "DELETE" }),
@@ -252,6 +301,13 @@ const SERVER_ERROR_TEXT = "The service is temporarily unavailable. Please try ag
  *  "Internal server error"; the details stay in the server log. */
 export function errorMessage(error: unknown) {
   if (error instanceof ApiError && error.status >= 500) return SERVER_ERROR_TEXT;
+  if (error instanceof ApiError && error.status === 429) {
+    // A pause explains itself; a plain rate limit gets the wait the server asked for.
+    if (error.code !== "RATE_LIMITED") return error.message;
+    return error.retryAfter
+      ? `Too many attempts. Please wait ${error.retryAfter} second${error.retryAfter === 1 ? "" : "s"} and try again.`
+      : "Too many attempts. Please wait a moment and try again.";
+  }
   if (error instanceof Error) {
     return /internal server error/i.test(error.message) ? SERVER_ERROR_TEXT : error.message;
   }

@@ -17,6 +17,7 @@ from app.authz.context import AuthContext
 from app.authz.system_roles import SYSTEM_ROLE_INDEX
 from app.core.config import get_settings
 from app.core.errors import BusinessRuleError, ConflictError
+from app.entitlements import limits
 from app.modules.auth.passwords import check_password_strength, generate_password, hash_password
 from app.modules.crud.toolkit import audit
 from app.modules.identity.models import Role, TenantMembership, User, UserCredential, UserRole
@@ -50,6 +51,14 @@ async def create_account(
     password_hash: str | None = None,
 ) -> NewAccount:
     """User + credentials + active membership + baseline role. Does not commit."""
+    # Plan limit on people (enforce mode only): every account (staff, faculty, trainer, student, bulk
+    # import) is created here, so this is the one place that counts them.
+    await limits.ensure_capacity(
+        ctx.db,
+        ctx.tenant_id,
+        ctx.user_type,
+        "max_students" if user_type == "student" else "max_staff",
+    )
     generated = None
     if password_hash is None:
         if password is None:

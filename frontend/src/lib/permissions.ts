@@ -81,5 +81,8 @@ export const P = {
   SECTION_DEACTIVATE: "section.deactivate",
   SETTINGS_VIEW: "settings.view",
   SETTINGS_UPDATE: "settings.update",
+  PLAN_VIEW: "plan.view",
+  PLAN_REQUEST: "plan.request",
+  PLAN_PURCHASE: "plan.purchase",
   EXPORT_DATA: "data.export",
 } as const;

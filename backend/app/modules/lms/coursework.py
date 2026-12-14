@@ -133,7 +133,9 @@ class AssignmentCreate(StrictRequest):
     max_files: Annotated[int, Field(ge=1, le=10)] = 5
     max_file_mb: Annotated[int, Field(ge=1, le=200)] = 25
     allowed_extensions: list[str] | None = None
-    rubric: Annotated[list[CriterionIn], Field(max_length=MAX_CRITERIA)] = Field(default_factory=list)
+    rubric: Annotated[list[CriterionIn], Field(max_length=MAX_CRITERIA)] = Field(
+        default_factory=list
+    )
 
     _tz = field_validator("due_at")(_aware)
     _ext = field_validator("allowed_extensions")(_extensions)
@@ -158,7 +160,9 @@ class AssignmentUpdate(StrictRequest):
     max_files: Annotated[int, Field(ge=1, le=10)] | None = None
     max_file_mb: Annotated[int, Field(ge=1, le=200)] | None = None
     allowed_extensions: list[str] | None = None
-    rubric: Annotated[list[CriterionIn], Field(max_length=MAX_CRITERIA)] | None = None  # None = keep
+    rubric: Annotated[list[CriterionIn], Field(max_length=MAX_CRITERIA)] | None = (
+        None  # None = keep
+    )
     version: int | None = None
 
     _tz = field_validator("due_at", "publish_at")(_aware)
@@ -186,7 +190,9 @@ class EvaluationIn(StrictRequest):
     feedback: Annotated[str, Field(max_length=5000)] | None = None
     release: bool = False  # True returns the result to the student
     scores: Annotated[list[ScoreIn], Field(max_length=MAX_CRITERIA)] | None = None
-    reason: Annotated[str, Field(max_length=500)] | None = None  # required to change a returned result
+    reason: Annotated[str, Field(max_length=500)] | None = (
+        None  # required to change a returned result
+    )
 
 
 class SubmitIn(StrictRequest):
@@ -453,7 +459,9 @@ def _assignment_out(
 
 
 async def full_out(ctx: AuthContext, a: Assignment) -> AssignmentOut:
-    return _assignment_out(a, (await _resources(ctx, [a.id]))[a.id], (await _rubric(ctx, [a.id]))[a.id])
+    return _assignment_out(
+        a, (await _resources(ctx, [a.id]))[a.id], (await _rubric(ctx, [a.id]))[a.id]
+    )
 
 
 async def log_event(
@@ -497,7 +505,10 @@ async def staff_assignment(
 
 
 def _status_of(
-    latest: AssignmentSubmission | None, due_at: datetime | None, now: datetime, closed: bool = False
+    latest: AssignmentSubmission | None,
+    due_at: datetime | None,
+    now: datetime,
+    closed: bool = False,
 ) -> str:
     if latest is not None:
         return latest.status
@@ -552,9 +563,7 @@ def stats_for(
     }
 
 
-def _scores_out(
-    raw: list[dict[str, Any]], rubric: dict[uuid.UUID, CriterionOut]
-) -> list[ScoreOut]:
+def _scores_out(raw: list[dict[str, Any]], rubric: dict[uuid.UUID, CriterionOut]) -> list[ScoreOut]:
     out: list[ScoreOut] = []
     for item in raw:
         try:
@@ -675,9 +684,9 @@ async def _check_rubric_total(ctx: AuthContext, a: Assignment) -> None:
         )
     )
     has = await ctx.db.scalar(
-        select(func.count()).select_from(AssignmentRubricCriterion).where(
-            AssignmentRubricCriterion.assignment_id == a.id
-        )
+        select(func.count())
+        .select_from(AssignmentRubricCriterion)
+        .where(AssignmentRubricCriterion.assignment_id == a.id)
     )
     if has and Decimal(total) != a.max_marks:
         raise BusinessRuleError(
@@ -797,15 +806,26 @@ async def update_assignment(
     if body.version is not None and body.version != a.version:
         raise ConflictError("Someone else changed this assignment.", code="STALE_VERSION")
     sent = body.model_fields_set - {"version", "rubric"}
-    required = {"title", "instructions", "max_marks", "allow_text", "allow_file", "allow_late",
-                "allow_resubmission", "max_files", "max_file_mb"}
+    required = {
+        "title",
+        "instructions",
+        "max_marks",
+        "allow_text",
+        "allow_file",
+        "allow_late",
+        "allow_resubmission",
+        "max_files",
+        "max_file_mb",
+    }
     for name in sent:
         value = getattr(body, name)
         if name in required and value is None:
             raise ValidationFailedError(f"{name} cannot be empty")
         if name == "publish_at":
             if a.status != "scheduled" or value is None or value <= _now():
-                raise ValidationFailedError("A scheduled assignment needs a publish time in the future")
+                raise ValidationFailedError(
+                    "A scheduled assignment needs a publish time in the future"
+                )
         setattr(a, name, _dec(value) if name == "max_marks" else value)
     if not (a.allow_text or a.allow_file):
         raise ValidationFailedError("Allow at least one submission type (text or file)")
@@ -887,10 +907,23 @@ async def publish_assignment(
     await ctx.db.flush()
     await ctx.db.refresh(a)
     await audit(
-        ctx, action, "assignment", a.id,
-        {"courseId": str(a.course_id), "publishAt": a.publish_at.isoformat() if a.publish_at else None},
+        ctx,
+        action,
+        "assignment",
+        a.id,
+        {
+            "courseId": str(a.course_id),
+            "publishAt": a.publish_at.isoformat() if a.publish_at else None,
+        },
     )
-    await log_event(ctx, a, event, before, a.status, {"publishAt": a.publish_at.isoformat() if a.publish_at else None})
+    await log_event(
+        ctx,
+        a,
+        event,
+        before,
+        a.status,
+        {"publishAt": a.publish_at.isoformat() if a.publish_at else None},
+    )
     out = await full_out(ctx, a)
     await ctx.db.commit()
     return ok(out)
@@ -1013,7 +1046,9 @@ async def list_submissions(
         rows = [r for r in rows if r.is_late]
     if params.q:
         needle = params.q.lower()
-        rows = [r for r in rows if needle in r.full_name.lower() or needle in r.enrollment_no.lower()]
+        rows = [
+            r for r in rows if needle in r.full_name.lower() or needle in r.enrollment_no.lower()
+        ]
     page = rows[params.offset : params.offset + params.page_size]
     return ok(
         SubmissionListOut(assignment=await full_out(ctx, a), summary=summary, students=page),
@@ -1042,7 +1077,11 @@ async def student_submissions(
         StudentSubmissionDetail(
             assignment=await full_out(ctx, a),
             student=_row(
-                cohort[0], latest.get(key), counts.get(key, 0), a.due_at, now,
+                cohort[0],
+                latest.get(key),
+                counts.get(key, 0),
+                a.due_at,
+                now,
                 effective_status(a, now) in ("closed", "archived"),
             ),
             attempts=await _attempts(ctx, a, student_id, learner=False),
@@ -1064,7 +1103,9 @@ async def _submission_for_staff(
     return sub
 
 
-def _revision_out(ev: AssignmentEvaluation, names: dict[uuid.UUID, str], rubric: dict[uuid.UUID, CriterionOut]) -> EvaluationRevisionOut:
+def _revision_out(
+    ev: AssignmentEvaluation, names: dict[uuid.UUID, str], rubric: dict[uuid.UUID, CriterionOut]
+) -> EvaluationRevisionOut:
     return EvaluationRevisionOut(
         revision=ev.revision,
         marks=float(ev.marks) if ev.marks is not None else None,
@@ -1157,7 +1198,11 @@ async def evaluate_submission(
                     code="MARKS_EXCEED_MAX",
                 )
             score_rows.append(
-                {"criterionId": str(cid), "marks": float(_dec(s.marks)), "comment": (s.comment or "").strip() or None}
+                {
+                    "criterionId": str(cid),
+                    "marks": float(_dec(s.marks)),
+                    "comment": (s.comment or "").strip() or None,
+                }
             )
         if body.release and set(given) != set(by_id):
             raise BusinessRuleError(
@@ -1175,7 +1220,9 @@ async def evaluate_submission(
             f"Marks cannot exceed the maximum of {a.max_marks:g}.", code="MARKS_EXCEED_MAX"
         )
     if body.release and marks is None:
-        raise BusinessRuleError("Enter the marks before returning the result.", code="MARKS_REQUIRED")
+        raise BusinessRuleError(
+            "Enter the marks before returning the result.", code="MARKS_REQUIRED"
+        )
 
     before = {"marks": float(sub.marks) if sub.marks is not None else None, "status": sub.status}
     now = _now()
@@ -1212,12 +1259,17 @@ async def evaluate_submission(
     await ctx.db.flush()
     await ctx.db.refresh(sub)
     action = (
-        "lms.assignment.re_evaluated" if re_evaluation
-        else "lms.assignment.evaluated" if body.release
+        "lms.assignment.re_evaluated"
+        if re_evaluation
+        else "lms.assignment.evaluated"
+        if body.release
         else "lms.assignment.evaluation_saved"
     )
     await audit(
-        ctx, action, "assignment_submission", sub.id,
+        ctx,
+        action,
+        "assignment_submission",
+        sub.id,
         {"assignmentId": str(a.id), "attemptNo": sub.attempt_no, "revision": revision},
         before_state=before,
         after_state={"marks": float(marks) if marks is not None else None, "status": sub.status},
@@ -1262,7 +1314,11 @@ def _can_submit(
 
 
 def _learn_item(
-    a: Assignment, course_title: str, latest: AssignmentSubmission | None, attempts: int, now: datetime
+    a: Assignment,
+    course_title: str,
+    latest: AssignmentSubmission | None,
+    attempts: int,
+    now: datetime,
 ) -> dict[str, Any]:
     released = latest is not None and latest.status == "evaluated"
     lifecycle = effective_status(a, now)
@@ -1385,7 +1441,9 @@ async def upload_submission_file(
         kind = file_type_for(extension)
     except ValueError as exc:
         raise ValidationFailedError(
-            str(exc), details=[{"field": "filename", "message": str(exc)}], code="FILE_TYPE_NOT_ALLOWED"
+            str(exc),
+            details=[{"field": "filename", "message": str(exc)}],
+            code="FILE_TYPE_NOT_ALLOWED",
         ) from exc
     if kind.category == "video":
         raise ValidationFailedError(
@@ -1418,17 +1476,24 @@ async def upload_submission_file(
     declared = request.headers.get("content-length")
     if declared is not None and declared.isdigit() and int(declared) > limit:
         raise BusinessRuleError(
-            f"Files can be at most {limit // (1024 * 1024)} MB for this assignment.", code="FILE_TOO_LARGE"
+            f"Files can be at most {limit // (1024 * 1024)} MB for this assignment.",
+            code="FILE_TOO_LARGE",
         )
     storage = storage_for(request)
     file_id = uuid.uuid4()
     key = file_key(ctx.tenant_id, file_id)
-    tenant_id, user_id, course_id, backend = ctx.tenant_id, ctx.user_id, course.id, settings.storage_backend
+    tenant_id, user_id, course_id, backend = (
+        ctx.tenant_id,
+        ctx.user_id,
+        course.id,
+        settings.storage_backend,
+    )
     try:
         size, digest = await storage.put_stream(key, request.stream(), max_bytes=limit)
     except StorageLimitExceeded as exc:
         raise BusinessRuleError(
-            f"Files can be at most {limit // (1024 * 1024)} MB for this assignment.", code="FILE_TOO_LARGE"
+            f"Files can be at most {limit // (1024 * 1024)} MB for this assignment.",
+            code="FILE_TOO_LARGE",
         ) from exc
     if size == 0:
         await storage.delete(key)
@@ -1538,7 +1603,9 @@ async def submit_assignment(
     text = (body.text_response or "").strip()
     file_ids = list(dict.fromkeys(body.file_ids))
     if text and not a.allow_text:
-        raise BusinessRuleError("This assignment does not accept a text answer.", code="TEXT_NOT_ALLOWED")
+        raise BusinessRuleError(
+            "This assignment does not accept a text answer.", code="TEXT_NOT_ALLOWED"
+        )
     if file_ids and not a.allow_file:
         raise BusinessRuleError("This assignment does not accept files.", code="FILES_NOT_ALLOWED")
     if len(file_ids) > a.max_files:

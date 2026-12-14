@@ -182,7 +182,9 @@ def _insert_permission_links(sql: str, codes: list[str], **params: object) -> No
     statement = sa.text(sql).bindparams(sa.bindparam("codes", expanding=True))
     result = op.get_bind().execute(statement, {"codes": codes, **params})
     if result.rowcount != len(codes):
-        raise RuntimeError(f"seed mismatch: expected {len(codes)} permission links, got {result.rowcount}")
+        raise RuntimeError(
+            f"seed mismatch: expected {len(codes)} permission links, got {result.rowcount}"
+        )
 
 
 def upgrade() -> None:

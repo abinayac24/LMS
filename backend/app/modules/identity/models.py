@@ -68,6 +68,8 @@ class TenantMembership(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
 
 class Role(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """A role of ONE institution (tenant). The Super Admin console's roles live in its own schema."""
+
     __tablename__ = "roles"
 
     tenant_id: Mapped[uuid.UUID] = mapped_column(

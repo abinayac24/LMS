@@ -1,0 +1,11 @@
+# Direct runtime dependencies (reasons in docs/DECISIONS.md, ADR-0014). Pinned versions: requirements.lock
+fastapi
+uvicorn
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+alembic
+redis
+argon2-cffi
+PyJWT
+cryptography

@@ -191,7 +191,11 @@ async def _submission(session: AsyncSession, event: OutboxEvent) -> list[dict[st
                 **base,
             )
         ]
-        review = {"resource_type": "submission_review", "resource_id": a.id, "course_id": a.course_id}
+        review = {
+            "resource_type": "submission_review",
+            "resource_id": a.id,
+            "course_id": a.course_id,
+        }
         for uid in await instructor_users(session, a.course_id):
             out.append(
                 _notice(
@@ -250,7 +254,9 @@ async def _lesson_published(session: AsyncSession, event: OutboxEvent) -> list[d
     row = (
         await session.execute(
             select(CourseLesson, CourseLessonRevision, Course)
-            .join(CourseLessonRevision, CourseLessonRevision.id == CourseLesson.published_revision_id)
+            .join(
+                CourseLessonRevision, CourseLessonRevision.id == CourseLesson.published_revision_id
+            )
             .join(Course, Course.id == CourseLesson.course_id)
             .where(CourseLesson.id == event.entity_id)
         )
@@ -412,7 +418,10 @@ async def purge_notifications(factory: SessionFactory) -> int:
                     or_(
                         Notification.created_at < now - MAX_RETENTION,
                         (Notification.created_at < now - READ_RETENTION)
-                        & (Notification.read_at.is_not(None) | Notification.dismissed_at.is_not(None)),
+                        & (
+                            Notification.read_at.is_not(None)
+                            | Notification.dismissed_at.is_not(None)
+                        ),
                     )
                 )
             )

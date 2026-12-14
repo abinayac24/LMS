@@ -1,5 +1,7 @@
-import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
-import { ComingSoon, Forbidden, NotFound, Splash } from "@/features/common/Pages";
+import { createBrowserRouter, Navigate, Outlet, useLocation, useParams } from "react-router-dom";
+import { normalizeTenantSlug } from "@/lib/api";
+import { ComingSoon, FeatureUnavailable, Forbidden, NotFound, Splash } from "@/features/common/Pages";
+import { levelForPath } from "@/lib/planAccess";
 import { ChangePasswordPage } from "@/features/auth/ChangePasswordPage";
 import { homeFor, LoginPage } from "@/features/auth/LoginPage";
 import { StaffDashboard, StudentDashboard, StudentProfilePage } from "@/features/dashboard/Dashboards";
@@ -18,6 +20,9 @@ import { CourseAssignmentsPage } from "@/features/lms/coursework/CourseAssignmen
 import { CourseProgressPage } from "@/features/lms/progress/CourseProgressPage";
 import { CoursesPage } from "@/features/lms/CoursesPage";
 import { AuditPage } from "@/features/institution/AuditPage";
+import { BillingPage, InvoicePage } from "@/features/plan/BillingPage";
+import { MyPlanPage } from "@/features/plan/MyPlanPage";
+import { PaymentStageDevPage } from "@/features/plan/payment/PaymentStageDevPage";
 import { SettingsPage } from "@/features/institution/SettingsPage";
 import { EmailSettingsPage } from "@/features/institution/EmailSettingsPage";
 import { DetailPage } from "@/features/resource/DetailPage";
@@ -25,11 +30,6 @@ import { ImportPage } from "@/features/people/ImportPage";
 import { FacultyPage, HeadsPage, OfficersPage, TrainersPage, UsersPage } from "@/features/people/StaffPages";
 import { EnrollmentPage, StudentsPage } from "@/features/people/StudentPages";
 import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
-import {
-  InstitutionDetailPage, InstitutionsPage, PlatformAuditPage, PlatformDashboard, PlatformGuard, PlatformLoginPage,
-} from "@/features/platform/PlatformPages";
-import { PlatformEmailPage } from "@/features/platform/PlatformEmailPage";
-import { PlatformLayout } from "@/layouts/PlatformLayout";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
 import { LessonPage } from "@/features/learning/LessonPage";
@@ -46,12 +46,20 @@ function Guard({ portal, anyOf }: { portal?: "staff" | "student"; anyOf?: string
   const status = useAuth((s) => s.status);
   const session = useAuth((s) => s.session);
   const can = useAuth((s) => s.can);
+  const location = useLocation();
   if (status === "loading") return <Splash />;
   if (status !== "authenticated" || !session) return <Navigate to="/login" replace />;
   if (session.mustChangePassword) return <Navigate to="/change-password" replace />;
   if (portal && session.user.userType !== portal) return <Navigate to={homeFor(session.user.userType)} replace />;
   if (anyOf && !anyOf.some(can)) return <Forbidden />;
+  if (levelForPath(session.entitlements?.featureAccess, location.pathname) === "hidden") return <FeatureUnavailable />;
   return <Outlet />;
+}
+
+function TenantShortcut() {
+  const { tenant } = useParams();
+  if (!import.meta.env.DEV || !tenant || !normalizeTenantSlug(tenant)) return <NotFound />;
+  return <Navigate to={`/login/${tenant}`} replace />;
 }
 
 function Root() {
@@ -70,22 +78,15 @@ const guarded = (anyOf: string[], element: React.ReactNode, path: string) => ({
 export const router = createBrowserRouter([
   { path: "/", element: <Root /> },
   { path: "/login", element: <LoginPage /> },
+  { path: "/login/:tenant", element: <LoginPage /> },
   { path: "/change-password", element: <ChangePasswordPage /> },
   { path: "/accept-invitation", element: <AcceptInvitationPage /> },
-  // Platform administration: a separate identity and token (see lib/platformApi.ts); the API enforces it.
-  { path: "/platform/login", element: <PlatformLoginPage /> },
-  {
-    path: "/platform",
-    element: <PlatformGuard><PlatformLayout /></PlatformGuard>,
-    children: [
-      { index: true, element: <PlatformDashboard /> },
-      { path: "institutions", element: <InstitutionsPage /> },
-      { path: "institutions/:id", element: <InstitutionDetailPage /> },
-      { path: "email", element: <PlatformEmailPage /> },
-      { path: "audit", element: <PlatformAuditPage /> },
-      { path: "*", element: <NotFound /> },
-    ],
-  },
+  // Development-only preview of the payment animation (mock gateway). Absent from production builds.
+  ...(import.meta.env.DEV ? [{ path: "/dev/payment-stage", element: <PaymentStageDevPage /> }] : []),
+  // Development shortcut: /<institution-code> -> /login/<institution-code>.
+  { path: "/:tenant", element: <TenantShortcut /> },
+  // Platform administration is NOT part of this (institution, 5173) bundle: it is the separate
+  // Super Admin console on port 5172 (../platform-console).
   {
     path: "/app",
     element: <Guard portal="staff" />,
@@ -109,6 +110,9 @@ export const router = createBrowserRouter([
           guarded([P.SECTION_VIEW], <SectionsPage />, "institution/sections"),
           guarded([P.CALENDAR_READ], <CalendarPage />, "institution/calendar"),
           guarded([P.SETTINGS_VIEW], <SettingsPage />, "institution/settings"),
+          guarded([P.PLAN_VIEW], <MyPlanPage />, "plan"),
+          guarded([P.PLAN_VIEW], <BillingPage />, "billing"),
+          guarded([P.PLAN_VIEW], <InvoicePage />, "billing/:id"),
           guarded([P.AUDIT_READ], <AuditPage />, "institution/audit"),
           guarded([P.USER_READ], <UsersPage />, "people/users"),
           guarded([P.STUDENT_READ], <StudentsPage />, "people/students"),

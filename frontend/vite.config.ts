@@ -10,7 +10,9 @@ export default defineConfig(({ mode }) => {
     resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
     server: {
       host: true,
+      // 5173 = institution app, 5174 = student portal. (5172 = Super Admin console, in ../platform-console.)
       port: 5173,
+      strictPort: false,
       // Docker Desktop on Windows does not forward file-change events into bind-mounted folders,
       // so Vite would keep serving stale modules after an edit. Polling (dev only) fixes that.
       watch: { usePolling: true, interval: 300 },

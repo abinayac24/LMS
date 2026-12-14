@@ -1,0 +1,73 @@
+# LMS-side additions (the reference's own compose file stays untouched).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.lms.yml --profile app up -d
+#
+# What this changes: the Super Admin backend, worker and tooling run against the LMS Postgres
+# database (schema `platform`, roles agnohire_*), join the LMS compose network to reach it and the
+# LMS API. Mail is sent only through the SMTP saved in Notification Management (no Mailpit). The Super Admin
+# UI is served on 5172. The compose file's own `postgres` service is not used.
+x-lms-db: &lms-db
+  AGNOHIRE_DATABASE_URL: postgresql+psycopg://agnohire_app:${AGNOHIRE_DB_APP_PASSWORD}@agnohire-lms-postgres-1:5432/lms
+  AGNOHIRE_PLATFORM_DATABASE_URL: postgresql+psycopg://agnohire_platform:${AGNOHIRE_DB_PLATFORM_PASSWORD}@agnohire-lms-postgres-1:5432/lms
+  AGNOHIRE_AUTH_DATABASE_URL: postgresql+psycopg://agnohire_auth:${AGNOHIRE_DB_AUTH_PASSWORD}@agnohire-lms-postgres-1:5432/lms
+
+x-lms-net: &lms-net
+  networks: [default, lms]
+
+services:
+  backend:
+    <<: *lms-net
+    environment:
+      <<: *lms-db
+      AGNOHIRE_LMS_URL: http://agnohire-lms-backend-1:8000
+      AGNOHIRE_LMS_SERVICE_KEY: ${AGNOHIRE_LMS_SERVICE_KEY:-}
+      AGNOHIRE_INSTITUTION_ACCEPT_URL: ${AGNOHIRE_INSTITUTION_ACCEPT_URL:-http://localhost:5173/accept-invitation}
+    depends_on: !override
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *lms-net
+    environment:
+      <<: *lms-db
+    depends_on: !override
+      redis:
+        condition: service_healthy
+
+  migrate:
+    <<: *lms-net
+    environment:
+      AGNOHIRE_MIGRATION_DATABASE_URL: postgresql+psycopg://agnohire_migrator:${AGNOHIRE_DB_MIGRATOR_PASSWORD}@agnohire-lms-postgres-1:5432/lms
+    # The LMS database is migrated by TWO separate chains: this one builds only schema `platform`.
+    entrypoint: ["alembic", "-c", "platform_schema/alembic.ini"]
+    depends_on: !reset null
+
+  bootstrap:
+    <<: *lms-net
+    environment:
+      <<: *lms-db
+    depends_on: !reset null
+
+  frontend:
+    image: node:22-alpine
+    profiles: ["app"]
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 5172 --strictPort"
+    ports:
+      - "5172:5172"
+    volumes:
+      - ./frontend:/app
+      - platform_console_node_modules:/app/node_modules
+    depends_on:
+      - backend
+
+networks:
+  lms:
+    name: agnohire-lms_default
+    external: true
+
+volumes:
+  platform_console_node_modules:

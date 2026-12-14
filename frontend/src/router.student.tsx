@@ -6,11 +6,13 @@
  * refuses non-student accounts on this portal (X-Portal: student) and enforces the first-login
  * password change on every request.
  */
-import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { createBrowserRouter, Navigate, Outlet, useLocation, useParams } from "react-router-dom";
+import { levelForPath } from "@/lib/planAccess";
+import { normalizeTenantSlug } from "@/lib/api";
 import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
 import { ChangePasswordPage } from "@/features/auth/ChangePasswordPage";
 import { LoginPage } from "@/features/auth/LoginPage";
-import { ComingSoon, NotFound, Splash } from "@/features/common/Pages";
+import { ComingSoon, FeatureUnavailable, NotFound, Splash } from "@/features/common/Pages";
 import { StudentDashboard, StudentProfilePage } from "@/features/dashboard/Dashboards";
 import { StudentCalendarPage } from "@/features/lms/coursework/CalendarPages";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
@@ -26,11 +28,19 @@ import { useAuth } from "@/stores/authStore";
 function StudentGuard() {
   const status = useAuth((s) => s.status);
   const session = useAuth((s) => s.session);
+  const location = useLocation();
   if (status === "loading") return <Splash />;
   if (status !== "authenticated" || !session) return <Navigate to="/login" replace />;
   if (session.mustChangePassword) return <Navigate to="/change-password" replace />;
   if (session.user.userType !== "student") return <Navigate to="/login" replace />;
+  if (levelForPath(session.entitlements?.featureAccess, location.pathname) === "hidden") return <FeatureUnavailable />;
   return <Outlet />;
+}
+
+function TenantShortcut() {
+  const { tenant } = useParams();
+  if (!import.meta.env.DEV || !tenant || !normalizeTenantSlug(tenant)) return <NotFound />;
+  return <Navigate to={`/login/${tenant}`} replace />;
 }
 
 function Root() {
@@ -43,8 +53,11 @@ function Root() {
 export const router = createBrowserRouter([
   { path: "/", element: <Root /> },
   { path: "/login", element: <LoginPage /> },
+  { path: "/login/:tenant", element: <LoginPage /> },
   { path: "/change-password", element: <ChangePasswordPage /> },
   { path: "/accept-invitation", element: <AcceptInvitationPage /> },
+  // Development shortcut: /<institution-code> -> /login/<institution-code>.
+  { path: "/:tenant", element: <TenantShortcut /> },
   {
     path: "/student",
     element: <StudentGuard />,

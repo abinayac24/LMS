@@ -51,9 +51,6 @@ class Settings(BaseSettings):
     refresh_ttl_days: int = Field(default=7, ge=1)
     jwt_issuer: str = "agnohire-lms"
     jwt_audience: str = "agnohire-lms-api"
-    # Platform administrators use a separate token audience and a short lifetime (no refresh).
-    jwt_platform_audience: str = "agnohire-platform-api"
-    platform_access_ttl_min: int = Field(default=30, ge=5, le=240)
     invitation_ttl_hours: int = Field(default=72, ge=1, le=720)
     cookie_secure: bool = False
     cookie_domain: str | None = None
@@ -81,6 +78,16 @@ class Settings(BaseSettings):
     mail_from: str = "AgnoHire LMS <no-reply@lms.localhost>"
     # Where the email links to. "{slug}" is replaced with the institution slug.
     login_url_template: str = "http://localhost:5173/login"
+    # Shared secret of the Super Admin console's server-to-server link (/api/v1/internal/console/*).
+    # Empty = the link is disabled (every call is refused with 503). At least 32 characters.
+    platform_service_key: SecretStr | None = None
+    # The Super Admin console API, called with the SAME key, for the "My plan" page only.
+    console_url: str = "http://agnohire-lms-platform-api-1:8000"
+    console_timeout_seconds: float = Field(default=8.0, gt=0)
+    # Payment calls (start, confirm, state) do real work on the console (ask Razorpay, write the invoice,
+    # apply the plan) so they get a longer limit. Giving up early would show "failed" for a payment that
+    # then settles anyway.
+    console_payment_timeout_seconds: float = Field(default=90.0, gt=0)
     # Student invitations link to the Student Portal (separate origin). "{slug}" is supported.
     student_login_url_template: str = "https://localhost:8443/login"
 
@@ -122,6 +129,10 @@ class Settings(BaseSettings):
     rate_limit_window_seconds: int = Field(default=60, ge=1)
     # Writes per user per window (create / update / transition / settings); generous on purpose.
     rate_limit_write_per_min: int = Field(default=600, ge=1)
+    # Online payments, per user per window (an institution gets 3x across all its users).
+    rate_limit_payment_start_per_min: int = Field(default=10, ge=1)  # pay an invoice / Buy now
+    rate_limit_payment_verify_per_min: int = Field(default=20, ge=1)  # confirm a payment
+    rate_limit_payment_read_per_min: int = Field(default=90, ge=1)  # order summary + status polling
     # Strict-Transport-Security max-age in seconds; 0 = header not sent. Leave 0 in development so
     # temporary hostnames and LAN addresses never get a long-lived HSTS policy.
     hsts_max_age_seconds: int = Field(default=0, ge=0)

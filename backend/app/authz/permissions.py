@@ -79,6 +79,9 @@ class P:
     SECTION_DEACTIVATE = "section.deactivate"
     SETTINGS_VIEW = "settings.view"
     SETTINGS_UPDATE = "settings.update"
+    PLAN_VIEW = "plan.view"
+    PLAN_REQUEST = "plan.request"
+    PLAN_PURCHASE = "plan.purchase"
     EXPORT_DATA = (
         "data.export"  # CSV export of institution lists (still limited to the caller's scope)
     )
@@ -174,6 +177,9 @@ PERMISSIONS: tuple[PermissionDef, ...] = (
     PermissionDef(P.SECTION_DEACTIVATE, "Deactivate sections", True),
     PermissionDef(P.SETTINGS_VIEW, "View institution settings"),
     PermissionDef(P.SETTINGS_UPDATE, "Change institution settings"),
+    PermissionDef(P.PLAN_VIEW, "View the institution's plan, usage and the plans on offer"),
+    PermissionDef(P.PLAN_REQUEST, "Ask the provider to renew or change the institution's plan"),
+    PermissionDef(P.PLAN_PURCHASE, "Pay the institution's invoices and buy plans online"),
     PermissionDef(P.EXPORT_DATA, "Export institution lists as CSV"),
     PermissionDef(P.PEOPLE_USER_READ, "Read staff users"),
     PermissionDef(P.PEOPLE_USER_MANAGE, "Create and manage staff users"),

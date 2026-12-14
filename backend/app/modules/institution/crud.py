@@ -32,6 +32,7 @@ from app.authz.permissions import P
 from app.authz.types import ResourceRef
 from app.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationFailedError
 from app.core.responses import Envelope, ok
+from app.entitlements import limits
 from app.modules.crud import idempotency as idem
 from app.modules.crud.export import export_csv
 from app.modules.crud.ratelimit import write_rate_limit
@@ -271,6 +272,10 @@ def build_router(spec: Spec) -> APIRouter:
         values = body.model_dump()
         extras = {k: values.pop(k) for k in spec.transient if k in values}
         await _check_parents(ctx, spec, values, spec.perm("create"))
+        if (
+            spec.name == "campus"
+        ):  # plan limit (enforce mode only); the database trigger also guards it
+            await limits.ensure_capacity(ctx.db, ctx.tenant_id, ctx.user_type, "max_campuses")
         values["_extras"] = extras
         if spec.prepare_create:
             await spec.prepare_create(ctx, values, None)

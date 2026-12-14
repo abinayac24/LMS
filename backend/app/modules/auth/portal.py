@@ -13,13 +13,13 @@ from fastapi import Request
 from app.core.config import Settings
 from app.core.errors import ForbiddenError
 
-Portal = Literal["student", "admin"]
+Portal = Literal["student", "admin", "platform"]
 HEADER = "x-portal"
 
 
 def portal_of(request: Request) -> Portal | None:
     value = request.headers.get(HEADER, "").strip().lower()
-    return "student" if value == "student" else "admin" if value == "admin" else None
+    return value if value in ("student", "admin", "platform") else None  # type: ignore[return-value]
 
 
 def refresh_cookie_name(settings: Settings, portal: Portal | None) -> str:
@@ -31,7 +31,15 @@ def refresh_cookie_name(settings: Settings, portal: Portal | None) -> str:
 
 
 def assert_portal_allows(portal: Portal | None, user_type: str) -> None:
-    """Student accounts belong to the Student Portal; every other account type to the Admin Portal."""
+    """Student accounts belong to the Student Portal; every other account type to the Admin Portal.
+    The platform console (5172) has its own identity and sign-in endpoint: no institution account
+    (staff or student) ever signs in, or refreshes, through it."""
+    if portal == "platform":
+        raise ForbiddenError(
+            "Institution accounts sign in on their institution's own address, not on the "
+            "platform console.",
+            code="WRONG_PORTAL",
+        )
     if portal == "student" and user_type != "student":
         raise ForbiddenError(
             "This account signs in on the administration portal, not the Student Portal.",

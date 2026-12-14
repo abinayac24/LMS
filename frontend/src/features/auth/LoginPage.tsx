@@ -3,14 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { GraduationCap } from "lucide-react";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { z } from "zod";
 import { FieldShell } from "@/components/app/Common";
 import { InlineError } from "@/components/app/States";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/form-controls";
-import { ApiError, errorMessage, fetchTenantInfo, PORTAL } from "@/lib/api";
+import { ApiError, errorMessage, fetchTenantInfo, getDevTenantSlug, normalizeTenantSlug, PORTAL, setTenantOverride } from "@/lib/api";
 import { useAuth } from "@/stores/authStore";
 
 const schema = z.object({
@@ -31,8 +31,24 @@ export function LoginPage() {
   const login = useAuth((s) => s.login);
   const navigate = useNavigate();
   const [error, setError] = React.useState<string | null>(null);
-  const tenant = useQuery({ queryKey: ["tenant-info"], queryFn: async () => (await fetchTenantInfo()).data, retry: false });
+  const { tenant: tenantParam } = useParams();
+  // Development only: /login/<institution-code> picks the institution (production resolves it from the host).
+  const urlSlug = import.meta.env.DEV && tenantParam ? normalizeTenantSlug(tenantParam) : undefined;
+  const badCode = import.meta.env.DEV && !!tenantParam && !urlSlug;
+  if (urlSlug) setTenantOverride(urlSlug);
+  const activeSlug = getDevTenantSlug();
+  const tenant = useQuery({
+    queryKey: ["tenant-info", activeSlug ?? null],
+    queryFn: async () => (await fetchTenantInfo()).data,
+    retry: false,
+    enabled: !badCode,
+  });
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
+
+  // Remember the institution only once the server has confirmed that it exists.
+  React.useEffect(() => {
+    if (urlSlug && tenant.data) setTenantOverride(urlSlug, true);
+  }, [urlSlug, tenant.data]);
 
   if (status === "authenticated" && session) return <Navigate to={homeFor(session.user.userType)} replace />;
 
@@ -47,7 +63,13 @@ export function LoginPage() {
     }
   });
 
-  const tenantProblem = tenant.error instanceof ApiError ? tenant.error.message : null;
+  const tenantProblem = badCode
+    ? "That is not a valid institution code."
+    : tenant.error instanceof ApiError
+      ? tenant.error.status === 404
+        ? "Unknown institution. Check the institution code."
+        : tenant.error.message
+      : null;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">

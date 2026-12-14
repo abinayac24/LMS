@@ -46,14 +46,7 @@ async def main() -> int:
                     text("SELECT id, slug, name, status FROM tenants ORDER BY slug")
                 )
             ).all()
-            admins = (
-                await session.execute(text("SELECT count(*) FROM platform_admins"))
-            ).scalar_one()
-        print(f"{len(tenants)} institution(s), {admins} platform administrator(s)")
-        if admins == 0:
-            print(
-                "  note: no platform administrator yet (python -m app.scripts.create_platform_admin)"
-            )
+        print(f"{len(tenants)} institution(s)")
         for tenant_id, slug, name, status in tenants:
             async with factory() as session:
                 await bind_tenant(session, tenant_id)

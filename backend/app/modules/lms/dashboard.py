@@ -213,7 +213,9 @@ async def _extended_ids(ctx: AuthContext, assignment_ids: list[uuid.UUID]) -> se
     return {r[0] for r in rows}
 
 
-async def _original_due(ctx: AuthContext, assignment_ids: list[uuid.UUID]) -> dict[uuid.UUID, datetime]:
+async def _original_due(
+    ctx: AuthContext, assignment_ids: list[uuid.UUID]
+) -> dict[uuid.UUID, datetime]:
     """First recorded deadline of an extended assignment (``from`` of its first extension)."""
     out: dict[uuid.UUID, datetime] = {}
     if not assignment_ids:
@@ -258,24 +260,43 @@ async def student_dashboard(
                     enrolled=0, not_started=0, in_progress=0, completed=0, overall_percent=0
                 ),
                 assignments=StudentAssignmentStats(
-                    total=0, not_started=0, pending=0, submitted=0, under_review=0,
-                    awaiting_evaluation=0, evaluated=0, overdue=0, closed=0,
+                    total=0,
+                    not_started=0,
+                    pending=0,
+                    submitted=0,
+                    under_review=0,
+                    awaiting_evaluation=0,
+                    evaluated=0,
+                    overdue=0,
+                    closed=0,
                 ),
-                recent_courses=[], upcoming=[], overdue=[], awaiting_evaluation=[], recent_results=[],
+                recent_courses=[],
+                upcoming=[],
+                overdue=[],
+                awaiting_evaluation=[],
+                recent_results=[],
             )
         )
 
     cards, _ = await _course_cards(ctx, student_id, await _visible_courses(ctx, student_id))
-    by = {s: [c for c in cards if c.status == s] for s in ("not_started", "in_progress", "completed")}
+    by = {
+        s: [c for c in cards if c.status == s] for s in ("not_started", "in_progress", "completed")
+    }
     total_l = sum(c.total_lessons for c in cards)
     done_l = sum(c.completed_lessons for c in cards)
 
     def dash_course(c: Any) -> DashCourse:
         return DashCourse(
-            id=c.id, code=c.code, title=c.title, status=c.status,
-            progress_percent=c.progress_percent, completed_lessons=c.completed_lessons,
-            total_lessons=c.total_lessons, next_lesson_id=c.next_lesson_id,
-            last_lesson_id=c.last_lesson_id, last_accessed_at=c.last_accessed_at,
+            id=c.id,
+            code=c.code,
+            title=c.title,
+            status=c.status,
+            progress_percent=c.progress_percent,
+            completed_lessons=c.completed_lessons,
+            total_lessons=c.total_lessons,
+            next_lesson_id=c.next_lesson_id,
+            last_lesson_id=c.last_lesson_id,
+            last_accessed_at=c.last_accessed_at,
         )
 
     touched = sorted(
@@ -288,7 +309,9 @@ async def student_dashboard(
     cont = (resumable or fresh or [None])[0]
 
     items = await learner_items(ctx, student_id, now)
-    counts = {k: 0 for k in ("not_started", "submitted", "under_review", "evaluated", "overdue", "closed")}
+    counts = {
+        k: 0 for k in ("not_started", "submitted", "under_review", "evaluated", "overdue", "closed")
+    }
     for i in items:
         counts[i["status"]] = counts.get(i["status"], 0) + 1
     extended = await _extended_ids(ctx, [i["id"] for i in items if i["due_at"] is not None])
@@ -300,20 +323,30 @@ async def student_dashboard(
         return [_dash_assignment(i, i["id"] in extended) for i in rows[:LIST_LIMIT]]
 
     upcoming = pick(
-        lambda i: i["status"] == "not_started" and i["lifecycle"] == "published"
-        and i["due_at"] is not None and i["due_at"] >= now,
+        lambda i: (
+            i["status"] == "not_started"
+            and i["lifecycle"] == "published"
+            and i["due_at"] is not None
+            and i["due_at"] >= now
+        ),
         key=lambda i: i["due_at"],
     )
     open_items = [
-        i for i in items if i["status"] == "not_started" and i["lifecycle"] == "published"
-        and i["due_at"] is not None and i["due_at"] >= now
+        i
+        for i in items
+        if i["status"] == "not_started"
+        and i["lifecycle"] == "published"
+        and i["due_at"] is not None
+        and i["due_at"] >= now
     ]
     awaiting = pick(
         lambda i: i["status"] in ("submitted", "under_review"),
         key=lambda i: i["last_submitted_at"] or now,
         reverse=True,
     )
-    overdue = pick(lambda i: i["status"] == "overdue", key=lambda i: i["due_at"] or now, reverse=True)
+    overdue = pick(
+        lambda i: i["status"] == "overdue", key=lambda i: i["due_at"] or now, reverse=True
+    )
 
     results = (
         await ctx.db.execute(
@@ -338,9 +371,12 @@ async def student_dashboard(
         seen.add(a.id)
         recent.append(
             DashResult(
-                assignment_id=a.id, title=a.title, course_title=course_title,
+                assignment_id=a.id,
+                title=a.title,
+                course_title=course_title,
                 marks=float(sub.marks) if sub.marks is not None else None,
-                max_marks=float(a.max_marks), evaluated_at=sub.evaluated_at,
+                max_marks=float(a.max_marks),
+                evaluated_at=sub.evaluated_at,
             )
         )
         if len(recent) == LIST_LIMIT:
@@ -452,17 +488,28 @@ async def student_calendar(
             return
         events.append(
             CalendarEvent(
-                id=f"{kind}:{a.id}:{kw.pop('suffix', '')}", kind=kind, at=at, title=a.title,
-                course_id=a.course_id, course_title=course_title, assignment_id=a.id,
-                status=state(a), max_marks=float(a.max_marks), **kw,
+                id=f"{kind}:{a.id}:{kw.pop('suffix', '')}",
+                kind=kind,
+                at=at,
+                title=a.title,
+                course_id=a.course_id,
+                course_title=course_title,
+                assignment_id=a.id,
+                status=state(a),
+                max_marks=float(a.max_marks),
+                **kw,
             )
         )
 
     for a, course_title in rows:
         add("published", a.published_at or a.publish_at, a, course_title)
         add(
-            "deadline", a.due_at, a, course_title,
-            extended=a.id in extended, original_due_at=original.get(a.id),
+            "deadline",
+            a.due_at,
+            a,
+            course_title,
+            extended=a.id in extended,
+            original_due_at=original.get(a.id),
         )
         if effective_status(a, now) == "closed":
             add("closed", a.closed_at, a, course_title)
@@ -470,7 +517,11 @@ async def student_calendar(
         add("submitted", sub.submitted_at, a, course_title, suffix=str(sub.attempt_no))
         if sub.status == "evaluated":
             add(
-                "evaluated", sub.evaluated_at, a, course_title, suffix=str(sub.attempt_no),
+                "evaluated",
+                sub.evaluated_at,
+                a,
+                course_title,
+                suffix=str(sub.attempt_no),
                 marks=float(sub.marks) if sub.marks is not None else None,
             )
     events.sort(key=lambda e: (e.at, e.kind))
@@ -503,7 +554,9 @@ async def staff_dashboard(
             await ctx.db.execute(
                 select(Assignment).where(
                     Assignment.course_id.in_(list(by_id) or [uuid.UUID(int=0)]),
-                    Assignment.status.in_(("scheduled", "published", "closed")),  # not draft/archived
+                    Assignment.status.in_(
+                        ("scheduled", "published", "closed")
+                    ),  # not draft/archived
                 )
             )
         ).scalars()
@@ -525,16 +578,26 @@ async def staff_dashboard(
     def deadline(a: Assignment) -> StaffDeadline:
         st = stats_by[a.id]
         return StaffDeadline(
-            assignment_id=a.id, course_id=a.course_id, course_title=by_id[a.course_id].title,
-            title=a.title, due_at=a.due_at, extended=a.id in extended, enrolled=st["enrolled"],
-            submitted=st["submitted"], pending_evaluation=st["pending_evaluation"],
+            assignment_id=a.id,
+            course_id=a.course_id,
+            course_title=by_id[a.course_id].title,
+            title=a.title,
+            due_at=a.due_at,
+            extended=a.id in extended,
+            enrolled=st["enrolled"],
+            submitted=st["submitted"],
+            pending_evaluation=st["pending_evaluation"],
         )
 
     upcoming = sorted((a for a in active if a.due_at and a.due_at >= now), key=lambda a: a.due_at)
     needing = sorted(
-        (a for a in assignments
-         if effective_status(a, now) in ("published", "closed") and stats_by[a.id]["pending_evaluation"] > 0
-         and a.due_at is not None),
+        (
+            a
+            for a in assignments
+            if effective_status(a, now) in ("published", "closed")
+            and stats_by[a.id]["pending_evaluation"] > 0
+            and a.due_at is not None
+        ),
         key=lambda a: a.due_at,
     )
 
@@ -543,11 +606,19 @@ async def staff_dashboard(
         if not cohorts[c.id]:
             continue
         progress = [p for p, _ in await _compute(ctx, c, cohort_rows[c.id])]
-        n = {s: sum(1 for p in progress if p.status == s) for s in ("not_started", "in_progress", "completed")}
+        n = {
+            s: sum(1 for p in progress if p.status == s)
+            for s in ("not_started", "in_progress", "completed")
+        }
         completion.append(
             CourseCompletion(
-                course_id=c.id, code=c.code, title=c.title, enrolled=len(progress),
-                not_started=n["not_started"], in_progress=n["in_progress"], completed=n["completed"],
+                course_id=c.id,
+                code=c.code,
+                title=c.title,
+                enrolled=len(progress),
+                not_started=n["not_started"],
+                in_progress=n["in_progress"],
+                completed=n["completed"],
                 completion_percent=round(100 * n["completed"] / len(progress)),
             )
         )
@@ -559,7 +630,9 @@ async def staff_dashboard(
                 courses_in_scope=len(courses),
                 published_courses=len(published),
                 active_assignments=len(active),
-                scheduled_assignments=sum(1 for a in assignments if effective_status(a, now) == "scheduled"),
+                scheduled_assignments=sum(
+                    1 for a in assignments if effective_status(a, now) == "scheduled"
+                ),
                 eligible_students=len(eligible),
                 pending_submissions=sum(
                     stats_by[a.id]["enrolled"] - stats_by[a.id]["submitted"] for a in active
@@ -616,9 +689,16 @@ async def staff_calendar(
             return
         events.append(
             CalendarEvent(
-                id=f"{kind}:{a.id}", kind=kind, at=at, title=a.title, course_id=a.course_id,
-                course_title=course_title, assignment_id=a.id,
-                status=effective_status(a, now), max_marks=float(a.max_marks), **kw,
+                id=f"{kind}:{a.id}",
+                kind=kind,
+                at=at,
+                title=a.title,
+                course_id=a.course_id,
+                course_title=course_title,
+                assignment_id=a.id,
+                status=effective_status(a, now),
+                max_marks=float(a.max_marks),
+                **kw,
             )
         )
 
@@ -628,9 +708,15 @@ async def staff_calendar(
             add("scheduled", a.publish_at, a, course_title)
         else:
             add("published", a.published_at or a.publish_at, a, course_title)
-        add("deadline", a.due_at, a, course_title, extended=a.id in extended, original_due_at=original.get(a.id))
+        add(
+            "deadline",
+            a.due_at,
+            a,
+            course_title,
+            extended=a.id in extended,
+            original_due_at=original.get(a.id),
+        )
         if life == "closed":
             add("closed", a.closed_at, a, course_title)
     events.sort(key=lambda e: (e.at, e.kind))
     return ok(events)
-

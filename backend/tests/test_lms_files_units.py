@@ -75,7 +75,9 @@ def test_streaming_put_enforces_the_limit_and_keeps_nothing(tmp_path: Path) -> N
         with pytest.raises(StorageLimitExceeded):
             await store.put_stream(key, chunks(b"x" * 600, b"y" * 600), max_bytes=1000)
         assert not await store.exists(key)
-        assert not await asyncio.to_thread(lambda: list(tmp_path.rglob("*.part")))  # no temp file left
+        assert not await asyncio.to_thread(
+            lambda: list(tmp_path.rglob("*.part"))
+        )  # no temp file left
 
     asyncio.run(run())
 

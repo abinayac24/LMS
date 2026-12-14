@@ -43,9 +43,17 @@ class UnreadOut(CamelModel):
 
 def _out(n: Notification) -> NotificationOut:
     return NotificationOut(
-        id=n.id, category=n.category, kind=n.kind, title=n.title, body=n.body,
-        priority=n.priority, resource_type=n.resource_type, resource_id=n.resource_id,
-        course_id=n.course_id, read=n.read_at is not None, created_at=n.created_at,
+        id=n.id,
+        category=n.category,
+        kind=n.kind,
+        title=n.title,
+        body=n.body,
+        priority=n.priority,
+        resource_type=n.resource_type,
+        resource_id=n.resource_id,
+        course_id=n.course_id,
+        read=n.read_at is not None,
+        created_at=n.created_at,
     )
 
 
@@ -100,7 +108,9 @@ async def unread_count(ctx: AuthContext = Depends(require_authenticated)) -> dic
     return ok(UnreadOut(count=sum(by.values()), by_category=by))
 
 
-@router.post("/read-all", response_model=Envelope[UnreadOut], summary="Mark my notifications as read")
+@router.post(
+    "/read-all", response_model=Envelope[UnreadOut], summary="Mark my notifications as read"
+)
 async def read_all(
     category: str | None = Query(default=None),
     ctx: AuthContext = Depends(require_authenticated),
@@ -125,15 +135,21 @@ async def _touch(ctx: AuthContext, notification_id: uuid.UUID, **values: Any) ->
     await ctx.db.commit()
 
 
-@router.post("/{notification_id}/read", response_model=Envelope[dict[str, bool]], summary="Mark one as read")
+@router.post(
+    "/{notification_id}/read", response_model=Envelope[dict[str, bool]], summary="Mark one as read"
+)
 async def mark_read(
     notification_id: uuid.UUID, ctx: AuthContext = Depends(require_authenticated)
 ) -> dict[str, Any]:
-    await _touch(ctx, notification_id, read_at=func.coalesce(Notification.read_at, datetime.now(UTC)))
+    await _touch(
+        ctx, notification_id, read_at=func.coalesce(Notification.read_at, datetime.now(UTC))
+    )
     return ok({"read": True})
 
 
-@router.delete("/{notification_id}", response_model=Envelope[dict[str, bool]], summary="Dismiss one")
+@router.delete(
+    "/{notification_id}", response_model=Envelope[dict[str, bool]], summary="Dismiss one"
+)
 async def dismiss(
     notification_id: uuid.UUID, ctx: AuthContext = Depends(require_authenticated)
 ) -> dict[str, Any]:

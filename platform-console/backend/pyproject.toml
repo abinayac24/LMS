@@ -1,0 +1,30 @@
+[project]
+name = "agnohire-backend"
+version = "0.0.0"
+description = "AgnoHire LMS backend (modular monolith)"
+requires-python = ">=3.13,<3.14"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["app/database/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N", "C4", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608", "E501"]  # E501: long SQL string literals
+"tests/conftest.py" = ["E402", "I001"]
+"scripts/**" = ["S608"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+python_version = "3.13"
+exclude = ["app/database/migrations/versions"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = ["integration: needs a real PostgreSQL (AGNOHIRE_TEST_DATABASE_URL)"]

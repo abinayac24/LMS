@@ -210,4 +210,3 @@ def downgrade() -> None:
             ADD CONSTRAINT ck_organizations_max_workspaces CHECK (max_workspaces >= 0);
         """
     )
-

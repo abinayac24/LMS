@@ -6,6 +6,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { NotificationBell } from "@/features/notifications/NotificationBell";
+import { levelForPath } from "@/lib/planAccess";
 import { studentNav, studentNavGroups } from "@/navigation/nav";
 import { cn, initials } from "@/lib/utils";
 import { useAuth } from "@/stores/authStore";
@@ -37,11 +38,14 @@ function Sidebar({ collapsed = false, onNavigate }: { collapsed?: boolean; onNav
   // Groups the user toggled; anything else is open when it holds the active page (or by default).
   const [toggled, setToggled] = React.useState<Record<string, boolean>>({});
   const isOpen = (label: string) => toggled[label] ?? true;
+  const featureAccess = useAuth((s) => s.session?.entitlements?.featureAccess);
   const toggle = (label: string) => setToggled((t) => ({ ...t, [label]: !(t[label] ?? true) }));
 
   return (
     <nav aria-label="Student navigation" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden py-4", collapsed ? "px-2" : "px-3")}>
-      {studentNavGroups.map((g, i) => {
+      {studentNavGroups.map((raw, i) => {
+        const g = { ...raw, items: raw.items.filter((it) => levelForPath(featureAccess, it.to) !== "hidden") };
+        if (g.items.length === 0) return null;
         const active = g.items.some((it) => itemMatches(it.to, it.end, pathname));
         const open = collapsed || isOpen(g.label) || active;
         return (

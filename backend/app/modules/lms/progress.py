@@ -183,7 +183,10 @@ async def _compute(
 ) -> list[tuple[StudentProgress, list[LearnModuleItem]]]:
     """Progress of every cohort student from the learner rules (one structure load, bulk marks)."""
     structure = await _load_structure(ctx, [course.id])
-    visible = {lesson.id: lesson for lesson in _flatten(_build_outlines(structure, set()).get(course.id, []))}
+    visible = {
+        lesson.id: lesson
+        for lesson in _flatten(_build_outlines(structure, set()).get(course.id, []))
+    }
     ids = [row[0] for row in cohort]
     done: dict[uuid.UUID, dict[uuid.UUID, datetime]] = defaultdict(dict)
     last: dict[uuid.UUID, tuple[uuid.UUID, datetime]] = {}
@@ -192,7 +195,9 @@ async def _compute(
             await ctx.db.execute(
                 select(
                     LessonProgress.student_id, LessonProgress.lesson_id, LessonProgress.completed_at
-                ).where(LessonProgress.student_id.in_(ids), LessonProgress.lesson_id.in_(list(visible)))
+                ).where(
+                    LessonProgress.student_id.in_(ids), LessonProgress.lesson_id.in_(list(visible))
+                )
             )
         ).all():
             done[sid][lid] = at

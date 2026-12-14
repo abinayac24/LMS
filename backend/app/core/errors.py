@@ -183,6 +183,10 @@ async def http_exception_handler(request: Request, exc: Exception) -> JSONRespon
 
 
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    # The plan-limit trigger (migration 0027) is the last line of defence against two requests racing
+    # past a limit; it answers like the application-level check instead of a 500.
+    if "tenant_plan_limit" in str(getattr(exc, "orig", "")):
+        return _json(request, 409, "PLAN_LIMIT_REACHED", "This is not available right now.")
     # Never leak internals to the client; full detail goes to the log.
     logger.exception("unhandled_exception", error_type=type(exc).__name__)
     return _json(request, 500, AppError.code, AppError.default_message)

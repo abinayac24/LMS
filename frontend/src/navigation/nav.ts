@@ -1,7 +1,7 @@
 import {
   BarChart3, BookOpen, ClipboardCheck, Briefcase, Building2, CalendarDays, ClipboardList, Code2, GraduationCap, KeyRound, Landmark,
   Layers, LayoutDashboard, type LucideIcon, Mail, MessagesSquare, School, Settings2, ShieldCheck, Upload, UserCog, UserRound,
-  Users, UsersRound, Dumbbell, Home, Network, ListChecks, History, Award, SlidersHorizontal,
+  Users, UsersRound, Dumbbell, CreditCard, Receipt, Home, Network, ListChecks, History, Award, SlidersHorizontal,
 } from "lucide-react";
 import { P } from "@/lib/permissions";
 import type { SessionRole } from "@/stores/authStore";
@@ -64,6 +64,8 @@ export const adminNav: NavGroup[] = [
           { label: "Faculty", to: "/app/people/faculty", icon: UsersRound, anyOf: [P.FACULTY_READ] },
           { label: "Trainers", to: "/app/people/trainers", icon: Dumbbell, anyOf: [P.TRAINER_READ] },
           { label: "Email settings", to: "/app/institution/email-settings", icon: Mail, anyOf: [P.INSTITUTION_EMAIL_MANAGE] },
+          { label: "My plan", to: "/app/plan", icon: CreditCard, anyOf: [P.PLAN_VIEW] },
+          { label: "Billing", to: "/app/billing", icon: Receipt, anyOf: [P.PLAN_VIEW] },
           { label: "Settings", to: "/app/institution/settings", icon: SlidersHorizontal, anyOf: [P.SETTINGS_VIEW] },
           { label: "Audit history", to: "/app/institution/audit", icon: History, anyOf: [P.AUDIT_READ] },
         ],
@@ -166,8 +168,12 @@ export function staffNavFor(roles: SessionRole[]): NavGroup[] {
   return teaching && !adminLike ? facultyNav : adminNav;
 }
 
-export function filterGroups(groups: NavGroup[], can: (p: string) => boolean): NavGroup[] {
-  const allowed = (i: NavItem) => !i.anyOf || i.anyOf.some(can);
+export function filterGroups(
+  groups: NavGroup[],
+  can: (p: string) => boolean,
+  hidden: (to: string) => boolean = () => false,
+): NavGroup[] {
+  const allowed = (i: NavItem) => (!i.anyOf || i.anyOf.some(can)) && !hidden(i.to);
   return groups
     .map((g) => ({
       ...g,
