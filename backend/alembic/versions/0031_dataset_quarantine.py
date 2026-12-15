@@ -16,6 +16,11 @@ Revises 0022. Adds ONE tenant table, ``dataset_quarantines``: an append-only log
 
 Downgrade drops the trigger, the function and the table (the quarantine history is lost; courses stay as
 they are, archived).
+
+NOTE (merge with the Super Admin console): the admin id columns in this migration are plain ``uuid`` with NO
+foreign key. The old ``platform_admins`` table was retired by 0025; platform staff now live in the console's
+separate ``platform.users`` (different schema, different DB roles), so the database cannot check them. The id
+must only ever come from the console's signed internal call, never from a browser.
 """
 
 import sqlalchemy as sa
@@ -45,7 +50,7 @@ def upgrade() -> None:
           package_sha256 text CHECK (package_sha256 IS NULL OR package_sha256 ~ '^[0-9a-f]{{64}}$'),
           action text NOT NULL CHECK (action IN ('quarantined','released')),
           reason text NOT NULL CHECK (length(btrim(reason)) > 0),
-          actor_admin_id uuid NOT NULL REFERENCES platform_admins (id),
+          actor_admin_id uuid NOT NULL,
           created_at timestamptz NOT NULL DEFAULT now()
         )
         """

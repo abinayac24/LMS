@@ -27,6 +27,11 @@ global tables, and no role can delete.
 
 Downgrade drops the four tables created here (``library_selections`` first); it does not touch course data
 created by imports. Never downgrade on a live database that holds selections: restore a verified dump instead.
+
+NOTE (merge with the Super Admin console): the admin id columns in this migration are plain ``uuid`` with NO
+foreign key. The old ``platform_admins`` table was retired by 0025; platform staff now live in the console's
+separate ``platform.users`` (different schema, different DB roles), so the database cannot check them. The id
+must only ever come from the console's signed internal call, never from a browser.
 """
 
 import sqlalchemy as sa
@@ -59,7 +64,7 @@ def upgrade() -> None:
           website text,
           attribution_text text,
           notes text,
-          created_by uuid NOT NULL REFERENCES platform_admins (id),
+          created_by uuid NOT NULL,
           created_at timestamptz NOT NULL DEFAULT now(),
           updated_at timestamptz NOT NULL DEFAULT now()
         )
@@ -83,7 +88,7 @@ def upgrade() -> None:
           owner_attribution text,
           status text NOT NULL DEFAULT 'draft' CHECK (status IN ({COURSE_STATUS})),
           published_at timestamptz,
-          created_by uuid NOT NULL REFERENCES platform_admins (id),
+          created_by uuid NOT NULL,
           created_at timestamptz NOT NULL DEFAULT now(),
           updated_at timestamptz NOT NULL DEFAULT now()
         )
@@ -102,7 +107,7 @@ def upgrade() -> None:
           release_notes text,
           structure_summary jsonb NOT NULL DEFAULT '{{}}'::jsonb,
           published_at timestamptz,
-          created_by uuid NOT NULL REFERENCES platform_admins (id),
+          created_by uuid NOT NULL,
           created_at timestamptz NOT NULL DEFAULT now(),
           updated_at timestamptz NOT NULL DEFAULT now(),
           UNIQUE (course_id, version_label),
@@ -132,7 +137,7 @@ def upgrade() -> None:
           usage_restrictions text,
           valid_from date,
           valid_until date,
-          recorded_by uuid NOT NULL REFERENCES platform_admins (id),
+          recorded_by uuid NOT NULL,
           recorded_at timestamptz NOT NULL DEFAULT now(),
           CHECK (valid_until IS NULL OR valid_from IS NULL OR valid_until >= valid_from)
         )

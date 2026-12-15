@@ -21,6 +21,11 @@ SELECT and INSERT only, and a trigger refuses UPDATE/DELETE/TRUNCATE for every r
 rewritten.
 
 Downgrade drops the three tables (decisions and scan evidence are lost; tenant data is not touched).
+
+NOTE (merge with the Super Admin console): the admin id columns in this migration are plain ``uuid`` with NO
+foreign key. The old ``platform_admins`` table was retired by 0025; platform staff now live in the console's
+separate ``platform.users`` (different schema, different DB roles), so the database cannot check them. The id
+must only ever come from the console's signed internal call, never from a browser.
 """
 
 import sqlalchemy as sa
@@ -50,7 +55,7 @@ def upgrade() -> None:
           source_reference text,
           package_sha256 text CHECK (package_sha256 IS NULL OR package_sha256 ~ '^[0-9a-f]{64}$'),
           reason text NOT NULL CHECK (length(btrim(reason)) > 0),
-          registered_by uuid NOT NULL REFERENCES platform_admins (id),
+          registered_by uuid NOT NULL,
           registered_at timestamptz NOT NULL DEFAULT now(),
           CHECK (classification <> 'external' OR (source_type IS NOT NULL AND source_reference IS NOT NULL)),
           CHECK (classification <> 'native' OR package_sha256 IS NOT NULL)
@@ -80,7 +85,7 @@ def upgrade() -> None:
           infected_count integer,
           evidence jsonb NOT NULL DEFAULT '{}'::jsonb,
           scanned_at timestamptz NOT NULL DEFAULT now(),
-          requested_by uuid NOT NULL REFERENCES platform_admins (id)
+          requested_by uuid NOT NULL
         )
         """
     )
@@ -98,7 +103,7 @@ def upgrade() -> None:
           decision text NOT NULL CHECK (decision IN ('approved','rejected','revoked')),
           reason text NOT NULL CHECK (length(btrim(reason)) > 0),
           scan_record_id uuid REFERENCES dataset_scan_records (id),
-          reviewer_id uuid NOT NULL REFERENCES platform_admins (id),
+          reviewer_id uuid NOT NULL,
           reviewer_email text NOT NULL,
           decided_at timestamptz NOT NULL DEFAULT now(),
           CHECK (decision <> 'approved' OR (review_sha256 IS NOT NULL AND scan_record_id IS NOT NULL))

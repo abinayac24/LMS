@@ -14,15 +14,16 @@ Safety:
 * the digest is COMPUTED from the package file the catalogue reads, never typed in;
 * a package that carries external-source markers, is not import-ready for structural reasons, or whose key
   is registered as external is refused;
-* the pin is attributed to a DISABLED, non-login "system baseline" platform administrator row (the table
-  requires an actor). That row has an unusable password hash and status ``disabled``, so it can never sign in.
-  The operator's identity and the reason are written into the pin's reason text.
+* the pin is attributed to a fixed non-login "system baseline" actor id (the column requires an actor and
+  has no foreign key: platform staff live in the console). The operator's identity and the reason are
+  written into the pin's reason text.
 Connects as the schema owner (``MIGRATION_DATABASE_URL``) with the platform flag, like the other operator scripts.
 """
 
 import argparse
 import asyncio
 import sys
+import uuid
 from typing import Any
 
 from sqlalchemy import text
@@ -116,17 +117,7 @@ async def main() -> int:
             if not todo:
                 print("Nothing to do.")
                 return 0
-            actor = await session.scalar(
-                text("SELECT id FROM platform_admins WHERE email = :e"), {"e": SYSTEM_EMAIL}
-            )
-            if actor is None:
-                actor = await session.scalar(
-                    text(
-                        "INSERT INTO platform_admins (email, full_name, password_hash, status) "
-                        "VALUES (:e, 'System baseline (no login)', '!', 'disabled') RETURNING id"
-                    ),
-                    {"e": SYSTEM_EMAIL},
-                )
+            actor = SYSTEM_ACTOR_ID
             for key, sha in todo:
                 await session.execute(
                     text(

@@ -21,18 +21,8 @@ SOURCE = (
 
 
 async def platform_admin_id(sessions: Sessions, email: str | None = None) -> uuid.UUID:
-    new_id = uuid.uuid4()
-    async with sessions() as s:
-        await bind_platform(s)
-        await s.execute(
-            text(
-                "INSERT INTO platform_admins (id, email, full_name, password_hash) "
-                "VALUES (:i, :e, 'Test Reviewer', 'x')"
-            ),
-            {"i": new_id, "e": email or f"reviewer-{new_id.hex[:8]}@platform.test"},
-        )
-        await s.commit()
-    return new_id
+    # Platform staff live in the console (platform.users); the admin id columns have no foreign key.
+    return uuid.uuid4()
 
 
 async def register(
