@@ -1,0 +1,7 @@
+Open        -> In progress, Closed
+In progress -> Resolved, Open
+Resolved    -> Closed, In progress
+Closed      -> (final)
+bool(false)
+bool(true)
+NULL

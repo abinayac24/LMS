@@ -1,0 +1,10 @@
+Rejected grade 105 for Ines
+
+Student Grades         Average
+Ines    88,95            91.50
+Leo     45,67,58         56.67
+Maya    78,92,85         85.00
+
+Best average: Ines (91.50)
+Below 50 at least once: Leo
+Total grades recorded: 8

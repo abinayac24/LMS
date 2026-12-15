@@ -1,0 +1,20 @@
+{
+  "title": "CSS Styling and Layout",
+  "courseCode": "CSS-101",
+  "subject": "CSS",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Web Development",
+  "domain": "courses",
+  "tags": [
+    "web development",
+    "css",
+    "css3",
+    "flexbox",
+    "grid",
+    "responsive design",
+    "animation"
+  ],
+  "description": "A complete, hands-on CSS course: selectors and specificity, colours and typography, the box model, positioning, Flexbox, Grid, responsive design with media queries, transitions and animations, custom properties, pseudo-classes and pseudo-elements, and architecture for maintainable stylesheets, ending with a complete responsive website. Every example is a complete page checked in a real browser at desktop, tablet and mobile sizes.",
+  "package": "css-101-agnohire-course-package-v1.0.zip"
+}

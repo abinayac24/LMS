@@ -1,0 +1,18 @@
+Array
+(
+    [ok] => 1
+)
+Array
+(
+    [error] => Syntax error
+)
+Array
+(
+    [error] => Syntax error
+)
+Array
+(
+    [error] => Top level must be an object or array
+)
+NULL
+NULL

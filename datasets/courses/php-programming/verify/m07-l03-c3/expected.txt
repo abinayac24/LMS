@@ -1,0 +1,4 @@
+<ul>
+  <li><strong>Asha</strong>: Great article!</li>
+  <li><strong>&lt;img src=x onerror=steal()&gt;</strong>: I &lt;3 PHP &amp; XSS tests</li>
+</ul>

@@ -36,7 +36,31 @@ function downloadCsv(name: string, content: string) {
   URL.revokeObjectURL(url);
 }
 
-export function ImportPage() {
+const STEPS = ["Upload", "Preview", "Validate", "Confirm import", "Results"] as const;
+
+function Stepper({ step }: { step: number }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-2 text-sm" aria-label="Import steps" data-testid="import-steps">
+      {STEPS.map((label, i) => (
+        <li key={label} className="flex items-center gap-2">
+          <span className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${i < step ? "bg-success text-success-foreground" : i === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{i + 1}</span>
+          <span className={i === step ? "font-semibold" : "text-muted-foreground"}>{label}</span>
+          {i < STEPS.length - 1 && <span className="text-muted-foreground" aria-hidden>→</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const csvCell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+/** Rows that were not imported, with the reason, as a CSV the admin can correct and upload again. */
+function errorReport(rows: RowResult[]) {
+  const bad = rows.filter((r) => r.status === "error" || r.status === "failed" || r.status === "skipped");
+  return ["row,email,full_name,campus,status,problems", ...bad.map((r) => [r.row, r.preview.email, r.preview.fullName, r.preview.campus, r.status, r.errors.join("; ")].map(csvCell).join(","))].join("\n");
+}
+
+export function ImportPage({ embedded = false }: { embedded?: boolean }) {
   const invalidate = useInvalidate();
   const [type, setType] = React.useState<ImportType>("students");
   const [csv, setCsv] = React.useState("");
@@ -89,7 +113,8 @@ export function ImportPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Bulk import" description="Add many students or faculty at once from a CSV file. Always validate first: nothing is created until the file is clean." />
+      {!embedded && <PageHeader title="Bulk import" description="Add many students or faculty at once from a CSV file. Always validate first: nothing is created until the file is clean." />}
+      <Stepper step={result && !result.dryRun ? 4 : result ? (canCommit ? 3 : 2) : csv.trim() ? 1 : 0} />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
         <Card>
@@ -137,6 +162,13 @@ export function ImportPage() {
             <Button variant="outline" size="sm" onClick={() => downloadCsv(`${type}-template.csv`, `${template.data?.example ?? ""}\n`)}>
               <Download /> Download template
             </Button>
+            {type === "students" && (
+              <div className="text-xs text-muted-foreground" data-testid="import-campuses">
+                <p className="font-medium text-foreground">Campus is required on every row</p>
+                <p>Use the campus code or exact name of an active campus. Rows with a missing, unknown or inactive campus are rejected; nothing is assigned by default.</p>
+                <p className="mt-1">{(template.data?.campuses ?? []).length ? (template.data.campuses as { code: string; name: string }[]).map((c) => `${c.code} (${c.name})`).join(", ") : "No active campus exists yet: create one under Institution > Campuses."}</p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
@@ -201,7 +233,7 @@ export function ImportPage() {
             <div className="max-h-96 overflow-auto rounded-md border border-border">
               <table className="w-full text-sm">
                 <thead className="sticky top-0 bg-muted text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><th className="px-3 py-2">Row</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Result</th></tr>
+                  <tr><th className="px-3 py-2">Row</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Name</th>{type === "students" && <th className="px-3 py-2">Campus</th>}<th className="px-3 py-2">Result</th></tr>
                 </thead>
                 <tbody>
                   {result.rows.map((r) => (
@@ -209,6 +241,7 @@ export function ImportPage() {
                       <td className="px-3 py-2 tabular-nums">{r.row}</td>
                       <td className="px-3 py-2">{r.preview.email}</td>
                       <td className="px-3 py-2">{r.preview.fullName}</td>
+                      {type === "students" && <td className="px-3 py-2">{r.preview.campus ?? "—"}</td>}
                       <td className="px-3 py-2">
                         {r.status === "valid" ? <Badge variant="success" dot>Valid</Badge>
                           : r.status === "created" ? <Badge variant="success" dot>Created</Badge>
@@ -226,6 +259,11 @@ export function ImportPage() {
                 </tbody>
               </table>
             </div>
+            {result.rows.some((r) => r.status === "error" || r.status === "failed" || r.status === "skipped") && (
+              <Button size="sm" variant="outline" onClick={() => downloadCsv(`${type}-import-errors.csv`, errorReport(result.rows))}>
+                <Download /> Download error report
+              </Button>
+            )}
             {result.totalRows > result.rows.length && (
               <p className="text-xs text-muted-foreground">Showing every row with errors or skipped, and the first 50 others.</p>
             )}

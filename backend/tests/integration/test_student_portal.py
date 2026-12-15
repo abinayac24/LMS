@@ -172,9 +172,9 @@ async def test_failed_import_invitations_are_reported_and_can_be_retried(
     admin = await admin_of(api, t)
     await build_hierarchy(admin)
     csv = (
-        "email,full_name,enrollment_no,program_code,batch_name,section_name\n"
-        "r1@x.test,Retry One,R1,P1,B1,A\n"
-        "r2@x.test,Retry Two,R2,P1,B1,A\n"
+        "email,full_name,enrollment_no,campus,program_code,batch_name,section_name\n"
+        "r1@x.test,Retry One,R1,C1,P1,B1,A\n"
+        "r2@x.test,Retry Two,R2,C1,P1,B1,A\n"
     )
     done = await admin.ok("POST", "/imports/students", {"csv": csv, "dryRun": False})
     job = done["jobId"]

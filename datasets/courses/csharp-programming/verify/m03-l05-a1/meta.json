@@ -1,0 +1,1 @@
+{"file": "main.cs", "stdin": "stats\nadd 9\nadd 2\nadd 15\nadd 7\nadd 13\nstats\nprimes\nhelp\nquit\n", "check": "exact", "args": [], "expect_fail": false}

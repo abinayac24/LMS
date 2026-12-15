@@ -1,0 +1,5 @@
+all: 3, 5, 2, 4, 6, 1 (length 6)
+colours: red, green, blue
+unique count: 3
+empty length: 0
+fruit kinds: 3, total pieces: 21

@@ -1,0 +1,8 @@
+Single: Hello $name\n
+Double: Hello Asha
+Course PHP-101 takes 70 hours
+Price: $49.5
+Tab	separated	values
+Report for Asha
+Length of name: 4
+First letter: A, last letter: a

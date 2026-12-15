@@ -1,0 +1,732 @@
+PHP-101 PHP Programming - Module 10: Classes and Objects
+Every example of this module. Save each block under the file name shown and run it.
+
+=== A Product class with properties and methods [m10-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+class Product
+{
+    public string $name = '';
+    public float $price = 0.0;
+    public int $stock = 0;
+
+    public function isInStock(): bool
+    {
+        return $this->stock > 0;
+    }
+
+    public function totalValue(): float
+    {
+        return $this->price * $this->stock;
+    }
+
+    public function describe(): string
+    {
+        $status = $this->isInStock() ? 'in stock' : 'sold out';
+        return sprintf('%s: %.2f (%d, %s)', $this->name, $this->price, $this->stock, $status);
+    }
+}
+
+$pen = new Product();
+$pen->name = 'Pen';
+$pen->price = 1.5;
+$pen->stock = 40;
+
+$lamp = new Product();
+$lamp->name = 'Desk lamp';
+$lamp->price = 24.99;
+
+echo $pen->describe(), "\n";
+echo $lamp->describe(), "\n";
+printf("Stock value of pens: %.2f\n", $pen->totalValue());
+var_dump($pen instanceof Product);
+
+=== Two variables, one object [m10-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+class Counter
+{
+    public int $count = 0;
+
+    public function increment(): static
+    {
+        $this->count++;
+        return $this;
+    }
+}
+
+function addThree(Counter $c): void
+{
+    $c->increment()->increment()->increment();
+}
+
+$first = new Counter();
+$second = $first;          // copies the handle: same object
+$second->increment();
+echo "first: {$first->count}, second: {$second->count}\n";
+
+addThree($first);
+echo "after addThree: {$first->count}\n";
+
+$other = new Counter();
+echo "other: {$other->count}\n";
+var_dump($first === $second, $first === $other);
+
+=== An encapsulated bank account [m10-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+class BankAccount
+{
+    private float $balance = 0.0;
+
+    public function __construct(
+        public readonly string $owner,
+        private string $currency = 'EUR',
+    ) {
+    }
+
+    public function deposit(float $amount): void
+    {
+        if ($amount <= 0) {
+            throw new InvalidArgumentException('Deposit must be positive');
+        }
+        $this->balance += $amount;
+    }
+
+    public function withdraw(float $amount): bool
+    {
+        if ($amount > $this->balance) {
+            return false;
+        }
+        $this->balance -= $amount;
+        return true;
+    }
+
+    public function balance(): string
+    {
+        return number_format($this->balance, 2) . ' ' . $this->currency;
+    }
+}
+
+$acc = new BankAccount('Asha');
+$acc->deposit(100);
+$acc->deposit(250.5);
+echo $acc->owner, ' has ', $acc->balance(), "\n";
+var_dump($acc->withdraw(500));
+var_dump($acc->withdraw(50.5));
+echo 'Now: ', $acc->balance(), "\n";
+
+try {
+    $acc->deposit(-5);
+} catch (InvalidArgumentException $e) {
+    echo 'Error: ', $e->getMessage(), "\n";
+}
+
+try {
+    $acc->owner = 'Mallory';
+} catch (Error $e) {
+    echo 'Error: ', $e->getMessage(), "\n";
+}
+
+try {
+    echo $acc->balance;
+} catch (Error $e) {
+    echo 'Error: ', $e->getMessage(), "\n";
+}
+
+=== Constructors guarantee a valid object [m10-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+class Draft
+{
+    public string $title;
+}
+
+class Article
+{
+    public function __construct(
+        public readonly string $title,
+        public readonly array $tags = [],
+    ) {
+        if (trim($title) === '') {
+            throw new InvalidArgumentException('Title is required');
+        }
+    }
+}
+
+$d = new Draft();
+try {
+    echo $d->title;
+} catch (Error $e) {
+    echo get_class($e), ': ', $e->getMessage(), "\n";
+}
+
+$a = new Article('Learning PHP', ['php', 'oop']);
+echo $a->title, ' [', implode(', ', $a->tags), "]\n";
+
+try {
+    new Article('   ');
+} catch (InvalidArgumentException $e) {
+    echo 'Rejected: ', $e->getMessage(), "\n";
+}
+
+=== Constants, static counters and a named constructor [m10-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+class Order
+{
+    public const STATUS_NEW = 'new';
+    public const STATUS_PAID = 'paid';
+    private const TAX_RATE = 0.2;
+
+    private static int $nextId = 1;
+    private static int $created = 0;
+
+    public readonly int $id;
+    public string $status = self::STATUS_NEW;
+
+    public function __construct(public readonly float $net)
+    {
+        $this->id = self::$nextId++;
+        self::$created++;
+    }
+
+    public function gross(): float
+    {
+        return round($this->net * (1 + self::TAX_RATE), 2);
+    }
+
+    public static function created(): int
+    {
+        return self::$created;
+    }
+
+    public static function fromCents(int $cents): self
+    {
+        return new self($cents / 100);
+    }
+}
+
+$a = new Order(10.0);
+$b = Order::fromCents(2550);
+$b->status = Order::STATUS_PAID;
+
+printf("Order %d: net %.2f gross %.2f (%s)\n", $a->id, $a->net, $a->gross(), $a->status);
+printf("Order %d: net %.2f gross %.2f (%s)\n", $b->id, $b->net, $b->gross(), $b->status);
+echo 'Orders created: ', Order::created(), "\n";
+
+=== An immutable Money value object [m10-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class Money
+{
+    public function __construct(
+        public readonly int $cents,
+        public readonly string $currency,
+    ) {
+    }
+
+    public function add(Money $other): self
+    {
+        if ($other->currency !== $this->currency) {
+            throw new InvalidArgumentException('Currency mismatch');
+        }
+        return new self($this->cents + $other->cents, $this->currency);
+    }
+
+    public function equals(Money $other): bool
+    {
+        return $this->cents === $other->cents && $this->currency === $other->currency;
+    }
+
+    public function __toString(): string
+    {
+        return sprintf('%d.%02d %s', intdiv($this->cents, 100), $this->cents % 100, $this->currency);
+    }
+}
+
+$price = new Money(1999, 'USD');
+$shipping = new Money(450, 'USD');
+$total = $price->add($shipping);
+
+echo "Total: $total\n";
+echo 'Price unchanged: ' . $price . "\n";
+
+$same = new Money(1999, 'USD');
+var_dump($price == $same);
+var_dump($price === $same);
+var_dump($price->equals($same));
+
+try {
+    $price->add(new Money(100, 'EUR'));
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== Magic property access and deep cloning [m10-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+class Settings
+{
+    private array $values = [];
+
+    public function __get(string $name): mixed
+    {
+        return $this->values[$name] ?? null;
+    }
+
+    public function __set(string $name, mixed $value): void
+    {
+        echo "setting $name\n";
+        $this->values[$name] = $value;
+    }
+
+    public function __isset(string $name): bool
+    {
+        return isset($this->values[$name]);
+    }
+}
+
+class Address
+{
+    public function __construct(public string $city)
+    {
+    }
+}
+
+class Customer
+{
+    public function __construct(public string $name, public Address $address)
+    {
+    }
+
+    public function __clone(): void
+    {
+        $this->address = clone $this->address;
+    }
+}
+
+$s = new Settings();
+$s->theme = 'dark';
+echo 'theme = ', $s->theme, "\n";
+var_dump(isset($s->language));
+
+$original = new Customer('Ravi', new Address('Pune'));
+$copy = clone $original;
+$copy->name = 'Ravi (copy)';
+$copy->address->city = 'Mumbai';
+echo $original->name, ' lives in ', $original->address->city, "\n";
+echo $copy->name, ' lives in ', $copy->address->city, "\n";
+
+=== Solution 1: Rectangle [m10-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+class Rectangle
+{
+    public function __construct(
+        public readonly float $width,
+        public readonly float $height,
+    ) {
+        if ($width <= 0 || $height <= 0) {
+            throw new InvalidArgumentException('Sides must be greater than zero');
+        }
+    }
+
+    public function area(): float
+    {
+        return $this->width * $this->height;
+    }
+
+    public function perimeter(): float
+    {
+        return 2 * ($this->width + $this->height);
+    }
+
+    public function isSquare(): bool
+    {
+        return $this->width === $this->height;
+    }
+}
+
+foreach ([new Rectangle(4, 2.5), new Rectangle(3, 3)] as $r) {
+    printf("%gx%g: area %.2f, perimeter %.2f, square: %s\n",
+        $r->width, $r->height, $r->area(), $r->perimeter(), $r->isSquare() ? 'yes' : 'no');
+}
+
+try {
+    new Rectangle(0, 5);
+} catch (InvalidArgumentException $e) {
+    echo 'Rejected: ', $e->getMessage(), "\n";
+}
+
+=== Solution 2: Shopping cart [m10-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+class CartItem
+{
+    public function __construct(
+        public readonly string $name,
+        public readonly int $priceCents,
+        public int $qty,
+    ) {
+    }
+
+    public function subtotal(): int
+    {
+        return $this->priceCents * $this->qty;
+    }
+}
+
+class Cart
+{
+    /** @var array<string, CartItem> */
+    private array $items = [];
+
+    public function add(string $name, int $priceCents, int $qty = 1): void
+    {
+        if (isset($this->items[$name])) {
+            $this->items[$name]->qty += $qty;
+        } else {
+            $this->items[$name] = new CartItem($name, $priceCents, $qty);
+        }
+    }
+
+    public function remove(string $name): void
+    {
+        unset($this->items[$name]);
+    }
+
+    public function count(): int
+    {
+        $n = 0;
+        foreach ($this->items as $item) {
+            $n += $item->qty;
+        }
+        return $n;
+    }
+
+    public function totalCents(): int
+    {
+        $sum = 0;
+        foreach ($this->items as $item) {
+            $sum += $item->subtotal();
+        }
+        return $sum;
+    }
+
+    /** @return CartItem[] */
+    public function items(): array
+    {
+        return array_values($this->items);
+    }
+}
+
+function money(int $cents): string
+{
+    return sprintf('%d.%02d', intdiv($cents, 100), $cents % 100);
+}
+
+$cart = new Cart();
+$cart->add('Notebook', 349, 2);
+$cart->add('Pen', 120);
+$cart->add('Stapler', 899);
+$cart->add('Pen', 120, 2);
+$cart->remove('Stapler');
+
+foreach ($cart->items() as $item) {
+    printf("%-10s %2d x %6s = %7s\n", $item->name, $item->qty, money($item->priceCents), money($item->subtotal()));
+}
+echo "Units: {$cart->count()}\n";
+echo 'Total: ', money($cart->totalCents()), "\n";
+
+=== Solution 3: Temperature value object [m10-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class Temperature
+{
+    public const ABSOLUTE_ZERO_C = -273.15;
+
+    private function __construct(public readonly float $celsius)
+    {
+        if ($celsius < self::ABSOLUTE_ZERO_C) {
+            throw new InvalidArgumentException("Below absolute zero: $celsius C");
+        }
+    }
+
+    public static function fromCelsius(float $c): self
+    {
+        return new self($c);
+    }
+
+    public static function fromFahrenheit(float $f): self
+    {
+        return new self(($f - 32) * 5 / 9);
+    }
+
+    public function celsius(): float
+    {
+        return $this->celsius;
+    }
+
+    public function fahrenheit(): float
+    {
+        return $this->celsius * 9 / 5 + 32;
+    }
+
+    public function add(float $deltaC): self
+    {
+        return new self($this->celsius + $deltaC);
+    }
+
+    public function equals(Temperature $o): bool
+    {
+        return abs($this->celsius - $o->celsius) < 0.001;
+    }
+}
+
+$body = Temperature::fromFahrenheit(98.6);
+printf("98.6 F = %.1f C\n", $body->celsius());
+$water = Temperature::fromCelsius(100);
+printf("100 C = %.1f F\n", $water->fahrenheit());
+$warmer = $body->add(1.5);
+printf("Fever check: %.1f C (original still %.1f C)\n", $warmer->celsius(), $body->celsius());
+var_dump($body->equals(Temperature::fromCelsius(37)));
+
+try {
+    Temperature::fromCelsius(-300);
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== Solution 4: The fixed visit counter [m10-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+class VisitCounter
+{
+    private int $visits = 0;
+
+    public function visit(): void
+    {
+        $this->visits++;
+    }
+
+    public function total(): int
+    {
+        return $this->visits;
+    }
+}
+
+$c = new VisitCounter();
+$c->visit();
+$c->visit();
+$c->visit();
+echo 'Visits: ' . $c->total() . "\n";
+
+=== Solution 5: Library loans [m10-l04-c5]  ===
+<?php
+declare(strict_types=1);
+
+class Member
+{
+    public const MAX_LOANS = 2;
+    private int $loans = 0;
+
+    public function __construct(public readonly string $name)
+    {
+    }
+
+    public function canBorrow(): bool
+    {
+        return $this->loans < self::MAX_LOANS;
+    }
+
+    public function borrowed(): void
+    {
+        $this->loans++;
+    }
+
+    public function returned(): void
+    {
+        $this->loans--;
+    }
+}
+
+class Book
+{
+    private ?Member $borrowedBy = null;
+
+    public function __construct(public readonly string $isbn, public readonly string $title)
+    {
+    }
+
+    public function lendTo(Member $m): string
+    {
+        if ($this->borrowedBy !== null) {
+            return "{$this->title} is already lent to {$this->borrowedBy->name}";
+        }
+        if (!$m->canBorrow()) {
+            return "{$m->name} has reached the limit of " . Member::MAX_LOANS . ' loans';
+        }
+        $this->borrowedBy = $m;
+        $m->borrowed();
+        return "{$m->name} borrowed {$this->title}";
+    }
+
+    public function giveBack(): string
+    {
+        if ($this->borrowedBy === null) {
+            return "{$this->title} was not lent";
+        }
+        $name = $this->borrowedBy->name;
+        $this->borrowedBy->returned();
+        $this->borrowedBy = null;
+        return "$name returned {$this->title}";
+    }
+}
+
+$asha = new Member('Asha');
+$ben = new Member('Ben');
+$dune = new Book('978-0441013593', 'Dune');
+$emma = new Book('978-0141439587', 'Emma');
+$ulysses = new Book('978-0199535675', 'Ulysses');
+
+echo $dune->lendTo($asha), "\n";
+echo $emma->lendTo($asha), "\n";
+echo $ulysses->lendTo($asha), "\n";
+echo $dune->lendTo($ben), "\n";
+echo $dune->giveBack(), "\n";
+echo $dune->lendTo($ben), "\n";
+echo $ulysses->lendTo($asha), "\n";
+
+=== Grade book reference solution [m10-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+class Student
+{
+    private const A = 85;
+    private const B = 70;
+    private const C = 50;
+
+    /** @var int[] */
+    private array $marks = [];
+
+    public function __construct(
+        public readonly string $roll,
+        public readonly string $name,
+    ) {
+    }
+
+    public function addMark(int $mark): void
+    {
+        if ($mark < 0 || $mark > 100) {
+            throw new InvalidArgumentException("Mark $mark is outside 0..100");
+        }
+        $this->marks[] = $mark;
+    }
+
+    public function average(): float
+    {
+        return $this->marks === [] ? 0.0 : array_sum($this->marks) / count($this->marks);
+    }
+
+    public function letter(): string
+    {
+        $avg = $this->average();
+        return match (true) {
+            $avg >= self::A => 'A',
+            $avg >= self::B => 'B',
+            $avg >= self::C => 'C',
+            default => 'F',
+        };
+    }
+}
+
+class GradeBook
+{
+    /** @var array<string, Student> */
+    private array $students = [];
+
+    public function __construct(public readonly string $course)
+    {
+    }
+
+    public function enrol(Student $s): void
+    {
+        if (isset($this->students[$s->roll])) {
+            throw new InvalidArgumentException("Roll number {$s->roll} is already enrolled");
+        }
+        $this->students[$s->roll] = $s;
+    }
+
+    public function mark(string $roll, int $mark): void
+    {
+        if (!isset($this->students[$roll])) {
+            throw new InvalidArgumentException("Unknown roll number $roll");
+        }
+        $this->students[$roll]->addMark($mark);
+    }
+
+    public function top(): ?Student
+    {
+        $best = null;
+        foreach ($this->students as $s) {
+            if ($best === null || $s->average() > $best->average()) {
+                $best = $s;
+            }
+        }
+        return $best;
+    }
+
+    public function report(): string
+    {
+        $sorted = $this->students;
+        ksort($sorted);
+        $lines = ["Report for {$this->course}"];
+        $sum = 0.0;
+        foreach ($sorted as $s) {
+            $lines[] = sprintf('%-4s %-8s %5.1f  %s', $s->roll, $s->name, $s->average(), $s->letter());
+            $sum += $s->average();
+        }
+        $classAvg = $sorted === [] ? 0.0 : $sum / count($sorted);
+        $lines[] = sprintf('Class average: %.1f', $classAvg);
+        return implode("\n", $lines) . "\n";
+    }
+}
+
+$book = new GradeBook('PHP-101');
+$book->enrol(new Student('R03', 'Chen'));
+$book->enrol(new Student('R01', 'Amara'));
+$book->enrol(new Student('R02', 'Bilal'));
+
+foreach ([['R01', 92], ['R01', 81], ['R02', 64], ['R02', 70], ['R03', 45], ['R03', 58]] as [$roll, $mark]) {
+    $book->mark($roll, $mark);
+}
+
+$attempts = [
+    fn () => $book->mark('R02', 105),
+    fn () => $book->mark('R09', 50),
+    fn () => $book->enrol(new Student('R01', 'Someone')),
+];
+foreach ($attempts as $attempt) {
+    try {
+        $attempt();
+    } catch (InvalidArgumentException $e) {
+        echo 'Error: ', $e->getMessage(), "\n";
+    }
+}
+
+echo $book->report();
+$top = $book->top();
+echo 'Top student: ', $top?->name ?? 'none', "\n";

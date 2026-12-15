@@ -1,0 +1,5 @@
+95 -> A (Pass)
+82 -> B (Pass)
+74 -> C (Pass)
+58 -> F (Retake)
+Write access granted

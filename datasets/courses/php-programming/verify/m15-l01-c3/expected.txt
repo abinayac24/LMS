@@ -1,0 +1,3 @@
+PUT twice: 200 200 (same state, items: 1)
+DELETE twice: 204 404 (still gone)
+POST twice: 100 101 (two resources, items: 2)

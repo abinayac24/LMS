@@ -1,0 +1,4 @@
+No numbers recorded.
+count=5, sum=46, min=2, max=15, evens=1
+primes (3): 2 7 13
+Unknown command: help

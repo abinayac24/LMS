@@ -1,0 +1,3 @@
+ConfigError (code 1001): Configuration is not valid JSON
+caused by JsonException: Syntax error
+thrown at line 11 of main.php

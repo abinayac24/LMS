@@ -1,0 +1,9 @@
+age = 30
+population = 8100000000
+temperature = 21.5
+price = 19.99
+isMember = True
+grade = A
+city = Nairobi
+count is of type Int32
+price is of type Decimal

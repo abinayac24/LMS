@@ -1,0 +1,5 @@
+Subtotal: 748.50
+Discount: -74.85
+Taxable:  673.65
+Tax 18%:  121.26
+Total:    794.91

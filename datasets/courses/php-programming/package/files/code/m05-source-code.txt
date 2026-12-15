@@ -1,0 +1,117 @@
+PHP-101 PHP Programming - Module 5: Arrays and Array Processing
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Lists, associative arrays, spread merging, destructuring and key checks [m05-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$base = ['host' => 'localhost', 'port' => 5432];
+$override = ['port' => 6432, 'tls' => true];
+$config = [...$base, ...$override]; // PHP 8.1+ string-key spread!
+
+echo "Host={$config['host']} Port={$config['port']} Timeout=" . ($config['timeout'] ?? 30) . "\n";
+
+$row = ['note' => null];
+echo "isset('note'): " . (isset($row['note']) ? 'true' : 'false') . "\n";
+echo "key_exists('note'): " . (array_key_exists('note', $row) ? 'true' : 'false') . "\n";
+
+// Destructuring & list reindexing
+['host' => $h, 'port' => $p] = $config;
+echo "Destructured: $h:$p\n";
+
+$items = ['a', 'b', 'c'];
+unset($items[1]);
+$clean = array_values($items);
+echo "Reindexed list? " . (array_is_list($clean) ? 'yes' : 'no') . ": " . implode(', ', $clean) . "\n";
+
+=== array_map, array_filter, array_reduce, array_column and usort <=> [m05-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+$orders = [
+    ['id' => 'O-1', 'customer' => 'Asha', 'total' => 120.0, 'paid' => true],
+    ['id' => 'O-2', 'customer' => 'Bilal', 'total' => 45.0, 'paid' => false],
+    ['id' => 'O-3', 'customer' => 'Cara', 'total' => 260.0, 'paid' => true],
+];
+
+$paid = array_values(array_filter($orders, fn(array $o): bool => $o['paid']));
+usort($paid, fn(array $a, array $b): int => $b['total'] <=> $a['total']);
+
+$labels = array_map(fn(array $o): string => "{$o['id']}:{$o['customer']} (\${$o['total']})", $paid);
+echo "Paid sorted: " . implode(', ', $labels) . "\n";
+
+$paidRevenue = array_reduce($paid, fn(float $acc, array $o): float => $acc + $o['total'], 0.0);
+echo "Paid revenue: $" . number_format($paidRevenue, 2) . "\n";
+
+$byId = array_column($orders, 'total', 'id');
+echo "Lookup O-3 total: " . $byId['O-3'] . "\n";
+
+=== Solutions 1, 2, 3 & 5: unique top-3, groupSum, array_column and multi-key usort [m05-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+// Ex 1: Top-3 unique scores
+$scores = [72, 95, 88, 95, 64, 91];
+$unique = array_unique($scores);
+rsort($unique);
+echo "Top 3: " . implode(', ', array_slice($unique, 0, 3)) . "\n";
+
+// Ex 2: Group sum by category
+$sales = [
+    ['cat' => 'Books', 'amt' => 35.0],
+    ['cat' => 'Hardware', 'amt' => 190.0],
+    ['cat' => 'Books', 'amt' => 45.0],
+];
+$byCat = [];
+foreach ($sales as $s) {
+    $byCat[$s['cat']] = ($byCat[$s['cat']] ?? 0.0) + $s['amt'];
+}
+arsort($byCat);
+foreach ($byCat as $cat => $sum) {
+    echo "  $cat: $" . number_format($sum, 2) . "\n";
+}
+
+// Ex 5: Multi-key usort leaderboard
+$players = [
+    ['name' => 'Zara', 'score' => 90],
+    ['name' => 'Asha', 'score' => 95],
+    ['name' => 'Bilal', 'score' => 90],
+];
+usort($players, fn($a, $b) => [$b['score'], $a['name']] <=> [$a['score'], $b['name']]);
+echo "Ranked: " . implode(' > ', array_map(fn($p) => "{$p['name']}({$p['score']})", $players)) . "\n";
+
+=== Inventory analytics reference solution [m05-l05-a1]  ===
+<?php
+declare(strict_types=1);
+
+$items = [
+    ['sku' => 'KB-01', 'cat' => 'Peripherals', 'stock' => 10, 'price' => 75.0, 'active' => true],
+    ['sku' => 'OLD-9', 'cat' => 'Legacy', 'stock' => 5, 'price' => 40.0, 'active' => false],
+    ['sku' => 'MN-02', 'cat' => 'Displays', 'stock' => 4, 'price' => 300.0, 'active' => true],
+    ['sku' => 'MS-03', 'cat' => 'Peripherals', 'stock' => 0, 'price' => 35.0, 'active' => true],
+    ['sku' => 'DK-04', 'cat' => 'Peripherals', 'stock' => 6, 'price' => 125.0, 'active' => true],
+];
+
+$sellable = array_values(array_filter($items, fn(array $x): bool => $x['active'] && $x['stock'] > 0));
+usort($sellable, fn($a, $b) => [($b['stock'] * $b['price']), $a['sku']] <=> [($a['stock'] * $a['price']), $b['sku']]);
+
+echo "Sellable list contiguous? " . (array_is_list($sellable) ? 'yes' : 'no') . "\n";
+foreach ($sellable as $item) {
+    $val = $item['stock'] * $item['price'];
+    echo "  {$item['sku']} ({$item['cat']}): $" . number_format($val, 2) . "\n";
+}
+
+$byCat = [];
+foreach ($sellable as $item) {
+    $byCat[$item['cat']] = ($byCat[$item['cat']] ?? 0.0) + ($item['stock'] * $item['price']);
+}
+arsort($byCat);
+echo "Category totals:\n";
+foreach ($byCat as $cat => $sum) {
+    echo "  $cat => $" . number_format($sum, 2) . "\n";
+}
+
+$grandTotal = array_reduce($sellable, fn(float $acc, array $x): float => $acc + $x['stock'] * $x['price'], 0.0);
+$index = array_column($items, null, 'sku');
+echo "Grand valuation: $" . number_format($grandTotal, 2) . "\n";
+echo "Lookup DK-04 price: $" . number_format($index['DK-04']['price'], 2) . "\n";

@@ -1,0 +1,5 @@
+Single: $item costs $price\n
+Double: coffee costs 3.5
+Braces: coffees are popular
+Total for 3: 10.5
+Escaped dollar: $total

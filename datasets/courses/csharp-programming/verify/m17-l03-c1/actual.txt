@@ -1,0 +1,4 @@
+[PASS] Valid coupon succeeds before expiry
+[PASS] Expired coupon throws InvalidOperationException
+[PASS] Negative price throws ArgumentOutOfRangeException
+Tests passed: 3/3

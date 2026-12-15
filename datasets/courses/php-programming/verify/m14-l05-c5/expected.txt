@@ -1,0 +1,5 @@
+Token length: 64
+Redeem at t=1500: 7
+Redeem again: NULL
+Redeem after expiry: NULL
+Unknown token: NULL

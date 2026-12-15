@@ -1,0 +1,4 @@
+2 row(s) failed, 2 imported
+  row 2: missing SKU
+  row 3: bad quantity
+1 row imported cleanly

@@ -1,0 +1,2 @@
+WhenAll results: UserProfile:OK | Permissions:OK | BillingPlan:OK
+First completed mirror: Mirror-Fast:OK

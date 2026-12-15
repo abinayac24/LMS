@@ -1,0 +1,8 @@
+duplicate ISBN refused
+["SQL in Practice","Learning PHP"] ["Learning PHP","PHP Security"]
+{"title":"Learning PHP","qty":2,"total":60}
+{"title":"SQL in Practice","qty":4,"total":100}
+OutOfStockException: Not enough stock for PHP Security
+DomainException: Unknown ISBN 999
+stock of 222 unchanged: 2
+[{"title":"SQL in Practice","sold":4,"revenue":100},{"title":"Learning PHP","sold":2,"revenue":60}]

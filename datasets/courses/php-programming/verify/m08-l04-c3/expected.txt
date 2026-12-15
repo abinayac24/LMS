@@ -1,0 +1,6 @@
+t=0 allowed
+t=10 allowed
+t=20 allowed
+t=30 blocked
+t=70 allowed
+t=85 allowed

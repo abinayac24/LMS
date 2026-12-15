@@ -30,7 +30,7 @@ FROM orders;
 
 ## Dialect notes and common mistakes
 
-PostgreSQL and SQLite support `FILTER (WHERE ...)`; MySQL and SQL Server still require `CASE WHEN` inside `SUM`/`COUNT`. Remember also that `SUM(col)` returns `NULL` (not `0`) when zero non-null rows match, so wrap totals in `COALESCE(SUM(...), 0)`. Likewise, `AVG(col)` returns `NULL` on empty sets and ignores `NULL` inputs — if `NULL` means `0` in your domain (such as unapplied discounts), write `AVG(COALESCE(col, 0))` explicitly. For `STRING_AGG` and `ARRAY_AGG`, always include an `ORDER BY` inside the aggregate call (`STRING_AGG(name, ', ' ORDER BY name)`) so results stay reproducible across runs and platforms without relying on physical heap scan order!
+PostgreSQL and SQLite support `FILTER (WHERE ...)`; MySQL and SQL Server still require `CASE WHEN` inside `SUM`/`COUNT`. Remember also that `SUM(col)` returns `NULL` (not `0`) when zero non-null rows match, so wrap totals in `COALESCE(SUM(...), 0)`. Likewise, `AVG(col)` returns `NULL` on empty sets and ignores `NULL` inputs — if `NULL` means `0` in your domain (such as unapplied discounts), write `AVG(COALESCE(col, 0))` explicitly. For `STRING_AGG` and `ARRAY_AGG`, always include an `ORDER BY` inside the aggregate call (`STRING_AGG(name, ', ' ORDER BY name)`) so results stay reproducible across runs and platforms without relying on physical heap scan order, which can change after row updates, concurrent inserts, or table vacuuming!
 """, code=[
     C("Aggregates, COUNT(*) vs COUNT(col), STRING_AGG and FILTER", r"""
 CREATE TABLE sales (
@@ -89,7 +89,7 @@ By the end of this lesson you will be able to:
 
 ## Real-world application and common mistakes
 
-Finance dashboards, cohort analytics, and inventory rollups depend on `GROUP BY` + `HAVING` + `ROLLUP`. Never put a row-level filter like `WHERE region = 'North'` into `HAVING region = 'North'` — putting it in `WHERE` discards irrelevant rows early before grouping work begins! Note also that `GROUP BY` treats all `NULL` values in the grouping column as equal (putting all `NULL` rows into one single `NULL` bucket), and PostgreSQL supports `GROUPING SETS` and `CUBE` alongside `ROLLUP` when you need cross-tabbed subtotals across multiple dimensions in a single pass rather than unioning multiple `GROUP BY` queries manually.
+Finance dashboards, cohort analytics, and inventory rollups depend on `GROUP BY` + `HAVING` + `ROLLUP`. Never put a row-level filter like `WHERE region = 'North'` into `HAVING region = 'North'` — putting it in `WHERE` discards irrelevant rows early before grouping work begins! Note also that `GROUP BY` treats all `NULL` values in the grouping column as equal (putting all `NULL` rows into one single `NULL` bucket), and PostgreSQL supports `GROUPING SETS` and `CUBE` alongside `ROLLUP` when you need cross-tabbed subtotals across multiple dimensions in a single pass rather than unioning multiple `GROUP BY` queries manually across large tables.
 """, code=[
     C("GROUP BY, HAVING and ROLLUP subtotals", r"""
 CREATE TABLE expenses (
@@ -180,7 +180,7 @@ Compute per-region, per-quarter revenue with `GROUP BY ROLLUP (region, quarter)`
 
 ## Self-check challenge
 
-Verify what happens when a department has `NULL` in a nullable category column alongside `ROLLUP (dept, category)`: explain why `GROUPING(category) = 1` distinguishes a genuine `NULL` category from a rolled-up subtotal row cleanly where `COALESCE` alone would mix them up. Also test `COUNT(DISTINCT student)` across multi-enrolment datasets so a student enrolled in two courses is counted once rather than twice, and confirm `HAVING COUNT(*) >= 2` drops single-row groups cleanly without affecting rows filtered earlier in `WHERE`. Check also that `SUM(amount)` returns `NULL` when zero rows match.
+Verify what happens when a department has `NULL` in a nullable category column alongside `ROLLUP (dept, category)`: explain why `GROUPING(category) = 1` distinguishes a genuine `NULL` category from a rolled-up subtotal row cleanly where `COALESCE` alone would mix them up. Also test `COUNT(DISTINCT student)` across multi-enrolment datasets so a student enrolled in two courses is counted once rather than twice, and confirm `HAVING COUNT(*) >= 2` drops single-row groups cleanly without affecting rows filtered earlier in `WHERE`. Check also that `SUM(amount)` returns `NULL` when zero rows match, whereas `COUNT(*)` returns `0` cleanly.
 """, code=[
     C("Solutions 2, 3 & 5: HAVING, FILTER pivot and GROUPING/ROLLUP", r"""
 CREATE TABLE enrolments (

@@ -1,0 +1,5 @@
+9 pieces
+apple: 4
+plum: 5
+bool(false)
+int(0)

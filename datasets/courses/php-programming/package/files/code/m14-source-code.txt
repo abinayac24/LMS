@@ -1,0 +1,701 @@
+PHP-101 PHP Programming - Module 14: Authentication and Web Security
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Hashing and verifying a password [m14-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$password = 'correct horse battery';
+$hash = password_hash($password, PASSWORD_DEFAULT);
+
+echo 'Prefix: ' . substr($hash, 0, 4) . PHP_EOL;
+echo 'Length: ' . strlen($hash) . PHP_EOL;
+echo 'Right password: ' . var_export(password_verify($password, $hash), true) . PHP_EOL;
+echo 'Wrong password: ' . var_export(password_verify('Correct horse battery', $hash), true) . PHP_EOL;
+
+$second = password_hash($password, PASSWORD_DEFAULT);
+echo 'Same hash twice: ' . var_export($hash === $second, true) . PHP_EOL;
+echo 'Second also verifies: ' . var_export(password_verify($password, $second), true) . PHP_EOL;
+
+$info = password_get_info($hash);
+echo 'Algorithm: ' . $info['algoName'] . PHP_EOL;
+echo 'Cost: ' . $info['options']['cost'] . PHP_EOL;
+echo 'Needs rehash at cost 12: '
+    . var_export(password_needs_rehash($hash, PASSWORD_DEFAULT, ['cost' => 12]), true) . PHP_EOL;
+
+=== Registration and login service with lockout [m14-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class AuthService
+{
+    private const MAX_FAILURES = 3;
+    private const MIN_LENGTH = 10;
+
+    public function __construct(private PDO $db)
+    {
+    }
+
+    public function register(string $email, string $password): string
+    {
+        $email = strtolower(trim($email));
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            return 'invalid email';
+        }
+        if (strlen($password) < self::MIN_LENGTH) {
+            return 'password too short';
+        }
+        $check = $this->db->prepare('SELECT 1 FROM users WHERE email = ?');
+        $check->execute([$email]);
+        if ($check->fetchColumn() !== false) {
+            return 'email already registered';
+        }
+        $insert = $this->db->prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)');
+        $insert->execute([$email, password_hash($password, PASSWORD_DEFAULT)]);
+        return 'registered user #' . $this->db->lastInsertId();
+    }
+
+    public function login(string $email, string $password): string
+    {
+        $stmt = $this->db->prepare('SELECT id, password_hash, failed_logins FROM users WHERE email = ?');
+        $stmt->execute([strtolower(trim($email))]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user === false) {
+            return 'invalid email or password';
+        }
+        if ((int) $user['failed_logins'] >= self::MAX_FAILURES) {
+            return 'account locked, reset your password';
+        }
+        if (!password_verify($password, $user['password_hash'])) {
+            $this->db->prepare('UPDATE users SET failed_logins = failed_logins + 1 WHERE id = ?')
+                ->execute([$user['id']]);
+            return 'invalid email or password';
+        }
+        $this->db->prepare('UPDATE users SET failed_logins = 0 WHERE id = ?')->execute([$user['id']]);
+        return 'welcome, user #' . $user['id'];
+    }
+}
+
+$db = new PDO('sqlite::memory:');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$db->exec('CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    failed_logins INTEGER NOT NULL DEFAULT 0
+)');
+
+$auth = new AuthService($db);
+echo 'register: ' . $auth->register('Asha@Example.com', 'long-enough-pw') . PHP_EOL;
+echo 'register: ' . $auth->register('asha@example.com', 'another-password') . PHP_EOL;
+echo 'register: ' . $auth->register('not-an-email', 'long-enough-pw') . PHP_EOL;
+echo 'register: ' . $auth->register('ben@example.com', 'short') . PHP_EOL;
+
+echo 'login: ' . $auth->login(' ASHA@example.com ', 'long-enough-pw') . PHP_EOL;
+echo 'login: ' . $auth->login('nobody@example.com', 'whatever-123') . PHP_EOL;
+for ($attempt = 1; $attempt <= 3; $attempt++) {
+    echo "wrong guess $attempt: " . $auth->login('asha@example.com', "guess-$attempt") . PHP_EOL;
+}
+echo 'correct after lock: ' . $auth->login('asha@example.com', 'long-enough-pw') . PHP_EOL;
+
+=== Remember-me tokens with selector and hashed validator [m14-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+final class RememberMeStore
+{
+    /** @var array<string, array{user_id: int, validator_hash: string}> */
+    private array $rows = [];
+
+    public function issue(int $userId): string
+    {
+        $selector = bin2hex(random_bytes(8));
+        $validator = bin2hex(random_bytes(32));
+        $this->rows[$selector] = [
+            'user_id' => $userId,
+            'validator_hash' => hash('sha256', $validator),
+        ];
+        return $selector . ':' . $validator;
+    }
+
+    public function consume(string $cookie): ?int
+    {
+        $parts = explode(':', $cookie, 2);
+        if (count($parts) !== 2) {
+            return null;
+        }
+        [$selector, $validator] = $parts;
+        $row = $this->rows[$selector] ?? null;
+        if ($row === null) {
+            return null;
+        }
+        unset($this->rows[$selector]);
+        if (!hash_equals($row['validator_hash'], hash('sha256', $validator))) {
+            return null;
+        }
+        return $row['user_id'];
+    }
+
+    public function count(): int
+    {
+        return count($this->rows);
+    }
+}
+
+$store = new RememberMeStore();
+$cookie = $store->issue(42);
+echo 'Cookie length: ' . strlen($cookie) . PHP_EOL;
+echo 'Stored tokens: ' . $store->count() . PHP_EOL;
+
+$userId = $store->consume($cookie);
+echo 'Valid cookie -> user ' . var_export($userId, true) . PHP_EOL;
+$cookie = $store->issue($userId);
+echo 'Rotated, stored tokens: ' . $store->count() . PHP_EOL;
+
+echo 'Old cookie replayed -> ' . var_export($store->consume('0000000000000000:abc'), true) . PHP_EOL;
+
+[$selector] = explode(':', $cookie);
+$forged = $selector . ':' . str_repeat('0', 64);
+echo 'Forged validator -> ' . var_export($store->consume($forged), true) . PHP_EOL;
+echo 'Stored tokens after forgery: ' . $store->count() . PHP_EOL;
+echo 'Malformed cookie -> ' . var_export($store->consume('garbage'), true) . PHP_EOL;
+
+=== Permissions, roles and ownership checks [m14-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+const ROLE_PERMISSIONS = [
+    'viewer' => ['post.read'],
+    'author' => ['post.read', 'post.create', 'post.update.own'],
+    'editor' => ['post.read', 'post.create', 'post.update.own', 'post.update.any', 'post.delete'],
+];
+
+function can(array $user, string $permission, ?array $post = null): bool
+{
+    $granted = ROLE_PERMISSIONS[$user['role']] ?? [];
+
+    if ($permission === 'post.update') {
+        if (in_array('post.update.any', $granted, true)) {
+            return true;
+        }
+        return $post !== null
+            && in_array('post.update.own', $granted, true)
+            && $post['author_id'] === $user['id'];
+    }
+    return in_array($permission, $granted, true);
+}
+
+$users = [
+    ['id' => 1, 'name' => 'Vic', 'role' => 'viewer'],
+    ['id' => 2, 'name' => 'Ana', 'role' => 'author'],
+    ['id' => 3, 'name' => 'Eli', 'role' => 'editor'],
+    ['id' => 4, 'name' => 'Gus', 'role' => 'guest'],
+];
+$anasPost = ['id' => 10, 'author_id' => 2];
+$elisPost = ['id' => 11, 'author_id' => 3];
+
+foreach ($users as $user) {
+    $answers = [];
+    foreach (['post.read', 'post.create', 'post.delete'] as $permission) {
+        $answers[] = $permission . '=' . (can($user, $permission) ? 'yes' : 'no');
+    }
+    $answers[] = 'edit#10=' . (can($user, 'post.update', $anasPost) ? 'yes' : 'no');
+    $answers[] = 'edit#11=' . (can($user, 'post.update', $elisPost) ? 'yes' : 'no');
+    printf("%-4s %-7s %s\n", $user['name'], $user['role'], implode(' ', $answers));
+}
+
+=== Context-aware output escaping [m14-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function safe_url(string $url): string
+{
+    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+    return in_array($scheme, ['http', 'https'], true) ? $url : '#';
+}
+
+$comment = '<script>alert("hacked")</script>';
+$name = "O'Brien & Sons";
+$attribute = '" onmouseover="alert(1)';
+$search = 'fish & chips';
+$note = '</script><b>bold</b>';
+
+echo '<p>' . e($comment) . '</p>' . PHP_EOL;
+echo '<p>' . e($name) . '</p>' . PHP_EOL;
+echo '<input value="' . e($attribute) . '">' . PHP_EOL;
+echo '<a href="/search?q=' . e(rawurlencode($search)) . '">search</a>' . PHP_EOL;
+echo '<script>const data = '
+    . json_encode(['note' => $note], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+    . ';</script>' . PHP_EOL;
+echo '<a href="' . e(safe_url('https://example.com/docs?a=1&b=2')) . '">docs</a>' . PHP_EOL;
+echo '<a href="' . e(safe_url('JavaScript:alert(1)')) . '">profile</a>' . PHP_EOL;
+
+=== CSRF synchronizer tokens [m14-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+function csrf_token(array &$session): string
+{
+    if (!isset($session['csrf_token'])) {
+        $session['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $session['csrf_token'];
+}
+
+function csrf_valid(array $session, array $post): bool
+{
+    $sent = $post['csrf_token'] ?? null;
+    return is_string($sent)
+        && isset($session['csrf_token'])
+        && hash_equals($session['csrf_token'], $sent);
+}
+
+function handle_transfer(array $session, array $post): string
+{
+    if (!csrf_valid($session, $post)) {
+        return '403 Forbidden: invalid CSRF token';
+    }
+    return '200 OK: transferred ' . (int) $post['amount'];
+}
+
+$session = [];                       // stands in for $_SESSION
+$token = csrf_token($session);
+echo 'Token length: ' . strlen($token) . PHP_EOL;
+echo 'Same token for the next form: ' . var_export(csrf_token($session) === $token, true) . PHP_EOL;
+
+echo 'Genuine form:   ' . handle_transfer($session, ['amount' => '50', 'csrf_token' => $token]) . PHP_EOL;
+echo 'No token:       ' . handle_transfer($session, ['amount' => '5000']) . PHP_EOL;
+echo 'Guessed token:  ' . handle_transfer($session, ['amount' => '5000', 'csrf_token' => str_repeat('a', 64)]) . PHP_EOL;
+echo 'Array injected: ' . handle_transfer($session, ['amount' => '5000', 'csrf_token' => ['x']]) . PHP_EOL;
+echo 'Other session:  ' . handle_transfer([], ['amount' => '5000', 'csrf_token' => $token]) . PHP_EOL;
+
+=== SQL injection and its fix [m14-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+$db = new PDO('sqlite::memory:', null, null, [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+]);
+$db->exec('CREATE TABLE accounts (id INTEGER PRIMARY KEY, username TEXT NOT NULL, balance INTEGER NOT NULL)');
+$db->exec("INSERT INTO accounts (username, balance) VALUES ('asha', 120), ('ben', 75), ('chen', 300)");
+
+function find_unsafe(PDO $db, string $username): array
+{
+    $sql = "SELECT username, balance FROM accounts WHERE username = '$username'";
+    echo "  SQL sent: $sql" . PHP_EOL;
+    return $db->query($sql)->fetchAll();
+}
+
+function find_safe(PDO $db, string $username): array
+{
+    $stmt = $db->prepare('SELECT username, balance FROM accounts WHERE username = :username');
+    $stmt->execute(['username' => $username]);
+    return $stmt->fetchAll();
+}
+
+function list_accounts(PDO $db, string $sort): array
+{
+    $allowed = ['name' => 'username ASC', 'balance' => 'balance DESC'];
+    $orderBy = $allowed[$sort] ?? $allowed['name'];
+    return $db->query("SELECT username FROM accounts ORDER BY $orderBy")->fetchAll(PDO::FETCH_COLUMN);
+}
+
+$attack = "x' OR '1'='1";
+
+$rows = find_unsafe($db, 'ben');
+echo 'Unsafe, normal input: ' . count($rows) . ' row(s)' . PHP_EOL;
+$rows = find_unsafe($db, $attack);
+echo 'Unsafe, attack input: ' . count($rows) . ' row(s)' . PHP_EOL;
+
+echo 'Safe, normal input: ' . count(find_safe($db, 'ben')) . ' row(s)' . PHP_EOL;
+echo 'Safe, attack input: ' . count(find_safe($db, $attack)) . ' row(s)' . PHP_EOL;
+
+echo 'Sorted by balance: ' . implode(', ', list_accounts($db, 'balance')) . PHP_EOL;
+echo 'Malicious sort: ' . implode(', ', list_accounts($db, 'balance; DROP TABLE accounts')) . PHP_EOL;
+echo 'Accounts left: ' . $db->query('SELECT COUNT(*) FROM accounts')->fetchColumn() . PHP_EOL;
+
+=== Validating form input and checking an upload [m14-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+function validate_signup(array $input): array
+{
+    $errors = [];
+    $username = trim((string) ($input['username'] ?? ''));
+    if (preg_match('/^[a-z0-9_]{3,20}$/', $username) !== 1) {
+        $errors['username'] = 'use 3-20 lowercase letters, digits or _';
+    }
+    $age = filter_var($input['age'] ?? null, FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 13, 'max_range' => 120]]);
+    if ($age === false) {
+        $errors['age'] = 'must be a whole number from 13 to 120';
+    }
+    if (!in_array($input['country'] ?? '', ['IN', 'GB', 'US', 'DE'], true)) {
+        $errors['country'] = 'choose a country from the list';
+    }
+    return $errors;
+}
+
+function check_upload(array $file): string
+{
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        return 'rejected: upload error ' . $file['error'];
+    }
+    if ($file['size'] > 2_000_000) {
+        return 'rejected: larger than 2 MB';
+    }
+    $allowed = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'pdf' => 'application/pdf'];
+    $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!isset($allowed[$extension])) {
+        return "rejected: .$extension files are not allowed";
+    }
+    $realType = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if ($realType !== $allowed[$extension]) {
+        return "rejected: content is $realType";
+    }
+    return "accepted as $realType";
+}
+
+$forms = [
+    ['username' => 'asha_k', 'age' => '29', 'country' => 'IN'],
+    ['username' => 'A<script>', 'age' => '9', 'country' => 'XX'],
+    ['username' => 'bo', 'age' => '30.5'],
+];
+foreach ($forms as $i => $form) {
+    $errors = validate_signup($form);
+    echo "Form $i: " . ($errors === [] ? 'valid' : json_encode($errors)) . PHP_EOL;
+}
+
+$dir = sys_get_temp_dir() . '/upload-demo';
+@mkdir($dir);
+file_put_contents("$dir/a", base64_decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='));
+file_put_contents("$dir/b", "<?php system(\$_GET['cmd']); ?>\n");
+
+$uploads = [
+    ['name' => 'avatar.PNG', 'type' => 'image/png', 'size' => filesize("$dir/a"), 'tmp_name' => "$dir/a", 'error' => UPLOAD_ERR_OK],
+    ['name' => 'photo.png', 'type' => 'image/png', 'size' => filesize("$dir/b"), 'tmp_name' => "$dir/b", 'error' => UPLOAD_ERR_OK],
+    ['name' => 'tool.exe', 'type' => 'image/png', 'size' => 1200, 'tmp_name' => "$dir/b", 'error' => UPLOAD_ERR_OK],
+    ['name' => 'scan.pdf', 'type' => 'application/pdf', 'size' => 5_000_000, 'tmp_name' => "$dir/b", 'error' => UPLOAD_ERR_OK],
+    ['name' => '', 'type' => '', 'size' => 0, 'tmp_name' => '', 'error' => UPLOAD_ERR_NO_FILE],
+];
+foreach ($uploads as $file) {
+    echo str_pad($file['name'] === '' ? '(none)' : $file['name'], 12) . check_upload($file) . PHP_EOL;
+}
+
+=== Solution 1: password policy checker [m14-l05-c1]  ===
+<?php
+declare(strict_types=1);
+
+const COMMON_PASSWORDS = ['password', '123456', '12345678', 'qwerty', 'letmein', 'iloveyou', 'admin'];
+
+function password_problems(string $password, string $username): array
+{
+    $problems = [];
+    if (mb_strlen($password) < 12) {
+        $problems[] = 'too short';
+    }
+    if (in_array(strtolower($password), COMMON_PASSWORDS, true)) {
+        $problems[] = 'too common';
+    }
+    if ($username !== '' && stripos($password, $username) !== false) {
+        $problems[] = 'contains the username';
+    }
+    return $problems;
+}
+
+$tests = [['password', 'ben'], ['Asha2024!asha', 'asha'], ['blue-river-lamp-7', 'chen']];
+foreach ($tests as [$password, $username]) {
+    $problems = password_problems($password, $username);
+    echo str_pad($password, 18) . ($problems === [] ? 'ok' : implode(', ', $problems)) . PHP_EOL;
+}
+
+=== Solution 2: safe comment wall [m14-l05-c2]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function author_html(string $author, string $website): string
+{
+    $scheme = strtolower((string) parse_url($website, PHP_URL_SCHEME));
+    if (in_array($scheme, ['http', 'https'], true)) {
+        return '<a href="' . e($website) . '" rel="nofollow">' . e($author) . '</a>';
+    }
+    return e($author);
+}
+
+$comments = [
+    ['author' => 'Mira', 'website' => 'https://mira.example', 'text' => "Great post!\nThanks."],
+    ['author' => '<b>Max</b>', 'website' => 'javascript:alert(1)', 'text' => 'I <3 PHP & SQL'],
+];
+
+echo '<ul>' . PHP_EOL;
+foreach ($comments as $c) {
+    echo '  <li>' . author_html($c['author'], $c['website']) . ': '
+        . str_replace("\n", '', nl2br(e($c['text']))) . '</li>' . PHP_EOL;
+}
+echo '</ul>' . PHP_EOL;
+
+=== Solution 3: login throttling with a time window [m14-l05-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class LoginThrottle
+{
+    /** @var array<string, list<int>> */
+    private array $failures = [];
+
+    public function __construct(private int $maxFailures = 3, private int $windowSeconds = 300)
+    {
+    }
+
+    private function recent(string $email, int $now): array
+    {
+        $key = strtolower($email);
+        $this->failures[$key] = array_values(array_filter(
+            $this->failures[$key] ?? [],
+            fn (int $t): bool => $t > $now - $this->windowSeconds
+        ));
+        return $this->failures[$key];
+    }
+
+    public function isBlocked(string $email, int $now): bool
+    {
+        return count($this->recent($email, $now)) >= $this->maxFailures;
+    }
+
+    public function recordFailure(string $email, int $now): void
+    {
+        $this->recent($email, $now);
+        $this->failures[strtolower($email)][] = $now;
+    }
+
+    public function reset(string $email): void
+    {
+        unset($this->failures[strtolower($email)]);
+    }
+}
+
+$throttle = new LoginThrottle();
+foreach ([0, 10, 20] as $t) {
+    $throttle->recordFailure('asha@example.com', $t);
+}
+$checks = [25, 299, 310, 330];
+foreach ($checks as $t) {
+    echo "t=$t blocked: " . var_export($throttle->isBlocked('ASHA@example.com', $t), true) . PHP_EOL;
+}
+$throttle->recordFailure('ben@example.com', 400);
+$throttle->reset('ben@example.com');
+echo 'ben after reset blocked: ' . var_export($throttle->isBlocked('ben@example.com', 401), true) . PHP_EOL;
+
+=== Solution 4: the login script, fixed [m14-l05-c4]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function login(PDO $pdo, array &$session, array $post): string
+{
+    $stmt = $pdo->prepare('SELECT id, name, password_hash FROM users WHERE email = :email');
+    $stmt->execute(['email' => strtolower(trim((string) ($post['email'] ?? '')))]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($row === false || !password_verify((string) ($post['password'] ?? ''), $row['password_hash'])) {
+        return 'Invalid email or password.';
+    }
+    // In a web request: session_regenerate_id(true); here we simulate a new session array.
+    $session = ['user_id' => $row['id']];
+    return 'Welcome back, ' . e($row['name']);
+}
+
+$pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT, password_hash TEXT)');
+$insert = $pdo->prepare('INSERT INTO users (email, name, password_hash) VALUES (?, ?, ?)');
+$insert->execute(['kim@example.com', 'Kim <Admin>', password_hash('river-stone-42', PASSWORD_DEFAULT)]);
+
+$session = ['user_id' => null, 'planted_by' => 'attacker'];
+echo login($pdo, $session, ['email' => 'kim@example.com', 'password' => 'river-stone-42']) . PHP_EOL;
+echo 'Session now: ' . json_encode($session) . PHP_EOL;
+echo login($pdo, $session, ['email' => "' OR '1'='1", 'password' => 'x']) . PHP_EOL;
+echo login($pdo, $session, ['email' => '<script>@x.com', 'password' => 'x']) . PHP_EOL;
+
+=== Solution 5: one-time password reset tokens [m14-l05-c5]  ===
+<?php
+declare(strict_types=1);
+
+final class PasswordResets
+{
+    private const LIFETIME = 1800;
+
+    /** @var array<string, array{user_id: int, expires: int}> keyed by sha256(token) */
+    private array $rows = [];
+
+    public function create(int $userId, int $now): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $this->rows[hash('sha256', $token)] = ['user_id' => $userId, 'expires' => $now + self::LIFETIME];
+        return $token;
+    }
+
+    public function redeem(string $token, int $now): ?int
+    {
+        $key = hash('sha256', $token);
+        $row = $this->rows[$key] ?? null;
+        if ($row === null) {
+            return null;
+        }
+        unset($this->rows[$key]);
+        return $now <= $row['expires'] ? $row['user_id'] : null;
+    }
+}
+
+$resets = new PasswordResets();
+$token = $resets->create(7, 1000);
+echo 'Token length: ' . strlen($token) . PHP_EOL;
+echo 'Redeem at t=1500: ' . var_export($resets->redeem($token, 1500), true) . PHP_EOL;
+echo 'Redeem again: ' . var_export($resets->redeem($token, 1501), true) . PHP_EOL;
+
+$late = $resets->create(8, 1000);
+echo 'Redeem after expiry: ' . var_export($resets->redeem($late, 2801), true) . PHP_EOL;
+echo 'Unknown token: ' . var_export($resets->redeem(str_repeat('f', 64), 1000), true) . PHP_EOL;
+
+=== Secure guestbook [m14-l07-a1]  ===
+<?php
+declare(strict_types=1);
+
+final class Guestbook
+{
+    public function __construct(private PDO $db)
+    {
+        $db->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE,
+                   password_hash TEXT NOT NULL, role TEXT NOT NULL)');
+        $db->exec('CREATE TABLE messages (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, body TEXT NOT NULL)');
+    }
+
+    public function register(string $name, string $password, string $role = 'member'): string
+    {
+        if (preg_match('/^[a-z0-9_]{3,20}$/', $name) !== 1) {
+            return '422 invalid name';
+        }
+        if (strlen($password) < 10) {
+            return '422 password too short';
+        }
+        if (!in_array($role, ['member', 'moderator'], true)) {
+            return '422 invalid role';
+        }
+        $stmt = $this->db->prepare('INSERT OR IGNORE INTO users (name, password_hash, role) VALUES (?, ?, ?)');
+        $stmt->execute([$name, password_hash($password, PASSWORD_DEFAULT), $role]);
+        return $stmt->rowCount() === 1 ? '201 registered' : '409 name taken';
+    }
+
+    public function login(array &$session, string $name, string $password): string
+    {
+        $stmt = $this->db->prepare('SELECT id, password_hash FROM users WHERE name = ?');
+        $stmt->execute([$name]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($user === false || !password_verify($password, $user['password_hash'])) {
+            return '401 invalid name or password';
+        }
+        $session = ['user_id' => (int) $user['id'], 'csrf' => bin2hex(random_bytes(32))];
+        return '200 logged in';
+    }
+
+    private function requireUser(array $session, array $form): ?int
+    {
+        $token = $form['csrf'] ?? null;
+        if (!isset($session['user_id'], $session['csrf']) || !is_string($token)
+            || !hash_equals($session['csrf'], $token)) {
+            return null;
+        }
+        return $session['user_id'];
+    }
+
+    public function post(array $session, array $form): string
+    {
+        $userId = $this->requireUser($session, $form);
+        if ($userId === null) {
+            return '403 forbidden';
+        }
+        $body = trim((string) ($form['body'] ?? ''));
+        if ($body === '' || mb_strlen($body) > 500) {
+            return '422 message must be 1-500 characters';
+        }
+        $this->db->prepare('INSERT INTO messages (user_id, body) VALUES (?, ?)')->execute([$userId, $body]);
+        return '201 message #' . $this->db->lastInsertId();
+    }
+
+    public function delete(array $session, array $form): string
+    {
+        $userId = $this->requireUser($session, $form);
+        if ($userId === null) {
+            return '403 forbidden';
+        }
+        $stmt = $this->db->prepare('SELECT m.user_id, u.role FROM messages m, users u WHERE m.id = ? AND u.id = ?');
+        $stmt->execute([(int) ($form['id'] ?? 0), $userId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($row === false) {
+            return '404 not found';
+        }
+        if ((int) $row['user_id'] !== $userId && $row['role'] !== 'moderator') {
+            return '403 not your message';
+        }
+        $this->db->prepare('DELETE FROM messages WHERE id = ?')->execute([(int) $form['id']]);
+        return '200 deleted';
+    }
+
+    public function render(): string
+    {
+        $rows = $this->db->query('SELECT m.id, u.name, m.body FROM messages m JOIN users u ON u.id = m.user_id
+                                  ORDER BY m.id')->fetchAll(PDO::FETCH_ASSOC);
+        $html = "<ul>\n";
+        foreach ($rows as $row) {
+            $html .= '  <li>#' . $row['id'] . ' <strong>' . self::e($row['name']) . '</strong>: '
+                . self::e($row['body']) . "</li>\n";
+        }
+        return $html . '</ul>';
+    }
+
+    private static function e(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+}
+
+$db = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$book = new Guestbook($db);
+
+echo 'register lena: ' . $book->register('lena', 'garden-path-12') . PHP_EOL;
+echo 'register omar (moderator): ' . $book->register('omar', 'harbour-light-9', 'moderator') . PHP_EOL;
+echo 'register lena again: ' . $book->register('lena', 'another-pass-1') . PHP_EOL;
+echo 'register bad name: ' . $book->register('Lena!', 'garden-path-12') . PHP_EOL;
+
+$lena = [];
+echo 'lena wrong password: ' . $book->login($lena, 'lena', 'garden-path-13') . PHP_EOL;
+echo 'lena login: ' . $book->login($lena, 'lena', 'garden-path-12') . PHP_EOL;
+$omar = [];
+echo 'omar login: ' . $book->login($omar, 'omar', 'harbour-light-9') . PHP_EOL;
+
+echo 'lena posts: ' . $book->post($lena, ['csrf' => $lena['csrf'], 'body' => 'Hello <script>alert(1)</script> & welcome!']) . PHP_EOL;
+echo 'omar posts: ' . $book->post($omar, ['csrf' => $omar['csrf'], 'body' => "Meeting on Friday, don't forget."]) . PHP_EOL;
+echo 'forged post (no token): ' . $book->post($lena, ['body' => 'Buy cheap pills']) . PHP_EOL;
+echo 'empty post: ' . $book->post($lena, ['csrf' => $lena['csrf'], 'body' => '   ']) . PHP_EOL;
+echo 'lena deletes #2: ' . $book->delete($lena, ['csrf' => $lena['csrf'], 'id' => '2']) . PHP_EOL;
+echo 'lena uses omar token: ' . $book->delete($lena, ['csrf' => $omar['csrf'], 'id' => '1']) . PHP_EOL;
+echo 'omar deletes #9: ' . $book->delete($omar, ['csrf' => $omar['csrf'], 'id' => '9']) . PHP_EOL;
+echo 'omar deletes #1: ' . $book->delete($omar, ['csrf' => $omar['csrf'], 'id' => '1']) . PHP_EOL;
+echo 'lena posts again: ' . $book->post($lena, ['csrf' => $lena['csrf'], 'body' => 'Sorry, plain text only now.']) . PHP_EOL;
+echo $book->render() . PHP_EOL;

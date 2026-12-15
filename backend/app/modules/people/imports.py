@@ -38,7 +38,7 @@ from app.core.schemas import CamelModel, StrictRequest
 from app.modules.auth.passwords import generate_password, hash_password
 from app.modules.crud.toolkit import ListParams, audit, list_params, paginate
 from app.modules.identity.models import User
-from app.modules.institution.models import AcademicYear, Batch, Department, Program, Section
+from app.modules.institution.models import AcademicYear, Batch, Campus, Department, Program, Section
 from app.modules.people.access import CredentialsToSend, create_account, email_credentials
 from app.modules.people.invitations import delivery_counts, queue_delivery, reissue
 from app.modules.people.models import (
@@ -58,7 +58,7 @@ GENDERS = {"female", "male", "other", "undisclosed"}
 
 COLUMNS: dict[str, dict[str, list[str]]] = {
     "students": {
-        "required": ["email", "full_name", "enrollment_no", "program_code", "batch_name"],
+        "required": ["email", "full_name", "enrollment_no", "campus", "program_code", "batch_name"],
         "optional": [
             "section_name",
             "academic_year",
@@ -76,8 +76,8 @@ COLUMNS: dict[str, dict[str, list[str]]] = {
     },
 }
 EXAMPLES = {
-    "students": "email,full_name,enrollment_no,program_code,batch_name,section_name,academic_year\n"
-    "asha@example.edu,Asha Rao,2025CS001,BTECH-CS,2025,A,2025-26",
+    "students": "email,full_name,enrollment_no,campus,program_code,batch_name,section_name,academic_year\n"
+    "asha@example.edu,Asha Rao,2025CS001,Main Campus,BTECH-CS,2025,A,2025-26",
     "faculty": "email,full_name,employee_no,department_code,designation\n"
     "ravi@example.edu,Ravi Kumar,EMP-101,CSE,Assistant Professor",
 }
@@ -153,6 +153,8 @@ HEADER_ALIASES = {
     "enrollment_number": "enrollment_no",
     "enrolment_no": "enrollment_no",
     "email_address": "email",
+    "campus_name": "campus",
+    "campus_code": "campus",
     "program": "program_code",
     "batch": "batch_name",
     "section": "section_name",
@@ -220,6 +222,18 @@ async def _validate_students(ctx: AuthContext, rows: list[dict[str, str]]) -> li
         (s.batch_id, s.name): s
         for s in (await db.execute(select(Section).where(Section.status == "active"))).scalars()
     }
+    active_campuses = list(
+        (await db.execute(select(Campus).where(Campus.status == "active"))).scalars()
+    )
+    campuses_by_key: dict[str, list[Campus]] = {}
+    for c in active_campuses:  # matched by code or by name, case-insensitively
+        for key in {c.code.strip().upper(), c.name.strip().upper()}:
+            campuses_by_key.setdefault(key, []).append(c)
+    all_campus_keys = {
+        k.strip().upper()
+        for c in (await db.execute(select(Campus))).scalars()
+        for k in (c.code, c.name)
+    }
     taken_numbers = set((await db.execute(select(StudentProfile.enrollment_no))).scalars())
     taken_emails = {str(e).lower() for e in (await db.execute(select(User.email))).scalars()}
     load: dict[uuid.UUID, int] = {}
@@ -256,6 +270,20 @@ async def _validate_students(ctx: AuthContext, rows: list[dict[str, str]]) -> li
                 if number in taken_numbers
                 else "Duplicate enrollment number in file"
             )
+        campus = None
+        campus_text = r.get("campus", "").strip()
+        if not campus_text:
+            errors.append("Campus is required")
+        else:
+            matches = campuses_by_key.get(campus_text.upper(), [])
+            if len(matches) == 1:
+                campus = matches[0]
+            elif len(matches) > 1:
+                errors.append(f"Campus '{campus_text}' matches more than one campus; use its code")
+            elif campus_text.upper() in all_campus_keys:
+                errors.append(f"Campus '{campus_text}' is not active")
+            else:
+                errors.append(f"Unknown campus '{campus_text}'")
         wanted = r.get("program_code", "").strip().upper()
         program = programs.get(wanted) or programs_by_name.get(wanted)
         batch = section = year = None
@@ -304,10 +332,12 @@ async def _validate_students(ctx: AuthContext, rows: list[dict[str, str]]) -> li
                     "email": email,
                     "fullName": r.get("full_name"),
                     "enrollmentNo": number,
+                    "campus": campus.name if campus else None,
                     "program": program.code if program else None,
                     "batch": batch.name if batch else None,
                     "section": section.name if section else None,
                     "_ids": {
+                        "campus": str(campus.id) if campus else None,
                         "program": str(program.id) if program else None,
                         "batch": str(batch.id) if batch else None,
                         "section": str(section.id) if section else None,
@@ -402,6 +432,7 @@ async def _create_student_row(
             tenant_id=ctx.tenant_id,
             user_id=account.user_id,
             enrollment_no=r["enrollment_no"],
+            campus_id=uuid.UUID(ids["campus"]),
             date_of_birth=date.fromisoformat(r["date_of_birth"])
             if r.get("date_of_birth")
             else None,
@@ -537,12 +568,22 @@ async def template(
     ctx: AuthContext = Depends(require_permission(P.PEOPLE_IMPORT_MANAGE)),
 ) -> dict[str, Any]:
     spec = COLUMNS[import_type]
+    example = EXAMPLES[import_type]
+    campuses: list[dict[str, str]] = []
+    if import_type == "students":
+        rows = (
+            await ctx.db.execute(select(Campus).where(Campus.status == "active").order_by(Campus.name))
+        ).scalars()
+        campuses = [{"code": c.code, "name": c.name} for c in rows]
+        if campuses:  # the example uses one of THIS institution's campuses, never an invented one
+            example = example.replace("Main Campus", campuses[0]["name"])
     return ok(
         {
             "required": spec["required"],
             "optional": spec["optional"],
-            "example": EXAMPLES[import_type],
+            "example": example,
             "maxRows": MAX_ROWS,
+            "campuses": campuses,
         }
     )
 

@@ -24,6 +24,7 @@ class StudentProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     tenant_id: Mapped[uuid.UUID] = _tenant()
     user_id: Mapped[uuid.UUID] = _uuid()
     enrollment_no: Mapped[str] = mapped_column(Text, nullable=False)
+    campus_id: Mapped[uuid.UUID | None] = _uuid(True)  # NULL only for students created before 0026
     date_of_birth: Mapped[date | None] = mapped_column(Date)
     gender: Mapped[str | None] = mapped_column(Text)
     guardian_name: Mapped[str | None] = mapped_column(Text)

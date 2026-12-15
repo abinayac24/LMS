@@ -1,0 +1,141 @@
+CS-101 C# Programming - Module 9: Inheritance, Polymorphism and Abstract Classes
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Polymorphic Employee hierarchy with base, virtual, override and sealed [m09-l01-c1]  ===
+List<Employee> team =
+[
+    new SalariedEmployee("Asha", 7200m),
+    new HourlyEmployee("Bilal", 45m, 120),
+];
+
+decimal total = 0m;
+foreach (Employee emp in team)
+{
+    decimal pay = emp.MonthlyPay();
+    total += pay;
+    Console.WriteLine($"{emp.Describe()} -> {pay:F2}");
+}
+Console.WriteLine($"Total payroll: {total:F2}");
+
+public abstract class Employee(string name)
+{
+    public string Name { get; } = name;
+    public abstract decimal MonthlyPay();
+    public virtual string Describe() => $"{GetType().Name}: {Name}";
+}
+
+public sealed class SalariedEmployee(string name, decimal salary) : Employee(name)
+{
+    public override decimal MonthlyPay() => salary;
+}
+
+public sealed class HourlyEmployee(string name, decimal rate, int hours) : Employee(name)
+{
+    public override decimal MonthlyPay() => rate * hours;
+    public override string Describe() => $"{base.Describe()} ({hours}h)";
+}
+
+=== Template Method abstract class and System.Object overrides [m09-l02-c1]  ===
+ReportExporter csv = new CsvExporter();
+Console.WriteLine(csv.Export(["Asha", "Bilal"]));
+
+var k1 = new TagKey("NET", 8);
+var k2 = new TagKey("net", 8);
+Console.WriteLine($"TagKey equal? {k1.Equals(k2)}, set count: {new HashSet<TagKey> { k1, k2 }.Count}");
+
+public abstract class ReportExporter
+{
+    public string Export(IEnumerable<string> rows)
+        => $"{Header()}\n{FormatBody(rows)}";
+
+    protected virtual string Header() => "--- REPORT ---";
+    protected abstract string FormatBody(IEnumerable<string> rows);
+}
+
+public sealed class CsvExporter : ReportExporter
+{
+    protected override string Header() => "index,name";
+    protected override string FormatBody(IEnumerable<string> rows)
+        => string.Join('\n', rows.Select((r, i) => $"{i + 1},{r}"));
+}
+
+public sealed class TagKey(string code, int version)
+{
+    public string Code { get; } = code;
+    public int Version { get; } = version;
+
+    public override bool Equals(object? obj)
+        => obj is TagKey other && Code.Equals(other.Code, StringComparison.OrdinalIgnoreCase) && Version == other.Version;
+
+    public override int GetHashCode()
+        => HashCode.Combine(Code.ToUpperInvariant(), Version);
+}
+
+=== Solutions 2 & 3: DiscountRule polymorphism and arithmetic Expr AST [m09-l03-c1]  ===
+var rules = new DiscountRule[] { new NoDiscount(), new FlatDiscount(15m), new PercentDiscount(20m) };
+foreach (var r in rules) Console.WriteLine($"{r.GetType().Name} on 100 -> {r.Apply(100m):F2}");
+
+Expr expr = new Mul(new Add(new Literal(2), new Literal(3)), new Literal(4));
+Console.WriteLine($"(2 + 3) * 4 = {expr.Eval()}");
+
+public abstract class DiscountRule { public abstract decimal Apply(decimal total); }
+public sealed class NoDiscount : DiscountRule { public override decimal Apply(decimal t) => t; }
+public sealed class FlatDiscount(decimal off) : DiscountRule
+{
+    public override decimal Apply(decimal t) => Math.Max(0m, t - off);
+}
+public sealed class PercentDiscount(decimal pct) : DiscountRule
+{
+    public override decimal Apply(decimal t) => Math.Max(0m, t * (1m - pct / 100m));
+}
+
+public abstract class Expr { public abstract double Eval(); }
+public sealed class Literal(double v) : Expr { public override double Eval() => v; }
+public sealed class Add(Expr l, Expr r) : Expr { public override double Eval() => l.Eval() + r.Eval(); }
+public sealed class Mul(Expr l, Expr r) : Expr { public override double Eval() => l.Eval() * r.Eval(); }
+
+=== Polymorphic billing reference solution [m09-l05-a1]  ===
+var inv = new Invoice("INV-2026-01");
+inv.Add(new ProductCharge("USB-C Dock", 2, 12900));
+inv.Add(new HourlyServiceCharge("Architecture Review", 3, 15000));
+inv.Add(new CreditAdjustment("Loyalty Credit", 5000));
+inv.Print();
+
+public abstract class BillingItem(string description)
+{
+    public string Description { get; } = description;
+    public abstract long SubtotalCents();
+    public virtual long TaxCents() => SubtotalCents() > 0 ? (SubtotalCents() * 10 + 50) / 100 : 0;
+    public long TotalCents() => SubtotalCents() + TaxCents();
+    public override string ToString()
+        => $"{Description,-24} sub={SubtotalCents() / 100m,8:F2} tax={TaxCents() / 100m,6:F2} total={TotalCents() / 100m,8:F2}";
+}
+
+public sealed class ProductCharge(string desc, int qty, long unitCents) : BillingItem(desc)
+{
+    public override long SubtotalCents() => qty * unitCents;
+}
+
+public sealed class HourlyServiceCharge(string desc, int hours, long rateCents) : BillingItem(desc)
+{
+    public override long SubtotalCents() => hours * rateCents;
+    public override long TaxCents() => 0;
+}
+
+public sealed class CreditAdjustment(string desc, long creditCents) : BillingItem(desc)
+{
+    public override long SubtotalCents() => -Math.Abs(creditCents);
+}
+
+public sealed class Invoice(string number)
+{
+    private readonly List<BillingItem> _lines = [];
+    public void Add(BillingItem item) => _lines.Add(item);
+    public long GrandTotalCents() => Math.Max(0, _lines.Sum(l => l.TotalCents()));
+    public void Print()
+    {
+        Console.WriteLine($"Invoice {number}");
+        foreach (var l in _lines) Console.WriteLine("  " + l);
+        Console.WriteLine($"Grand Total: {GrandTotalCents() / 100m:F2}");
+    }
+}

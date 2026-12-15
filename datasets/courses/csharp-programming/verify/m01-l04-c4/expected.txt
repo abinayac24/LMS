@@ -1,0 +1,4 @@
+Received 3 argument(s):
+1: red
+2: green
+3: blue

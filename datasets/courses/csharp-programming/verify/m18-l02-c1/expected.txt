@@ -1,0 +1,2 @@
+Closures: 10, 20, 30
+Empty avg safe: 0.00 | Decimal exact: 0.30

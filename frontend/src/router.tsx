@@ -22,11 +22,9 @@ import { AuditPage } from "@/features/institution/AuditPage";
 import { SettingsPage } from "@/features/institution/SettingsPage";
 import { EmailSettingsPage } from "@/features/institution/EmailSettingsPage";
 import { DetailPage } from "@/features/resource/DetailPage";
-import { ImportPage } from "@/features/people/ImportPage";
 import { FacultyPage, HeadsPage, OfficersPage, TrainersPage, UsersPage } from "@/features/people/StaffPages";
 import { EnrollmentPage, StudentsPage } from "@/features/people/StudentPages";
 import { AcceptInvitationPage } from "@/features/auth/AcceptInvitationPage";
-import { LibraryPage } from "@/features/library/LibraryPage";
 import { StaffLayout } from "@/layouts/StaffLayout";
 import { CourseDetailPage } from "@/features/learning/CourseDetailPage";
 import { LessonPage } from "@/features/learning/LessonPage";
@@ -80,7 +78,7 @@ export const router = createBrowserRouter([
           guarded([P.INSTITUTION_VIEW], <InstitutionProfilePage />, "institution/profile"),
           guarded([P.INSTITUTION_EMAIL_MANAGE], <EmailSettingsPage />, "institution/email-settings"),
           guarded([P.COURSE_CREATE], <DatasetSetupPage />, "institution/dataset-setup"),
-          guarded([P.COURSE_CREATE], <LibraryPage />, "institution/course-library"),
+          guarded([P.COURSE_CREATE], <Navigate to="/app/institution/dataset-setup" replace />, "institution/course-library"),
           guarded([P.CAMPUS_VIEW], <CampusesPage />, "institution/campuses"),
           guarded([P.CAMPUS_VIEW], <DetailPage config={campusDetail} />, "institution/campuses/:id"),
           guarded([P.DEPARTMENT_VIEW], <DepartmentsPage />, "institution/departments"),
@@ -102,7 +100,7 @@ export const router = createBrowserRouter([
           guarded([P.OFFICER_READ], <OfficersPage />, "people/placement-officers"),
           guarded([P.HEAD_READ], <HeadsPage />, "people/department-heads"),
           guarded([P.ENROLLMENT_READ], <EnrollmentPage />, "people/enrollment"),
-          guarded([P.IMPORT_MANAGE], <ImportPage />, "people/import"),
+          guarded([P.IMPORT_MANAGE], <Navigate to="/app/people/students?tab=import" replace />, "people/import"),
           guarded([P.ROLE_READ], <RolesPage />, "access/roles"),
           guarded([P.ROLE_READ], <AssignmentsPage />, "access/assignments"),
           guarded([P.COURSE_VIEW], <CoursesPage />, "lms/courses"),

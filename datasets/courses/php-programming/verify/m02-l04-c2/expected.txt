@@ -1,0 +1,5 @@
+string float string null
+Quantity as int: 12
+Total: 30
+In stock: no
+Discount: 0

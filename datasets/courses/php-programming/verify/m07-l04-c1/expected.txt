@@ -1,0 +1,4 @@
+Hello, guest!
+Hello, &lt;b&gt;Eve&lt;/b&gt;!
+bool(true)
+bool(false)

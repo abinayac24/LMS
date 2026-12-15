@@ -1,0 +1,4 @@
+order 1 placed
+second order rolled back
+{"Pen":6,"Lamp":1}
+1 order, 2 lines

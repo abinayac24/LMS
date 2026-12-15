@@ -1,0 +1,4 @@
+Clamp: 0, 7, 10
+2.5 x 4 = 10
+Connected on try #3
+Nested sum: 15

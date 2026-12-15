@@ -1,0 +1,20 @@
+ oid | cid | amount 
+-----+-----+--------
+  11 |   1 |    200
+  12 |   1 |    120
+(2 rows)
+
+ cid | name 
+-----+------
+   3 | Cara
+(1 row)
+
+ name  | oid | amount 
+-------+-----+--------
+ Asha  |  11 |    200
+ Asha  |  12 |    120
+ Bilal |  13 |     90
+ Cara  |     |       
+(4 rows)
+
+

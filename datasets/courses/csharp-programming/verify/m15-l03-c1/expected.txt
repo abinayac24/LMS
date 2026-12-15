@@ -1,0 +1,3 @@
+Loaded 2 prefs from safe path
+Blocked traversal attempt: ../escape.txt
+Blocked traversal attempt: /etc/passwd

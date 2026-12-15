@@ -1,0 +1,6 @@
+Name: City: Goal: 
+*************************************
+* Name:  Ada                        *
+* City:  London                     *
+* Goal:  Become a .NET developer    *
+*************************************

@@ -1,0 +1,8 @@
+int:  -2147483648 to 2147483647
+long: -9223372036854775808 to 9223372036854775807
+byte: 0 to 255
+Bytes: int 4, long 8, double 8, decimal 16
+double:  0.1 + 0.2 = 0.30000000000000004
+decimal: 0.1 + 0.2 = 0.3
+double equals 0.3?  False
+decimal equals 0.3? True

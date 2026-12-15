@@ -1,0 +1,11 @@
+ 1 PASS   "asha"
+ 2 PASS   "a1_"
+ 3 PASS   "ab"
+ 4 PASS   "1abc"
+ 5 PASS   "Asha"
+ 6 PASS   "aaaaaaaaaaaaaaaaaaaa"
+ 7 PASS   "aaaaaaaaaaaaaaaaaaaaa"
+ 8 PASS   "asha\n"
+ 9 PASS   ""
+10 PASS   "rm -rf"
+all cases passed

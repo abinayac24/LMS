@@ -1,0 +1,1460 @@
+{
+ "course": "PHP-101",
+ "ext": "php",
+ "stats": {
+  "modules": 18,
+  "sections": 54,
+  "lessons": 106,
+  "code_blocks": 206,
+  "runnable": 205,
+  "not_runnable": 1,
+  "links": 186,
+  "quiz_questions": 166,
+  "assignments": 18,
+  "files": 18
+ },
+ "examples": [
+  {
+   "id": "m01-l01-c1",
+   "name": "Hello PHP 8 and runtime banner",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c1",
+   "name": "Tags, echo, printf, constants and PSR-12 style",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c1",
+   "name": "Solutions 1, 2 & 4: welcome banner, receipt math and safe diagnostics",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-a1",
+   "name": "Cloud hosting cost estimator reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Variables and their types",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Single quotes, double quotes and braces",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Automatic conversion and casts",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "strict_types and TypeError",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c3",
+   "name": "Constants and integer limits",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Arithmetic and assignment operators",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "name": "Comparison: loose, strict and spaceship",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c3",
+   "name": "Logic, defaults and precedence",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution 1: temperature converter",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution 2: type report",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution 3: time breakdown",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "name": "Solution 4: the fixed total",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c5",
+   "name": "Solution 5: invoice line",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "cart.php",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "Grades with elseif and a nested decision",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "name": "Combined conditions and truthiness",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "switch with grouping and fall-through",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "name": "match expressions",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "while and do-while",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "name": "for loops and a nested table",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c3",
+   "name": "foreach with break and continue",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c1",
+   "name": "Solution 1: FizzBuzz",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "name": "Solution 2: digits of a number",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "name": "Solution 3: prime numbers up to 50",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c4",
+   "name": "Solution 4: fixed odd-number loop",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c5",
+   "name": "Solution 5: cash machine",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "name": "results.php",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "name": "Typed functions, strict_types, union types and named arguments",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "name": "Scope isolation, closures with use(), arrow functions and recursion",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: clampInt, retry callable, closure factory and recursive sum",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l05-a1",
+   "name": "Functional pricing pipeline reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "name": "Lists, associative arrays, spread merging, destructuring and key checks",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "name": "array_map, array_filter, array_reduce, array_column and usort <=>",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: unique top-3, groupSum, array_column and multi-key usort",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l05-a1",
+   "name": "Inventory analytics reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "name": "Quotes and interpolation",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c2",
+   "name": "Heredoc and nowdoc templates",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "name": "Searching, extracting and replacing",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c2",
+   "name": "Splitting, padding and formatting a price list",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c3",
+   "name": "UTF-8 text with mb functions",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "name": "Validating codes and capturing parts",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c2",
+   "name": "Finding, replacing and splitting",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c1",
+   "name": "Solution 1: Name badge",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c2",
+   "name": "Solution 2: Word statistics",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c3",
+   "name": "Solution 3: Log line parser",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l04-c4",
+   "name": "Solution 5: Clean product codes",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l06-a1",
+   "name": "Contact report",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "name": "Reading request data with defaults",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c2",
+   "name": "A handler that is a function, not a script",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c3",
+   "name": "Post/Redirect/Get and method detection (simulated)",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "name": "Validating a registration form",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c2",
+   "name": "Multi-byte length and sanitising helpers",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c3",
+   "name": "Sticky values and an error summary",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "name": "Escaping untrusted text",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c2",
+   "name": "Context-specific encoding: URL and JavaScript",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c3",
+   "name": "A tiny escaped template",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l04-c3",
+   "name": "A1 solution: rule-driven validator",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l04-c4",
+   "name": "Scenario solution: search parameters",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l06-a1",
+   "name": "Registration handler reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "name": "Building a Set-Cookie header and reading the Cookie header",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c2",
+   "name": "A signed cookie value",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c3",
+   "name": "Remember-me preferences with safe defaults",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "name": "A complete session life cycle with an in-memory handler",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c2",
+   "name": "Login, logout and idle timeout as functions",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c3",
+   "name": "Secure session cookie parameters",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "name": "Generating and verifying a CSRF token",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c2",
+   "name": "Flash messages that disappear after one read",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c3",
+   "name": "A protected POST handler with Post/Redirect/Get",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l04-c2",
+   "name": "I1/I2 solution: login and cart",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l04-c3",
+   "name": "A1 solution: login throttle",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l04-c4",
+   "name": "Scenario solution: CSRF-protected add to cart",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l06-a1",
+   "name": "Session login reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "name": "Write, append and read a text file",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c2",
+   "name": "Streaming a file line by line",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c3",
+   "name": "Blocking directory traversal with realpath",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "name": "fputcsv and fgetcsv with tricky values",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c2",
+   "name": "A generator that streams CSV rows as records",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c3",
+   "name": "Neutralising spreadsheet formulas in an export",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "name": "Encoding with flags and decoding to arrays",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c2",
+   "name": "Handling invalid JSON",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c3",
+   "name": "JsonSerializable controls the output",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l04-c3",
+   "name": "A1 solution: orders grouped by customer",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l04-c4",
+   "name": "Scenario solution: supplier import with rejects",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l06-a1",
+   "name": "Sales report reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "name": "A Product class with properties and methods",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c2",
+   "name": "Two variables, one object",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "name": "An encapsulated bank account",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c2",
+   "name": "Constructors guarantee a valid object",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "name": "Constants, static counters and a named constructor",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c2",
+   "name": "An immutable Money value object",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c3",
+   "name": "Magic property access and deep cloning",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l04-c1",
+   "name": "Solution 1: Rectangle",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l04-c2",
+   "name": "Solution 2: Shopping cart",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l04-c3",
+   "name": "Solution 3: Temperature value object",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l04-c4",
+   "name": "Solution 4: The fixed visit counter",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l04-c5",
+   "name": "Solution 5: Library loans",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l06-a1",
+   "name": "Grade book reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "name": "Extending a class and calling the parent",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c2",
+   "name": "Abstract class and polymorphism",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c3",
+   "name": "Template method: the parent defines the algorithm",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "name": "An interface and two implementations",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c2",
+   "name": "Built-in interfaces: Countable, IteratorAggregate, ArrayAccess",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c3",
+   "name": "Traits: reuse, conflict resolution and abstract methods",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "name": "Backed enum with methods and match",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c2",
+   "name": "Readonly value object with withers",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c3",
+   "name": "Enum implementing an interface and first-class callables",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l04-c3",
+   "name": "A1 solution: order state machine with an enum",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l04-c4",
+   "name": "Scenario solution: payment methods",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l06-a1",
+   "name": "Library model reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "name": "try, catch and finally",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c2",
+   "name": "Order of catch blocks and multi-catch",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c3",
+   "name": "Exception details and chaining a previous exception",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "name": "A small exception hierarchy with context",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c2",
+   "name": "Mapping exceptions to user messages at the boundary",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c3",
+   "name": "Turning warnings into exceptions with set_error_handler",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "name": "Guard clauses and strict types",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c2",
+   "name": "A tiny PSR-3 style logger with context",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c3",
+   "name": "assert and error-reporting configuration",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l04-c3",
+   "name": "A1 solution: transaction helper",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l04-c4",
+   "name": "Scenario solution: import with collected errors",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l06-a1",
+   "name": "Order processor reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "name": "Connect, create a table, insert and query",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c2",
+   "name": "Fetch modes",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c3",
+   "name": "Errors become exceptions",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "name": "Injection versus a prepared statement",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c2",
+   "name": "Named and positional parameters, reuse and typed binding",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c3",
+   "name": "Dynamic ORDER BY and IN lists with an allow list",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "name": "A money transfer with commit and rollback",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c2",
+   "name": "Foreign keys, joins and avoiding N+1",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c3",
+   "name": "A repository class hiding the SQL",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l04-c3",
+   "name": "A1 solution: place an order in one transaction",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l04-c4",
+   "name": "Scenario solution: enrolment with limited seats",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l06-a1",
+   "name": "Bookstore data layer reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "name": "Hashing and verifying a password",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c2",
+   "name": "Registration and login service with lockout",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c1",
+   "name": "Remember-me tokens with selector and hashed validator",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c2",
+   "name": "Permissions, roles and ownership checks",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "name": "Context-aware output escaping",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c2",
+   "name": "CSRF synchronizer tokens",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l04-c1",
+   "name": "SQL injection and its fix",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l04-c2",
+   "name": "Validating form input and checking an upload",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-c1",
+   "name": "Solution 1: password policy checker",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-c2",
+   "name": "Solution 2: safe comment wall",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-c3",
+   "name": "Solution 3: login throttling with a time window",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-c4",
+   "name": "Solution 4: the login script, fixed",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-c5",
+   "name": "Solution 5: one-time password reset tokens",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l07-a1",
+   "name": "Secure guestbook",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "name": "Representing requests and responses as plain data",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c2",
+   "name": "Choosing a status code from the situation",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c3",
+   "name": "Safe and idempotent: repeating requests",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "name": "A small router with parameters and 404/405",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c2",
+   "name": "A complete in-memory books API",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c3",
+   "name": "Running the API over HTTP (instructions)",
+   "lang": "php",
+   "runnable": false,
+   "reason": "needs a web server: start it with `php -S localhost:8000 -t public public/index.php` and call it with curl, for example `curl -i -X POST localhost:8000/books -H 'Content-Type: application/json' -d '{\"title\":\"Learning PHP\",\"price\":3000}'`"
+  },
+  {
+   "id": "m15-l03-c1",
+   "name": "Pagination with metadata and an allow-listed sort",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c2",
+   "name": "Bearer token authentication with hashed tokens",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c3",
+   "name": "Rate limiting and CORS preflight",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l04-c1",
+   "name": "B1/B2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l04-c2",
+   "name": "I1/I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l04-c3",
+   "name": "A1 solution: ETag and If-Match",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l04-c4",
+   "name": "Scenario solution: task API",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l06-a1",
+   "name": "Library API reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "name": "Namespaces, use and name resolution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c2",
+   "name": "A hand-written PSR-4 style autoloader",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "name": "Generating a PSR-4 class map from composer.json",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c2",
+   "name": "Semantic versioning: does a version satisfy a caret constraint?",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-c1",
+   "name": "A small MVC application with injected dependencies",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l04-c1",
+   "name": "B1 and I1 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l04-c2",
+   "name": "B2 solution: composer.json round trip",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l04-c3",
+   "name": "I2 solution: injecting the repository",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l04-c4",
+   "name": "A1 solution: router with 404 and 405 connected to controllers",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l06-a1",
+   "name": "Course catalogue reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c1",
+   "name": "A migration runner with a schema history table",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c2",
+   "name": "Modelling the ticket status workflow as an enum",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l02-c1",
+   "name": "Repositories and a ticket service with transactions",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l02-c2",
+   "name": "Password hashing and a timing-safe login",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l03-c1",
+   "name": "A central exception-to-status mapper and a CSRF guard",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l03-c2",
+   "name": "A minimal test harness for the service rules",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l04-c1",
+   "name": "B2 and I1 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l04-c2",
+   "name": "I2 solution: escaped LIKE search with pagination",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l04-c3",
+   "name": "A1 solution: optimistic locking with a version column",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l06-a1",
+   "name": "Helpdesk reference solution (compact)",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l01-c1",
+   "name": "SQL injection: vulnerable vs fixed",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l01-c2",
+   "name": "Broken access control: the IDOR fix",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l01-c3",
+   "name": "Safe file upload checks",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l02-c1",
+   "name": "Security headers and an environment-based config",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l02-c2",
+   "name": "Safe logging: redaction and log-forging protection",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l03-c1",
+   "name": "A data-provider style test of a validator",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l04-c1",
+   "name": "B1 and I2 solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l04-c2",
+   "name": "I1 solution: password reset tokens",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l04-c3",
+   "name": "A1 solution: login throttling without revealing accounts",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l06-a1",
+   "name": "Audit and remediation reference solution",
+   "lang": "php",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

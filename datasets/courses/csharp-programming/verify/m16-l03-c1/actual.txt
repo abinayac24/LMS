@@ -1,0 +1,2 @@
+Completed sorted: 1, 2, 3, 4, 5
+Failures: Auth unreachable | Ledger unreachable

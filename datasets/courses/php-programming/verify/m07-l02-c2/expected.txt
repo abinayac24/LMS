@@ -1,0 +1,6 @@
+strlen: 13, mb_strlen: 10
+919876543210
+int(0)
+bool(false)
+bool(true)
+NULL

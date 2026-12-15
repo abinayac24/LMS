@@ -1,0 +1,6 @@
+     greeting     | arithmetic | shouting 
+------------------+------------+----------
+ Hello, database! |         14 | SQL
+(1 row)
+
+

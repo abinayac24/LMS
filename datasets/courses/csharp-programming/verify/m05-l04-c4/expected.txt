@@ -1,0 +1,3 @@
+Sum: 27
+Removed 2 empty names: Ann, Bo
+Codes left: A1, B2

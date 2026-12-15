@@ -1,0 +1,26 @@
+ book_id |                 title                 |      author      | available_copies | total_copies 
+---------+---------------------------------------+------------------+------------------+--------------
+       1 | Designing Data-Intensive Applications | Martin Kleppmann |                0 |            2
+       2 | Database Internals                    | Alex Petrov      |                1 |            1
+(2 rows)
+
+ book_id |                 title                 | times_borrowed | popularity_rank 
+---------+---------------------------------------+----------------+-----------------
+       1 | Designing Data-Intensive Applications |              2 |               1
+       2 | Database Internals                    |              1 |               2
+(2 rows)
+
+ audit_id | loan_id | action | book_id | member_id 
+----------+---------+--------+---------+-----------
+        1 |       1 | BORROW |       2 |         1
+        2 |       2 | BORROW |       1 |         1
+        3 |       3 | BORROW |       1 |         2
+        4 |       1 | RETURN |       2 |         1
+(4 rows)
+
+              msg               
+--------------------------------
+ no copies available for book 2
+(1 row)
+
+

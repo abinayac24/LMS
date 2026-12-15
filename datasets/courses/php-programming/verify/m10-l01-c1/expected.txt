@@ -1,0 +1,4 @@
+Pen: 1.50 (40, in stock)
+Desk lamp: 24.99 (0, sold out)
+Stock value of pens: 60.00
+bool(true)

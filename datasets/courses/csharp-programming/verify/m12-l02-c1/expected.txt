@@ -1,0 +1,5 @@
+Mouse: 25.00
+Keyboard: 85.00
+Monitor: 240.00
+Animal: Rex
+Animal: Luna

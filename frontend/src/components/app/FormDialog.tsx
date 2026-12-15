@@ -40,6 +40,10 @@ export interface FieldConfig {
   };
   /** Hide the field unless this returns true for the current form values. */
   visibleWhen?: (values: Record<string, any>) => boolean;
+  /** Section heading shown above the first field of each group. */
+  group?: string;
+  /** Select fields: shows a search box that narrows the options. */
+  searchable?: boolean;
 }
 
 function schemaFor(fields: FieldConfig[]) {
@@ -104,19 +108,29 @@ function FieldControl({
   const { options, loading, blocked } = useFieldOptions(field, values);
   const common = { id, "aria-invalid": !!error, "aria-describedby": error ? `${id}-error` : undefined } as const;
   const reg = form.register(field.name);
+  const [find, setFind] = React.useState("");
+  const selected = values[field.name];
+  const shown = field.searchable && find.trim()
+    ? options.filter((o) => o.value === selected || o.label.toLowerCase().includes(find.trim().toLowerCase()))
+    : options;
   return (
     <FieldShell id={id} label={field.label} required={field.required} error={error} hint={field.hint}>
       {field.type === "textarea" ? (
         <Textarea {...common} {...reg} placeholder={field.placeholder} maxLength={field.maxLength} />
       ) : field.type === "select" ? (
+        <div className="space-y-1.5">
+        {field.searchable && options.length > 5 && (
+          <Input aria-label={`Search ${field.label}`} placeholder={`Search ${field.label.toLowerCase()}…`} value={find} onChange={(e) => setFind(e.target.value)} autoComplete="off" />
+        )}
         <Select {...common} {...reg} disabled={loading || blocked}>
           <option value="">{loading ? "Loading…" : blocked ? "Choose the previous field first" : field.required ? "Select…" : "None"}</option>
-          {options.map((o) => (
+          {shown.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
           ))}
         </Select>
+        </div>
       ) : (
         <Input
           {...common}
@@ -217,10 +231,15 @@ export function FormDialog({ open, onOpenChange, title, description, fields, ini
           <div className="grid gap-4 sm:grid-cols-2">
             {active
               .filter((f) => !f.visibleWhen || f.visibleWhen(values))
-              .map((f) => (
-                <div key={f.name} className={f.type === "textarea" ? "sm:col-span-2" : undefined}>
-                  <FieldControl field={f} form={form} values={values} error={form.formState.errors[f.name]?.message as string | undefined} />
-                </div>
+              .map((f, i, all) => (
+                <React.Fragment key={f.name}>
+                  {f.group && f.group !== all[i - 1]?.group && (
+                    <h3 className="border-b border-border pb-1 text-sm font-semibold sm:col-span-2">{f.group}</h3>
+                  )}
+                  <div className={f.type === "textarea" ? "sm:col-span-2" : undefined}>
+                    <FieldControl field={f} form={form} values={values} error={form.formState.errors[f.name]?.message as string | undefined} />
+                  </div>
+                </React.Fragment>
               ))}
           </div>
           <InlineError message={serverError} />

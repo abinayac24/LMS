@@ -1,0 +1,565 @@
+{
+ "course": "CS-101",
+ "lessons": 92,
+ "words": 39301,
+ "minWords": 301,
+ "medianWords": 344,
+ "videos": 0,
+ "docLinks": 61,
+ "links": [],
+ "problems": [],
+ "lessonStats": [
+  {
+   "key": "m01-l01",
+   "title": "Course Overview and the C# Language",
+   "words": 1061,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l02",
+   "title": "Installing the .NET SDK and Choosing an Editor",
+   "words": 964,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l03",
+   "title": "Your First Program and the dotnet CLI",
+   "words": 1089,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m01-l04",
+   "title": "Hands-on Exercises: First Programs",
+   "words": 545,
+   "codeBlocks": 6
+  },
+  {
+   "key": "m01-l05",
+   "title": "Knowledge Check: Getting Started",
+   "words": 510,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l06",
+   "title": "Assignment: Personal Introduction Card",
+   "words": 351,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m02-l01",
+   "title": "Variables and Built-in Types",
+   "words": 1044,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l02",
+   "title": "Type Conversions, Constants and Nullable Types",
+   "words": 1034,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l03",
+   "title": "Operators, Expressions and the Math Class",
+   "words": 1081,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l04",
+   "title": "Hands-on Exercises: Variables, Types and Operators",
+   "words": 579,
+   "codeBlocks": 6
+  },
+  {
+   "key": "m02-l05",
+   "title": "Knowledge Check: Variables, Types and Operators",
+   "words": 460,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m02-l06",
+   "title": "Assignment: Shopping Bill Calculator",
+   "words": 423,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l01",
+   "title": "Conditionals: if, switch Statements and switch Expressions",
+   "words": 348,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l02",
+   "title": "Loops: for, while, do-while, foreach, break and continue",
+   "words": 368,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l03",
+   "title": "Practice: Control Flow Exercises",
+   "words": 344,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l04",
+   "title": "Quiz: Control Flow",
+   "words": 341,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m03-l05",
+   "title": "Assignment: Number Analyser & Menu Processor",
+   "words": 322,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l01",
+   "title": "Methods, Overloading, Optional and Named Arguments",
+   "words": 344,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l02",
+   "title": "Parameter Modifiers (`ref`, `out`, `in`, `params`) and Recursion",
+   "words": 340,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l03",
+   "title": "Practice: Methods and Recursion",
+   "words": 320,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l04",
+   "title": "Quiz: Methods, Parameters and Recursion",
+   "words": 352,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m04-l05",
+   "title": "Assignment: Loan & Statistics Method Library",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l01",
+   "title": "Arrays: Single, Multi-dimensional and Jagged",
+   "words": 1155,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m05-l02",
+   "title": "Lists and Dictionaries",
+   "words": 1072,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m05-l03",
+   "title": "Sets, Queues, Stacks and Choosing a Collection",
+   "words": 941,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m05-l04",
+   "title": "Hands-on Exercises: Arrays and Collections",
+   "words": 604,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m05-l05",
+   "title": "Knowledge Check: Arrays and Collections",
+   "words": 494,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m05-l06",
+   "title": "Assignment: Student Grade Book",
+   "words": 407,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l01",
+   "title": "Strings, Immutability, StringBuilder and Formatting",
+   "words": 338,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l02",
+   "title": "Regular Expressions (`Regex`) and `ReadOnlySpan<char>`",
+   "words": 336,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l03",
+   "title": "Practice: Strings, StringBuilder and Regex",
+   "words": 355,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l04",
+   "title": "Quiz: Strings, StringBuilder and Regex",
+   "words": 390,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m06-l05",
+   "title": "Assignment: Log & Markdown Template Processor",
+   "words": 316,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l01",
+   "title": "Classes, Constructors and Properties",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l02",
+   "title": "Records (`record`), Value Equality and `with` Expressions",
+   "words": 334,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l03",
+   "title": "Practice: Classes, Properties and Records",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l04",
+   "title": "Quiz: Classes, Properties and Records",
+   "words": 404,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m07-l05",
+   "title": "Assignment: Library Book & Member Loan Tracker",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l01",
+   "title": "Access Modifiers, Static Members and Extension Methods",
+   "words": 347,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l02",
+   "title": "Structs, Enums (`[Flags]`) and Deterministic Cleanup (`IDisposable`)",
+   "words": 345,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l03",
+   "title": "Practice: Static, Structs, Enums and Extensions",
+   "words": 334,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l04",
+   "title": "Quiz: Encapsulation, Static, Structs and Enums",
+   "words": 378,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m08-l05",
+   "title": "Assignment: Configurable Audit Scope & Permission Checker",
+   "words": 318,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l01",
+   "title": "Inheritance, `virtual`/`override` and `sealed`",
+   "words": 373,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l02",
+   "title": "Abstract Classes and `System.Object` Overrides",
+   "words": 334,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l03",
+   "title": "Practice: Inheritance and Polymorphism",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l04",
+   "title": "Quiz: Inheritance and Polymorphism",
+   "words": 366,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m09-l05",
+   "title": "Assignment: Polymorphic Billing & Invoice Line Engine",
+   "words": 305,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l01",
+   "title": "Interfaces, Multiple Contracts and Composition",
+   "words": 330,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l02",
+   "title": "Pattern Matching (`is`, Property, Positional and List Patterns)",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l03",
+   "title": "Practice: Interfaces and Pattern Matching",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l04",
+   "title": "Quiz: Interfaces and Pattern Matching",
+   "words": 340,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m10-l05",
+   "title": "Assignment: Pluggable Command & Discount Rule Engine",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l01",
+   "title": "Exception Handling, Filters (`when`) and Custom Exceptions",
+   "words": 317,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l02",
+   "title": "Nullable Reference Types and Defensive Coding",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l03",
+   "title": "Practice: Exceptions and Null Safety",
+   "words": 308,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l04",
+   "title": "Quiz: Exception Handling and Null Safety",
+   "words": 383,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m11-l05",
+   "title": "Assignment: Resilient Configuration & Input Validator",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l01",
+   "title": "Generic Classes, Generic Methods and Constraints (`where`)",
+   "words": 359,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l02",
+   "title": "Generic Interfaces, `IComparable<T>` and Variance (`out` / `in`)",
+   "words": 322,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l03",
+   "title": "Practice: Generics and Constraints",
+   "words": 304,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l04",
+   "title": "Quiz: Generics and Constraints",
+   "words": 361,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m12-l05",
+   "title": "Assignment: Generic RingQueue<T> & Event-Sourced Cache",
+   "words": 306,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l01",
+   "title": "Delegates (`Func`, `Action`, `Predicate`) and Lambda Expressions",
+   "words": 316,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l02",
+   "title": "Events (`event EventHandler<T>`) and Publisher-Subscriber Design",
+   "words": 347,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l03",
+   "title": "Practice: Delegates, Lambdas and Events",
+   "words": 314,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l04",
+   "title": "Quiz: Delegates, Lambdas and Events",
+   "words": 381,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m13-l05",
+   "title": "Assignment: Event-Driven Order Workflow & Metric Pipeline",
+   "words": 318,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l01",
+   "title": "LINQ Fundamentals, Deferred Execution and Core Operators",
+   "words": 421,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l02",
+   "title": "Grouping, Joining, Flattening (`SelectMany`) and Aggregation",
+   "words": 331,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l03",
+   "title": "Practice: LINQ Data Pipelines & Edge Cases",
+   "words": 354,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l04",
+   "title": "Module 14 Assessment: LINQ & Query Operators",
+   "words": 359,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m14-l05",
+   "title": "Assignment: Sales Analytics Engine with LINQ",
+   "words": 315,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l01",
+   "title": "Paths, Directories, Files and Stream I/O",
+   "words": 353,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l02",
+   "title": "JSON Serialization with `System.Text.Json`",
+   "words": 316,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l03",
+   "title": "Practice: Safe File Processing & Config Persistence",
+   "words": 320,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l04",
+   "title": "Module 15 Assessment: Files, Streams and JSON",
+   "words": 322,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m15-l05",
+   "title": "Assignment: Streaming Log Summarizer with JSON Report",
+   "words": 316,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l01",
+   "title": "Tasks, `async`/`await` and Concurrency (`WhenAll` / `WhenAny`)",
+   "words": 376,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l02",
+   "title": "`CancellationToken`, Timeouts and Async Streams (`IAsyncEnumerable<T>`)",
+   "words": 319,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l03",
+   "title": "Practice: Parallel Throttling & Robust Async Error Handling",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l04",
+   "title": "Module 16 Assessment: Asynchronous Programming",
+   "words": 335,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m16-l05",
+   "title": "Assignment: Resilient Concurrent Batch Fetcher",
+   "words": 338,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l01",
+   "title": "Entity Framework Core Fundamentals & Repository Pattern",
+   "words": 394,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l02",
+   "title": "ASP.NET Core Minimal APIs, REST Routing and Unit Testing",
+   "words": 363,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l03",
+   "title": "Practice: Deterministic AAA Unit Tests & Time Abstraction",
+   "words": 301,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l04",
+   "title": "Module 17 Assessment: EF Core, Minimal APIs & Unit Testing",
+   "words": 399,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m17-l05",
+   "title": "Assignment: Minimal Task Service, REST Router & Test Suite",
+   "words": 312,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l01",
+   "title": "Course Revision, Architecture Patterns & C#/.NET Interview Prep",
+   "words": 405,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l02",
+   "title": "Practice: Production Code Review & Bug Diagnosis",
+   "words": 302,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l03",
+   "title": "Capstone Project: Personal Finance & Budget Manager",
+   "words": 534,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l04",
+   "title": "Final Assessment: C# and .NET 8 Comprehensive Exam",
+   "words": 666,
+   "codeBlocks": 0
+  }
+ ]
+}

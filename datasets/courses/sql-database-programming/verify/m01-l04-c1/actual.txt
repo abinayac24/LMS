@@ -1,0 +1,14 @@
+ code  |     title     | credits 
+-------+---------------+---------
+ DB101 | Databases     |       4
+ HI120 | World History |       2
+ PH110 | Mechanics     |       3
+(3 rows)
+
+   title   
+-----------
+ Databases
+ Mechanics
+(2 rows)
+
+

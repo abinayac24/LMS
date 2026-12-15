@@ -1,0 +1,318 @@
+CS-101 C# Programming - Module 2: Variables, Data Types and Operators
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Declaring variables of the built-in types [m02-l01-c1]  ===
+int age = 30;
+long population = 8_100_000_000L;
+double temperature = 21.5;
+decimal price = 19.99m;
+bool isMember = true;
+char grade = 'A';
+string city = "Nairobi";
+var count = 3;
+
+Console.WriteLine($"age = {age}");
+Console.WriteLine($"population = {population}");
+Console.WriteLine($"temperature = {temperature}");
+Console.WriteLine($"price = {price}");
+Console.WriteLine($"isMember = {isMember}");
+Console.WriteLine($"grade = {grade}");
+Console.WriteLine($"city = {city}");
+Console.WriteLine($"count is of type {count.GetType().Name}");
+Console.WriteLine($"price is of type {price.GetType().Name}");
+
+=== Ranges, sizes and double versus decimal [m02-l01-c2]  ===
+Console.WriteLine($"int:  {int.MinValue} to {int.MaxValue}");
+Console.WriteLine($"long: {long.MinValue} to {long.MaxValue}");
+Console.WriteLine($"byte: {byte.MinValue} to {byte.MaxValue}");
+Console.WriteLine($"Bytes: int {sizeof(int)}, long {sizeof(long)}, double {sizeof(double)}, decimal {sizeof(decimal)}");
+
+double d = 0.1 + 0.2;
+decimal m = 0.1m + 0.2m;
+Console.WriteLine($"double:  0.1 + 0.2 = {d}");
+Console.WriteLine($"decimal: 0.1 + 0.2 = {m}");
+Console.WriteLine($"double equals 0.3?  {d == 0.3}");
+Console.WriteLine($"decimal equals 0.3? {m == 0.3m}");
+
+=== Copying values and working with char [m02-l01-c3]  ===
+int a = 5;
+int b = a;      // copies the value 5
+b = 10;         // changes only b
+Console.WriteLine($"a = {a}, b = {b}");
+
+string first = "Hello";
+string second = first;           // both refer to the same string object
+second = second + " world";      // creates a NEW string; first is unchanged
+Console.WriteLine($"first = {first}, second = {second}");
+
+char letter = 'C';
+Console.WriteLine($"{letter} has the code {(int)letter}");
+Console.WriteLine($"The next letter is {(char)(letter + 1)}");
+Console.WriteLine($"Is it a letter? {char.IsLetter(letter)}; a digit? {char.IsDigit(letter)}");
+
+int notSet = default;
+Console.WriteLine($"default(int) = {notSet}");
+
+=== Implicit conversions, casts and rounding [m02-l02-c1]  ===
+int whole = 42;
+double widened = whole;               // implicit int -> double
+double ratio = 7.9;
+int truncated = (int)ratio;           // explicit: fraction discarded
+int negative = (int)-7.9;             // truncation goes toward zero
+long big = 3_000_000_000;
+int wrapped = unchecked((int)big);    // does not fit in an int
+
+Console.WriteLine($"widened   = {widened}");
+Console.WriteLine($"truncated = {truncated}");
+Console.WriteLine($"negative  = {negative}");
+Console.WriteLine($"wrapped   = {wrapped}");
+
+Console.WriteLine($"Math.Round(2.5) = {Math.Round(2.5)}");
+Console.WriteLine($"Math.Round(3.5) = {Math.Round(3.5)}");
+Console.WriteLine($"AwayFromZero    = {Math.Round(2.5, MidpointRounding.AwayFromZero)}");
+Console.WriteLine($"Convert.ToInt32(7.9) = {Convert.ToInt32(7.9)}");
+
+=== Parsing user input safely with TryParse [m02-l02-c2]  ===
+using System.Globalization;
+
+string[] inputs = { "25", "abc", "3.5", "-7", "" };
+
+foreach (string input in inputs)
+{
+    if (int.TryParse(input, out int value))
+    {
+        Console.WriteLine($"'{input}' -> {value} (doubled: {value * 2})");
+    }
+    else
+    {
+        Console.WriteLine($"'{input}' is not a whole number");
+    }
+}
+
+double price = double.Parse("3.5", CultureInfo.InvariantCulture);
+Console.WriteLine($"Parsed double: {price * 2}");
+
+int parsed = int.Parse("123");
+string back = parsed.ToString();
+Console.WriteLine(back + "4");
+Console.WriteLine(parsed + 4);
+
+=== Constants and nullable types [m02-l02-c3]  ===
+const string ShopName = "Green Grocer";
+const decimal VatRate = 0.20m;
+
+int? stock = null;
+Console.WriteLine($"{ShopName}, VAT rate {VatRate}");
+Console.WriteLine($"Stock known? {stock.HasValue}");
+Console.WriteLine($"Stock shown: {stock ?? 0}");
+
+stock = 12;
+Console.WriteLine($"Stock known? {stock.HasValue}, value {stock.Value}");
+
+string? nickname = null;
+Console.WriteLine($"Nickname: {nickname ?? "(none)"}");
+Console.WriteLine($"Length via ?.: [{nickname?.Length}]");
+
+nickname ??= "Ace";
+Console.WriteLine($"Nickname now: {nickname}, length {nickname.Length}");
+
+=== Arithmetic, integer division and increments [m02-l03-c1]  ===
+int a = 17, b = 5;
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
+Console.WriteLine($"{a} % {b} = {a % b}");
+Console.WriteLine($"(double){a} / {b} = {(double)a / b}");
+Console.WriteLine($"(double)({a} / {b}) = {(double)(a / b)}");
+Console.WriteLine($"-17 / 5 = {-17 / 5}, -17 % 5 = {-17 % 5}");
+
+int x = 10;
+x += 5;
+x *= 2;
+x -= 4;
+x /= 3;
+x %= 5;
+Console.WriteLine($"x = {x}");
+
+int i = 5;
+Console.WriteLine(i++);
+Console.WriteLine(i);
+Console.WriteLine(++i);
+
+=== Comparison, logic, precedence and overflow [m02-l03-c2]  ===
+int age = 20;
+bool hasTicket = true;
+string? coupon = null;
+
+Console.WriteLine(age >= 18 && hasTicket);
+Console.WriteLine(age < 13 || age > 65);
+Console.WriteLine(!hasTicket);
+Console.WriteLine(coupon != null && coupon.Length > 3);
+
+Console.WriteLine(2 + 3 * 4);
+Console.WriteLine((2 + 3) * 4);
+Console.WriteLine(10 - 4 - 3);
+Console.WriteLine(1 + 2 + "3" + 4 + 5);
+
+int max = int.MaxValue;
+int wrapped = max + 1;
+Console.WriteLine($"Unchecked: {wrapped}");
+try
+{
+    int result = checked(max + 1);
+    Console.WriteLine(result);
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Checked: overflow detected");
+}
+
+=== The Math class and number formatting [m02-l03-c3]  ===
+using System.Globalization;
+
+// Use the invariant culture so the output is the same on every computer.
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+Console.WriteLine(Math.Sqrt(144));
+Console.WriteLine(Math.Pow(2, 10));
+Console.WriteLine(Math.Abs(-7.5));
+Console.WriteLine(Math.Max(3, 9));
+Console.WriteLine(Math.Round(3.14159, 2));
+Console.WriteLine(Math.Floor(-2.5));
+Console.WriteLine(Math.Ceiling(2.1));
+Console.WriteLine(Math.Clamp(120, 0, 100));
+Console.WriteLine(Math.PI.ToString("F4"));
+
+double total = 1234.5;
+Console.WriteLine($"F2: {total:F2}");
+Console.WriteLine($"N2: {total:N2}");
+Console.WriteLine($"F0: {total:F0}");
+Console.WriteLine($"D5: {42:D5}");
+Console.WriteLine($"[{42,6}] [{42,-6}] [{total,10:F1}]");
+
+=== Solution 1: temperature converter [m02-l04-c1]  ===
+using System.Globalization;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+double celsius = 25;
+double fahrenheit = celsius * 9 / 5 + 32;
+double kelvin = celsius + 273.15;
+
+Console.WriteLine($"{celsius:F2} C = {fahrenheit:F2} F");
+Console.WriteLine($"{celsius:F2} C = {kelvin:F2} K");
+
+=== Solution 2: seconds to hours, minutes and seconds [m02-l04-c2]  ===
+int totalSeconds = 7385;
+
+int hours = totalSeconds / 3600;
+int minutes = totalSeconds % 3600 / 60;
+int seconds = totalSeconds % 60;
+
+Console.WriteLine($"{totalSeconds} s = {hours} h {minutes} min {seconds} s");
+
+=== Solution 3: safe quantity input [m02-l04-c3]  ===
+using System.Globalization;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+const decimal UnitPrice = 2.49m;
+
+Console.Write("Quantity: ");
+string? text = Console.ReadLine();
+
+if (int.TryParse(text, out int quantity) && quantity >= 1 && quantity <= 99)
+{
+    decimal cost = quantity * UnitPrice;
+    Console.WriteLine();
+    Console.WriteLine($"{quantity} x {UnitPrice:F2} = {cost:F2}");
+}
+else
+{
+    Console.WriteLine();
+    Console.WriteLine("Invalid quantity");
+}
+
+=== Solution 4: savings growth [m02-l04-c4]  ===
+using System.Globalization;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+const decimal Deposit = 1000.00m;
+const decimal Rate = 0.04m;
+
+decimal balance = Deposit;
+for (int year = 1; year <= 3; year++)
+{
+    balance += balance * Rate;
+    Console.WriteLine($"Year {year}: {balance,10:F2}");
+}
+Console.WriteLine($"Interest: {balance - Deposit,10:F2}");
+
+=== Solution 5: the corrected average [m02-l04-c5]  ===
+int sum = 15;
+int count = 2;
+double average = (double)sum / count;
+Console.WriteLine($"Average: {average}");
+
+=== Solution 6: electricity bill [m02-l04-c6]  ===
+using System.Globalization;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+const decimal StandingCharge = 5.00m;
+const decimal LowRate = 0.15m;
+const decimal HighRate = 0.20m;
+const int LowBandKwh = 100;
+
+int usedKwh = 345;
+
+int lowKwh = Math.Min(usedKwh, LowBandKwh);
+int highKwh = Math.Max(usedKwh - LowBandKwh, 0);
+
+decimal lowCharge = lowKwh * LowRate;
+decimal highCharge = highKwh * HighRate;
+decimal total = lowCharge + highCharge + StandingCharge;
+
+Console.WriteLine($"{lowKwh,4} kWh x {LowRate:F2} = {lowCharge,7:F2}");
+Console.WriteLine($"{highKwh,4} kWh x {HighRate:F2} = {highCharge,7:F2}");
+Console.WriteLine($"Standing charge      = {StandingCharge,7:F2}");
+Console.WriteLine($"Total                = {total,7:F2}");
+
+=== Shopping bill calculator [m02-l06-a1]  ===
+using System.Globalization;
+
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo inv = CultureInfo.InvariantCulture;
+
+const decimal DiscountRate = 0.10m;
+const decimal DiscountThreshold = 50m;
+const decimal VatRate = 0.20m;
+string separator = new string('-', 35);
+
+Console.WriteLine($"{"Item",-10}{"Qty",5}{"Price",10}{"Line",10}");
+Console.WriteLine(separator);
+
+decimal subtotal = 0m;
+for (int i = 0; i < 3; i++)
+{
+    string name = Console.ReadLine() ?? "";
+    decimal price = decimal.Parse(Console.ReadLine() ?? "0", inv);
+    int quantity = int.Parse(Console.ReadLine() ?? "0");
+
+    decimal lineTotal = price * quantity;
+    subtotal += lineTotal;
+    Console.WriteLine($"{name,-10}{quantity,5}{price,10:F2}{lineTotal,10:F2}");
+}
+Console.WriteLine(separator);
+
+// The discount applies only above the threshold.
+decimal discount = subtotal > DiscountThreshold
+    ? Math.Round(subtotal * DiscountRate, 2, MidpointRounding.AwayFromZero)
+    : 0m;
+decimal afterDiscount = subtotal - discount;
+decimal vat = Math.Round(afterDiscount * VatRate, 2, MidpointRounding.AwayFromZero);
+decimal total = afterDiscount + vat;
+
+Console.WriteLine($"{"Subtotal",-25}{subtotal,10:F2}");
+Console.WriteLine($"{"Discount (10%)",-25}{-discount,10:F2}");
+Console.WriteLine($"{"After discount",-25}{afterDiscount,10:F2}");
+Console.WriteLine($"{"VAT (20%)",-25}{vat,10:F2}");
+Console.WriteLine($"{"TOTAL",-25}{total,10:F2}");

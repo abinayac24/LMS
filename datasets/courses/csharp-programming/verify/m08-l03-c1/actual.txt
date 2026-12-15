@@ -1,0 +1,6 @@
+Ex1: 7 even=False, clamp(15,0,10)=10
+Ex2 HasAll(View|Edit): True, Delete: False
+Ex5 'paid' -> ok=True, val=Paid
+Ex5 'SHIPPED' -> ok=True, val=Shipped
+Ex5 '999' -> ok=False, val=999
+Ex5 'unknown' -> ok=False, val=0

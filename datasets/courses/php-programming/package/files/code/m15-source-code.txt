@@ -1,0 +1,658 @@
+PHP-101 PHP Programming - Module 15: REST APIs and HTTP Status Codes
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Representing requests and responses as plain data [m15-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+final class Request
+{
+    public function __construct(
+        public readonly string $method,
+        public readonly string $path,
+        public readonly array $query = [],
+        public readonly array $headers = [],
+        public readonly string $body = '',
+    ) {}
+
+    public function json(): array
+    {
+        return json_decode($this->body, true, 512, JSON_THROW_ON_ERROR);
+    }
+}
+
+final class Response
+{
+    public function __construct(public readonly int $status, public readonly array $data = [], public readonly array $headers = []) {}
+
+    public function __toString(): string
+    {
+        $reason = [200 => 'OK', 201 => 'Created', 204 => 'No Content', 400 => 'Bad Request', 404 => 'Not Found', 422 => 'Unprocessable Content'][$this->status] ?? '';
+        $lines = ["HTTP/1.1 {$this->status} $reason"];
+        foreach ($this->headers as $k => $v) { $lines[] = "$k: $v"; }
+        if ($this->data !== []) {
+            $lines[] = 'Content-Type: application/json';
+            $lines[] = '';
+            $lines[] = json_encode($this->data);
+        }
+        return implode("\n", $lines);
+    }
+}
+
+$req = new Request('POST', '/books', body: '{"title":"Learning PHP","price":30}', headers: ['Content-Type' => 'application/json']);
+echo $req->method, ' ', $req->path, ' ', json_encode($req->json()), "\n\n";
+echo new Response(201, ['id' => 17, 'title' => 'Learning PHP'], ['Location' => '/books/17']), "\n\n";
+echo new Response(204), "\n";
+
+=== Choosing a status code from the situation [m15-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+function status_for(string $method, bool $authenticated, bool $allowed, bool $exists, bool $validJson, bool $valid, bool $conflict): int
+{
+    if (!$authenticated) { return 401; }
+    if (!$allowed) { return 403; }
+    if (!$exists && $method !== 'POST') { return 404; }
+    if (in_array($method, ['POST', 'PUT', 'PATCH'], true)) {
+        if (!$validJson) { return 400; }
+        if (!$valid) { return 422; }
+        if ($conflict) { return 409; }
+    }
+    return match ($method) {
+        'POST' => 201,
+        'DELETE' => 204,
+        default => 200,
+    };
+}
+
+$cases = [
+    ['GET', true, true, true, true, true, false],
+    ['GET', false, true, true, true, true, false],
+    ['DELETE', true, false, true, true, true, false],
+    ['GET', true, true, false, true, true, false],
+    ['POST', true, true, false, false, true, false],
+    ['POST', true, true, false, true, false, false],
+    ['POST', true, true, false, true, true, true],
+    ['POST', true, true, false, true, true, false],
+    ['DELETE', true, true, true, true, true, false],
+];
+foreach ($cases as $c) {
+    printf("%-6s auth=%d allowed=%d exists=%d json=%d valid=%d conflict=%d -> %d\n", $c[0], $c[1], $c[2], $c[3], $c[4], $c[5], $c[6], status_for(...$c));
+}
+
+=== Safe and idempotent: repeating requests [m15-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+$store = [7 => ['id' => 7, 'title' => 'Old', 'views' => 0]];
+$nextId = 100;
+
+function put(array &$store, int $id, array $doc): int
+{
+    $created = !isset($store[$id]);
+    $store[$id] = ['id' => $id] + $doc;
+    return $created ? 201 : 200;
+}
+
+function delete(array &$store, int $id): int
+{
+    $existed = isset($store[$id]);
+    unset($store[$id]);
+    return $existed ? 204 : 404;
+}
+
+function post(array &$store, int &$nextId, array $doc): int
+{
+    $store[$nextId] = ['id' => $nextId] + $doc;
+    return $nextId++;
+}
+
+echo 'PUT twice: ', put($store, 7, ['title' => 'New', 'views' => 0]), ' ', put($store, 7, ['title' => 'New', 'views' => 0]), ' (same state, items: ', count($store), ")\n";
+echo 'DELETE twice: ', delete($store, 7), ' ', delete($store, 7), " (still gone)\n";
+echo 'POST twice: ', post($store, $nextId, ['title' => 'X']), ' ', post($store, $nextId, ['title' => 'X']), ' (two resources, items: ', count($store), ")\n";
+
+=== A small router with parameters and 404/405 [m15-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+final class Router
+{
+    /** @var list<array{string,string,callable}> */
+    private array $routes = [];
+
+    public function add(string $method, string $pattern, callable $handler): void
+    {
+        $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', $pattern) . '$#';
+        $this->routes[] = [$method, $regex, $handler];
+    }
+
+    /** @return array{int, array} [status, body] */
+    public function dispatch(string $method, string $path): array
+    {
+        $allowed = [];
+        foreach ($this->routes as [$m, $regex, $handler]) {
+            if (preg_match($regex, $path, $matches) === 1) {
+                if ($m === $method) {
+                    $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+                    return [200, $handler($params)];
+                }
+                $allowed[] = $m;
+            }
+        }
+        if ($allowed !== []) { return [405, ['error' => 'Method not allowed', 'allow' => implode(', ', $allowed)]]; }
+        return [404, ['error' => 'Not found']];
+    }
+}
+
+$r = new Router();
+$r->add('GET', '/books', fn () => ['books' => ['Learning PHP', 'PHP Security']]);
+$r->add('GET', '/books/{id}', fn (array $p) => ['id' => (int) $p['id']]);
+$r->add('DELETE', '/books/{id}', fn (array $p) => ['deleted' => (int) $p['id']]);
+
+foreach ([['GET', '/books'], ['GET', '/books/42'], ['POST', '/books/42'], ['GET', '/authors'], ['DELETE', '/books/7']] as [$m, $p]) {
+    [$status, $body] = $r->dispatch($m, $p);
+    echo str_pad("$m $p", 18), $status, ' ', json_encode($body), "\n";
+}
+
+=== A complete in-memory books API [m15-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class NotFound extends RuntimeException {}
+final class ValidationFailed extends RuntimeException
+{
+    public function __construct(public readonly array $details) { parent::__construct('Validation failed'); }
+}
+
+final class BookApi
+{
+    private array $books = [];
+    private int $nextId = 1;
+
+    public function handle(string $method, string $path, string $body = ''): array
+    {
+        try {
+            return match (true) {
+                $method === 'GET' && $path === '/books' => [200, ['data' => array_values($this->books)]],
+                $method === 'POST' && $path === '/books' => $this->create($body),
+                preg_match('#^/books/(\d+)$#', $path, $m) === 1 => $this->one($method, (int) $m[1], $body),
+                default => [404, ['error' => ['code' => 'not_found', 'message' => 'No such route']]],
+            };
+        } catch (NotFound $e) {
+            return [404, ['error' => ['code' => 'not_found', 'message' => $e->getMessage()]]];
+        } catch (ValidationFailed $e) {
+            return [422, ['error' => ['code' => 'validation_failed', 'message' => $e->getMessage(), 'details' => $e->details]]];
+        } catch (JsonException) {
+            return [400, ['error' => ['code' => 'invalid_json', 'message' => 'Body is not valid JSON']]];
+        }
+    }
+
+    private function create(string $body): array
+    {
+        $doc = $this->validate(json_decode($body, true, 512, JSON_THROW_ON_ERROR));
+        $book = ['id' => $this->nextId++] + $doc;
+        $this->books[$book['id']] = $book;
+        return [201, ['data' => $book]];
+    }
+
+    private function one(string $method, int $id, string $body): array
+    {
+        $book = $this->books[$id] ?? throw new NotFound("Book $id not found");
+        return match ($method) {
+            'GET' => [200, ['data' => $book]],
+            'PUT' => [200, ['data' => $this->books[$id] = ['id' => $id] + $this->validate(json_decode($body, true, 512, JSON_THROW_ON_ERROR))]],
+            'DELETE' => (function () use ($id) { unset($this->books[$id]); return [204, []]; })(),
+            default => [405, ['error' => ['code' => 'method_not_allowed', 'message' => 'Use GET, PUT or DELETE']]],
+        };
+    }
+
+    private function validate(mixed $doc): array
+    {
+        $errors = [];
+        if (!is_array($doc)) { throw new ValidationFailed(['body' => 'must be a JSON object']); }
+        $title = trim((string) ($doc['title'] ?? ''));
+        $price = $doc['price'] ?? null;
+        if ($title === '' || mb_strlen($title) > 100) { $errors['title'] = 'required, at most 100 characters'; }
+        if (!is_int($price) || $price < 0) { $errors['price'] = 'must be a non-negative integer (cents)'; }
+        if ($errors !== []) { throw new ValidationFailed($errors); }
+        return ['title' => $title, 'price' => $price];
+    }
+}
+
+$api = new BookApi();
+$calls = [
+    ['POST', '/books', '{"title":"Learning PHP","price":3000}'],
+    ['POST', '/books', '{"title":"","price":-5}'],
+    ['POST', '/books', '{broken'],
+    ['GET', '/books/1', ''],
+    ['PUT', '/books/1', '{"title":"Learning PHP 8","price":3500}'],
+    ['GET', '/books', ''],
+    ['DELETE', '/books/1', ''],
+    ['GET', '/books/1', ''],
+    ['PATCH', '/books', ''],
+];
+foreach ($calls as [$m, $p, $b]) {
+    [$status, $out] = $api->handle($m, $p, $b);
+    echo str_pad("$m $p", 16), $status, ' ', $out === [] ? '(no body)' : json_encode($out), "\n";
+}
+
+=== Running the API over HTTP (instructions) [m15-l02-c3]  ===
+<?php
+// public/index.php  -- run with: php -S localhost:8000 -t public public/index.php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/BookApi.php';
+
+$method = $_SERVER['REQUEST_METHOD'];
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$body = file_get_contents('php://input');
+
+[$status, $payload] = (new BookApi())->handle($method, $path, $body);
+
+http_response_code($status);
+header('Content-Type: application/json');
+if ($payload !== []) {
+    echo json_encode($payload, JSON_THROW_ON_ERROR);
+}
+
+=== Pagination with metadata and an allow-listed sort [m15-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function paginate(array $items, array $query): array
+{
+    $perPage = min(max((int) ($query['per_page'] ?? 3), 1), 50);
+    $page = max((int) ($query['page'] ?? 1), 1);
+    $sortKeys = ['title', 'price'];
+    $sort = in_array($query['sort'] ?? '', $sortKeys, true) ? $query['sort'] : 'title';
+    $desc = ($query['dir'] ?? 'asc') === 'desc';
+
+    usort($items, fn ($a, $b) => $desc ? $b[$sort] <=> $a[$sort] : $a[$sort] <=> $b[$sort]);
+    $total = count($items);
+    $slice = array_slice($items, ($page - 1) * $perPage, $perPage);
+
+    return [
+        'data' => array_column($slice, 'title'),
+        'meta' => ['total' => $total, 'page' => $page, 'per_page' => $perPage, 'pages' => (int) ceil($total / $perPage)],
+        'next' => $page * $perPage < $total ? '/books?page=' . ($page + 1) . '&per_page=' . $perPage : null,
+    ];
+}
+
+$books = [
+    ['title' => 'Alpha', 'price' => 30], ['title' => 'Delta', 'price' => 10], ['title' => 'Bravo', 'price' => 25],
+    ['title' => 'Echo', 'price' => 15], ['title' => 'Charlie', 'price' => 40],
+];
+echo json_encode(paginate($books, ['per_page' => '2'])), "\n";
+echo json_encode(paginate($books, ['per_page' => '2', 'page' => '3'])), "\n";
+echo json_encode(paginate($books, ['sort' => 'price', 'dir' => 'desc', 'per_page' => '100'])), "\n";
+echo json_encode(paginate($books, ['sort' => 'password; DROP TABLE x'])['data']), "\n";
+
+=== Bearer token authentication with hashed tokens [m15-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class TokenAuth
+{
+    /** @var array<string, array{user:string, scopes:list<string>, expires:int}> hash => record */
+    private array $tokens = [];
+
+    public function issue(string $user, array $scopes, int $expires): string
+    {
+        $token = bin2hex(random_bytes(24));
+        $this->tokens[hash('sha256', $token)] = ['user' => $user, 'scopes' => $scopes, 'expires' => $expires];
+        return $token;
+    }
+
+    /** @return array{int, string} status and message */
+    public function check(?string $header, string $scope, int $now): array
+    {
+        if ($header === null || !str_starts_with($header, 'Bearer ')) {
+            return [401, 'Missing bearer token'];
+        }
+        $hash = hash('sha256', substr($header, 7));
+        foreach ($this->tokens as $stored => $record) {
+            if (hash_equals($stored, $hash)) {
+                if ($record['expires'] < $now) { return [401, 'Token expired']; }
+                return in_array($scope, $record['scopes'], true) ? [200, "OK for {$record['user']}"] : [403, 'Missing scope ' . $scope];
+            }
+        }
+        return [401, 'Invalid token'];
+    }
+}
+
+$auth = new TokenAuth();
+$token = $auth->issue('asha', ['books:read'], 2000);
+foreach ([
+    [null, 'books:read', 1000],
+    ['Bearer ' . $token, 'books:read', 1000],
+    ['Bearer ' . $token, 'books:write', 1000],
+    ['Bearer ' . $token, 'books:read', 3000],
+    ['Bearer wrong-token', 'books:read', 1000],
+] as [$header, $scope, $now]) {
+    [$status, $message] = $auth->check($header, $scope, $now);
+    echo "$status $message\n";
+}
+
+=== Rate limiting and CORS preflight [m15-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class RateLimiter
+{
+    private array $counts = [];
+
+    public function __construct(private int $limit, private int $window) {}
+
+    /** @return array{int, array<string,string>} */
+    public function hit(string $client, int $now): array
+    {
+        $bucket = intdiv($now, $this->window);
+        $key = "$client:$bucket";
+        $this->counts[$key] = ($this->counts[$key] ?? 0) + 1;
+        $remaining = max(0, $this->limit - $this->counts[$key]);
+        $headers = ['X-RateLimit-Limit' => (string) $this->limit, 'X-RateLimit-Remaining' => (string) $remaining];
+        if ($this->counts[$key] > $this->limit) {
+            $headers['Retry-After'] = (string) ((($bucket + 1) * $this->window) - $now);
+            return [429, $headers];
+        }
+        return [200, $headers];
+    }
+}
+
+function cors_headers(string $origin, array $allowed): array
+{
+    if (!in_array($origin, $allowed, true)) { return []; }
+    return [
+        'Access-Control-Allow-Origin' => $origin,
+        'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE',
+        'Access-Control-Allow-Headers' => 'Authorization, Content-Type',
+        'Vary' => 'Origin',
+    ];
+}
+
+$limiter = new RateLimiter(3, 60);
+foreach ([0, 5, 10, 15, 59, 60] as $t) {
+    [$status, $h] = $limiter->hit('client-1', $t);
+    echo "t=$t $status remaining={$h['X-RateLimit-Remaining']}", isset($h['Retry-After']) ? " retry-after={$h['Retry-After']}" : '', "\n";
+}
+echo json_encode(cors_headers('https://app.example', ['https://app.example'])), "\n";
+echo json_encode(cors_headers('https://evil.example', ['https://app.example'])), "\n";
+
+=== B1/B2 solution [m15-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+function reason_phrase(int $status): string
+{
+    return match ($status) {
+        200 => 'OK', 201 => 'Created', 204 => 'No Content',
+        400 => 'Bad Request', 401 => 'Unauthorized', 403 => 'Forbidden', 404 => 'Not Found',
+        409 => 'Conflict', 422 => 'Unprocessable Content', 429 => 'Too Many Requests',
+        500 => 'Internal Server Error',
+        default => throw new InvalidArgumentException("Unsupported status $status"),
+    };
+}
+
+function json_response(int $status, array $data): string
+{
+    return "HTTP/1.1 $status " . reason_phrase($status) . "\nContent-Type: application/json\n\n" . json_encode($data, JSON_THROW_ON_ERROR);
+}
+
+echo json_response(201, ['id' => 5]), "\n";
+echo json_response(404, ['error' => 'Not found']), "\n";
+try {
+    reason_phrase(418);
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== I1/I2 solution [m15-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+function parse_bearer(?string $header): ?string
+{
+    if ($header === null || preg_match('/^Bearer ([A-Za-z0-9\-._~+\/]+=*)$/', $header, $m) !== 1) {
+        return null;
+    }
+    return $m[1];
+}
+
+function put_book(array &$books, int $id, string $body): array
+{
+    if (!isset($books[$id])) { return [404, ['error' => 'Book not found']]; }
+    $doc = json_decode($body, true);
+    if (!is_array($doc) || trim((string) ($doc['title'] ?? '')) === '') {
+        return [422, ['error' => 'title is required']];
+    }
+    $books[$id] = ['id' => $id, 'title' => trim($doc['title'])];
+    return [200, $books[$id]];
+}
+
+foreach ([null, 'Basic abc', 'Bearer', 'Bearer abc.def-123'] as $h) {
+    var_dump(parse_bearer($h));
+}
+$books = [1 => ['id' => 1, 'title' => 'Old']];
+foreach ([[1, '{"title":" New "}'], [9, '{"title":"x"}'], [1, '{"title":""}'], [1, 'nonsense']] as [$id, $body]) {
+    [$s, $out] = put_book($books, $id, $body);
+    echo $s, ' ', json_encode($out), "\n";
+}
+
+=== A1 solution: ETag and If-Match [m15-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+function etag(array $doc): string
+{
+    return '"' . substr(sha1(json_encode($doc)), 0, 12) . '"';
+}
+
+function get_doc(array $store, int $id): array
+{
+    return [200, ['ETag' => etag($store[$id])], $store[$id]];
+}
+
+function put_doc(array &$store, int $id, array $new, ?string $ifMatch): array
+{
+    if ($ifMatch === null) { return [428, [], ['error' => 'If-Match header required']]; }
+    if ($ifMatch !== etag($store[$id])) { return [412, [], ['error' => 'Resource changed, fetch it again']]; }
+    $store[$id] = ['id' => $id] + $new;
+    return [200, ['ETag' => etag($store[$id])], $store[$id]];
+}
+
+$store = [1 => ['id' => 1, 'title' => 'Draft']];
+[, $h1] = get_doc($store, 1);                       // client A reads
+[, $h2] = get_doc($store, 1);                       // client B reads the same version
+[$s, $headers] = put_doc($store, 1, ['title' => 'A edit'], $h1['ETag']);
+echo "A: $s\n";
+[$s, , $body] = put_doc($store, 1, ['title' => 'B edit'], $h2['ETag']);
+echo "B: $s ", json_encode($body), "\n";
+[$s] = put_doc($store, 1, ['title' => 'C'], null);
+echo "no header: $s\n";
+[$s] = put_doc($store, 1, ['title' => 'B retry'], $headers['ETag']);
+echo "B after refetch: $s\n";
+
+=== Scenario solution: task API [m15-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+final class TaskApi
+{
+    private array $tasks = [];
+    private int $next = 1;
+
+    public function handle(string $method, string $path, array $query = [], string $body = ''): array
+    {
+        if ($path === '/tasks' && $method === 'GET') {
+            $list = array_values($this->tasks);
+            if (isset($query['done'])) {
+                $want = filter_var($query['done'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+                if ($want === null) { return [400, ['error' => 'done must be true or false']]; }
+                $list = array_values(array_filter($list, fn ($t) => $t['done'] === $want));
+            }
+            return [200, $list];
+        }
+        if ($path === '/tasks' && $method === 'POST') {
+            $doc = json_decode($body, true);
+            if (!is_array($doc) || trim((string) ($doc['title'] ?? '')) === '') { return [422, ['error' => 'title is required']]; }
+            $t = ['id' => $this->next++, 'title' => trim($doc['title']), 'done' => false];
+            $this->tasks[$t['id']] = $t;
+            return [201, $t];
+        }
+        if (preg_match('#^/tasks/(\d+)$#', $path, $m) === 1) {
+            $id = (int) $m[1];
+            if (!isset($this->tasks[$id])) { return [404, ['error' => 'Task not found']]; }
+            if ($method === 'PATCH') {
+                $doc = json_decode($body, true);
+                if (!is_array($doc)) { return [400, ['error' => 'invalid JSON']]; }
+                if (isset($doc['title'])) { $this->tasks[$id]['title'] = trim((string) $doc['title']); }
+                if (isset($doc['done']) && is_bool($doc['done'])) { $this->tasks[$id]['done'] = $doc['done']; }
+                return [200, $this->tasks[$id]];
+            }
+            if ($method === 'DELETE') { unset($this->tasks[$id]); return [204, []]; }
+        }
+        return [404, ['error' => 'Not found']];
+    }
+}
+
+$api = new TaskApi();
+foreach ([
+    ['POST', '/tasks', [], '{"title":"Write module"}'],
+    ['POST', '/tasks', [], '{"title":"Review quiz"}'],
+    ['POST', '/tasks', [], '{}'],
+    ['PATCH', '/tasks/1', [], '{"done":true}'],
+    ['GET', '/tasks', ['done' => 'true'], ''],
+    ['GET', '/tasks', ['done' => 'maybe'], ''],
+    ['DELETE', '/tasks/2', [], ''],
+    ['PATCH', '/tasks/2', [], '{"done":true}'],
+    ['GET', '/tasks', [], ''],
+] as [$m, $p, $q, $b]) {
+    [$s, $out] = $api->handle($m, $p, $q, $b);
+    echo str_pad("$m $p", 16), $s, ' ', $out === [] ? '(no body)' : json_encode($out), "\n";
+}
+
+=== Library API reference solution [m15-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+final class LibraryApi
+{
+    private array $books = [
+        1 => ['id' => 1, 'title' => 'Learning PHP', 'year' => 2021],
+        2 => ['id' => 2, 'title' => 'PHP Security', 'year' => 2019],
+        3 => ['id' => 3, 'title' => 'Web APIs', 'year' => 2023],
+    ];
+    private int $next = 4;
+    private array $reservations = [];
+
+    /** @param array<string, array{user:string, role:string}> $tokens */
+    public function __construct(private array $tokens) {}
+
+    /** @return array{int, array, array} status, headers, data */
+    public function handle(string $method, string $path, array $query = [], array $headers = [], string $body = ''): array
+    {
+        $path = rtrim($path, '/');
+        if ($path === '/books') {
+            return match ($method) {
+                'GET' => $this->list($query),
+                'POST' => $this->create($headers, $body),
+                default => $this->error(405, 'method_not_allowed', 'Use GET or POST', ['Allow' => 'GET, POST']),
+            };
+        }
+        if (preg_match('#^/books/(\d+)$#', $path, $m) === 1) {
+            return $method === 'DELETE' ? $this->delete($headers, (int) $m[1])
+                : $this->error(405, 'method_not_allowed', 'Use DELETE', ['Allow' => 'DELETE']);
+        }
+        if (preg_match('#^/books/(\d+)/reservations$#', $path, $m) === 1) {
+            return $method === 'POST' ? $this->reserve($headers, (int) $m[1])
+                : $this->error(405, 'method_not_allowed', 'Use POST', ['Allow' => 'POST']);
+        }
+        return $this->error(404, 'not_found', 'No such route');
+    }
+
+    private function error(int $status, string $code, string $message, array $headers = []): array
+    {
+        return [$status, $headers, ['error' => ['code' => $code, 'message' => $message]]];
+    }
+
+    private function auth(array $headers): ?array
+    {
+        $h = $headers['Authorization'] ?? '';
+        return str_starts_with($h, 'Bearer ') ? ($this->tokens[substr($h, 7)] ?? null) : null;
+    }
+
+    private function list(array $query): array
+    {
+        $items = array_values($this->books);
+        if (($q = trim((string) ($query['q'] ?? ''))) !== '') {
+            $items = array_values(array_filter($items, fn ($b) => stripos($b['title'], $q) !== false));
+        }
+        $sort = in_array($query['sort'] ?? '', ['title', 'year'], true) ? $query['sort'] : 'title';
+        usort($items, fn ($a, $b) => $a[$sort] <=> $b[$sort]);
+        $per = min(max((int) ($query['per_page'] ?? 10), 1), 20);
+        $page = max((int) ($query['page'] ?? 1), 1);
+        return [200, [], ['data' => array_slice($items, ($page - 1) * $per, $per), 'meta' => ['total' => count($items), 'page' => $page, 'per_page' => $per]]];
+    }
+
+    private function create(array $headers, string $body): array
+    {
+        $user = $this->auth($headers);
+        if ($user === null) { return $this->error(401, 'unauthenticated', 'Bearer token required', ['WWW-Authenticate' => 'Bearer']); }
+        if ($user['role'] !== 'librarian') { return $this->error(403, 'forbidden', 'Librarian role required'); }
+        $doc = json_decode($body, true);
+        if (!is_array($doc)) { return $this->error(400, 'invalid_json', 'Body is not valid JSON'); }
+        $year = filter_var($doc['year'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1400, 'max_range' => 2100]]);
+        if (trim((string) ($doc['title'] ?? '')) === '' || $year === false) {
+            return $this->error(422, 'validation_failed', 'title is required and year must be 1400-2100');
+        }
+        $book = ['id' => $this->next++, 'title' => trim($doc['title']), 'year' => $year];
+        $this->books[$book['id']] = $book;
+        return [201, ['Location' => '/books/' . $book['id']], ['data' => $book]];
+    }
+
+    private function delete(array $headers, int $id): array
+    {
+        $user = $this->auth($headers);
+        if ($user === null) { return $this->error(401, 'unauthenticated', 'Bearer token required', ['WWW-Authenticate' => 'Bearer']); }
+        if ($user['role'] !== 'librarian') { return $this->error(403, 'forbidden', 'Librarian role required'); }
+        if (!isset($this->books[$id])) { return $this->error(404, 'not_found', "Book $id not found"); }
+        unset($this->books[$id]);
+        return [204, [], []];
+    }
+
+    private function reserve(array $headers, int $id): array
+    {
+        $user = $this->auth($headers);
+        if ($user === null) { return $this->error(401, 'unauthenticated', 'Bearer token required', ['WWW-Authenticate' => 'Bearer']); }
+        if (!isset($this->books[$id])) { return $this->error(404, 'not_found', "Book $id not found"); }
+        $key = $user['user'] . ':' . $id;
+        if (isset($this->reservations[$key])) { return $this->error(409, 'already_reserved', 'You already reserved this book'); }
+        $this->reservations[$key] = true;
+        return [201, [], ['data' => ['book' => $id, 'member' => $user['user']]]];
+    }
+}
+
+$api = new LibraryApi(['lib-token' => ['user' => 'mr.rao', 'role' => 'librarian'], 'member-token' => ['user' => 'asha', 'role' => 'member']]);
+$lib = ['Authorization' => 'Bearer lib-token'];
+$mem = ['Authorization' => 'Bearer member-token'];
+$calls = [
+    ['GET', '/books', ['q' => 'php', 'sort' => 'year'], [], ''],
+    ['GET', '/books', ['per_page' => '2', 'page' => '2'], [], ''],
+    ['POST', '/books', [], [], '{}'],
+    ['POST', '/books', [], $mem, '{"title":"X","year":2000}'],
+    ['POST', '/books', [], $lib, '{oops'],
+    ['POST', '/books', [], $lib, '{"title":"Clean Code","year":3000}'],
+    ['POST', '/books', [], $lib, '{"title":"Clean Code","year":2008}'],
+    ['POST', '/books/1/reservations', [], $mem, ''],
+    ['POST', '/books/1/reservations', [], $mem, ''],
+    ['POST', '/books/99/reservations', [], $mem, ''],
+    ['DELETE', '/books/2', [], $mem, ''],
+    ['DELETE', '/books/2', [], $lib, ''],
+    ['DELETE', '/books/2', [], $lib, ''],
+    ['PUT', '/books', [], [], ''],
+    ['GET', '/shelves', [], [], ''],
+];
+foreach ($calls as [$m, $p, $q, $h, $b]) {
+    [$status, $hd, $data] = $api->handle($m, $p, $q, $h, $b);
+    echo str_pad("$m $p", 28), $status, $hd === [] ? '' : ' ' . json_encode($hd), ' ', $data === [] ? '(no body)' : json_encode($data), "\n";
+}

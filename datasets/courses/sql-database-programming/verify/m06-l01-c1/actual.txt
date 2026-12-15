@@ -1,0 +1,7 @@
+ ticket_id |           title           |   owner    
+-----------+---------------------------+------------
+         1 | Database slow on checkout | Asha
+         4 | API timeout retry         | Unassigned
+(2 rows)
+
+

@@ -1,0 +1,7 @@
+  sku   |        name         | price_cents | discount_pc | active 
+--------+---------------------+-------------+-------------+--------
+ SKU-01 | Mechanical Keyboard |        8500 |          10 | t
+ SKU-02 | USB-C Hub           |        4200 |           0 | t
+(2 rows)
+
+

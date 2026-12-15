@@ -1,0 +1,4 @@
+balance after withdrawal: 70.00
+refused (short by 150.00): Cannot withdraw 250.00: balance is 100.00
+bank problem: Account is frozen
+bad call: Amount must be positive

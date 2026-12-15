@@ -1,0 +1,5 @@
+valid: {"name":"Ananya","email":"ananya@example.com","age":29,"plan":"pro"}
+name: Name is required and must be at most 50 characters.
+email: Enter a valid e-mail address.
+age: Age must be a whole number from 18 to 120.
+plan: Choose one of the listed plans.

@@ -1,0 +1,9 @@
+GET /courses            200 <ul><li>PHP &amp; Web (2 seats)</li><li>SQL &lt;Basics&gt; (0 seats)</li></ul>
+GET /courses/1          200 <h1>PHP &amp; Web</h1>
+POST /courses/1/enrol   200 <p>Enrolled in PHP &amp; Web</p>
+POST /courses/1/enrol   200 <p>Enrolled in PHP &amp; Web</p>
+POST /courses/1/enrol   409 <p>PHP &amp; Web is full</p>
+POST /courses/2/enrol   409 <p>SQL &lt;Basics&gt; is full</p>
+GET /courses/9          404 <p>Course not found</p>
+GET /nowhere            404 <p>No such route</p>
+{"name":"school/catalogue","require":{"php":"^8.3"},"autoload":{"psr-4":{"Catalogue\\":"src/"}}}

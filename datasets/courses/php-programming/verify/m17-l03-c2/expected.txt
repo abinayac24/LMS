@@ -1,0 +1,6 @@
+PASS open can start work
+PASS open cannot jump to resolved
+PASS closed is final
+PASS unknown status is rejected
+FAIL this test is wrong on purpose: expected true, got false
+passed: 4, failed: 1

@@ -1,0 +1,20 @@
+{
+  "title": "HTML Web Development",
+  "courseCode": "HTML-101",
+  "subject": "HTML",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Web Development",
+  "domain": "courses",
+  "tags": [
+    "web development",
+    "html",
+    "html5",
+    "semantic html",
+    "accessibility",
+    "forms",
+    "seo"
+  ],
+  "description": "A complete, hands-on HTML5 course: document structure, text, links, lists, media, tables, forms and validation, semantic layout, attributes, accessibility and SEO, Web Components fundamentals, and a multi-page accessible website built from scratch. Every example is a complete page checked in a real browser.",
+  "package": "html-101-agnohire-course-package-v1.0.zip"
+}

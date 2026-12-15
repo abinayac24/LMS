@@ -1,0 +1,4 @@
+Shipping 3.2kg: 12.00, 25kg: 40.00
+Primes < 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz
+Bill 350 kWh: 55.00

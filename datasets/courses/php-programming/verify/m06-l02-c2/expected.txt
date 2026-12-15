@@ -1,0 +1,12 @@
+Item              Price
+-----------------------
+Keyboard          29.90
+Mouse             12.50
+Monitor          189.00
+USB cable          4.75
+-----------------------
+Total            236.15
+Average: 59.038
+European: 1.234,50
+Discount: 15%
+[007] [**ok**]

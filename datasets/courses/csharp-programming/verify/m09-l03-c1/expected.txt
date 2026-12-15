@@ -1,0 +1,4 @@
+NoDiscount on 100 -> 100.00
+FlatDiscount on 100 -> 85.00
+PercentDiscount on 100 -> 80.00
+(2 + 3) * 4 = 20

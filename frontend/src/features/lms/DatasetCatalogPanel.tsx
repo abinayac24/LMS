@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, BookOpen, Boxes, CheckCircle2, Check, Info, Library, Loader2, PackageCheck, ShieldCheck, X } from "lucide-react";
+import { AlertTriangle, BookOpen, CheckCircle2, Loader2, PackageCheck, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { SearchBox } from "@/components/app/Common";
 import { EmptyState, ErrorState } from "@/components/app/States";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select } from "@/components/ui/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api";
 import { SORTS, sortEntries, type CatalogSort } from "./datasetStats";
 import {
@@ -52,7 +52,6 @@ interface CatalogMeta {
   institutionStateAvailable?: boolean; categories?: string[]; kinds?: string[]; combined?: number;
   message?: string | null;
 }
-const CAPABILITY: Record<string, string> = { import: "Import", retry: "Retry", version_copy: "Newer version as a copy" };
 
 export const formatSize = (n: number | null) => (n == null ? "" : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -178,7 +177,14 @@ export interface CatalogPickProps {
   /** false while Default datasets are not chosen / saved, a job is running, or the user cannot manage */
   canPick: boolean;
   hint?: string;
+  /** "Import selected": opens the existing import summary */
+  onReview?: () => void;
+  reviewBusy?: boolean;
+  reviewDisabled?: boolean;
+  /** jumps to the Import history tab filtered to a dataset */
+  onHistory?: (key: string) => void;
 }
+const PAGE_SIZE = 10;
 
 export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) {
   const [q, setQ] = React.useState("");
@@ -191,6 +197,8 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
   const [domain, setDomain] = React.useState("courses");
   const [selected, setSelected] = React.useState<string | null>(null);
   const [sort, setSort] = React.useState<CatalogSort["key"]>("title");
+  const [advanced, setAdvanced] = React.useState(false);
+  const [page, setPage] = React.useState(1);
 
   const catalog = useQuery({
     queryKey: ["dataset-catalog", { q, subject, level, availability, status, category, kind, domain }],
@@ -207,207 +215,215 @@ export function DatasetCatalogPanel({ pick }: { pick?: CatalogPickProps } = {}) 
   const meta = (catalog.data?.meta ?? {}) as CatalogMeta;
   const filtered = !!(q || subject || level || availability || status || category || kind);
   const clear = () => { setQ(""); setSubject(""); setLevel(""); setAvailability(""); setStatus(""); setCategory(""); setKind(""); };
-  const chips: { label: string; clear: () => void }[] = [
-    q && { label: `Search: ${q}`, clear: () => setQ("") },
-    category && { label: `Category: ${category}`, clear: () => setCategory("") },
-    kind && { label: `Type: ${kind === "combined" ? "Combined" : "Individual"}`, clear: () => setKind("") },
-    subject && { label: `Subject: ${subject}`, clear: () => setSubject("") },
-    level && { label: `Level: ${level}`, clear: () => setLevel("") },
-    availability && { label: `Availability: ${availability}`, clear: () => setAvailability("") },
-    status && { label: `Status: ${status.replace("_", " ")}`, clear: () => setStatus("") },
-  ].filter(Boolean) as { label: string; clear: () => void }[];
+  const advancedCount = [level, kind, domain !== "courses" ? domain : "", sort !== "title" ? sort : ""].filter(Boolean).length;
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  const visible = rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  React.useEffect(() => setPage(1), [q, subject, level, availability, status, category, kind, domain, sort]);
+  const selectable = (e: CatalogEntry) => !!pick && domain === "courses" && e.importReady && e.institution?.status !== "imported";
+  const compact = "h-8 w-auto min-w-32 py-0 text-xs";
 
   return (
-    <Card>
-      <CardHeader>
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Step 2 · Browse and select</p>
-        <CardTitle className="flex items-center gap-2"><Library className="size-5 text-primary" aria-hidden /> Dataset catalogue</CardTitle>
-        <CardDescription>
-          The approved dataset packages maintained centrally for every institution. Browse what exists here; import into this
-          institution with the Default dataset option below.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div role="note" className="flex items-start gap-2 rounded-md border border-info/40 bg-info-subtle p-3 text-sm text-info-text">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
-            <strong>Available in the catalogue does not mean imported into your institution.</strong> Nothing here is imported or
-            changed by browsing. An import creates draft courses that belong only to your institution.
-          </span>
-        </div>
-        {meta.institutionStateAvailable === false && (
-          <p className="flex items-start gap-2 text-xs text-muted-foreground">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" aria-hidden />
-            What this institution has imported cannot be shown yet: the Dataset Setup database update has not been applied.
-          </p>
+    <section aria-label="Dataset catalogue" className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-2" role="search">
+        <SearchBox value={q} onChange={setQ} placeholder="Search by name, code or subject" />
+        {(meta.categories ?? []).length > 0 && (
+          <Select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)} className={compact}>
+            <option value="">All categories</option>
+            {(meta.categories ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
+          </Select>
         )}
-
-        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-secondary/40 p-3">
-          <SearchBox value={q} onChange={setQ} placeholder="Search by name, code or subject" />
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Domain
-            <Select aria-label="Domain" value={domain} onChange={(e) => { setDomain(e.target.value); setCategory(""); setSubject(""); setLevel(""); }} className="w-36">
+        <Select aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} className={compact}>
+          <option value="">All subjects</option>
+          {(meta.subjects ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
+        </Select>
+        <Select aria-label="Availability" value={availability} onChange={(e) => setAvailability(e.target.value)} className={compact}>
+          <option value="">Any availability</option>
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </Select>
+        {meta.institutionStateAvailable !== false && (
+          <Select aria-label="In your institution" value={status} onChange={(e) => setStatus(e.target.value)} className={compact}>
+            <option value="">Any import status</option>
+            <option value="not_imported">Not imported</option>
+            <option value="imported">Imported</option>
+            <option value="queued">Queued</option>
+            <option value="processing">Importing</option>
+            <option value="partial">Partly imported</option>
+            <option value="failed">Failed</option>
+          </Select>
+        )}
+        <Button variant="outline" size="sm" onClick={() => setAdvanced((v) => !v)} aria-expanded={advanced} aria-controls="catalogue-advanced">
+          <SlidersHorizontal /> Advanced filters{advancedCount > 0 ? ` (${advancedCount})` : ""}
+        </Button>
+        {filtered && <Button variant="ghost" size="sm" onClick={clear}>Reset</Button>}
+        <div className="ml-auto flex items-center gap-2">
+          {pick && (
+            <>
+              <span className="text-xs text-muted-foreground" aria-live="polite" data-testid="catalogue-selection-count">{pick.picked.length} selected</span>
+              <Button size="sm" onClick={pick.onReview} loading={pick.reviewBusy} disabled={pick.picked.length === 0 || pick.reviewDisabled}>
+                <PackageCheck /> Import selected
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+      {advanced && (
+        <div id="catalogue-advanced" className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-secondary/40 p-2 text-xs text-muted-foreground">
+          <label className="flex items-center gap-2">Domain
+            <Select aria-label="Domain" value={domain} onChange={(e) => { setDomain(e.target.value); setCategory(""); setSubject(""); setLevel(""); }} className={compact}>
               <option value="courses">Courses</option>
               <option value="coding">Coding</option>
             </Select>
           </label>
-          {(meta.categories ?? []).length > 0 && (
-            <label className="space-y-1 text-xs text-muted-foreground">
-              Category
-              <Select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)} className="w-40">
-                <option value="">All categories</option>
-                {(meta.categories ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
-              </Select>
-            </label>
-          )}
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Type
-            <Select aria-label="Type" value={kind} onChange={(e) => setKind(e.target.value)} className="w-56">
+          <label className="flex items-center gap-2">Level
+            <Select aria-label="Level" value={level} onChange={(e) => setLevel(e.target.value)} className={compact}>
+              <option value="">All levels</option>
+              {(meta.levels ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
+            </Select>
+          </label>
+          <label className="flex items-center gap-2">Type
+            <Select aria-label="Type" value={kind} onChange={(e) => setKind(e.target.value)} className={compact}>
               <option value="">All types</option>
               <option value="dataset">Individual</option>
               <option value="combined">Combined</option>
             </Select>
           </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Subject
-            <Select aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="w-40">
-              <option value="">All subjects</option>
-              {(meta.subjects ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
-            </Select>
-          </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Level
-            <Select aria-label="Level" value={level} onChange={(e) => setLevel(e.target.value)} className="w-36">
-              <option value="">All levels</option>
-              {(meta.levels ?? []).map((s) => <option key={s} value={s}>{s}</option>)}
-            </Select>
-          </label>
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Availability
-            <Select aria-label="Availability" value={availability} onChange={(e) => setAvailability(e.target.value)} className="w-40">
-              <option value="">All</option>
-              <option value="available">Available</option>
-              <option value="unavailable">Unavailable</option>
-            </Select>
-          </label>
-          {meta.institutionStateAvailable !== false && (
-            <label className="space-y-1 text-xs text-muted-foreground">
-              In your institution
-              <Select aria-label="In your institution" value={status} onChange={(e) => setStatus(e.target.value)} className="w-44">
-                <option value="">All</option>
-                <option value="not_imported">Not imported</option>
-                <option value="imported">Imported</option>
-                <option value="queued">Queued</option>
-                <option value="processing">Importing</option>
-                <option value="partial">Partly imported</option>
-                <option value="failed">Failed</option>
-              </Select>
-            </label>
-          )}
-          <label className="space-y-1 text-xs text-muted-foreground">
-            Sort by
-            <Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as CatalogSort["key"])} className="w-40">
+          <label className="flex items-center gap-2">Sort by
+            <Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as CatalogSort["key"])} className={compact}>
               {SORTS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
             </Select>
           </label>
-          {filtered && <Button variant="ghost" size="sm" onClick={clear}>Reset filters</Button>}
         </div>
-        {chips.length > 0 && (
-          <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters" data-testid="filter-chips">
-            {chips.map((c) => (
-              <li key={c.label}>
-                <button type="button" onClick={c.clear} aria-label={`Remove filter ${c.label}`} className="inline-flex items-center gap-1 rounded-full border border-border bg-accent px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-accent/70 focus-visible:outline-2 focus-visible:outline-ring">
-                  {c.label} <X className="size-3" aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+      )}
+      {meta.institutionStateAvailable === false && (
+        <p className="flex items-start gap-2 text-xs text-muted-foreground">
+          <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warning" aria-hidden />
+          What this institution has imported cannot be shown yet: the Dataset Setup database update has not been applied.
+        </p>
+      )}
 
-        {catalog.isLoading ? (
-          <div className="space-y-3" aria-busy>
-            <Skeleton className="h-24 w-full" /><Skeleton className="h-24 w-full" />
+      {catalog.isLoading ? (
+        <div className="space-y-2" aria-busy><Skeleton className="h-10 w-full" /><Skeleton className="h-10 w-full" /><Skeleton className="h-10 w-full" /></div>
+      ) : catalog.error ? (
+        <ErrorState error={catalog.error} onRetry={() => catalog.refetch()} />
+      ) : rows.length === 0 ? (
+        <EmptyState
+          title={filtered ? "No datasets match your search" : "The catalogue is empty"}
+          description={filtered ? "Try different words or clear the filters." : (meta.message ?? "No dataset packages are registered on the server yet.")}
+          action={filtered ? <Button variant="outline" size="sm" onClick={clear}>Clear filters</Button> : undefined}
+        />
+      ) : (
+        <>
+          <div className="overflow-x-auto rounded-md border border-border bg-card">
+            <Table aria-label="Datasets">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-10"><span className="sr-only">Select</span></TableHead>
+                  <TableHead>Dataset</TableHead>
+                  <TableHead>Subject</TableHead>
+                  <TableHead>Level</TableHead>
+                  <TableHead>Modules / Lessons</TableHead>
+                  <TableHead>Availability</TableHead>
+                  <TableHead>Institution status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {visible.map((e) => {
+                  const isPicked = !!pick?.picked.includes(e.key);
+                  const inst = e.institution ? INSTITUTION[e.institution.status] : null;
+                  const canSelect = selectable(e);
+                  const busyState = ["queued", "processing"].includes(e.institution?.status ?? "");
+                  return (
+                    <TableRow key={e.key} data-testid="dataset-card" data-picked={isPicked} data-state={isPicked ? "selected" : undefined} className={isPicked ? "bg-accent/50" : undefined}>
+                      <TableCell>
+                        {canSelect && (
+                          <input
+                            type="checkbox" className="size-4 accent-primary" checked={isPicked}
+                            disabled={!pick?.canPick || busyState} aria-label={`Select ${e.title} for import`}
+                            onChange={() => pick?.onToggle(e.key)}
+                          />
+                        )}
+                      </TableCell>
+                      <TableCell className="max-w-72">
+                        <button type="button" className="text-left font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => setSelected(e.key)}>
+                          {e.title}
+                        </button>
+                        <p className="text-xs text-muted-foreground">
+                          {[e.courseCode, e.version && `v${e.version}`, e.kind === "combined" && `combined · ${e.components?.length ?? 0} datasets`, isMoodlePackage(e) && "Moodle backup"].filter(Boolean).join(" · ") || "—"}
+                        </p>
+                      </TableCell>
+                      <TableCell className="text-sm">{e.subject ?? "—"}</TableCell>
+                      <TableCell className="text-sm">{e.level ?? "—"}</TableCell>
+                      <TableCell className="whitespace-nowrap text-sm tabular-nums">
+                        {e.counts ? `${e.counts.modules} / ${e.counts.lessons}` : "—"}
+                        {e.sizeBytes != null && <span className="block text-xs text-muted-foreground">{formatSize(e.sizeBytes)}</span>}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={e.importReady ? "success" : "danger"} dot title={e.problems.map((p) => p.message).join(" ") || undefined}>{e.importReady ? "Available" : "Unavailable"}</Badge>
+                        {!e.importReady && e.problems[0] && <p className="mt-0.5 max-w-56 text-xs text-danger-text">{e.problems[0].message}</p>}
+                      </TableCell>
+                      <TableCell>
+                        {inst ? <Badge variant={inst.variant} dot>{inst.label}</Badge> : <span className="text-xs text-muted-foreground">—</span>}
+                        {e.institution?.updateAvailable && <p className="mt-0.5 text-xs text-info-text">Newer package in catalogue</p>}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-right">
+                        <Button variant="ghost" size="sm" onClick={() => setSelected(e.key)} aria-label={`Details of ${e.title}`}><BookOpen /> Details</Button>
+                        {canSelect && (
+                          <Button
+                            size="sm" variant={isPicked ? "default" : "outline"} disabled={!pick?.canPick || busyState}
+                            aria-pressed={isPicked} aria-label={`${isPicked ? "Deselect" : "Select"} ${e.title} for import`} onClick={() => pick?.onToggle(e.key)}
+                          >
+                            {isPicked ? "Selected" : "Select"}
+                          </Button>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
           </div>
-        ) : catalog.error ? (
-          <ErrorState error={catalog.error} onRetry={() => catalog.refetch()} />
-        ) : rows.length === 0 ? (
-          <EmptyState
-            title={filtered ? "No datasets match your search" : "The catalogue is empty"}
-            description={filtered ? "Try different words or clear the filters." : (meta.message ?? "No dataset packages are registered on the server yet.")}
-            action={filtered ? <Button variant="outline" size="sm" onClick={clear}>Clear filters</Button> : undefined}
-          />
-        ) : (
-          <>
-            <p className="text-xs text-muted-foreground" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+            <p aria-live="polite">
               {rows.length} of {meta.catalogTotal ?? rows.length} datasets · {meta.importReady ?? 0} ready to import
               {(meta.unavailable ?? 0) > 0 && ` · ${meta.unavailable} unavailable`}
+              {pick && !pick.canPick && pick.hint && domain === "courses" && rows.some((r) => r.importReady) && ` · ${pick.hint}`}
             </p>
-            {pick && !pick.canPick && pick.hint && domain === "courses" && rows.some((r) => r.importReady) && (
-              <p className="flex items-start gap-2 text-xs text-muted-foreground" role="note">
-                <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {pick.hint}
-              </p>
+            {pages > 1 && (
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPage(current - 1)} disabled={current <= 1}>Previous</Button>
+                <span>Page {current} of {pages}</span>
+                <Button variant="outline" size="sm" onClick={() => setPage(current + 1)} disabled={current >= pages}>Next</Button>
+              </div>
             )}
-            <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3" aria-label="Datasets">
-              {rows.map((e) => {
-                const isPicked = !!pick?.picked.includes(e.key);
-                return (
-                <li
-                  key={e.key} data-testid="dataset-card" data-picked={isPicked}
-                  className={`flex min-h-72 flex-col rounded-xl border bg-card p-4 shadow-xs transition-all hover:-translate-y-px hover:shadow-sm ${isPicked ? "border-primary ring-2 ring-primary/30" : "border-border"} ${e.importReady ? "" : "bg-secondary/30"}`}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${e.kind === "combined" ? "bg-info-subtle text-info-text" : "bg-accent text-primary"}`} aria-hidden>
-                      {e.kind === "combined" ? <Boxes className="size-5" /> : <BookOpen className="size-5" />}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-base font-semibold leading-snug">{e.title}</h3>
-                      <p className="text-xs text-muted-foreground">
-                        {[e.courseCode, e.version && `v${e.version}`, e.category].filter(Boolean).join(" · ") || (e.kind === "combined" ? "Combined dataset" : "Dataset")}
-                      </p>
-                    </div>
-                    {isPicked && <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden><Check className="size-3.5" /></span>}
-                  </div>
-                  <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm text-muted-foreground">{e.description ?? "No description provided."}</p>
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                    {e.subject && <Badge variant="primary">{e.subject}</Badge>}
-                    {e.level && <Badge variant="neutral">{e.level}</Badge>}
-                    {e.counts && <span>{e.counts.modules} modules · {e.counts.lessons} lessons</span>}
-                    {e.sizeBytes != null && <span>· {formatSize(e.sizeBytes)}</span>}
-                  </div>
-                  <div className="mt-3"><EntryBadges e={e} /></div>
-                  {e.problems.length > 0 && (
-                    <ul className="mt-2 space-y-0.5 text-xs text-danger-text">
-                      {e.problems.map((p) => <li key={p.code}>{p.message}</li>)}
-                    </ul>
-                  )}
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-                    <Button variant="outline" size="sm" onClick={() => setSelected(e.key)} aria-label={`Details of ${e.title}`}>
-                      <BookOpen /> Details
-                    </Button>
-                    {pick && domain === "courses" && e.importReady && e.institution?.status !== "imported" && (
-                      <Button
-                        size="sm" variant={isPicked ? "default" : "secondary"}
-                        disabled={!pick.canPick || ["queued", "processing"].includes(e.institution?.status ?? "")}
-                        aria-pressed={isPicked} aria-label={`Select ${e.title} for import`}
-                        onClick={() => pick.onToggle(e.key)}
-                      >
-                        {isPicked ? "Selected for import" : "Select for import"}
-                      </Button>
-                    )}
-                  </div>
-                </li>
-                );
-              })}
-            </ul>
+          </div>
+        </>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Available in the catalogue does not mean imported: browsing changes nothing, and an import creates draft courses that belong only to this institution.
+      </p>
+      <CatalogDetailDialog
+        datasetKey={selected} onClose={() => setSelected(null)}
+        actions={(e) => (
+          <>
+            {pick && selectable(e) && (
+              <Button size="sm" variant={pick.picked.includes(e.key) ? "default" : "outline"} disabled={!pick.canPick || ["queued", "processing"].includes(e.institution?.status ?? "")} onClick={() => pick.onToggle(e.key)}>
+                <PackageCheck /> {pick.picked.includes(e.key) ? "Selected for import" : "Select for import"}
+              </Button>
+            )}
+            {pick?.onHistory && e.institution && e.institution.status !== "not_imported" && (
+              <Button size="sm" variant="ghost" onClick={() => { setSelected(null); pick.onHistory?.(e.key); }}>View import history</Button>
+            )}
           </>
         )}
-      </CardContent>
-      <CatalogDetailDialog datasetKey={selected} onClose={() => setSelected(null)} />
-    </Card>
+      />
+    </section>
   );
 }
 
-export function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: string | null; onClose: () => void }) {
+export function CatalogDetailDialog({ datasetKey, onClose, actions }: { datasetKey: string | null; onClose: () => void; actions?: (e: CatalogEntry) => React.ReactNode }) {
   const detail = useQuery({
     queryKey: ["dataset-catalog", "detail", datasetKey],
     enabled: !!datasetKey,
@@ -452,23 +468,38 @@ export function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: strin
           <ErrorState error={detail.error} onRetry={() => detail.refetch()} />
         ) : d ? (
           <div className="space-y-5 text-sm">
-            <EntryBadges e={d} />
-            <div role="note" className="flex items-start gap-2 rounded-md border border-border bg-secondary/50 p-3 text-xs text-muted-foreground">
-              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-              {imported ? (
-                <span>
-                  This describes the catalogue package. It is already imported into your institution, and a completed dataset is
-                  not imported again.
-                </span>
-              ) : d.institution?.status === "queued" || d.institution?.status === "processing" ? (
-                <span>This describes the catalogue package. It is being imported into your institution; nothing more needs to be started.</span>
-              ) : (
-                <span>
-                  This describes the catalogue package. It is not imported into your institution
-                  {d.importReady ? "; to import it, choose Default dataset above and start processing." : ", and it cannot be imported while it is unavailable."}
-                </span>
-              )}
+            <div className="grid gap-x-6 gap-y-4 border-b border-border pb-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="dataset-detail-grid">
+              <section aria-label="General information" className="space-y-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">General information</h4>
+                <dl className="space-y-1.5">
+                  <Fact label="Dataset">{d.title}</Fact>
+                  <Fact label="Code">{d.courseCode ?? "—"}</Fact>
+                  <Fact label="Subject / Category">{[d.subject, d.category].filter(Boolean).join(" · ") || "—"}</Fact>
+                  <Fact label="Level / Version">{[d.level, d.version && `v${d.version}`].filter(Boolean).join(" · ") || "—"}</Fact>
+                  <Fact label="Provider">{d.providerLabel ?? d.provider ?? "—"}{isMoodlePackage(d) ? " · Moodle backup" : ""}</Fact>
+                </dl>
+              </section>
+              <section aria-label="Content information" className="space-y-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Content information</h4>
+                <dl className="space-y-1.5">
+                  <Fact label="Modules / Sections / Lessons">{d.counts ? `${d.counts.modules} / ${d.counts.sections} / ${d.counts.lessons}` : "—"}</Fact>
+                  <Fact label="Included resources">{d.counts ? `${d.counts.fileResources} files · ${d.counts.linkResources} links` : "—"}</Fact>
+                  <Fact label="Package size">{d.sizeBytes != null ? formatSize(d.sizeBytes) : "—"}</Fact>
+                  <Fact label="Estimated duration">{d.duration ?? "—"}</Fact>
+                </dl>
+              </section>
+              <section aria-label="Validation" className="space-y-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Validation</h4>
+                <dl className="space-y-1.5">
+                  {d.kind !== "combined" && <Fact label="Package validation"><Badge variant={VALIDATION[d.validation.status].variant}>{VALIDATION[d.validation.status].label}</Badge></Fact>}
+                  <Fact label="Availability"><Badge variant={d.importReady ? "success" : "danger"} dot>{d.importReady ? "Available" : "Unavailable"}</Badge></Fact>
+                  <Fact label="Institution import status">{d.institution ? <Badge variant={INSTITUTION[d.institution.status].variant} dot>{INSTITUTION[d.institution.status].label}</Badge> : "—"}</Fact>
+                  {d.institution?.updateAvailable && <Fact label="Update"><Badge variant="info">Newer package in catalogue</Badge></Fact>}
+                </dl>
+              </section>
             </div>
+            {actions && <div className="flex flex-wrap items-center gap-2" data-testid="dataset-detail-actions">{actions(d)}</div>}
+            {!imported && !d.importReady && <p className="text-xs text-muted-foreground">This dataset cannot be imported while it is unavailable.</p>}
 
             {d.institution && d.institution.status !== "not_imported" && (
               <section className="space-y-1">
@@ -501,22 +532,11 @@ export function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: strin
               </section>
             )}
 
-            <section className="space-y-1">
-              <h4 className="font-medium">Provider</h4>
-              <p>
-                {d.providerLabel ?? d.provider ?? "—"}
-                {d.domains && d.domains.length > 0 && <span className="text-muted-foreground"> · {d.domains.join(", ")}</span>}
+            {d.importSupported === false && (
+              <p className="text-xs text-muted-foreground">
+                The platform has no working importer for this {d.kind === "combined" ? "combination" : "provider"} yet, so it is listed for information only.
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                {(d.providerCapabilities ?? []).map((c) => <Badge key={c} variant="outline">{CAPABILITY[c] ?? c}</Badge>)}
-                {(d.providerCapabilities ?? []).length === 0 && <Badge variant="neutral">No capabilities registered</Badge>}
-              </div>
-              {d.importSupported === false && (
-                <p className="text-xs text-muted-foreground">
-                  The platform has no working importer for this {d.kind === "combined" ? "combination" : "provider"} yet, so it is listed for information only.
-                </p>
-              )}
-            </section>
+            )}
 
             {d.kind === "combined" && (
               <section className="space-y-2">
@@ -568,23 +588,10 @@ export function CatalogDetailDialog({ datasetKey, onClose }: { datasetKey: strin
               </section>
             )}
 
-            {d.counts && (
-              <section className="space-y-2">
-                <h4 className="font-medium">Content</h4>
-                <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                  <Fact label="Modules">{d.counts.modules}</Fact>
-                  <Fact label="Sections">{d.counts.sections}</Fact>
-                  <Fact label="Lessons">{d.counts.lessons}</Fact>
-                  <Fact label="Files">{d.counts.fileResources}</Fact>
-                  <Fact label="Links">{d.counts.linkResources}</Fact>
-                </dl>
-                {d.contentTypes.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {d.contentTypes.map((c) => <Badge key={c.key} variant="outline">{c.label} · {c.count}</Badge>)}
-                  </div>
-                )}
-                {d.duration && <p className="text-muted-foreground">Estimated duration: {d.duration}</p>}
-              </section>
+            {d.contentTypes && d.contentTypes.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {d.contentTypes.map((c) => <Badge key={c.key} variant="outline">{c.label} · {c.count}</Badge>)}
+              </div>
             )}
 
             {(d.outline ?? []).length > 0 && (

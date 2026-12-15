@@ -1,0 +1,8 @@
+3
+friendly message: Cannot divide by zero
+42
+0
+'-3' is not an age from 0 to 150
+'200' is not an age from 0 to 150
+'abc' is not an age from 0 to 150
+'' is not an age from 0 to 150

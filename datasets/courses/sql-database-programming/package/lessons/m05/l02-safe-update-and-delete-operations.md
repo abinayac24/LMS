@@ -23,7 +23,7 @@ WHERE p.sku = adj.sku;
 
 Inventory adjustments, bulk status transitions (marking stale `'pending'` orders `'expired'`), and GDPR user deletions use `UPDATE`/`DELETE` with `RETURNING` to log exactly which IDs changed. Using `UPDATE ... FROM` avoids slow row-by-row loops in application code by applying all price adjustments in a single set-based join pass.
 
-Remember: `TRUNCATE TABLE t` empties a table almost instantly by deallocating storage pages rather than scanning row-by-row, and does not fire row-level `DELETE` triggers! Note also that `TRUNCATE` acquires an `ACCESS EXCLUSIVE` table lock and requires `RESTART IDENTITY` if you also want identity sequences reset back to `1`, or `CASCADE` if foreign keys reference the truncated table. In multi-user applications, avoid `TRUNCATE` unless running controlled maintenance or test resets!
+Remember: `TRUNCATE TABLE t` empties a table almost instantly by deallocating storage pages rather than scanning row-by-row, and does not fire row-level `DELETE` triggers! Note also that `TRUNCATE` acquires an `ACCESS EXCLUSIVE` table lock and requires `RESTART IDENTITY` if you also want identity sequences reset back to `1`, or `CASCADE` if foreign keys reference the truncated table. In multi-user applications, avoid `TRUNCATE` unless running controlled maintenance or test resets, because `ACCESS EXCLUSIVE` blocks concurrent `SELECT` queries until `TRUNCATE` commits! Always confirm table dependencies before running `TRUNCATE ... CASCADE` in shared environments.
 
 #### Example: UPDATE FROM, DELETE RETURNING and conditional updates
 

@@ -1,0 +1,8 @@
+<p>Hello &lt;script&gt;alert(1)&lt;/script&gt;</p>
+"\/dashboard"                           /dashboard
+"\/\/evil.example\/x"                   /
+"https:\/\/school.example\/a"           https://school.example/a
+"https:\/\/evil.example\/"              /
+"javascript:alert(1)"                   /
+"\/ok\r\nSet-Cookie: x=1"               /
+"\/\\evil.example"                      /

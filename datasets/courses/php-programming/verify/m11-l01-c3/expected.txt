@@ -1,0 +1,9 @@
+name,score
+Asha,91
+Ravi,78
+(2 rows)
+
+SCORES
+Asha    91
+Ravi    78
+total: 2

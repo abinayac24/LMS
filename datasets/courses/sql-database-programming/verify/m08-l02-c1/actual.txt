@@ -1,0 +1,13 @@
+    title    |     authors     
+-------------+-----------------
+ Clean Code  | Martin
+ Refactoring | Fowler
+ Co-Authored | Fowler & Martin
+(3 rows)
+
+ name  
+-------
+ Knuth
+(1 row)
+
+

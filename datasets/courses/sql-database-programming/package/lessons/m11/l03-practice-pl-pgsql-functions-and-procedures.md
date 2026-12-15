@@ -34,7 +34,7 @@ Write a PL/pgSQL function `issue_invoice(p_order_id int)` that checks if an invo
 
 ## Self-check challenge
 
-Test calling `restock_item('UNKNOWN-SKU', 5)` inside a `DO $$ ... EXCEPTION WHEN OTHERS` block to verify `IF NOT FOUND` triggers the expected diagnostic message without modifying `restock_log`. Also verify `norm_email(NULL)` returns `NULL` cleanly (strict null propagation), and consider marking pure string helpers `RETURNS NULL ON NULL INPUT` (`STRICT`) when they never need special `NULL` handling.
+Test calling `restock_item('UNKNOWN-SKU', 5)` inside a `DO $$ ... EXCEPTION WHEN OTHERS` block to verify `IF NOT FOUND` triggers the expected diagnostic message without modifying `restock_log`. Also verify `norm_email(NULL)` returns `NULL` cleanly (strict null propagation), and consider marking pure string helpers `RETURNS NULL ON NULL INPUT` (`STRICT`) when they never need special `NULL` handling and should return `NULL` immediately on null arguments.
 
 #### Example: Solutions 1, 3 & 5: IMMUTABLE helper, IF NOT FOUND procedure and idempotent function
 

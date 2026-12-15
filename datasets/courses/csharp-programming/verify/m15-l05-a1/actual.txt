@@ -1,0 +1,3 @@
+Skipped malformed lines: 2
+  auth: count=2, errors=0, avgMs=15.0
+  billing: count=2, errors=1, avgMs=150.0

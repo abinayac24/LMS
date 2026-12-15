@@ -1,0 +1,8 @@
+Waiting: 3, next: Order 1: latte
+Serving Order 1: latte
+Serving Order 2: espresso
+Serving Order 3: tea
+No more orders.
+Current page: product/42
+Back pressed: left product/42, now on products
+History, newest first: cart <- products <- home

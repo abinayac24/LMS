@@ -1,0 +1,8 @@
+ dept  | top_earner | salary 
+-------+------------+--------
+ Eng   | Asha       |    180
+ Sales | Cara       |    160
+ Legal | (vacant)   |       
+(3 rows)
+
+

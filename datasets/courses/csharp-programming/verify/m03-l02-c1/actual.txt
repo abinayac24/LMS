@@ -1,0 +1,3 @@
+Odd sum 1..9: 25
+GCD(84, 36) = 12
+Found tag: dotnet

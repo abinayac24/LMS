@@ -1,0 +1,3 @@
+Withdraw 900 ok? False
+Withdraw 120 ok? True
+Asha: 630.00, TxCount=2

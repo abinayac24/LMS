@@ -1,0 +1,108 @@
+CS-101 C# Programming - Module 1: Getting Started with C# and .NET
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Hello world with top-level statements [m01-l03-c1]  ===
+// My first C# program: these statements run from top to bottom.
+Console.WriteLine("Hello, C#!");
+Console.WriteLine("Welcome to CS-101.");
+
+/* Console.Write does not add a line break,
+   so the next output continues on the same line. */
+Console.Write("1 + 2 = ");
+Console.WriteLine(1 + 2);
+
+=== An explicit Main method with command-line arguments [m01-l03-c2]  ===
+namespace FirstApp;
+
+internal class Program
+{
+    private static void Main(string[] args)
+    {
+        Console.WriteLine("Hello from Main!");
+        Console.WriteLine($"Arguments received: {args.Length}");
+        foreach (string arg in args)
+        {
+            Console.WriteLine($"- {arg}");
+        }
+    }
+}
+
+=== Reading a line of input [m01-l03-c3]  ===
+Console.Write("What is your name? ");
+string? name = Console.ReadLine();
+
+Console.Write("Which city do you live in? ");
+string? city = Console.ReadLine();
+
+Console.WriteLine();
+Console.WriteLine($"Nice to meet you, {name} from {city}!");
+Console.WriteLine($"Your name has {name?.Length ?? 0} characters.");
+
+=== A compile error: missing semicolon [m01-l03-c4]  ===
+Console.WriteLine("Missing semicolon")
+
+=== Solution 1: banner [m01-l04-c1]  ===
+Console.WriteLine("+----------------------+");
+Console.WriteLine("|  Learning C# today!  |");
+Console.WriteLine("+----------------------+");
+
+=== Solution 2: arithmetic in output [m01-l04-c2]  ===
+Console.WriteLine("7 + 5 = " + (7 + 5));
+Console.WriteLine("7 - 5 = " + (7 - 5));
+Console.WriteLine("7 * 5 = " + (7 * 5));
+Console.WriteLine("7 / 5 = " + (7 / 5));
+Console.WriteLine("7 / 5.0 = " + (7 / 5.0));
+
+=== Solution 3: greeting from input [m01-l04-c3]  ===
+Console.Write("First name: ");
+string? name = Console.ReadLine();
+Console.Write("Favourite language: ");
+string? language = Console.ReadLine();
+Console.WriteLine();
+Console.WriteLine($"Hello {name}! Good luck with {language}.");
+
+=== Solution 4: listing arguments [m01-l04-c4]  ===
+if (args.Length == 0)
+{
+    Console.WriteLine("No arguments given.");
+}
+else
+{
+    Console.WriteLine($"Received {args.Length} argument(s):");
+    for (int i = 0; i < args.Length; i++)
+    {
+        Console.WriteLine($"{i + 1}: {args[i]}");
+    }
+}
+
+=== Solution 5: the corrected program [m01-l04-c5]  ===
+Console.WriteLine("Start");
+Console.WriteLine("Total: " + 10);
+Console.WriteLine("End");
+
+=== Solution 6: café receipt header [m01-l04-c6]  ===
+string receiptNumber = args.Length > 0 ? args[0] : "0000";
+
+Console.WriteLine("==============================");
+Console.WriteLine("        CORNER CAFE");
+Console.WriteLine("   12 Market Street, Leeds");
+Console.WriteLine("==============================");
+Console.WriteLine($"Receipt no. {receiptNumber}");
+
+=== Introduction card [m01-l06-a1]  ===
+// Reads three answers and prints them as a framed card.
+Console.Write("Name: ");
+string name = Console.ReadLine() ?? "";
+Console.Write("City: ");
+string city = Console.ReadLine() ?? "";
+Console.Write("Goal: ");
+string goal = Console.ReadLine() ?? "";
+
+string border = new string('*', 37);
+
+Console.WriteLine();
+Console.WriteLine(border);
+Console.WriteLine($"* {"Name:",-6} {name,-26} *");
+Console.WriteLine($"* {"City:",-6} {city,-26} *");
+Console.WriteLine($"* {"Goal:",-6} {goal,-26} *");
+Console.WriteLine(border);

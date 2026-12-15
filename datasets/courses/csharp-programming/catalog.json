@@ -1,0 +1,22 @@
+{
+  "title": "C# Programming",
+  "courseCode": "CS-101",
+  "subject": "C#",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "c#",
+    "csharp",
+    ".net",
+    "oop",
+    "linq",
+    "async",
+    "beginner",
+    "intermediate"
+  ],
+  "description": "A complete C# course on .NET 8 in 18 modules: installing the SDK and tools, types, control flow, methods, collections, strings, object-oriented programming, interfaces, exceptions, generics, delegates and events, LINQ, files and JSON, async/await, an introduction to Entity Framework Core, ASP.NET Core and unit testing, real-world projects and a capstone, with runnable examples, exercises, quizzes and assignments.",
+  "package": "csharp-programming-agnohire-course-package-v1.0.zip"
+}

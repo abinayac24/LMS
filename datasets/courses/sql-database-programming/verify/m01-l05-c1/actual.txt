@@ -1,0 +1,6 @@
+ name_upper | name_length | remainder 
+------------+-------------+-----------
+ MAYA LIN   |           8 |         2
+(1 row)
+
+

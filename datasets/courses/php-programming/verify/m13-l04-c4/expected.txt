@@ -1,0 +1,5 @@
+Asha: enrolled
+Ravi: enrolled
+Asha: course full
+Meera: course full
+seats left: 0

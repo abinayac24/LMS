@@ -1,0 +1,9 @@
+Prefix: $2y$
+Length: 60
+Right password: true
+Wrong password: false
+Same hash twice: false
+Second also verifies: true
+Algorithm: bcrypt
+Cost: 10
+Needs rehash at cost 12: true

@@ -1,0 +1,3 @@
+What is your name? Which city do you live in? 
+Nice to meet you, Grace from Arlington!
+Your name has 5 characters.

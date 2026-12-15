@@ -1,0 +1,390 @@
+PHP-101 PHP Programming - Module 9: Files, Streams, CSV and JSON
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Write, append and read a text file [m09-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$path = tempnam(sys_get_temp_dir(), 'php101');
+$written = file_put_contents($path, "first line\nsecond line\n", LOCK_EX);
+file_put_contents($path, "third line\n", FILE_APPEND | LOCK_EX);
+
+echo "bytes written first: $written\n";
+echo 'size now: ', filesize($path), " bytes\n";
+echo file_get_contents($path);
+
+$lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+echo count($lines), ' lines; last = ', end($lines), "\n";
+
+var_dump(@file_get_contents($path . '.missing'));
+unlink($path);
+var_dump(file_exists($path));
+
+=== Streaming a file line by line [m09-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+$path = tempnam(sys_get_temp_dir(), 'log');
+file_put_contents($path, "INFO start\nERROR disk full\nINFO retry\nERROR timeout\nINFO done\n");
+
+$handle = fopen($path, 'r');
+if ($handle === false) {
+    exit("cannot open\n");
+}
+$errors = 0;
+$lineNo = 0;
+while (($line = fgets($handle)) !== false) {
+    $lineNo++;
+    if (str_starts_with($line, 'ERROR')) {
+        $errors++;
+        echo "line $lineNo: ", rtrim($line), "\n";
+    }
+}
+fclose($handle);
+unlink($path);
+echo "$errors error lines out of $lineNo\n";
+
+=== Blocking directory traversal with realpath [m09-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+function safe_path(string $baseDir, string $userFile): ?string
+{
+    $base = realpath($baseDir);
+    $full = realpath($baseDir . DIRECTORY_SEPARATOR . $userFile);
+    if ($base === false || $full === false) { return null; }
+    return str_starts_with($full, $base . DIRECTORY_SEPARATOR) ? $full : null;
+}
+
+$base = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'safe_demo';
+mkdir($base, 0775, true);
+file_put_contents($base . '/report.txt', 'ok');
+
+var_dump(safe_path($base, 'report.txt') !== null);
+var_dump(safe_path($base, '../' . basename($base) . '/report.txt') !== null);   // resolves back inside
+var_dump(safe_path($base, '../../../etc/passwd'));
+var_dump(safe_path($base, 'missing.txt'));
+
+unlink($base . '/report.txt');
+rmdir($base);
+
+=== fputcsv and fgetcsv with tricky values [m09-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+$path = tempnam(sys_get_temp_dir(), 'csv');
+$out = fopen($path, 'w');
+fputcsv($out, ['id', 'name', 'note'], ',', '"', '');
+fputcsv($out, [1, 'Lee, Ann', 'says "hello"'], ',', '"', '');
+fputcsv($out, [2, 'Ravi', "two\nlines"], ',', '"', '');
+fclose($out);
+
+echo file_get_contents($path), "---\n";
+
+$in = fopen($path, 'r');
+$header = fgetcsv($in, 0, ',', '"', '');
+while (($row = fgetcsv($in, 0, ',', '"', '')) !== false) {
+    $record = array_combine($header, $row);
+    echo $record['id'], ' | ', $record['name'], ' | ', str_replace("\n", '\n', $record['note']), "\n";
+}
+fclose($in);
+unlink($path);
+
+=== A generator that streams CSV rows as records [m09-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+/** @return Generator<int, array<string,string>> */
+function read_records(string $path): Generator
+{
+    $h = fopen($path, 'r');
+    if ($h === false) { throw new RuntimeException("Cannot open $path"); }
+    try {
+        $header = fgetcsv($h, 0, ',', '"', '');
+        while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) {
+            if ($row === [null] || count($row) !== count($header)) { continue; }   // skip blank or malformed rows
+            yield array_combine($header, $row);
+        }
+    } finally {
+        fclose($h);
+    }
+}
+
+$path = tempnam(sys_get_temp_dir(), 'orders');
+file_put_contents($path, "sku,qty,price\nPEN,10,1.50\n\nBROKEN,2\nBOOK,2,12.00\n");
+
+$total = 0.0;
+foreach (read_records($path) as $i => $r) {
+    $line = (int) $r['qty'] * (float) $r['price'];
+    $total += $line;
+    printf("%s x%d = %.2f\n", $r['sku'], $r['qty'], $line);
+}
+printf("total %.2f\n", $total);
+unlink($path);
+
+=== Neutralising spreadsheet formulas in an export [m09-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+function csv_cell(string $value): string
+{
+    return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'" . $value : $value;
+}
+
+$rows = [['name', 'comment'], ['Meera', 'Great!'], ['=HYPERLINK("http://evil.example","click")', '+1 555 0100'], ['@SUM(A1:A9)', 'note']];
+$out = fopen('php://output', 'w');
+foreach ($rows as $row) {
+    fputcsv($out, array_map('csv_cell', $row), ',', '"', '');
+}
+fclose($out);
+
+=== Encoding with flags and decoding to arrays [m09-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+$product = ['id' => 7, 'name' => 'Café mug', 'price' => 12.0, 'tags' => ['kitchen', 'gift'], 'dims' => null, 'meta' => []];
+echo json_encode($product), "\n";
+echo json_encode($product, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION), "\n";
+echo json_encode(['a' => 1, 'b' => [1, 2]], JSON_PRETTY_PRINT), "\n";
+
+$json = '{"id": 7, "name": "Mug", "tags": ["a", "b"], "size": {"w": 8.5, "h": 10}}';
+$data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+echo $data['name'], ' ', $data['tags'][1], ' ', $data['size']['w'], "\n";
+var_dump($data['size']['h']);
+
+=== Handling invalid JSON [m09-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+function parse(string $text): array
+{
+    try {
+        $data = json_decode($text, true, 512, JSON_THROW_ON_ERROR);
+    } catch (JsonException $e) {
+        return ['error' => $e->getMessage()];
+    }
+    return is_array($data) ? $data : ['error' => 'Top level must be an object or array'];
+}
+
+print_r(parse('{"ok": true}'));
+print_r(parse('{"ok": tru}'));
+print_r(parse('{"a": 1,}'));
+print_r(parse('"just a string"'));
+var_dump(json_decode('null'), json_decode('{bad'));
+
+=== JsonSerializable controls the output [m09-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class User implements JsonSerializable
+{
+    public function __construct(
+        private int $id,
+        private string $name,
+        private string $passwordHash,
+        private DateTimeImmutable $createdAt,
+    ) {}
+
+    public function jsonSerialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'createdAt' => $this->createdAt->format('Y-m-d'),
+        ];   // the password hash is deliberately left out
+    }
+}
+
+$users = [new User(1, 'Asha', '$2y$10$hash', new DateTimeImmutable('2026-03-05')), new User(2, 'Ravi', '$2y$10$other', new DateTimeImmutable('2026-04-17'))];
+echo json_encode(['users' => $users], JSON_PRETTY_PRINT), "\n";
+
+=== B1/B2 solution [m09-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+function count_lines(string $path): int
+{
+    $h = @fopen($path, 'r');
+    if ($h === false) { return -1; }
+    $n = 0;
+    while (($line = fgets($h)) !== false) {
+        if (trim($line) !== '') { $n++; }
+    }
+    fclose($h);
+    return $n;
+}
+
+function save_json(string $path, array $data): bool
+{
+    return file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), LOCK_EX) !== false;
+}
+
+function load_json(string $path): array
+{
+    if (!is_file($path)) { return []; }
+    return json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+}
+
+$p = tempnam(sys_get_temp_dir(), 'set');
+file_put_contents($p, "a\n\nb\n  \nc\n");
+echo count_lines($p), ' ', count_lines($p . '.nope'), "\n";
+var_dump(save_json($p, ['debug' => true, 'retries' => 3]));
+print_r(load_json($p));
+print_r(load_json($p . '.nope'));
+unlink($p);
+
+=== I1/I2 solution [m09-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+function csv_to_records(string $path): array
+{
+    $h = fopen($path, 'r');
+    $header = fgetcsv($h, 0, ',', '"', '');
+    $out = [];
+    while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) {
+        if (count($row) === count($header)) { $out[] = array_combine($header, $row); }
+    }
+    fclose($h);
+    return $out;
+}
+
+function word_frequencies(string $path): array
+{
+    $words = preg_split('/[^a-z]+/', strtolower(file_get_contents($path)), -1, PREG_SPLIT_NO_EMPTY);
+    $counts = array_count_values($words);
+    uksort($counts, fn (string $a, string $b) => [$counts[$b], $a] <=> [$counts[$a], $b]);
+    return $counts;
+}
+
+$p = tempnam(sys_get_temp_dir(), 'csv');
+file_put_contents($p, "id,name\n1,Asha\n2\n3,Ravi\n");
+echo json_encode(csv_to_records($p)), "\n";
+file_put_contents($p, "the cat and the dog and THE bird");
+print_r(word_frequencies($p));
+unlink($p);
+
+=== A1 solution: orders grouped by customer [m09-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+function read_rows(string $path): Generator
+{
+    $h = fopen($path, 'r');
+    $header = fgetcsv($h, 0, ',', '"', '');
+    while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) {
+        if (count($row) === count($header)) { yield array_combine($header, $row); }
+    }
+    fclose($h);
+}
+
+$p = tempnam(sys_get_temp_dir(), 'ord');
+file_put_contents($p, "customer,item,amount\nAsha,Pen,3.50\nRavi,Book,12.00\nAsha,Book,12.00\nMeera,Pen,1.75\nRavi,Pen,3.50\n");
+
+$report = [];
+foreach (read_rows($p) as $r) {
+    $report[$r['customer']]['orders'] = ($report[$r['customer']]['orders'] ?? 0) + 1;
+    $report[$r['customer']]['total'] = round(($report[$r['customer']]['total'] ?? 0) + (float) $r['amount'], 2);
+}
+ksort($report);
+echo json_encode($report, JSON_PRETTY_PRINT | JSON_PRESERVE_ZERO_FRACTION), "\n";
+unlink($p);
+
+=== Scenario solution: supplier import with rejects [m09-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+$in = tempnam(sys_get_temp_dir(), 'in');
+file_put_contents($in, "sku,name,price\nA1,Pen,1.50\n,Marker,2.00\nB2,Book,abc\nC3,Tape,0.99\n");
+
+$good = [];
+$rejectsPath = tempnam(sys_get_temp_dir(), 'rej');
+$rej = fopen($rejectsPath, 'w');
+fputcsv($rej, ['line', 'reason'], ',', '"', '');
+
+$h = fopen($in, 'r');
+$header = fgetcsv($h, 0, ',', '"', '');
+$line = 1;
+while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) {
+    $line++;
+    $r = array_combine($header, $row);
+    if ($r['sku'] === '') {
+        fputcsv($rej, [$line, 'empty SKU'], ',', '"', '');
+    } elseif (!is_numeric($r['price'])) {
+        fputcsv($rej, [$line, 'price is not a number'], ',', '"', '');
+    } else {
+        $good[] = ['sku' => $r['sku'], 'name' => $r['name'], 'price' => (float) $r['price']];
+    }
+}
+fclose($h);
+fclose($rej);
+
+echo json_encode($good), "\n";
+echo file_get_contents($rejectsPath);
+printf("%d accepted, %d rejected\n", count($good), count(file($rejectsPath)) - 1);
+unlink($in);
+unlink($rejectsPath);
+
+=== Sales report reference solution [m09-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+/** @return Generator<int, array{line:int, row:array<string,string>}> */
+function rows(string $path): Generator
+{
+    $h = fopen($path, 'r');
+    $header = fgetcsv($h, 0, ',', '"', '');
+    $line = 1;
+    while (($row = fgetcsv($h, 0, ',', '"', '')) !== false) {
+        $line++;
+        yield ['line' => $line, 'row' => count($row) === count($header) ? array_combine($header, $row) : []];
+    }
+    fclose($h);
+}
+
+function problem(array $r): ?string
+{
+    if ($r === []) { return 'wrong number of columns'; }
+    $d = DateTimeImmutable::createFromFormat('Y-m-d', $r['date']);
+    if ($d === false || $d->format('Y-m-d') !== $r['date']) { return 'invalid date'; }
+    if (trim($r['product']) === '') { return 'missing product'; }
+    if (filter_var($r['quantity'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 1000]]) === false) { return 'invalid quantity'; }
+    if (!is_numeric($r['unit_price']) || (float) $r['unit_price'] <= 0) { return 'invalid price'; }
+    return null;
+}
+
+$path = tempnam(sys_get_temp_dir(), 'sales');
+file_put_contents($path, implode("\n", [
+    'date,product,quantity,unit_price',
+    '2026-05-01,Pen,10,1.50',
+    '2026-05-01,Book,2,12.00',
+    '2026-05-02,Pen,5,1.50',
+    '2026-02-30,Pen,1,1.50',
+    '2026-05-02,Lamp,0,25.00',
+    '2026-05-03,Book,3,12.00',
+    '2026-05-03,,1,5.00',
+    '2026-05-03,Lamp,1,abc',
+    'broken,row',
+]) . "\n");
+
+$count = 0; $revenue = 0.0; $byProduct = []; $byDay = []; $rejects = [];
+foreach (rows($path) as ['line' => $line, 'row' => $r]) {
+    if (($why = problem($r)) !== null) { $rejects[] = [$line, $why]; continue; }
+    $amount = (int) $r['quantity'] * (float) $r['unit_price'];
+    $count++;
+    $revenue += $amount;
+    $byProduct[$r['product']] = ($byProduct[$r['product']] ?? 0) + $amount;
+    $byDay[$r['date']] = ($byDay[$r['date']] ?? 0) + $amount;
+}
+arsort($byProduct);
+arsort($byDay);
+
+$summary = [
+    'validRows' => $count,
+    'revenue' => round($revenue, 2),
+    'byProduct' => array_map(fn ($v) => round($v, 2), $byProduct),
+    'bestDay' => ['date' => array_key_first($byDay), 'revenue' => round(reset($byDay), 2)],
+];
+echo json_encode($summary, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION), "\n";
+foreach ($rejects as [$line, $why]) { echo "rejected line $line: $why\n"; }
+unlink($path);

@@ -1,0 +1,5 @@
+Skipped: garbage line
+ERROR  2
+INFO   1
+WARN   1
+First message: Disk full on /dev/sda1 at 09:15:02

@@ -35,7 +35,7 @@ Use `EXCEPT` in a combined diff query (`'missing_in_prod'` vs `'extra_in_prod'`)
 
 ## Self-check challenge
 
-Extend Exercise 2's pre-aggregated CTE approach by adding a third `comments` child table and verifying that `post_count`, `like_count`, and `comment_count` all remain exact for a user with `0` posts and `2` comments. Check also how `FULL OUTER JOIN` highlights unmatched rows on both sides simultaneously during reconciliation audits across two external feeds.
+Extend Exercise 2's pre-aggregated CTE approach by adding a third `comments` child table and verifying that `post_count`, `like_count`, and `comment_count` all remain exact for a user with `0` posts and `2` comments. Check also how `FULL OUTER JOIN` highlights unmatched rows on both sides simultaneously during reconciliation audits across two external feeds where either system may contain orphan records.
 
 #### Example: Solutions 1, 3 & 5: anti-join, 2-level self-join and bidirectional EXCEPT diff
 

@@ -1,0 +1,9 @@
+  SQL sent: SELECT username, balance FROM accounts WHERE username = 'ben'
+Unsafe, normal input: 1 row(s)
+  SQL sent: SELECT username, balance FROM accounts WHERE username = 'x' OR '1'='1'
+Unsafe, attack input: 3 row(s)
+Safe, normal input: 1 row(s)
+Safe, attack input: 0 row(s)
+Sorted by balance: chen, asha, ben
+Malicious sort: asha, ben, chen
+Accounts left: 3

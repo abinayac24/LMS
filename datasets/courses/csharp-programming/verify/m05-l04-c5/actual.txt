@@ -1,0 +1,10 @@
+Item       Stock   Min  Status
+bolts        120    50  ok
+nuts          30    40  REORDER
+washers        0    25  OUT OF STOCK
+screws        75    75  ok
+
+Purchase orders:
+- order 50 x nuts
+- order 50 x washers
+Total units to order: 100

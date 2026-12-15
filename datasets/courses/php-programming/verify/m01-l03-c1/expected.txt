@@ -1,0 +1,8 @@
+----------------------------------
+| Learner: Bilal Khan            |
+| Track  : PHP 8 Backend         |
+----------------------------------
+Subtotal: $88.50
+Tax (8%): $7.08
+Total   : $95.58
+Mode: cli | Type check: float

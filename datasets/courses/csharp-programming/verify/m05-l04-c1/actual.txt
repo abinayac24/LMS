@@ -1,0 +1,3 @@
+Highest: 21
+Lowest: 9
+Average: 14.8

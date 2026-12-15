@@ -1,0 +1,12 @@
+Found 3 numbers: 555-0142, 555-0199, 555-0100
+Extensions: 0142, 0199, 0100
+Call XXX-0142 or XXX-0199. Office: XXX-0100.
+Array
+(
+    [0] => php
+    [1] => web
+    [2] => backend
+    [3] => api
+)
+The Art Of Clean Code
+too many spaces

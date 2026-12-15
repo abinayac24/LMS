@@ -1,0 +1,5 @@
+Invoice INV-2026-01
+  USB-C Dock               sub=  258.00 tax= 25.80 total=  283.80
+  Architecture Review      sub=  450.00 tax=  0.00 total=  450.00
+  Loyalty Credit           sub=  -50.00 tax=  0.00 total=  -50.00
+Grand Total: 683.80

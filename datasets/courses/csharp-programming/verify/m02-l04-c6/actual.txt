@@ -1,0 +1,4 @@
+ 100 kWh x 0.15 =   15.00
+ 245 kWh x 0.20 =   49.00
+Standing charge      =    5.00
+Total                =   69.00

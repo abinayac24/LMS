@@ -1,0 +1,5 @@
+USD 49.50
+JPY 1,500
+Null test: none
+Code test: PHP-8
+Caught TypeError: strict types rejected string!

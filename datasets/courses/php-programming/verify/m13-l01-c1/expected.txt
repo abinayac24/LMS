@@ -1,0 +1,5 @@
+inserted 3 rows, last id 3
+3 Lamp       22.00
+2 Notebook    4.25
+1 Pen         1.50
+count: 3

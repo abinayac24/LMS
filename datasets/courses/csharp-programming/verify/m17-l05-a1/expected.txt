@@ -1,0 +1,5 @@
+[PASS] POST /tasks returns 201 and assigns sequential Id
+[PASS] POST /tasks with blank title returns 400
+[PASS] GET /tasks/999 returns 404 Not Found
+[PASS] PATCH /tasks/1/complete marks task Done
+All 4 API tests passed.

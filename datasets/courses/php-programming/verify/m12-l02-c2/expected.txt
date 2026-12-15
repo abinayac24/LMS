@@ -1,0 +1,10 @@
+ok      200 OK
+missing 404 We could not find what you asked for.
+denied  403 You do not have access to this page.
+db      500 Something went wrong. Please try again later.
+bug     500 Something went wrong. Please try again later.
+--- log (never shown to users) ---
+[app] Product 99 not found in table products
+[app] User 5 lacks role admin
+[app] SQLSTATE[HY000]: connection refused to 10.0.0.5
+[bug] TypeError: internal bug

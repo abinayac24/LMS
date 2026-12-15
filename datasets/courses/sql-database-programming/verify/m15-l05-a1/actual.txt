@@ -1,0 +1,19 @@
+ tenant1_errors 
+----------------
+             42
+(1 row)
+
+ matched 
+---------
+     100
+(1 row)
+
+                                     QUERY PLAN                                      
+-------------------------------------------------------------------------------------
+ Bitmap Heap Scan on audit_logs
+   Recheck Cond: ((created_at >= '2026-06-01'::date) AND (severity = 'ERROR'::text))
+   ->  Bitmap Index Scan on idx_logs_errors_date
+         Index Cond: (created_at >= '2026-06-01'::date)
+(4 rows)
+
+

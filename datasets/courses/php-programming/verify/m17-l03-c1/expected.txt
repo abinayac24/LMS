@@ -1,0 +1,7 @@
+no session          401 {"error":"Sign in first"}
+read ok             200 {"tickets":2}
+post without token  403 {"error":"Invalid CSRF token"}
+post with token     200 {"changed":true}
+not found           404 {"error":"Ticket 9 not found"}
+bad transition      409 {"error":"open -> resolved is not allowed"}
+bug                 500 {"error":"Internal server error"}

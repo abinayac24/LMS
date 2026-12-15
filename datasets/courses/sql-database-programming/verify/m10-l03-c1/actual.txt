@@ -1,0 +1,15 @@
+ dept  |  name  | salary | dr 
+-------+--------+--------+----
+ Eng   | VP Eng |    220 |  1
+ Eng   | Asha   |    160 |  2
+ Eng   | Bilal  |    160 |  2
+ Exec  | CEO    |    300 |  1
+ Sales | Dev    |    180 |  1
+(5 rows)
+
+ headcount | subtree_payroll 
+-----------+-----------------
+         4 |             670
+(1 row)
+
+

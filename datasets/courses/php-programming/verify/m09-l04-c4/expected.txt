@@ -1,0 +1,5 @@
+[{"sku":"A1","name":"Pen","price":1.5},{"sku":"C3","name":"Tape","price":0.99}]
+line,reason
+3,"empty SKU"
+4,"price is not a number"
+2 accepted, 2 rejected

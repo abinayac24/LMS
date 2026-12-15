@@ -1,0 +1,6 @@
+ doubled_quote |    dollar_quoted     | concatenated | integer_division |  numeric_division  | remainder 
+---------------+----------------------+--------------+------------------+--------------------+-----------
+ It's raining  | She said "it's fine" | Database     |                3 | 3.5000000000000000 |         1
+(1 row)
+
+

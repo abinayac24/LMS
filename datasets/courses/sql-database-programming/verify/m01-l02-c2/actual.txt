@@ -1,0 +1,8 @@
+ student_id | course_code 
+------------+-------------
+          1 | DB101
+(1 row)
+
+psql:/w/m01-l02-c2/main.sql:17: ERROR:  insert or update on table "enrolments" violates foreign key constraint "enrolments_student_id_fkey"
+DETAIL:  Key (student_id)=(99) is not present in table "students".
+

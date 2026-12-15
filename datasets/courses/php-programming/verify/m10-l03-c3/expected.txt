@@ -1,0 +1,5 @@
+setting theme
+theme = dark
+bool(false)
+Ravi lives in Pune
+Ravi (copy) lives in Mumbai

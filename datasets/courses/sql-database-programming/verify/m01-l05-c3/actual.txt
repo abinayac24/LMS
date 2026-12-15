@@ -1,0 +1,8 @@
+ member | class 
+--------+-------
+ Leila  | Spin
+ Leila  | Yoga
+ Tom    | Yoga
+(3 rows)
+
+

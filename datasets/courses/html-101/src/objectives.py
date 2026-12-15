@@ -1,0 +1,11 @@
+OBJECTIVES = ['Explain how browsers request and render pages and what HTML, CSS and JavaScript each contribute.',
+    'Write valid HTML5 documents with correct structure, metadata, headings, paragraphs and text-level semantics.',
+    'Build navigation with absolute, relative and in-page links, and organise content with ordered, unordered and description lists.',
+    'Embed images, audio and video responsibly with alternative text, captions, responsive sources and sensible file choices.',
+    'Present structured data in accessible tables using captions, header scopes, column groups and grouped sections.',
+    'Create forms with the full range of input controls, labels, fieldsets and built-in validation attributes.',
+    'Lay out pages with semantic HTML5 landmarks (header, nav, main, article, section, aside, footer) and appropriate heading hierarchy.',
+    'Use global and element-specific attributes, data attributes and ARIA correctly.',
+    'Apply accessibility and search-engine optimisation fundamentals: text alternatives, keyboard access, metadata, structured data and social sharing tags.',
+    'Validate form data with the Constraint Validation API and build simple reusable Web Components with custom elements, templates and shadow DOM.',
+    'Plan, build, validate and launch a complete multi-page, accessible, responsive-ready website from scratch.']

@@ -1,0 +1,12 @@
+ emp_id | name  | dept_id 
+--------+-------+---------
+     10 | Asha  |       1
+     11 | Bilal |        
+(2 rows)
+
+ proj_id | dept_id |  title   
+---------+---------+----------
+     100 |       1 | Core API
+(1 row)
+
+

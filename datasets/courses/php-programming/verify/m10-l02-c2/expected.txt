@@ -1,0 +1,3 @@
+Error: Typed property Draft::$title must not be accessed before initialization
+Learning PHP [php, oop]
+Rejected: Title is required

@@ -1,0 +1,5 @@
+GET /books        200 {"books":["Learning PHP","PHP Security"]}
+GET /books/42     200 {"id":42}
+POST /books/42    405 {"error":"Method not allowed","allow":"GET, DELETE"}
+GET /authors      404 {"error":"Not found"}
+DELETE /books/7   200 {"deleted":7}

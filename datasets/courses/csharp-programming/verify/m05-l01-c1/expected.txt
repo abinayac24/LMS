@@ -1,0 +1,12 @@
+Count: 5
+First: 72, last: 80
+Total: 396, average: 79.2
+Sorted: 65, 72, 80, 88, 91
+Descending: 91, 88, 80, 72, 65
+Index of 80: 2
+Index of 50: -1
+Top three: 91, 88, 80
+Range [1..4]: 88, 80, 72
+Default string element is null: True
+Default ints: 0 0 0 0
+scores[0] after changing alias[0]: 100

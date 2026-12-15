@@ -1,0 +1,5 @@
+' ab-12 '  => AB-0012
+'AB_0034'  => AB-0034
+'ab12'     => AB-0012
+'XY-7'     => XY-0007
+'bad code' => REJECTED

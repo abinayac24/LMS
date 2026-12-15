@@ -1,0 +1,17 @@
+ event_id |      title      | seats_left 
+----------+-----------------+------------
+        1 | PostgreSQL Conf |          3
+(1 row)
+
+ booking_id | event_id |      customer      | seats |  status   
+------------+----------+--------------------+-------+-----------
+          1 |        1 | Asha               |     2 | confirmed
+          2 |        1 | Oversell-Cancelled |    10 | cancelled
+(2 rows)
+
+ addon_id | booking_id |     item      | price_cents 
+----------+------------+---------------+-------------
+        1 |          1 | Workshop Pass |        5000
+(1 row)
+
+

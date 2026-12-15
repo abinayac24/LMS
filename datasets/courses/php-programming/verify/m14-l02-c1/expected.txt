@@ -1,0 +1,8 @@
+Cookie length: 81
+Stored tokens: 1
+Valid cookie -> user 42
+Rotated, stored tokens: 1
+Old cookie replayed -> NULL
+Forged validator -> NULL
+Stored tokens after forgery: 0
+Malformed cookie -> NULL

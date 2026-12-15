@@ -1,0 +1,4 @@
+[AUDIT] O-101: 194.40
+[AUDIT] O-102: 583.20
+[VIP] High-value order O-102 (583.20)!
+[VIP] High-value order O-103 (680.40)!

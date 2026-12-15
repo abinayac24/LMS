@@ -1,0 +1,1857 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "C# Programming",
+    "description": "A complete C# course on .NET 8 in 18 modules: installing the SDK and tools, types, control flow, methods, collections, strings, object-oriented programming, interfaces, exceptions, generics, delegates and events, LINQ, files and JSON, async/await, an introduction to Entity Framework Core, ASP.NET Core and unit testing, real-world projects and a capstone, with runnable examples, exercises, quizzes and assignments.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "CS-101",
+    "title": "C# Programming",
+    "summary": "A complete C# course on .NET 8 in 18 modules: installing the SDK and tools, types, control flow, methods, collections, strings, object-oriented programming, interfaces, exceptions, generics, delegates and events, LINQ, files and JSON, async/await, an introduction to Entity Framework Core, ASP.NET Core and unit testing, real-world projects and a capstone, with runnable examples, exercises, quizzes and assignments.",
+    "description": "## About this course\n\nC# is a modern, type-safe, object-oriented language from Microsoft that runs on .NET, a free, open-source and\ncross-platform runtime. It is used for web back ends (ASP.NET Core), desktop and mobile applications, cloud services,\ngames (Unity) and tooling. This course takes you from your first `Console.WriteLine` to asynchronous programs, LINQ\nqueries and a complete capstone application.\n\n## Prerequisites\n\n- Comfortable using a computer, installing software and working with files and folders.\n- No previous programming experience is required; if you already know another language you will move faster.\n- A computer running Windows 10/11, macOS 12 or newer, or a current 64-bit Linux distribution.\n\n## Installation in short\n\nInstall the **.NET 8 SDK** from the official site (dot.net), then an editor: **Visual Studio 2022** (Windows),\nor **Visual Studio Code** with the **C# Dev Kit** extension (Windows, macOS, Linux). Module 1 walks through every step\nand shows how to check the installation with `dotnet --info`.\n\n## How the course is organised\n\nEach of the 18 modules has three parts:\n\n1. **Concepts**: lessons with explanations, tables and complete runnable examples with their exact output.\n2. **Practice**: graded exercises (beginner, intermediate, advanced), a debugging task and a real-world scenario,\n   with solutions.\n3. **Assessment**: a knowledge check (quiz with answer key) and an assignment with a rubric and a reference solution.\n\nModules 1-6 cover the fundamentals, 7-12 object-oriented and intermediate C#, 13-15 LINQ, files and asynchronous\ncode, 16-17 the wider .NET ecosystem (Entity Framework Core, ASP.NET Core, unit testing) and real-world projects,\nand module 18 the capstone project and the final assessment.\n\n## Running the examples\n\nEvery module ends with a downloadable text file containing all its examples. Each example is a complete\n`Program.cs` for a .NET 8 console project: create a project with `dotnet new console -o Example`, replace\n`Program.cs` with the example and run `dotnet run` inside the folder. The examples use only the .NET base class\nlibrary, except the Entity Framework Core, ASP.NET Core and xUnit examples, which explain the extra packages and\nproject templates they need.\n",
+    "learningObjectives": [
+      "Install the .NET SDK and use Visual Studio, VS Code or the dotnet CLI to create, build and run C# projects.",
+      "Use C# types, operators, conditionals, loops and methods to solve problems.",
+      "Store and process data with arrays, lists, dictionaries, sets and strings.",
+      "Design programs with classes, constructors, properties, inheritance, polymorphism, interfaces and abstract classes.",
+      "Handle errors with exceptions and write reusable code with generics, delegates, lambdas and events.",
+      "Query and transform data with LINQ, and read and write text, CSV and JSON files.",
+      "Write responsive asynchronous code with async/await and tasks.",
+      "Explain the basics of Entity Framework Core, ASP.NET Core minimal APIs and unit testing with xUnit.",
+      "Plan, build and test a complete console application as a capstone project."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with C# and .NET",
+        "description": "What C# and .NET are, installing the SDK and an editor on Windows, macOS and Linux, the dotnet CLI, and your first programs.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Concepts",
+            "description": "Course overview, toolchain setup and the structure of a C# program.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "Course Overview and the C# Language",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-course-overview-and-the-c-language.md",
+                "durationMinutes": 30,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
+                    "title": "A tour of the C# language (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/introduction",
+                    "title": "Introduction to .NET (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "Installing the .NET SDK and Choosing an Editor",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-installing-the-net-sdk-and-choosing-an-editor.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://dotnet.microsoft.com/en-us/download",
+                    "title": ".NET downloads (dotnet.microsoft.com)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/install/",
+                    "title": "Install .NET on Windows, Linux and macOS (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://code.visualstudio.com/docs/csharp/get-started",
+                    "title": "Getting started with C# in VS Code (Visual Studio Code docs)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l03",
+                "title": "Your First Program and the dotnet CLI",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-your-first-program-and-the-dotnet-cli.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/",
+                    "title": ".NET CLI overview (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements",
+                    "title": "Top-level statements (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/tutorials/with-visual-studio-code",
+                    "title": "Create a .NET console application using Visual Studio Code (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Graded exercises on the first programs.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Hands-on Exercises: First Programs",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-hands-on-exercises-first-programs.md",
+                "durationMinutes": 45,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and assignment for module 1.",
+            "lessons": [
+              {
+                "key": "m01-l05",
+                "title": "Knowledge Check: Getting Started",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-knowledge-check-getting-started.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l06",
+                "title": "Assignment: Personal Introduction Card",
+                "type": "text",
+                "bodyFile": "lessons/m01/l06-assignment-personal-introduction-card.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Variables, Data Types and Operators",
+        "description": "Declaring variables, the built-in types, conversions, constants, nullable types, operators, overflow, the Math class and number formatting.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Concepts",
+            "description": "How C# stores values and computes with them.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables and Built-in Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-and-built-in-types.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+                    "title": "Built-in types (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types",
+                    "title": "Floating-point numeric types (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/declarations",
+                    "title": "Declaration statements and var (C# reference, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Type Conversions, Constants and Nullable Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-type-conversions-constants-and-nullable-types.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/types/casting-and-type-conversions",
+                    "title": "Casting and type conversions (C# programming guide, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
+                    "title": "Nullable value types (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator",
+                    "title": "The ?? and ??= operators (C# reference, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Operators, Expressions and the Math Class",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-operators-expressions-and-the-math-class.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/",
+                    "title": "C# operators and expressions (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators",
+                    "title": "Arithmetic operators (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings",
+                    "title": "Standard numeric format strings (.NET, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.math",
+                    "title": "Math class (.NET API reference, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Graded exercises on types, conversions and operators.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Hands-on Exercises: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-hands-on-exercises-variables-types-and-operators.md",
+                "durationMinutes": 50,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and assignment for module 2.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Knowledge Check: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-knowledge-check-variables-types-and-operators.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Shopping Bill Calculator",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-shopping-bill-calculator.md",
+                "durationMinutes": 75,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Control Flow: Conditionals and Loops",
+        "description": "if/else, switch statements and switch expressions, for, while, do-while, foreach, break and continue.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Concepts",
+            "description": "Conditionals, switch expressions and loops.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Conditionals: if, switch Statements and switch Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-conditionals-if-switch-statements-and-switch-exp.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/selection-statements",
+                    "title": "Selection statements: if, switch (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/switch-expression",
+                    "title": "switch expression (C# reference, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Loops: for, while, do-while, foreach, break and continue",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-loops-for-while-do-while-foreach-break-and-conti.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
+                    "title": "Iteration statements: for, foreach, while (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Graded control-flow exercises.",
+            "lessons": [
+              {
+                "key": "m03-l03",
+                "title": "Practice: Control Flow Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-practice-control-flow-exercises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 3.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Quiz: Control Flow",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-quiz-control-flow.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m03-l05",
+                "title": "Assignment: Number Analyser & Menu Processor",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-assignment-number-analyser-menu-processor.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "Methods, Parameters and Recursion",
+        "description": "Methods, overloading, named/optional args, value tuples, ref/out/in/params and recursion.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Concepts",
+            "description": "Methods, parameter modifiers and recursion.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Methods, Overloading, Optional and Named Arguments",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-methods-overloading-optional-and-named-arguments.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/methods",
+                    "title": "Methods (C# programming guide, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-tuples",
+                    "title": "Tuple types (C# reference, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l02",
+                "title": "Parameter Modifiers (`ref`, `out`, `in`, `params`) and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-parameter-modifiers-ref-out-in-params-and-recurs.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/method-parameters",
+                    "title": "Method parameters: ref, out, in, params (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/methods",
+                    "title": "Methods (C# programming guide, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Practice",
+            "description": "Exercises on methods and recursion.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Practice: Methods and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-practice-methods-and-recursion.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 4.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Quiz: Methods, Parameters and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-quiz-methods-parameters-and-recursion.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m04-l05",
+                "title": "Assignment: Loan & Statistics Method Library",
+                "type": "text",
+                "bodyFile": "lessons/m04/l05-assignment-loan-statistics-method-library.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-source-code.txt",
+                    "title": "Module 4 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "Arrays and Collections",
+        "description": "Single, multi-dimensional and jagged arrays, the Array class, List<T>, Dictionary<TKey,TValue>, HashSet<T>, Queue<T>, Stack<T>, collection expressions and how to choose the right collection.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "Concepts",
+            "description": "Arrays, lists, dictionaries, sets, queues and stacks.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Arrays: Single, Multi-dimensional and Jagged",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-arrays-single-multi-dimensional-and-jagged.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
+                    "title": "Arrays (C# language reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.array",
+                    "title": "Array class (.NET API reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators",
+                    "title": "Member access operators, indexes and ranges (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Lists and Dictionaries",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-lists-and-dictionaries.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1",
+                    "title": "List<T> class (.NET API reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2",
+                    "title": "Dictionary<TKey,TValue> class (.NET API reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
+                    "title": "Iteration statements: for, foreach, do, while (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l03",
+                "title": "Sets, Queues, Stacks and Choosing a Collection",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-sets-queues-stacks-and-choosing-a-collection.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1",
+                    "title": "HashSet<T> class (.NET API reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/selecting-a-collection-class",
+                    "title": "Selecting a collection class (.NET documentation, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions",
+                    "title": "Collection expressions (C# language reference, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Practice",
+            "description": "Graded exercises on arrays and collections.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Hands-on Exercises: Arrays and Collections",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-hands-on-exercises-arrays-and-collections.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and assignment for module 5.",
+            "lessons": [
+              {
+                "key": "m05-l05",
+                "title": "Knowledge Check: Arrays and Collections",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-knowledge-check-arrays-and-collections.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m05-l06",
+                "title": "Assignment: Student Grade Book",
+                "type": "text",
+                "bodyFile": "lessons/m05/l06-assignment-student-grade-book.md",
+                "durationMinutes": 75,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-source-code.txt",
+                    "title": "Module 5 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "Strings, StringBuilder and Regular Expressions",
+        "description": "String immutability, StringBuilder, culture-invariant formatting, Regex and ReadOnlySpan<char>.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Concepts",
+            "description": "Strings, StringBuilder, Regex and spans.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "Strings, Immutability, StringBuilder and Formatting",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-strings-immutability-stringbuilder-and-formattin.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/",
+                    "title": "Strings (C# programming guide, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder",
+                    "title": "StringBuilder class (.NET API, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Regular Expressions (`Regex`) and `ReadOnlySpan<char>`",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-regular-expressions-regex-and-readonlyspan-char.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions",
+                    "title": ".NET regular expressions (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/",
+                    "title": "Strings (C# programming guide, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Practice",
+            "description": "Exercises on text processing.",
+            "lessons": [
+              {
+                "key": "m06-l03",
+                "title": "Practice: Strings, StringBuilder and Regex",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-practice-strings-stringbuilder-and-regex.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 6.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Quiz: Strings, StringBuilder and Regex",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-quiz-strings-stringbuilder-and-regex.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m06-l05",
+                "title": "Assignment: Log & Markdown Template Processor",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-assignment-log-markdown-template-processor.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-source-code.txt",
+                    "title": "Module 6 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "Object-Oriented Programming: Classes, Properties and Records",
+        "description": "Classes, constructors, properties (init/required/private set), encapsulation, records and with expressions.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Concepts",
+            "description": "Classes, properties and records.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "Classes, Constructors and Properties",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-classes-constructors-and-properties.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+                    "title": "Classes (C# fundamentals, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties",
+                    "title": "Properties (C# guide, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "Records (`record`), Value Equality and `with` Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-records-record-value-equality-and-with-expressio.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record",
+                    "title": "Records (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+                    "title": "Classes (C# fundamentals, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Practice",
+            "description": "Exercises on OOP and records.",
+            "lessons": [
+              {
+                "key": "m07-l03",
+                "title": "Practice: Classes, Properties and Records",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-practice-classes-properties-and-records.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 7.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Quiz: Classes, Properties and Records",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-quiz-classes-properties-and-records.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m07-l05",
+                "title": "Assignment: Library Book & Member Loan Tracker",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-assignment-library-book-member-loan-tracker.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-source-code.txt",
+                    "title": "Module 7 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "Encapsulation, Static Members, Structs and Enums",
+        "description": "Access modifiers, static classes, extension methods, structs vs classes, [Flags] enums and IDisposable.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "Concepts",
+            "description": "Access control, extension methods, structs, enums and IDisposable.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Access Modifiers, Static Members and Extension Methods",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-access-modifiers-static-members-and-extension-me.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers",
+                    "title": "Access modifiers (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members",
+                    "title": "Static classes and members (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l02",
+                "title": "Structs, Enums (`[Flags]`) and Deterministic Cleanup (`IDisposable`)",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-structs-enums-flags-and-deterministic-cleanup-id.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/struct",
+                    "title": "Structure types (C# reference, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum",
+                    "title": "Enumeration types (C# reference, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Practice",
+            "description": "Exercises on modifiers, structs, enums and disposal.",
+            "lessons": [
+              {
+                "key": "m08-l03",
+                "title": "Practice: Static, Structs, Enums and Extensions",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-practice-static-structs-enums-and-extensions.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 8.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Quiz: Encapsulation, Static, Structs and Enums",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-quiz-encapsulation-static-structs-and-enums.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m08-l05",
+                "title": "Assignment: Configurable Audit Scope & Permission Checker",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-assignment-configurable-audit-scope-permission-c.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-source-code.txt",
+                    "title": "Module 8 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "Inheritance, Polymorphism and Abstract Classes",
+        "description": "Single inheritance, base constructors, virtual/override/sealed, abstract classes and System.Object overrides.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Concepts",
+            "description": "Inheritance, virtual dispatch and abstract bases.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Inheritance, `virtual`/`override` and `sealed`",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-inheritance-virtual-override-and-sealed.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance",
+                    "title": "Inheritance in C# (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+                    "title": "Polymorphism in C# (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l02",
+                "title": "Abstract Classes and `System.Object` Overrides",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-abstract-classes-and-system-object-overrides.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+                    "title": "Polymorphism in C# (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance",
+                    "title": "Inheritance in C# (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Practice",
+            "description": "Exercises on inheritance and polymorphism.",
+            "lessons": [
+              {
+                "key": "m09-l03",
+                "title": "Practice: Inheritance and Polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-practice-inheritance-and-polymorphism.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 9.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Quiz: Inheritance and Polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-quiz-inheritance-and-polymorphism.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m09-l05",
+                "title": "Assignment: Polymorphic Billing & Invoice Line Engine",
+                "type": "text",
+                "bodyFile": "lessons/m09/l05-assignment-polymorphic-billing-invoice-line-engi.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-source-code.txt",
+                    "title": "Module 9 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "Interfaces, Pattern Matching and Composition",
+        "description": "Interfaces, multiple contracts, dependency injection, pattern matching (property, relational, logical and list patterns).",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Concepts",
+            "description": "Interfaces, composition and pattern matching.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "Interfaces, Multiple Contracts and Composition",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-interfaces-multiple-contracts-and-composition.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces",
+                    "title": "Interfaces (C# fundamentals, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Pattern Matching (`is`, Property, Positional and List Patterns)",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-pattern-matching-is-property-positional-and-list.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/pattern-matching",
+                    "title": "Pattern matching overview (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/switch-expression",
+                    "title": "switch expression (C# reference, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Practice",
+            "description": "Exercises on interfaces and patterns.",
+            "lessons": [
+              {
+                "key": "m10-l03",
+                "title": "Practice: Interfaces and Pattern Matching",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-practice-interfaces-and-pattern-matching.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 10.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Quiz: Interfaces and Pattern Matching",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-quiz-interfaces-and-pattern-matching.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m10-l05",
+                "title": "Assignment: Pluggable Command & Discount Rule Engine",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-assignment-pluggable-command-discount-rule-engin.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-source-code.txt",
+                    "title": "Module 10 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "Exception Handling, Null Safety and Debugging",
+        "description": "try/catch/finally, when filters, throw; vs throw ex;, custom exceptions, ThrowIfNull and nullable reference types.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Concepts",
+            "description": "Exceptions, throw helpers and nullable types.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "Exception Handling, Filters (`when`) and Custom Exceptions",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-exception-handling-filters-when-and-custom-excep.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/",
+                    "title": "Exceptions and exception handling (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "Nullable Reference Types and Defensive Coding",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-nullable-reference-types-and-defensive-coding.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references",
+                    "title": "Nullable reference types (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/",
+                    "title": "Exceptions and exception handling (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Practice",
+            "description": "Exercises on error handling and null safety.",
+            "lessons": [
+              {
+                "key": "m11-l03",
+                "title": "Practice: Exceptions and Null Safety",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-practice-exceptions-and-null-safety.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 11.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Quiz: Exception Handling and Null Safety",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-quiz-exception-handling-and-null-safety.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m11-l05",
+                "title": "Assignment: Resilient Configuration & Input Validator",
+                "type": "text",
+                "bodyFile": "lessons/m11/l05-assignment-resilient-configuration-input-validat.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-source-code.txt",
+                    "title": "Module 11 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "Generics and Constraints",
+        "description": "Generic classes and methods, where constraints, EqualityComparer<T>, IComparable<T> and variance (out/in).",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Concepts",
+            "description": "Generics, constraints and variance.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Generic Classes, Generic Methods and Constraints (`where`)",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-generic-classes-generic-methods-and-constraints-.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
+                    "title": "Generic classes and methods (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters",
+                    "title": "Constraints on type parameters (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Generic Interfaces, `IComparable<T>` and Variance (`out` / `in`)",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-generic-interfaces-icomparable-t-and-variance-ou.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
+                    "title": "Generic classes and methods (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters",
+                    "title": "Constraints on type parameters (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Practice",
+            "description": "Exercises on generic data structures.",
+            "lessons": [
+              {
+                "key": "m12-l03",
+                "title": "Practice: Generics and Constraints",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-practice-generics-and-constraints.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 12.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Quiz: Generics and Constraints",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-quiz-generics-and-constraints.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m12-l05",
+                "title": "Assignment: Generic RingQueue<T> & Event-Sourced Cache",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-assignment-generic-ringqueue-t-event-sourced-cac.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-source-code.txt",
+                    "title": "Module 12 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "Delegates, Lambdas and Events",
+        "description": "Action, Func, Predicate, lambda closures, loop capture safety and EventHandler<T> events.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Concepts",
+            "description": "Delegates, lambdas and events.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Delegates (`Func`, `Action`, `Predicate`) and Lambda Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-delegates-func-action-predicate-and-lambda-expre.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/",
+                    "title": "Delegates (C# guide, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions",
+                    "title": "Lambda expressions (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "Events (`event EventHandler<T>`) and Publisher-Subscriber Design",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-events-event-eventhandler-t-and-publisher-subscr.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/",
+                    "title": "Events (C# guide, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/",
+                    "title": "Delegates (C# guide, Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Practice",
+            "description": "Exercises on callbacks and events.",
+            "lessons": [
+              {
+                "key": "m13-l03",
+                "title": "Practice: Delegates, Lambdas and Events",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-practice-delegates-lambdas-and-events.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 13.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Quiz: Delegates, Lambdas and Events",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-quiz-delegates-lambdas-and-events.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m13-l05",
+                "title": "Assignment: Event-Driven Order Workflow & Metric Pipeline",
+                "type": "text",
+                "bodyFile": "lessons/m13/l05-assignment-event-driven-order-workflow-metric-pi.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-source-code.txt",
+                    "title": "Module 13 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "LINQ and Functional Data Processing",
+        "description": "Deferred execution, Where/Select/SelectMany, GroupBy/Join, MaxBy and safe analytics pipelines.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Concepts",
+            "description": "Core LINQ operators, deferred execution, flattening and joins.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "LINQ Fundamentals, Deferred Execution and Core Operators",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-linq-fundamentals-deferred-execution-and-core-op.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
+                    "title": "Language Integrated Query (LINQ) (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "Grouping, Joining, Flattening (`SelectMany`) and Aggregation",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-grouping-joining-flattening-selectmany-and-aggre.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
+                    "title": "Language Integrated Query (LINQ) (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Practice",
+            "description": "Pagination, DistinctBy, Chunk and empty-sequence safety.",
+            "lessons": [
+              {
+                "key": "m14-l03",
+                "title": "Practice: LINQ Data Pipelines & Edge Cases",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-practice-linq-data-pipelines-edge-cases.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
+                    "title": "Language Integrated Query (LINQ) (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 14.",
+            "lessons": [
+              {
+                "key": "m14-l04",
+                "title": "Module 14 Assessment: LINQ & Query Operators",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-module-14-assessment-linq-query-operators.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m14-l05",
+                "title": "Assignment: Sales Analytics Engine with LINQ",
+                "type": "text",
+                "bodyFile": "lessons/m14/l05-assignment-sales-analytics-engine-with-linq.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-source-code.txt",
+                    "title": "Module 14 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "Files, Streams and System.Text.Json",
+        "description": "Cross-platform Path helpers, IDisposable stream I/O, path safety and JsonSerializer.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "Concepts",
+            "description": "File/stream I/O and System.Text.Json serialization.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "Paths, Directories, Files and Stream I/O",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-paths-directories-files-and-stream-i-o.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/",
+                    "title": "File and stream I/O (.NET, Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "JSON Serialization with `System.Text.Json`",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-json-serialization-with-system-text-json.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/",
+                    "title": "File and stream I/O (.NET, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview",
+                    "title": "JSON serialization with System.Text.Json (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Practice",
+            "description": "Path traversal defense and JSON round-trip checks.",
+            "lessons": [
+              {
+                "key": "m15-l03",
+                "title": "Practice: Safe File Processing & Config Persistence",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-practice-safe-file-processing-config-persistence.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/",
+                    "title": "File and stream I/O (.NET, Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview",
+                    "title": "JSON serialization with System.Text.Json (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 15.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Module 15 Assessment: Files, Streams and JSON",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-module-15-assessment-files-streams-and-json.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m15-l05",
+                "title": "Assignment: Streaming Log Summarizer with JSON Report",
+                "type": "text",
+                "bodyFile": "lessons/m15/l05-assignment-streaming-log-summarizer-with-json-re.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-source-code.txt",
+                    "title": "Module 15 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "Asynchronous Programming with async/await",
+        "description": "Task, Task<T>, Task.WhenAll/WhenAny, CancellationToken, Parallel.ForEachAsync and IAsyncEnumerable<T>.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Concepts",
+            "description": "Async state machines, concurrency and cancellation.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Tasks, `async`/`await` and Concurrency (`WhenAll` / `WhenAny`)",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-tasks-async-await-and-concurrency-whenall-whenan.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+                    "title": "Asynchronous programming with async and await (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "`CancellationToken`, Timeouts and Async Streams (`IAsyncEnumerable<T>`)",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-cancellationtoken-timeouts-and-async-streams-ias.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+                    "title": "Asynchronous programming with async and await (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads",
+                    "title": "Cancellation in managed threads (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Practice",
+            "description": "Throttling and Task.WhenAll multi-exception handling.",
+            "lessons": [
+              {
+                "key": "m16-l03",
+                "title": "Practice: Parallel Throttling & Robust Async Error Handling",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-practice-parallel-throttling-robust-async-error-.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+                    "title": "Asynchronous programming with async and await (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads",
+                    "title": "Cancellation in managed threads (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 16.",
+            "lessons": [
+              {
+                "key": "m16-l04",
+                "title": "Module 16 Assessment: Asynchronous Programming",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-module-16-assessment-asynchronous-programming.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m16-l05",
+                "title": "Assignment: Resilient Concurrent Batch Fetcher",
+                "type": "text",
+                "bodyFile": "lessons/m16/l05-assignment-resilient-concurrent-batch-fetcher.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-source-code.txt",
+                    "title": "Module 16 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "Entity Framework Core, ASP.NET Core Minimal APIs & Testing",
+        "description": "EF Core DbContext, AsNoTracking, REST Minimal APIs, Dependency Injection lifetimes and AAA testing.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Concepts",
+            "description": "EF Core, Minimal APIs, DI lifetimes and REST routing.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Entity Framework Core Fundamentals & Repository Pattern",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-entity-framework-core-fundamentals-repository-pa.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/ef/core/",
+                    "title": "Entity Framework Core overview (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "ASP.NET Core Minimal APIs, REST Routing and Unit Testing",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-asp-net-core-minimal-apis-rest-routing-and-unit-.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview",
+                    "title": "Minimal APIs in ASP.NET Core (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test",
+                    "title": "Unit testing C# with dotnet test (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Practice",
+            "description": "Deterministic TimeProvider tests and assertion helpers.",
+            "lessons": [
+              {
+                "key": "m17-l03",
+                "title": "Practice: Deterministic AAA Unit Tests & Time Abstraction",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-practice-deterministic-aaa-unit-tests-time-abstr.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test",
+                    "title": "Unit testing C# with dotnet test (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Assessment",
+            "description": "Quiz and assignment for module 17.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Module 17 Assessment: EF Core, Minimal APIs & Unit Testing",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-module-17-assessment-ef-core-minimal-apis-unit-t.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m17-l05",
+                "title": "Assignment: Minimal Task Service, REST Router & Test Suite",
+                "type": "text",
+                "bodyFile": "lessons/m17/l05-assignment-minimal-task-service-rest-router-test.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-source-code.txt",
+                    "title": "Module 17 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m18",
+        "title": "Course Revision, Capstone Project and Final Assessment",
+        "description": "Architecture checklists, production code review drills, Personal Finance Capstone Project and Final Exam.",
+        "sections": [
+          {
+            "key": "m18-s1",
+            "title": "Revision & Code Review",
+            "description": "Architecture trade-offs and production bug drills.",
+            "lessons": [
+              {
+                "key": "m18-l01",
+                "title": "Course Revision, Architecture Patterns & C#/.NET Interview Prep",
+                "type": "text",
+                "bodyFile": "lessons/m18/l01-course-revision-architecture-patterns-c-net-inte.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test",
+                    "title": "Unit testing C# with dotnet test (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+                    "title": "Asynchronous programming with async and await (Microsoft Learn)"
+                  }
+                ]
+              },
+              {
+                "key": "m18-l02",
+                "title": "Practice: Production Code Review & Bug Diagnosis",
+                "type": "text",
+                "bodyFile": "lessons/m18/l02-practice-production-code-review-bug-diagnosis.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
+                    "title": "Language Integrated Query (LINQ) (Microsoft Learn)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test",
+                    "title": "Unit testing C# with dotnet test (Microsoft Learn)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m18-s2",
+            "title": "Capstone & Final Exam",
+            "description": "Personal Finance Capstone Project and comprehensive Final Assessment.",
+            "lessons": [
+              {
+                "key": "m18-l03",
+                "title": "Capstone Project: Personal Finance & Budget Manager",
+                "type": "text",
+                "bodyFile": "lessons/m18/l03-capstone-project-personal-finance-budget-manager.md",
+                "durationMinutes": 90,
+                "resources": []
+              },
+              {
+                "key": "m18-l04",
+                "title": "Final Assessment: C# and .NET 8 Comprehensive Exam",
+                "type": "text",
+                "bodyFile": "lessons/m18/l04-final-assessment-c-and-net-8-comprehensive-exam.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m18-source-code.txt",
+                    "title": "Module 18 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

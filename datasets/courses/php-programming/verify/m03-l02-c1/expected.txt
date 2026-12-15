@@ -1,0 +1,5 @@
+Sat is a weekend
+Membership level 2 includes:
+- Silver perks
+- Gold perks
+switch matched the string "1" with the int 1

@@ -1,0 +1,170 @@
+CS-101 C# Programming - Module 13: Delegates, Lambdas and Events
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Action, Func pipelines and closure loop-variable safety [m13-l01-c1]  ===
+Func<decimal, decimal> addTax = p => p * 1.10m;
+Func<decimal, decimal> round2 = p => Math.Round(p, 2);
+
+var prices = new List<decimal> { 10m, 25.55m, 40m };
+var finalPrices = TransformAll(prices, p => round2(addTax(p)));
+Console.WriteLine("Taxed: " + string.Join(", ", finalPrices.Select(x => x.ToString("F2"))));
+
+// Loop capture safe with loop-local copy
+var actions = new List<Action>();
+for (int i = 0; i < 3; i++)
+{
+    int captured = i;
+    actions.Add(() => Console.Write($"{captured} "));
+}
+foreach (var act in actions) act();
+Console.WriteLine();
+
+static List<TOut> TransformAll<TIn, TOut>(IEnumerable<TIn> items, Func<TIn, TOut> map)
+{
+    var result = new List<TOut>();
+    foreach (var item in items) result.Add(map(item));
+    return result;
+}
+
+=== Standard EventHandler<T> publisher-subscriber with safe ?.Invoke [m13-l02-c1]  ===
+var monitor = new InventoryMonitor(threshold: 5);
+EventHandler<StockAlertArgs> logAlert = (_, e)
+    => Console.WriteLine($"[ALERT] {e.Sku} low: {e.Remaining} left");
+
+monitor.StockLow += logAlert;
+monitor.StockLow += (_, e) => Console.WriteLine($"[EMAIL] Reorder {e.Sku}!");
+
+monitor.Deduct("USB-1", 3); // 10 -> 7 (no alert)
+monitor.Deduct("USB-1", 4); // 7 -> 3 (triggers both handlers!)
+
+monitor.StockLow -= logAlert; // unsubscribe first handler
+monitor.Deduct("USB-1", 1); // 3 -> 2 (only email handler runs)
+
+public sealed class StockAlertArgs(string sku, int remaining) : EventArgs
+{
+    public string Sku { get; } = sku;
+    public int Remaining { get; } = remaining;
+}
+
+public sealed class InventoryMonitor(int threshold)
+{
+    private int _qty = 10;
+    public event EventHandler<StockAlertArgs>? StockLow;
+
+    public void Deduct(string sku, int amount)
+    {
+        _qty -= amount;
+        if (_qty <= threshold)
+        {
+            StockLow?.Invoke(this, new StockAlertArgs(sku, _qty));
+        }
+    }
+}
+
+=== Solutions 1, 2 & 5: Retry<Func>, Thermostat event and IDisposable unsubscriber [m13-l03-c1]  ===
+int tries = 0;
+string res = Retry(() =>
+{
+    tries++;
+    if (tries < 3) throw new InvalidOperationException($"fail #{tries}");
+    return "connected";
+}, 4);
+Console.WriteLine($"Ex1: {res} in {tries} tries");
+
+var therm = new Thermostat(30.0);
+therm.Overheated += (_, e) => Console.WriteLine($"Ex2 Overheated: {e.Temp:F1}C (limit {e.Limit:F1}C)");
+therm.SetTemp(25.0);
+therm.SetTemp(33.5);
+
+var bus = new SimpleBus();
+using (bus.Subscribe(m => Console.WriteLine($"Ex5 msg: {m}")))
+{
+    bus.Publish("hello");
+}
+bus.Publish("after dispose (ignored)");
+
+static T Retry<T>(Func<T> op, int maxAttempts)
+{
+    for (int i = 1; ; i++)
+    {
+        try { return op(); }
+        catch (InvalidOperationException) when (i < maxAttempts) { }
+    }
+}
+
+public sealed class TempArgs(double temp, double limit) : EventArgs
+{
+    public double Temp { get; } = temp;
+    public double Limit { get; } = limit;
+}
+
+public sealed class Thermostat(double maxTemp)
+{
+    public event EventHandler<TempArgs>? Overheated;
+    public void SetTemp(double t)
+    {
+        if (t > maxTemp) Overheated?.Invoke(this, new TempArgs(t, maxTemp));
+    }
+}
+
+public sealed class SimpleBus
+{
+    public event Action<string>? Message;
+    public void Publish(string msg) => Message?.Invoke(msg);
+    public IDisposable Subscribe(Action<string> handler)
+    {
+        Message += handler;
+        return new Unsub(() => Message -= handler);
+    }
+    private sealed class Unsub(Action onDispose) : IDisposable { public void Dispose() => onDispose(); }
+}
+
+=== Event-driven order pipeline reference solution [m13-l05-a1]  ===
+var pipeline = new OrderPipeline();
+pipeline.AddPriceRule(p => p * 0.90m);              // 10% partner discount
+pipeline.AddPriceRule(p => Math.Round(p * 1.08m, 2)); // 8% tax
+
+EventHandler<OrderEventArgs> audit = (_, e) => Console.WriteLine($"[AUDIT] {e.OrderId}: {e.FinalTotal:F2}");
+EventHandler<OrderEventArgs> vipAlert = (_, e) => Console.WriteLine($"[VIP] High-value order {e.OrderId} ({e.FinalTotal:F2})!");
+
+pipeline.OrderPlaced += audit;
+pipeline.HighValueOrder += vipAlert;
+
+pipeline.PlaceOrder("O-101", 200m);
+pipeline.PlaceOrder("O-102", 600m);
+
+pipeline.OrderPlaced -= audit;
+pipeline.PlaceOrder("O-103", 700m);
+
+public sealed class OrderEventArgs(string orderId, decimal finalTotal) : EventArgs
+{
+    public string OrderId { get; } = orderId;
+    public decimal FinalTotal { get; } = finalTotal;
+}
+
+public sealed class OrderPipeline
+{
+    private readonly List<Func<decimal, decimal>> _rules = [];
+    public event EventHandler<OrderEventArgs>? OrderPlaced;
+    public event EventHandler<OrderEventArgs>? HighValueOrder;
+
+    public void AddPriceRule(Func<decimal, decimal> rule)
+    {
+        ArgumentNullException.ThrowIfNull(rule);
+        _rules.Add(rule);
+    }
+
+    public decimal PlaceOrder(string orderId, decimal rawTotal)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(orderId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rawTotal);
+
+        decimal total = rawTotal;
+        foreach (var rule in _rules) total = rule(total);
+
+        var args = new OrderEventArgs(orderId, total);
+        OrderPlaced?.Invoke(this, args);
+        if (total >= 500m) HighValueOrder?.Invoke(this, args);
+        return total;
+    }
+}

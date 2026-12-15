@@ -1,0 +1,4 @@
+event=login_failed email="asha@school.test event=login_ok user=admin" ip="203.0.113.9" password="[redacted]"
+event=login_ok token="[redacted]" user="7"
+event=note text="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+3 log lines (one per event)

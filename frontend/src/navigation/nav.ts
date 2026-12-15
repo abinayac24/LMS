@@ -1,6 +1,6 @@
 import {
   BarChart3, BookOpen, ClipboardCheck, Briefcase, Building2, CalendarDays, ClipboardList, Code2, GraduationCap, KeyRound, Landmark,
-  Layers, LayoutDashboard, type LucideIcon, Mail, MessagesSquare, School, Settings2, ShieldCheck, Upload, UserCog, UserRound,
+  Layers, LayoutDashboard, type LucideIcon, Mail, MessagesSquare, School, Settings2, ShieldCheck, UserCog, UserRound,
   Users, UsersRound, Database, Dumbbell, Home, Network, ListChecks, History, Award, SlidersHorizontal,
 } from "lucide-react";
 import { P } from "@/lib/permissions";
@@ -64,7 +64,6 @@ export const adminNav: NavGroup[] = [
           { label: "Faculty", to: "/app/people/faculty", icon: UsersRound, anyOf: [P.FACULTY_READ] },
           { label: "Trainers", to: "/app/people/trainers", icon: Dumbbell, anyOf: [P.TRAINER_READ] },
           { label: "Dataset setup", to: "/app/institution/dataset-setup", icon: Database, anyOf: [P.COURSE_CREATE] },
-          { label: "Course library", to: "/app/institution/course-library", icon: BookOpen, anyOf: [P.COURSE_CREATE] },
           { label: "Email settings", to: "/app/institution/email-settings", icon: Mail, anyOf: [P.INSTITUTION_EMAIL_MANAGE] },
           { label: "Settings", to: "/app/institution/settings", icon: SlidersHorizontal, anyOf: [P.SETTINGS_VIEW] },
           { label: "Audit history", to: "/app/institution/audit", icon: History, anyOf: [P.AUDIT_READ] },
@@ -80,7 +79,6 @@ export const adminNav: NavGroup[] = [
       { label: "Students", to: "/app/people/students", icon: UserRound, anyOf: [P.STUDENT_READ] },
       { label: "Department heads", to: "/app/people/department-heads", icon: UserCog, anyOf: [P.HEAD_READ] },
       { label: "Enrollment", to: "/app/people/enrollment", icon: ClipboardList, anyOf: [P.ENROLLMENT_READ] },
-      { label: "Bulk import", to: "/app/people/import", icon: Upload, anyOf: [P.IMPORT_MANAGE] },
     ],
   },
   {

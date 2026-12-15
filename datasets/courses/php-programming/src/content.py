@@ -1,8 +1,9 @@
 """PHP-101 PHP Programming: course data for datasets/tools/course_gen.py (see datasets/tools/COURSE_SPEC.md)."""
 
 import importlib
+from pathlib import Path
 
-MODULE_FILES = [f"m{i:02d}" for i in range(1, 19)]
+MODULE_FILES = [f"m{i:02d}" for i in range(1, 19) if (Path(__file__).parent / f"m{i:02d}.py").exists()]
 
 DESCRIPTION = r"""
 ## About this course

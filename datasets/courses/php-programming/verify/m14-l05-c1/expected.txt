@@ -1,0 +1,3 @@
+password          too short, too common
+Asha2024!asha     contains the username
+blue-river-lamp-7 ok

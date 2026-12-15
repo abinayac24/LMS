@@ -1,0 +1,22 @@
+{
+  "title": "PHP Programming",
+  "courseCode": "PHP-101",
+  "subject": "PHP",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Programming",
+  "domain": "courses",
+  "tags": [
+    "programming",
+    "php",
+    "web development",
+    "backend",
+    "pdo",
+    "mysql",
+    "oop",
+    "security",
+    "rest api"
+  ],
+  "description": "A complete, hands-on PHP 8 course: language fundamentals, arrays and strings, forms, sessions and cookies, files, object-oriented programming, exceptions, databases with PDO and prepared statements, authentication and web security, REST APIs, Composer and MVC, ending with a capstone project and a final assessment. Every example is a complete program with its exact output.",
+  "package": "php-programming-agnohire-course-package-v1.0.zip"
+}

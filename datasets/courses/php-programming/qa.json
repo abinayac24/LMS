@@ -1,0 +1,1592 @@
+{
+ "course": "PHP-101",
+ "lessons": 106,
+ "words": 59659,
+ "minWords": 309,
+ "medianWords": 530,
+ "videos": 7,
+ "docLinks": 99,
+ "links": [
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l03",
+    "m14-l03",
+    "m17-l03",
+    "m18-l01"
+   ]
+  },
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l02",
+    "m07-l03",
+    "m14-l03",
+    "m16-l03",
+    "m18-l01"
+   ]
+  },
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m14-l01",
+    "m14-l05",
+    "m18-l01"
+   ]
+  },
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m15-l01",
+    "m15-l03"
+   ]
+  },
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l02",
+    "m14-l04",
+    "m18-l01"
+   ]
+  },
+  {
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l02",
+    "m14-l02",
+    "m18-l02"
+   ]
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l01"
+   ]
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01",
+    "m15-l01"
+   ]
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m15-l01",
+    "m15-l02",
+    "m15-l03"
+   ]
+  },
+  {
+   "url": "https://getcomposer.org/doc/00-intro.md",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l02",
+    "m18-l03"
+   ]
+  },
+  {
+   "url": "https://getcomposer.org/doc/01-basic-usage.md",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l02",
+    "m18-l02"
+   ]
+  },
+  {
+   "url": "https://phpunit.de/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m17-l03",
+    "m18-l03"
+   ]
+  },
+  {
+   "url": "https://www.php-fig.org/psr/psr-12/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l02",
+    "m18-l03"
+   ]
+  },
+  {
+   "url": "https://www.php-fig.org/psr/psr-4/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l01",
+    "m16-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m12-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/array.sorting.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/book.filesystem.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/book.filter.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/book.json.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l03",
+    "m15-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/book.pdo.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l01",
+    "m13-l02",
+    "m17-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/book.session.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/class.exception.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m12-l01",
+    "m12-l02",
+    "m12-l03",
+    "m17-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/class.splfileobject.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/class.throwable.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m12-l01",
+    "m12-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/control-structures.foreach.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/control-structures.match.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l02",
+    "m11-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/features.commandline.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01",
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/features.commandline.webserver.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.array-map.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.fgetcsv.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.file-put-contents.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.filter-var.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l02",
+    "m14-l04"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.hash-equals.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l01",
+    "m08-l03",
+    "m15-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.header.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l03",
+    "m15-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.htmlspecialchars.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l03",
+    "m14-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.json-decode.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.json-encode.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.password-hash.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m14-l01",
+    "m17-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.password-verify.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m14-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.preg-match.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.random-bytes.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l03",
+    "m14-l05",
+    "m15-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.session-regenerate-id.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l02",
+    "m14-l02",
+    "m17-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.setcookie.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.spl-autoload-register.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.sprintf.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/function.usort.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l02",
+    "m05-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/functions.anonymous.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l02",
+    "m04-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/functions.arguments.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/functions.arrow.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l02",
+    "m04-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/install.macosx.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/install.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/install.unix.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/install.windows.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.basic-syntax.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l02",
+    "m01-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.constants.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m01-l02",
+    "m02-l02",
+    "m10-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.control-structures.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l01",
+    "m03-l02",
+    "m03-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.enumerations.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l03",
+    "m17-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.functions.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l01",
+    "m04-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.generators.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m09-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.namespaces.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l01",
+    "m16-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.abstract.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.autoload.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m16-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.basic.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.decon.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.inheritance.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.interfaces.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.magic.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l01",
+    "m11-l01",
+    "m11-l02",
+    "m16-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.static.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.traits.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m11-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.oop5.visibility.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m10-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.operators.comparison.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.operators.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.operators.precedence.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.types.array.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l01",
+    "m05-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.types.declarations.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l02",
+    "m04-l01",
+    "m11-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.types.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.types.string.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.types.type-juggling.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.variables.basics.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m02-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.variables.external.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/language.variables.scope.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m04-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/pdo.connections.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l02",
+    "m14-l04",
+    "m17-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/pdo.transactions.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l03",
+    "m17-l01",
+    "m17-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/ref.array.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m05-l01",
+    "m05-l02",
+    "m05-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/ref.mbstring.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l02",
+    "m07-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/ref.pdo-mysql.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l01",
+    "m13-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/ref.pdo-sqlite.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m13-l01",
+    "m13-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/ref.strings.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l01",
+    "m06-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/reference.pcre.pattern.syntax.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m06-l03"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/reserved.variables.get.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/reserved.variables.post.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/reserved.variables.server.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/security.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l03",
+    "m09-l01",
+    "m12-l03",
+    "m18-l01",
+    "m18-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/session.security.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m08-l02",
+    "m14-l02",
+    "m18-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/spl.exceptions.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m12-l01",
+    "m12-l02"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/tutorial.forms.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m07-l01"
+   ]
+  },
+  {
+   "url": "https://www.php.net/manual/en/types.comparisons.php",
+   "ok": true,
+   "status": 200,
+   "lessons": [
+    "m03-l01"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=BUCiSSyIGGU",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PHP For Beginners | 3+ Hour Crash Course",
+   "channel": "Traversy Media",
+   "lessons": [
+    "m16-l02",
+    "m18-l03"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=FhbP6bF21Cs",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PHP Front To Back [Part 20] - OOP",
+   "channel": "Traversy Media",
+   "lessons": [
+    "m10-l01",
+    "m16-l03"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=OEWXbpUMODk",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PHP REST API From Scratch [1] - Database & Read",
+   "channel": "Traversy Media",
+   "lessons": [
+    "m15-l02",
+    "m17-l03"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=OK_JCtrrv-c",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PHP Programming Language Tutorial - Full Course",
+   "channel": "freeCodeCamp.org",
+   "lessons": [
+    "m01-l01",
+    "m02-l01"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Q-BpqyOT3a8",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "What Is A RESTful API? Explanation of REST & HTTP",
+   "channel": "Traversy Media",
+   "lessons": [
+    "m15-l01"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=kEW6f7Pilc4",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PDO Crash Course (PHP)",
+   "channel": "Traversy Media",
+   "lessons": [
+    "m13-l01",
+    "m17-l01"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=zZ6vybT1HQs",
+   "ok": true,
+   "status": 200,
+   "oembedTitle": "PHP Full Course for free \ud83d\udc18",
+   "channel": "Bro Code",
+   "lessons": [
+    "m01-l01"
+   ]
+  }
+ ],
+ "problems": [],
+ "lessonStats": [
+  {
+   "key": "m01-l01",
+   "title": "What PHP Is, Installing PHP 8.3 and Running Your First Script",
+   "words": 423,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l02",
+   "title": "PHP Tags, `echo` vs `print`, Comments and Coding Style",
+   "words": 323,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l03",
+   "title": "Practice: First PHP Scripts and Debugging Syntax Errors",
+   "words": 374,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m01-l04",
+   "title": "Quiz: Getting Started with PHP 8",
+   "words": 358,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m01-l05",
+   "title": "Assignment: Environment Card & CLI Cost Estimator",
+   "words": 389,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m02-l01",
+   "title": "Variables and Basic Data Types",
+   "words": 1006,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m02-l02",
+   "title": "Type Juggling, Strict Types and Constants",
+   "words": 1174,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l03",
+   "title": "Operators and Expressions",
+   "words": 976,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m02-l04",
+   "title": "Practice: Variables, Types and Operators",
+   "words": 597,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m02-l05",
+   "title": "Quiz: Variables, Types and Operators",
+   "words": 508,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m02-l06",
+   "title": "Assignment: Shopping Cart Calculator",
+   "words": 528,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m03-l01",
+   "title": "Making Decisions with if, elseif and else",
+   "words": 780,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m03-l02",
+   "title": "Choosing Between Values with switch and match",
+   "words": 689,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m03-l03",
+   "title": "Repeating Work with Loops",
+   "words": 896,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m03-l04",
+   "title": "Practice: Conditions and Loops",
+   "words": 594,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m03-l05",
+   "title": "Quiz: Conditions and Loops",
+   "words": 482,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m03-l06",
+   "title": "Assignment: Exam Results Processor",
+   "words": 385,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l01",
+   "title": "Functions, `strict_types`, Type Declarations and Named Arguments",
+   "words": 348,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l02",
+   "title": "Variable Scope, Closures (`use`), Arrow Functions and Recursion",
+   "words": 353,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l03",
+   "title": "Practice: Functions, Closures and Strict Types",
+   "words": 354,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m04-l04",
+   "title": "Quiz: Functions, Type Safety and Closures",
+   "words": 309,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m04-l05",
+   "title": "Assignment: Composable Tax & Pricing Function Pipeline",
+   "words": 310,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l01",
+   "title": "Indexed Arrays, Associative Arrays, Unpacking and Destructuring",
+   "words": 328,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l02",
+   "title": "Higher-Order Array Functions (`array_map`, `array_filter`, `usort`) and `array_column`",
+   "words": 324,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l03",
+   "title": "Practice: Array Pipelines and Pitfall Drills",
+   "words": 392,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m05-l04",
+   "title": "Quiz: Arrays and Array Functions",
+   "words": 331,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m05-l05",
+   "title": "Assignment: Inventory Analytics & JSON Index Builder",
+   "words": 383,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m06-l01",
+   "title": "String Basics: Quotes, Interpolation and Heredoc",
+   "words": 845,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l02",
+   "title": "Essential String Functions and Formatting",
+   "words": 1029,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m06-l03",
+   "title": "Regular Expressions with preg Functions",
+   "words": 847,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m06-l04",
+   "title": "Practice: Strings and Regular Expressions",
+   "words": 564,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m06-l05",
+   "title": "Quiz: Strings and Regular Expressions",
+   "words": 462,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m06-l06",
+   "title": "Assignment: Contact List Cleaner",
+   "words": 379,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m07-l01",
+   "title": "How Forms Work: GET, POST and the Request Superglobals",
+   "words": 723,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m07-l02",
+   "title": "Validating and Sanitising Input",
+   "words": 586,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m07-l03",
+   "title": "Preventing Cross-Site Scripting (XSS)",
+   "words": 595,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m07-l04",
+   "title": "Practice: Forms, Validation and Escaping Exercises",
+   "words": 409,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m07-l05",
+   "title": "Quiz: Forms, Validation and XSS",
+   "words": 377,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m07-l06",
+   "title": "Assignment: Event Registration Form Handler",
+   "words": 335,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m08-l01",
+   "title": "Cookies and the Stateless Web",
+   "words": 602,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m08-l02",
+   "title": "Sessions: Login State on the Server",
+   "words": 561,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m08-l03",
+   "title": "CSRF Tokens and Flash Messages",
+   "words": 502,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m08-l04",
+   "title": "Practice: Cookies, Sessions and CSRF Exercises",
+   "words": 376,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m08-l05",
+   "title": "Quiz: Cookies, Sessions and CSRF",
+   "words": 374,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m08-l06",
+   "title": "Assignment: Session-Based Login System",
+   "words": 355,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m09-l01",
+   "title": "Reading and Writing Files Safely",
+   "words": 629,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m09-l02",
+   "title": "Working with CSV Files",
+   "words": 530,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m09-l03",
+   "title": "JSON: Encoding, Decoding and Error Handling",
+   "words": 518,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m09-l04",
+   "title": "Practice: Files, CSV and JSON Exercises",
+   "words": 375,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m09-l05",
+   "title": "Quiz: Files, CSV and JSON",
+   "words": 406,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m09-l06",
+   "title": "Assignment: Sales Report Generator",
+   "words": 329,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m10-l01",
+   "title": "Classes, Objects, Properties and Methods",
+   "words": 978,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m10-l02",
+   "title": "Constructors, Visibility and Readonly Properties",
+   "words": 858,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m10-l03",
+   "title": "Static Members, Class Constants and Magic Methods",
+   "words": 943,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m10-l04",
+   "title": "Practice: Classes and Objects",
+   "words": 632,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m10-l05",
+   "title": "Quiz: Classes and Objects",
+   "words": 555,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m10-l06",
+   "title": "Assignment: Grade Book Class",
+   "words": 494,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m11-l01",
+   "title": "Inheritance, Abstract Classes and Polymorphism",
+   "words": 662,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m11-l02",
+   "title": "Interfaces and Traits",
+   "words": 626,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m11-l03",
+   "title": "Enums, Readonly Properties and Modern Class Features",
+   "words": 584,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m11-l04",
+   "title": "Practice: Inheritance, Interfaces, Traits and Enums Exercises",
+   "words": 350,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m11-l05",
+   "title": "Quiz: Inheritance, Interfaces, Traits and Enums",
+   "words": 375,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m11-l06",
+   "title": "Assignment: Library Management Domain Model",
+   "words": 352,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m12-l01",
+   "title": "Errors, Exceptions and try/catch/finally",
+   "words": 591,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m12-l02",
+   "title": "Custom Exceptions and Error Design",
+   "words": 605,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m12-l03",
+   "title": "Defensive Programming, Logging and Debugging",
+   "words": 585,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m12-l04",
+   "title": "Practice: Exceptions and Error Handling Exercises",
+   "words": 363,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m12-l05",
+   "title": "Quiz: Exceptions and Error Handling",
+   "words": 385,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m12-l06",
+   "title": "Assignment: Resilient Order Processor",
+   "words": 338,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m13-l01",
+   "title": "Connecting with PDO and Running Queries",
+   "words": 680,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m13-l02",
+   "title": "Prepared Statements and SQL Injection",
+   "words": 616,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m13-l03",
+   "title": "Transactions, Repositories and Working with MySQL",
+   "words": 606,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m13-l04",
+   "title": "Practice: PDO and Database Exercises",
+   "words": 380,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m13-l05",
+   "title": "Quiz: PDO, Prepared Statements and Transactions",
+   "words": 391,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m13-l06",
+   "title": "Assignment: Bookstore Data Layer",
+   "words": 338,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m14-l01",
+   "title": "Password Hashing and a Secure Login Service",
+   "words": 1124,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m14-l02",
+   "title": "Sessions, Remember-Me Tokens and Authorisation",
+   "words": 872,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m14-l03",
+   "title": "Preventing XSS and CSRF",
+   "words": 971,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m14-l04",
+   "title": "SQL Injection, Validation and Secure Configuration",
+   "words": 1079,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m14-l05",
+   "title": "Authentication and Security Practice Lab",
+   "words": 939,
+   "codeBlocks": 5
+  },
+  {
+   "key": "m14-l06",
+   "title": "Authentication and Security Quiz",
+   "words": 648,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m14-l07",
+   "title": "Authentication and Security Assignment: Secure Guestbook",
+   "words": 623,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m15-l01",
+   "title": "REST and HTTP: Methods, Status Codes and Headers",
+   "words": 801,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m15-l02",
+   "title": "Building a REST API: Front Controller, Router and JSON Handlers",
+   "words": 635,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m15-l03",
+   "title": "API Design in Practice: Pagination, Authentication, CORS and Limits",
+   "words": 688,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m15-l04",
+   "title": "Practice: REST API Exercises",
+   "words": 371,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m15-l05",
+   "title": "Quiz: REST APIs and HTTP",
+   "words": 392,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m15-l06",
+   "title": "Assignment: Library REST API",
+   "words": 349,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l01",
+   "title": "Namespaces and Autoloading",
+   "words": 725,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m16-l02",
+   "title": "Composer: Dependencies, composer.json and PSR-4 Autoloading",
+   "words": 676,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m16-l03",
+   "title": "MVC: Models, Views, Controllers and a Front Controller",
+   "words": 625,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m16-l04",
+   "title": "Practice: Namespaces, Composer and MVC Exercises",
+   "words": 379,
+   "codeBlocks": 4
+  },
+  {
+   "key": "m16-l05",
+   "title": "Quiz: Namespaces, Composer and MVC",
+   "words": 444,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m16-l06",
+   "title": "Assignment: Restructure a Script into a Composer MVC Project",
+   "words": 350,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m17-l01",
+   "title": "Capstone Planning: Requirements, Data Model and Architecture",
+   "words": 733,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l02",
+   "title": "Capstone Core: Repositories, Services and Transactions",
+   "words": 634,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l03",
+   "title": "Capstone Delivery: HTTP Layer, Authorisation, Security and Tests",
+   "words": 625,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m17-l04",
+   "title": "Practice: Extending the Capstone",
+   "words": 353,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m17-l05",
+   "title": "Quiz: Planning and Building a Real Project",
+   "words": 436,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m17-l06",
+   "title": "Capstone Project: Helpdesk Ticket System",
+   "words": 387,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l01",
+   "title": "Security Review: Finding and Fixing Common Vulnerabilities",
+   "words": 753,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m18-l02",
+   "title": "Hardening and Deployment: Configuration, Headers, Secrets and Logging",
+   "words": 704,
+   "codeBlocks": 2
+  },
+  {
+   "key": "m18-l03",
+   "title": "Testing, Code Quality and Your Next Steps",
+   "words": 698,
+   "codeBlocks": 1
+  },
+  {
+   "key": "m18-l04",
+   "title": "Practice: Security Review Exercises",
+   "words": 356,
+   "codeBlocks": 3
+  },
+  {
+   "key": "m18-l05",
+   "title": "Final Assessment: PHP Programming",
+   "words": 1008,
+   "codeBlocks": 0
+  },
+  {
+   "key": "m18-l06",
+   "title": "Assignment: Security Audit and Remediation",
+   "words": 372,
+   "codeBlocks": 1
+  }
+ ]
+}

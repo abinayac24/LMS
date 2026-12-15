@@ -1,0 +1,14 @@
+int(8)
+float(5)
+float(2.5)
+int(2)
+int(2)
+string(3) "105"
+int(42)
+int(9)
+bool(false)
+bool(true)
+bool(false)
+string(0) ""
+bool(false)
+bool(true)

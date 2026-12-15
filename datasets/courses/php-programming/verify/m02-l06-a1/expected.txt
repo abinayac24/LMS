@@ -1,0 +1,8 @@
+Notebook     4 x    3.25 =    13.00
+Pen         10 x    1.10 =    11.00
+Backpack     1 x   24.90 =    24.90
+Subtotal:                     48.90
+Coupon:                       -5.00
+Tax (8%):                      3.51
+Shipping:                      4.99
+Total:                        52.40

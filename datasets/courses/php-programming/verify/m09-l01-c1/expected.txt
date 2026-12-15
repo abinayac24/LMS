@@ -1,0 +1,8 @@
+bytes written first: 23
+size now: 34 bytes
+first line
+second line
+third line
+3 lines; last = third line
+bool(false)
+bool(false)

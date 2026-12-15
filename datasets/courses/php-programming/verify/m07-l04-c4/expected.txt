@@ -1,0 +1,14 @@
+Array
+(
+    [q] => php <3
+    [category] => books
+    [page] => 3
+    [headline] => Results for "php &lt;3"
+)
+Array
+(
+    [q] => 
+    [category] => all
+    [page] => 1
+    [headline] => All items
+)

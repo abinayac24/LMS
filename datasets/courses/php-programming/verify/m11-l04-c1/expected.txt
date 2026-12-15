@@ -1,0 +1,4 @@
+Woof Meow Woof
+Friday: weekday
+Saturday: weekend
+Sunday: weekend

@@ -1,0 +1,9 @@
+Array
+(
+    [name] => name must be at most 10 characters
+    [age] => age must be a whole number from 18 to 120
+    [mail] => mail must be a valid e-mail
+)
+Array
+(
+)

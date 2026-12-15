@@ -1,0 +1,7 @@
+Enqueue 1: True
+Enqueue 2: True
+Enqueue 3: True
+Enqueue 4: True
+Enqueue 5 (full): False
+q1=[3, 4, 5, 6], q2=[3, 4, 5, 6], equal=True
+jobs[0]=build, count=2

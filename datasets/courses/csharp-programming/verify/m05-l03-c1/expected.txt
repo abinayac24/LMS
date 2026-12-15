@@ -1,0 +1,8 @@
+Adding ben again: False, count: 4
+Is eli in course A? False
+In both courses: chen, dara
+In either course: ana, ben, chen, dara, eli
+Only in course A: ana, ben
+Courses overlap: True
+'both' is a subset of B: True
+6 visits, 3 distinct pages

@@ -1,0 +1,13 @@
+Asha      91  A  pass
+Ben       58  D  pass
+Carlos    76  B  pass
+Dina      64  C  pass
+Eli       45  F  fail
+Fatima    88  B  pass
+Gita: invalid score 105, skipped
+Valid scores: 6
+Passed: 5, failed: 1
+Highest: Asha (91)
+Lowest: Eli (45)
+Average: 70.33
+Grades: A=1 B=2 C=1 D=1 F=1

@@ -1,0 +1,5 @@
+strlen:    12
+mb_strlen: 10
+mb_substr: Zoë
+upper:     ZOË MÜLLER
+initials:  ZM

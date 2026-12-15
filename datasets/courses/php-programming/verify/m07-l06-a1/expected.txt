@@ -1,0 +1,10 @@
+Meera booked 2 ticket(s) for the evening session.
+<form method="post">
+  <p class="error">Name is required (max 50 characters).</p>
+  <p class="error">A valid e-mail is required.</p>
+  <p class="error">Tickets must be a number from 1 to 5.</p>
+  <p class="error">Pick a session.</p>
+  <input name="name" value="">
+  <input name="email" value="nope">
+</form>
+&lt;script&gt;x()&lt;/script&gt; booked 1 ticket(s) for the morning session.

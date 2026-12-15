@@ -1,0 +1,3 @@
+SalariedEmployee: Asha -> 7200.00
+HourlyEmployee: Bilal (120h) -> 5400.00
+Total payroll: 12600.00

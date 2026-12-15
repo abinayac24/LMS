@@ -1,0 +1,19 @@
+{
+  "title": "Bootstrap Responsive Web Development",
+  "courseCode": "BST-101",
+  "subject": "Bootstrap",
+  "level": "Beginner to Advanced",
+  "version": "1.0",
+  "category": "Web Development",
+  "domain": "courses",
+  "tags": [
+    "web development",
+    "bootstrap",
+    "bootstrap 5",
+    "responsive design",
+    "ui components",
+    "admin dashboard"
+  ],
+  "description": "A complete, hands-on Bootstrap 5.3 course: installation, containers and the responsive grid, utilities, navbars, cards and buttons, forms and validation, tables, modals, dropdowns and tooltips, alerts, accordions and carousels, a responsive admin dashboard, theming and customisation, and a complete professional dashboard project. Every example is a complete page checked in a real browser at desktop, tablet and mobile sizes.",
+  "package": "bootstrap-101-agnohire-course-package-v1.0.zip"
+}

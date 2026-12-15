@@ -1,0 +1,124 @@
+CS-101 C# Programming - Module 16: Asynchronous Programming with async/await
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Sequential vs Task.WhenAll concurrent execution and Task.WhenAny [m16-l01-c1]  ===
+// Start independent tasks concurrently, then await Task.WhenAll
+var userTask = FetchAsync("UserProfile", 30);
+var permsTask = FetchAsync("Permissions", 25);
+var billingTask = FetchAsync("BillingPlan", 20);
+
+string[] results = await Task.WhenAll(userTask, permsTask, billingTask);
+Console.WriteLine("WhenAll results: " + string.Join(" | ", results));
+
+// Task.WhenAny races two mirrors; deterministically slow mirror vs fast mirror
+var fastMirror = FetchAsync("Mirror-Fast", 10);
+var slowMirror = FetchAsync("Mirror-Slow", 120);
+Task<string> winner = await Task.WhenAny(fastMirror, slowMirror);
+Console.WriteLine("First completed mirror: " + await winner);
+
+await slowMirror; // ensure remaining background task finishes cleanly
+
+static async Task<string> FetchAsync(string name, int delayMs)
+{
+    await Task.Delay(delayMs);
+    return $"{name}:OK";
+}
+
+=== CancellationToken timeout and IAsyncEnumerable streaming [m16-l02-c1]  ===
+using System.Runtime.CompilerServices;
+
+using var cts = new CancellationTokenSource();
+int count = 0;
+
+try
+{
+    await foreach (var item in StreamPagesAsync(cts.Token))
+    {
+        Console.WriteLine($"Received: {item}");
+        count++;
+        if (count == 2) cts.Cancel(); // consumer stops early after 2 items
+    }
+}
+catch (OperationCanceledException)
+{
+    Console.WriteLine($"Stream cancelled cleanly after {count} items.");
+}
+
+static async IAsyncEnumerable<string> StreamPagesAsync(
+    [EnumeratorCancellation] CancellationToken ct = default)
+{
+    for (int page = 1; page <= 5; page++)
+    {
+        ct.ThrowIfCancellationRequested();
+        await Task.Delay(15, ct);
+        yield return $"Page-{page}";
+    }
+}
+
+=== Bounded async concurrency and collecting all WhenAll exceptions [m16-l03-c1]  ===
+using System.Collections.Concurrent;
+
+// 1. Bounded parallelism with Parallel.ForEachAsync
+var completed = new ConcurrentBag<int>();
+await Parallel.ForEachAsync(
+    Enumerable.Range(1, 5),
+    new ParallelOptions { MaxDegreeOfParallelism = 2 },
+    async (id, ct) =>
+    {
+        await Task.Delay(10, ct);
+        completed.Add(id);
+    });
+Console.WriteLine("Completed sorted: " + string.Join(", ", completed.Order()));
+
+// 2. Inspecting every failure from Task.WhenAll
+Task all = Task.WhenAll(
+    FailAsync("Auth", 10),
+    Task.CompletedTask,
+    FailAsync("Ledger", 20));
+try
+{
+    await all;
+}
+catch
+{
+    var msgs = all.Exception!.InnerExceptions.Select(e => e.Message).Order();
+    Console.WriteLine("Failures: " + string.Join(" | ", msgs));
+}
+
+static async Task FailAsync(string svc, int delayMs)
+{
+    await Task.Delay(delayMs);
+    throw new InvalidOperationException($"{svc} unreachable");
+}
+
+=== Concurrent batch fetcher with linked timeout cancellation [m16-l05-a1]  ===
+string[] endpoints = ["A", "B", "FAIL", "C", "SLOW"];
+using var batchCts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var outcomes = await Task.WhenAll(endpoints.Select(ep => SafeFetchAsync(ep, batchCts.Token)));
+foreach (var o in outcomes)
+    Console.WriteLine($"{o.Endpoint,-5} ok={o.Ok,-5} detail={o.Detail}");
+
+static async Task<FetchOutcome> SafeFetchAsync(string endpoint, CancellationToken outerCt)
+{
+    using var itemCts = CancellationTokenSource.CreateLinkedTokenSource(outerCt);
+    itemCts.CancelAfter(80);
+    try
+    {
+        int delay = endpoint == "SLOW" ? 250 : 15;
+        await Task.Delay(delay, itemCts.Token);
+        if (endpoint == "FAIL")
+            throw new HttpRequestException("503 Service Unavailable");
+        return new FetchOutcome(endpoint, true, "200 OK");
+    }
+    catch (OperationCanceledException) when (!outerCt.IsCancellationRequested)
+    {
+        return new FetchOutcome(endpoint, false, "Timeout (>80ms)");
+    }
+    catch (Exception ex)
+    {
+        return new FetchOutcome(endpoint, false, ex.Message);
+    }
+}
+
+public sealed record FetchOutcome(string Endpoint, bool Ok, string Detail);

@@ -41,6 +41,7 @@ def bodies(h: dict[str, str]) -> dict[str, tuple[str, dict[str, Any], str]]:
                 "email": f"idem-s-{u}@x.test",
                 "fullName": "Idem Student",
                 "enrollmentNo": "IDEM-1",
+                "campusId": h["campus"],
                 "enrollment": {
                     "programId": h["program"],
                     "batchId": h["batch"],

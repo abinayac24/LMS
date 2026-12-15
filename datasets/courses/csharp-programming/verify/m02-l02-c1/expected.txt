@@ -1,0 +1,8 @@
+widened   = 42
+truncated = 7
+negative  = -7
+wrapped   = -1294967296
+Math.Round(2.5) = 2
+Math.Round(3.5) = 4
+AwayFromZero    = 3
+Convert.ToInt32(7.9) = 8

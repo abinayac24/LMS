@@ -1,0 +1,5 @@
+NULL
+int(7)
+NULL
+array(0) {
+}

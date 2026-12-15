@@ -1,0 +1,4 @@
+Ex1: Area=14.00, Perim=15.00
+Ex2: l1=150.00, l2=225.00
+Ex3: Focus (2): Track A, Track B
+Ex5: USD 20.00

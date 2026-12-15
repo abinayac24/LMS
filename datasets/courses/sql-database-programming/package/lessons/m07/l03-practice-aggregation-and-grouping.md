@@ -35,7 +35,7 @@ Compute per-region, per-quarter revenue with `GROUP BY ROLLUP (region, quarter)`
 
 ## Self-check challenge
 
-Verify what happens when a department has `NULL` in a nullable category column alongside `ROLLUP (dept, category)`: explain why `GROUPING(category) = 1` distinguishes a genuine `NULL` category from a rolled-up subtotal row cleanly where `COALESCE` alone would mix them up. Also test `COUNT(DISTINCT student)` across multi-enrolment datasets so a student enrolled in two courses is counted once rather than twice, and confirm `HAVING COUNT(*) >= 2` drops single-row groups cleanly.
+Verify what happens when a department has `NULL` in a nullable category column alongside `ROLLUP (dept, category)`: explain why `GROUPING(category) = 1` distinguishes a genuine `NULL` category from a rolled-up subtotal row cleanly where `COALESCE` alone would mix them up. Also test `COUNT(DISTINCT student)` across multi-enrolment datasets so a student enrolled in two courses is counted once rather than twice, and confirm `HAVING COUNT(*) >= 2` drops single-row groups cleanly without affecting rows filtered earlier in `WHERE`. Check also that `SUM(amount)` returns `NULL` when zero rows match, whereas `COUNT(*)` returns `0` cleanly.
 
 #### Example: Solutions 2, 3 & 5: HAVING, FILTER pivot and GROUPING/ROLLUP
 

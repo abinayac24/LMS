@@ -1,0 +1,5 @@
+{"ok":true,"problems":[],"stored_as_ext":"png"}
+{"ok":false,"problems":["type text\/x-php not allowed"],"stored_as_ext":null}
+{"ok":false,"problems":["type text\/x-php not allowed"],"stored_as_ext":null}
+{"ok":true,"problems":[],"stored_as_ext":"txt"}
+{"ok":false,"problems":["size out of range","type application\/x-empty not allowed"],"stored_as_ext":null}

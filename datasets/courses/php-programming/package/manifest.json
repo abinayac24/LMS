@@ -1,0 +1,2495 @@
+{
+  "format": "agnohire-course-package",
+  "formatVersion": "1.0",
+  "package": {
+    "title": "PHP Programming",
+    "description": "A complete, hands-on PHP 8 course: language fundamentals, arrays and strings, forms, sessions and cookies, files, object-oriented programming, exceptions, databases with PDO and prepared statements, authentication and web security, REST APIs, Composer and MVC, ending with a capstone project and a final assessment. Every example is a complete program with its exact output.",
+    "generator": "AgnoHire datasets/tools/course_gen.py",
+    "exportedAt": "2026-12-12T00:00:00Z"
+  },
+  "course": {
+    "code": "PHP-101",
+    "title": "PHP Programming",
+    "summary": "A complete, hands-on PHP 8 course: language fundamentals, arrays and strings, forms, sessions and cookies, files, object-oriented programming, exceptions, databases with PDO and prepared statements, authentication and web security, REST APIs, Composer and MVC, ending with a capstone project and a final assessment. Every example is a complete program with its exact output.",
+    "description": "## About this course\n\nPHP Programming takes you from your first `echo` statement to building a small, secure web application with a\ndatabase, a JSON API and a clean folder structure. PHP runs a large share of the web (WordPress, Laravel,\nSymfony, Drupal and countless custom systems), so the skills transfer directly to real jobs.\n\nThe course is practical: every concept lesson contains complete programs with their exact output, every module\nends with graded exercises, a quiz and an assignment, and the last modules are a capstone project and a final\nassessment.\n\n## Prerequisites\n\n- Comfortable using a computer, installing software and working with files and folders.\n- Basic HTML (forms, links, headings) helps for the web modules but is explained when needed.\n- No previous programming experience is required.\n\n## Installation\n\nModule 1 walks you through installing PHP 8.3 (or newer) from official sources on Windows, macOS and Linux,\noptionally with a bundled stack (XAMPP or Laragon), plus Composer. All examples run from the command line with\n`php main.php`; web examples are written so their logic can also run on the command line, and the few that\ngenuinely need a browser explain how to start the built-in server with `php -S localhost:8000`.\n\n## How the course is organised\n\n| Stage | Modules |\n|---|---|\n| Beginner | 1 Getting started, 2 Variables, types and operators, 3 Control flow, 4 Functions, 5 Arrays, 6 Strings |\n| Intermediate | 7 Forms, 8 Sessions and cookies, 9 Files, 10 Classes, 11 Inheritance, interfaces and traits, 12 Exceptions |\n| Advanced | 13 MySQL and PDO, 14 Authentication and security, 15 REST APIs, 16 Composer, namespaces and MVC |\n| Projects and readiness | 17 Real-world projects and capstone, 18 Final assessment |\n\nEach module has three sections: concept lessons, a practice lesson (beginner, intermediate and advanced\nexercises with solutions) and an assessment (quiz with answer key, plus an assignment with a rubric and a\nreference solution). Every module also offers a downloadable text file with all of its source code.",
+    "learningObjectives": [
+      "Install PHP and Composer on Windows, macOS or Linux and run scripts from the command line and the built-in server.",
+      "Write correct PHP using variables, types, operators, conditions, loops and functions with type declarations.",
+      "Process data with indexed and associative arrays, string functions and regular expressions.",
+      "Handle HTML forms, GET and POST data, sessions and cookies safely, with validation and output escaping.",
+      "Read and write text, CSV and JSON files.",
+      "Design object-oriented programs with classes, inheritance, interfaces, traits, enums and namespaces.",
+      "Handle errors with exceptions and custom exception types.",
+      "Use PDO with prepared statements and transactions to work with MySQL or SQLite databases.",
+      "Implement password-based authentication and defend against XSS, CSRF and SQL injection.",
+      "Build a small JSON REST API with a front controller, organised with Composer autoloading and an MVC structure."
+    ],
+    "duration": "70 hours",
+    "modules": [
+      {
+        "key": "m01",
+        "title": "Getting Started with PHP 8",
+        "description": "Installing PHP 8.3 and Composer, CLI vs built-in server, PHP tags, output statements, comments and PSR-12 basics.",
+        "sections": [
+          {
+            "key": "m01-s1",
+            "title": "Setup and PHP syntax",
+            "description": "Installing PHP 8.3, running CLI scripts, PHP tags and PSR-12 formatting.",
+            "lessons": [
+              {
+                "key": "m01-l01",
+                "title": "What PHP Is, Installing PHP 8.3 and Running Your First Script",
+                "type": "text",
+                "bodyFile": "lessons/m01/l01-what-php-is-installing-php-8-3-and-running-your-.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/install.php",
+                    "title": "Installation and Configuration (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/install.windows.php",
+                    "title": "Installation on Windows systems (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/install.macosx.php",
+                    "title": "Installation on macOS (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/install.unix.php",
+                    "title": "Installation on Unix systems (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/features.commandline.php",
+                    "title": "Using PHP from the command line (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/features.commandline.webserver.php",
+                    "title": "Built-in web server (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=zZ6vybT1HQs",
+                    "title": "Video: PHP Full Course for free (Bro Code)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=OK_JCtrrv-c",
+                    "title": "Video: PHP Programming Language Tutorial - Full Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m01-l02",
+                "title": "PHP Tags, `echo` vs `print`, Comments and Coding Style",
+                "type": "text",
+                "bodyFile": "lessons/m01/l02-php-tags-echo-vs-print-comments-and-coding-style.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.basic-syntax.php",
+                    "title": "Basic syntax (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php-fig.org/psr/psr-12/",
+                    "title": "PSR-12: Extended Coding Style (PHP-FIG)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.constants.php",
+                    "title": "Constants (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m01-l03",
+                "title": "Practice: First PHP Scripts and Debugging Syntax Errors",
+                "type": "text",
+                "bodyFile": "lessons/m01/l03-practice-first-php-scripts-and-debugging-syntax-.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/features.commandline.php",
+                    "title": "Using PHP from the command line (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.basic-syntax.php",
+                    "title": "Basic syntax (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m01-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m01-l04",
+                "title": "Quiz: Getting Started with PHP 8",
+                "type": "text",
+                "bodyFile": "lessons/m01/l04-quiz-getting-started-with-php-8.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m01-l05",
+                "title": "Assignment: Environment Card & CLI Cost Estimator",
+                "type": "text",
+                "bodyFile": "lessons/m01/l05-assignment-environment-card-cli-cost-estimator.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m01-source-code.txt",
+                    "title": "Module 1 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m02",
+        "title": "Variables, Data Types and Operators",
+        "description": "How PHP stores values: variables, scalar types, type juggling and strict types, constants, and every operator you need for calculations, comparisons and defaults.",
+        "sections": [
+          {
+            "key": "m02-s1",
+            "title": "Values, Types and Operators",
+            "description": "Variables, data types, conversions, constants and operators.",
+            "lessons": [
+              {
+                "key": "m02-l01",
+                "title": "Variables and Basic Data Types",
+                "type": "text",
+                "bodyFile": "lessons/m02/l01-variables-and-basic-data-types.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.variables.basics.php",
+                    "title": "Variables: basics (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.php",
+                    "title": "Types (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=OK_JCtrrv-c",
+                    "title": "Video: PHP Programming Language Tutorial - Full Course (freeCodeCamp.org)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l02",
+                "title": "Type Juggling, Strict Types and Constants",
+                "type": "text",
+                "bodyFile": "lessons/m02/l02-type-juggling-strict-types-and-constants.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.type-juggling.php",
+                    "title": "Type juggling (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.declarations.php",
+                    "title": "Type declarations (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.constants.php",
+                    "title": "Constants (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m02-l03",
+                "title": "Operators and Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m02/l03-operators-and-expressions.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.operators.php",
+                    "title": "Operators (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.operators.comparison.php",
+                    "title": "Comparison operators (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.operators.precedence.php",
+                    "title": "Operator precedence (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m02-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m02-l04",
+                "title": "Practice: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l04-practice-variables-types-and-operators.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m02-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m02-l05",
+                "title": "Quiz: Variables, Types and Operators",
+                "type": "text",
+                "bodyFile": "lessons/m02/l05-quiz-variables-types-and-operators.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m02-l06",
+                "title": "Assignment: Shopping Cart Calculator",
+                "type": "text",
+                "bodyFile": "lessons/m02/l06-assignment-shopping-cart-calculator.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m02-source-code.txt",
+                    "title": "Module 2 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m03",
+        "title": "Control Flow: Conditions and Loops",
+        "description": "Make decisions with if, switch and match, and repeat work with while, do-while, for and foreach, including break, continue and nested loops.",
+        "sections": [
+          {
+            "key": "m03-s1",
+            "title": "Decisions and Loops",
+            "description": "Conditional statements, switch and match, and every kind of loop.",
+            "lessons": [
+              {
+                "key": "m03-l01",
+                "title": "Making Decisions with if, elseif and else",
+                "type": "text",
+                "bodyFile": "lessons/m03/l01-making-decisions-with-if-elseif-and-else.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.control-structures.php",
+                    "title": "Control structures (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/types.comparisons.php",
+                    "title": "PHP type comparison tables (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l02",
+                "title": "Choosing Between Values with switch and match",
+                "type": "text",
+                "bodyFile": "lessons/m03/l02-choosing-between-values-with-switch-and-match.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/control-structures.match.php",
+                    "title": "match (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.control-structures.php",
+                    "title": "Control structures (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m03-l03",
+                "title": "Repeating Work with Loops",
+                "type": "text",
+                "bodyFile": "lessons/m03/l03-repeating-work-with-loops.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.control-structures.php",
+                    "title": "Control structures (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/control-structures.foreach.php",
+                    "title": "foreach (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m03-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m03-l04",
+                "title": "Practice: Conditions and Loops",
+                "type": "text",
+                "bodyFile": "lessons/m03/l04-practice-conditions-and-loops.md",
+                "durationMinutes": 70,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m03-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m03-l05",
+                "title": "Quiz: Conditions and Loops",
+                "type": "text",
+                "bodyFile": "lessons/m03/l05-quiz-conditions-and-loops.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m03-l06",
+                "title": "Assignment: Exam Results Processor",
+                "type": "text",
+                "bodyFile": "lessons/m03/l06-assignment-exam-results-processor.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m03-source-code.txt",
+                    "title": "Module 3 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m04",
+        "title": "Functions, Type Declarations and Closures",
+        "description": "Functions, declare(strict_types=1), scalar/nullable/union types, named arguments, local scope, closures, arrow functions and recursion.",
+        "sections": [
+          {
+            "key": "m04-s1",
+            "title": "Typed functions and closures",
+            "description": "Type safety, named arguments, scope isolation and functional callbacks.",
+            "lessons": [
+              {
+                "key": "m04-l01",
+                "title": "Functions, `strict_types`, Type Declarations and Named Arguments",
+                "type": "text",
+                "bodyFile": "lessons/m04/l01-functions-strict-types-type-declarations-and-nam.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.functions.php",
+                    "title": "Functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/functions.arguments.php",
+                    "title": "Function arguments (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.declarations.php",
+                    "title": "Type declarations (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m04-l02",
+                "title": "Variable Scope, Closures (`use`), Arrow Functions and Recursion",
+                "type": "text",
+                "bodyFile": "lessons/m04/l02-variable-scope-closures-use-arrow-functions-and-.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.variables.scope.php",
+                    "title": "Variable scope (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/functions.anonymous.php",
+                    "title": "Anonymous functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/functions.arrow.php",
+                    "title": "Arrow functions (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m04-l03",
+                "title": "Practice: Functions, Closures and Strict Types",
+                "type": "text",
+                "bodyFile": "lessons/m04/l03-practice-functions-closures-and-strict-types.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.functions.php",
+                    "title": "Functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/functions.anonymous.php",
+                    "title": "Anonymous functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/functions.arrow.php",
+                    "title": "Arrow functions (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m04-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m04-l04",
+                "title": "Quiz: Functions, Type Safety and Closures",
+                "type": "text",
+                "bodyFile": "lessons/m04/l04-quiz-functions-type-safety-and-closures.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m04-l05",
+                "title": "Assignment: Composable Tax & Pricing Function Pipeline",
+                "type": "text",
+                "bodyFile": "lessons/m04/l05-assignment-composable-tax-pricing-function-pipel.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m04-source-code.txt",
+                    "title": "Module 4 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m05",
+        "title": "Arrays and Array Processing",
+        "description": "Indexed lists, associative maps, key safety, spread/destructuring, array_map/filter/reduce, array_column and usort.",
+        "sections": [
+          {
+            "key": "m05-s1",
+            "title": "PHP array internals and pipelines",
+            "description": "Lists, associative dictionaries, safe lookup and functional processing.",
+            "lessons": [
+              {
+                "key": "m05-l01",
+                "title": "Indexed Arrays, Associative Arrays, Unpacking and Destructuring",
+                "type": "text",
+                "bodyFile": "lessons/m05/l01-indexed-arrays-associative-arrays-unpacking-and-.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.array.php",
+                    "title": "Arrays (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.array.php",
+                    "title": "Array functions (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m05-l02",
+                "title": "Higher-Order Array Functions (`array_map`, `array_filter`, `usort`) and `array_column`",
+                "type": "text",
+                "bodyFile": "lessons/m05/l02-higher-order-array-functions-array-map-array-fil.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.array.php",
+                    "title": "Array functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.array-map.php",
+                    "title": "array_map (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/array.sorting.php",
+                    "title": "Sorting arrays (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.usort.php",
+                    "title": "usort (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m05-l03",
+                "title": "Practice: Array Pipelines and Pitfall Drills",
+                "type": "text",
+                "bodyFile": "lessons/m05/l03-practice-array-pipelines-and-pitfall-drills.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.array.php",
+                    "title": "Arrays (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.array.php",
+                    "title": "Array functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.usort.php",
+                    "title": "usort (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m05-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m05-l04",
+                "title": "Quiz: Arrays and Array Functions",
+                "type": "text",
+                "bodyFile": "lessons/m05/l04-quiz-arrays-and-array-functions.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m05-l05",
+                "title": "Assignment: Inventory Analytics & JSON Index Builder",
+                "type": "text",
+                "bodyFile": "lessons/m05/l05-assignment-inventory-analytics-json-index-builde.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m05-source-code.txt",
+                    "title": "Module 5 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m06",
+        "title": "Strings and Regular Expressions",
+        "description": "Quoting and interpolation, the most important string functions, formatted output, UTF-8 text with mbstring, and pattern matching with PCRE regular expressions.",
+        "sections": [
+          {
+            "key": "m06-s1",
+            "title": "Working with text",
+            "description": "String literals, string functions, formatting, UTF-8 and regular expressions.",
+            "lessons": [
+              {
+                "key": "m06-l01",
+                "title": "String Basics: Quotes, Interpolation and Heredoc",
+                "type": "text",
+                "bodyFile": "lessons/m06/l01-string-basics-quotes-interpolation-and-heredoc.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.string.php",
+                    "title": "Strings (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.strings.php",
+                    "title": "String functions (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l02",
+                "title": "Essential String Functions and Formatting",
+                "type": "text",
+                "bodyFile": "lessons/m06/l02-essential-string-functions-and-formatting.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.strings.php",
+                    "title": "String functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.sprintf.php",
+                    "title": "sprintf (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.mbstring.php",
+                    "title": "Multibyte string functions (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m06-l03",
+                "title": "Regular Expressions with preg Functions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l03-regular-expressions-with-preg-functions.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.preg-match.php",
+                    "title": "preg_match (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/reference.pcre.pattern.syntax.php",
+                    "title": "PCRE pattern syntax (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m06-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m06-l04",
+                "title": "Practice: Strings and Regular Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l04-practice-strings-and-regular-expressions.md",
+                "durationMinutes": 75,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m06-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m06-l05",
+                "title": "Quiz: Strings and Regular Expressions",
+                "type": "text",
+                "bodyFile": "lessons/m06/l05-quiz-strings-and-regular-expressions.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m06-l06",
+                "title": "Assignment: Contact List Cleaner",
+                "type": "text",
+                "bodyFile": "lessons/m06/l06-assignment-contact-list-cleaner.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m06-source-code.txt",
+                    "title": "Module 6 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m07",
+        "title": "HTML Forms, GET/POST, Validation and XSS Prevention",
+        "description": "How browsers submit data, reading request data safely, server-side validation, sticky forms and output escaping against cross-site scripting.",
+        "sections": [
+          {
+            "key": "m07-s1",
+            "title": "Forms and request data",
+            "description": "Requests, validation and escaping with runnable examples.",
+            "lessons": [
+              {
+                "key": "m07-l01",
+                "title": "How Forms Work: GET, POST and the Request Superglobals",
+                "type": "text",
+                "bodyFile": "lessons/m07/l01-how-forms-work-get-post-and-the-request-superglo.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/tutorial.forms.php",
+                    "title": "Dealing with Forms (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.variables.external.php",
+                    "title": "Variables from external sources (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/reserved.variables.get.php",
+                    "title": "$_GET (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/reserved.variables.post.php",
+                    "title": "$_POST (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/reserved.variables.server.php",
+                    "title": "$_SERVER (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+                    "title": "HTTP request methods (MDN)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l02",
+                "title": "Validating and Sanitising Input",
+                "type": "text",
+                "bodyFile": "lessons/m07/l02-validating-and-sanitising-input.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.filter.php",
+                    "title": "Data Filtering (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.filter-var.php",
+                    "title": "filter_var (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.mbstring.php",
+                    "title": "Multibyte string functions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+                    "title": "Cross Site Scripting Prevention Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m07-l03",
+                "title": "Preventing Cross-Site Scripting (XSS)",
+                "type": "text",
+                "bodyFile": "lessons/m07/l03-preventing-cross-site-scripting-xss.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.htmlspecialchars.php",
+                    "title": "htmlspecialchars (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+                    "title": "Cross Site Scripting Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/security.php",
+                    "title": "Security (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m07-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m07-l04",
+                "title": "Practice: Forms, Validation and Escaping Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m07/l04-practice-forms-validation-and-escaping-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m07-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m07-l05",
+                "title": "Quiz: Forms, Validation and XSS",
+                "type": "text",
+                "bodyFile": "lessons/m07/l05-quiz-forms-validation-and-xss.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m07-l06",
+                "title": "Assignment: Event Registration Form Handler",
+                "type": "text",
+                "bodyFile": "lessons/m07/l06-assignment-event-registration-form-handler.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m07-source-code.txt",
+                    "title": "Module 7 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m08",
+        "title": "Sessions, Cookies, CSRF Protection and Flash Messages",
+        "description": "Keeping state on the stateless web: cookies and their security attributes, server-side sessions, login state, CSRF tokens and one-time flash messages.",
+        "sections": [
+          {
+            "key": "m08-s1",
+            "title": "State on the web",
+            "description": "Cookies, sessions, CSRF protection and flash messages with runnable examples.",
+            "lessons": [
+              {
+                "key": "m08-l01",
+                "title": "Cookies and the Stateless Web",
+                "type": "text",
+                "bodyFile": "lessons/m08/l01-cookies-and-the-stateless-web.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.setcookie.php",
+                    "title": "setcookie (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+                    "title": "Using HTTP cookies (MDN)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.hash-equals.php",
+                    "title": "hash_equals (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l02",
+                "title": "Sessions: Login State on the Server",
+                "type": "text",
+                "bodyFile": "lessons/m08/l02-sessions-login-state-on-the-server.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.session.php",
+                    "title": "Session Handling (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/session.security.php",
+                    "title": "Session security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.session-regenerate-id.php",
+                    "title": "session_regenerate_id (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+                    "title": "Session Management Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m08-l03",
+                "title": "CSRF Tokens and Flash Messages",
+                "type": "text",
+                "bodyFile": "lessons/m08/l03-csrf-tokens-and-flash-messages.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+                    "title": "Cross-Site Request Forgery Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.random-bytes.php",
+                    "title": "random_bytes (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.hash-equals.php",
+                    "title": "hash_equals (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.header.php",
+                    "title": "header (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m08-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m08-l04",
+                "title": "Practice: Cookies, Sessions and CSRF Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m08/l04-practice-cookies-sessions-and-csrf-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m08-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m08-l05",
+                "title": "Quiz: Cookies, Sessions and CSRF",
+                "type": "text",
+                "bodyFile": "lessons/m08/l05-quiz-cookies-sessions-and-csrf.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m08-l06",
+                "title": "Assignment: Session-Based Login System",
+                "type": "text",
+                "bodyFile": "lessons/m08/l06-assignment-session-based-login-system.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m08-source-code.txt",
+                    "title": "Module 8 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m09",
+        "title": "Files, Streams, CSV and JSON",
+        "description": "Reading and writing files safely, streaming large files, CSV import and export, and JSON encoding and decoding with proper error handling.",
+        "sections": [
+          {
+            "key": "m09-s1",
+            "title": "Files and data formats",
+            "description": "File handling, CSV and JSON with runnable examples.",
+            "lessons": [
+              {
+                "key": "m09-l01",
+                "title": "Reading and Writing Files Safely",
+                "type": "text",
+                "bodyFile": "lessons/m09/l01-reading-and-writing-files-safely.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.filesystem.php",
+                    "title": "Filesystem (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.file-put-contents.php",
+                    "title": "file_put_contents (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/security.php",
+                    "title": "Security (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l02",
+                "title": "Working with CSV Files",
+                "type": "text",
+                "bodyFile": "lessons/m09/l02-working-with-csv-files.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.fgetcsv.php",
+                    "title": "fgetcsv (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.splfileobject.php",
+                    "title": "SplFileObject (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.generators.php",
+                    "title": "Generators (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m09-l03",
+                "title": "JSON: Encoding, Decoding and Error Handling",
+                "type": "text",
+                "bodyFile": "lessons/m09/l03-json-encoding-decoding-and-error-handling.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.json.php",
+                    "title": "JSON (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.json-encode.php",
+                    "title": "json_encode (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.json-decode.php",
+                    "title": "json_decode (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m09-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m09-l04",
+                "title": "Practice: Files, CSV and JSON Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m09/l04-practice-files-csv-and-json-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m09-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m09-l05",
+                "title": "Quiz: Files, CSV and JSON",
+                "type": "text",
+                "bodyFile": "lessons/m09/l05-quiz-files-csv-and-json.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m09-l06",
+                "title": "Assignment: Sales Report Generator",
+                "type": "text",
+                "bodyFile": "lessons/m09/l06-assignment-sales-report-generator.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m09-source-code.txt",
+                    "title": "Module 9 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m10",
+        "title": "Classes and Objects",
+        "description": "Object-oriented PHP from the ground up: classes and objects, properties and methods, constructors and promotion, visibility and encapsulation, readonly properties, static members and constants, magic methods, cloning and value objects.",
+        "sections": [
+          {
+            "key": "m10-s1",
+            "title": "Classes and objects",
+            "description": "Build your own types: properties, methods, constructors, visibility, static members and value objects.",
+            "lessons": [
+              {
+                "key": "m10-l01",
+                "title": "Classes, Objects, Properties and Methods",
+                "type": "text",
+                "bodyFile": "lessons/m10/l01-classes-objects-properties-and-methods.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.basic.php",
+                    "title": "The basics of classes (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.php",
+                    "title": "Classes and Objects (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=FhbP6bF21Cs",
+                    "title": "Video: PHP Front To Back [Part 20] - OOP (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l02",
+                "title": "Constructors, Visibility and Readonly Properties",
+                "type": "text",
+                "bodyFile": "lessons/m10/l02-constructors-visibility-and-readonly-properties.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.decon.php",
+                    "title": "Constructors and destructors (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.visibility.php",
+                    "title": "Visibility (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m10-l03",
+                "title": "Static Members, Class Constants and Magic Methods",
+                "type": "text",
+                "bodyFile": "lessons/m10/l03-static-members-class-constants-and-magic-methods.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.static.php",
+                    "title": "Static keyword (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.magic.php",
+                    "title": "Magic methods (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.constants.php",
+                    "title": "Constants (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m10-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m10-l04",
+                "title": "Practice: Classes and Objects",
+                "type": "text",
+                "bodyFile": "lessons/m10/l04-practice-classes-and-objects.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m10-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m10-l05",
+                "title": "Quiz: Classes and Objects",
+                "type": "text",
+                "bodyFile": "lessons/m10/l05-quiz-classes-and-objects.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m10-l06",
+                "title": "Assignment: Grade Book Class",
+                "type": "text",
+                "bodyFile": "lessons/m10/l06-assignment-grade-book-class.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m10-source-code.txt",
+                    "title": "Module 10 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m11",
+        "title": "Inheritance, Interfaces, Traits and Enums",
+        "description": "Extending classes, abstract classes and polymorphism, interfaces for contracts, traits for reuse, and PHP 8 enums, readonly value objects and modern class features.",
+        "sections": [
+          {
+            "key": "m11-s1",
+            "title": "Object-oriented design",
+            "description": "Inheritance, interfaces, traits and enums with runnable examples.",
+            "lessons": [
+              {
+                "key": "m11-l01",
+                "title": "Inheritance, Abstract Classes and Polymorphism",
+                "type": "text",
+                "bodyFile": "lessons/m11/l01-inheritance-abstract-classes-and-polymorphism.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.inheritance.php",
+                    "title": "Object inheritance (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.abstract.php",
+                    "title": "Class abstraction (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.php",
+                    "title": "Classes and Objects (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l02",
+                "title": "Interfaces and Traits",
+                "type": "text",
+                "bodyFile": "lessons/m11/l02-interfaces-and-traits.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.interfaces.php",
+                    "title": "Object interfaces (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.traits.php",
+                    "title": "Traits (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.php",
+                    "title": "Classes and Objects (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m11-l03",
+                "title": "Enums, Readonly Properties and Modern Class Features",
+                "type": "text",
+                "bodyFile": "lessons/m11/l03-enums-readonly-properties-and-modern-class-featu.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.enumerations.php",
+                    "title": "Enumerations (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/control-structures.match.php",
+                    "title": "match (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.types.declarations.php",
+                    "title": "Type declarations (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m11-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m11-l04",
+                "title": "Practice: Inheritance, Interfaces, Traits and Enums Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m11/l04-practice-inheritance-interfaces-traits-and-enums.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m11-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m11-l05",
+                "title": "Quiz: Inheritance, Interfaces, Traits and Enums",
+                "type": "text",
+                "bodyFile": "lessons/m11/l05-quiz-inheritance-interfaces-traits-and-enums.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m11-l06",
+                "title": "Assignment: Library Management Domain Model",
+                "type": "text",
+                "bodyFile": "lessons/m11/l06-assignment-library-management-domain-model.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m11-source-code.txt",
+                    "title": "Module 11 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m12",
+        "title": "Exceptions and Error Handling",
+        "description": "Errors versus exceptions, try/catch/finally, custom exception hierarchies, logging, error configuration and defensive programming.",
+        "sections": [
+          {
+            "key": "m12-s1",
+            "title": "Handling failure",
+            "description": "Exceptions, custom types, logging and defensive programming with runnable examples.",
+            "lessons": [
+              {
+                "key": "m12-l01",
+                "title": "Errors, Exceptions and try/catch/finally",
+                "type": "text",
+                "bodyFile": "lessons/m12/l01-errors-exceptions-and-try-catch-finally.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.exception.php",
+                    "title": "Exception class (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.throwable.php",
+                    "title": "Throwable (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/spl.exceptions.php",
+                    "title": "SPL exceptions (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l02",
+                "title": "Custom Exceptions and Error Design",
+                "type": "text",
+                "bodyFile": "lessons/m12/l02-custom-exceptions-and-error-design.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.exception.php",
+                    "title": "Exception class (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/spl.exceptions.php",
+                    "title": "SPL exceptions (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.throwable.php",
+                    "title": "Throwable (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m12-l03",
+                "title": "Defensive Programming, Logging and Debugging",
+                "type": "text",
+                "bodyFile": "lessons/m12/l03-defensive-programming-logging-and-debugging.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/",
+                    "title": "PHP Manual (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/security.php",
+                    "title": "Security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.exception.php",
+                    "title": "Exception class (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m12-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m12-l04",
+                "title": "Practice: Exceptions and Error Handling Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m12/l04-practice-exceptions-and-error-handling-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m12-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m12-l05",
+                "title": "Quiz: Exceptions and Error Handling",
+                "type": "text",
+                "bodyFile": "lessons/m12/l05-quiz-exceptions-and-error-handling.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m12-l06",
+                "title": "Assignment: Resilient Order Processor",
+                "type": "text",
+                "bodyFile": "lessons/m12/l06-assignment-resilient-order-processor.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m12-source-code.txt",
+                    "title": "Module 12 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m13",
+        "title": "Databases with PDO: SQLite, MySQL, Prepared Statements and Transactions",
+        "description": "PDO connections and fetch modes, prepared statements against SQL injection, transactions, foreign keys, joins, repositories and the differences between SQLite and MySQL.",
+        "sections": [
+          {
+            "key": "m13-s1",
+            "title": "Databases with PDO",
+            "description": "PDO, prepared statements, transactions and repositories with runnable SQLite examples.",
+            "lessons": [
+              {
+                "key": "m13-l01",
+                "title": "Connecting with PDO and Running Queries",
+                "type": "text",
+                "bodyFile": "lessons/m13/l01-connecting-with-pdo-and-running-queries.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.pdo.php",
+                    "title": "PHP Data Objects (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.connections.php",
+                    "title": "Connections and connection management (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.pdo-sqlite.php",
+                    "title": "SQLite PDO driver (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.pdo-mysql.php",
+                    "title": "MySQL PDO driver (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=kEW6f7Pilc4",
+                    "title": "Video: PDO Crash Course (PHP) (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l02",
+                "title": "Prepared Statements and SQL Injection",
+                "type": "text",
+                "bodyFile": "lessons/m13/l02-prepared-statements-and-sql-injection.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+                    "title": "Prepared statements and stored procedures (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+                    "title": "SQL Injection Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.pdo.php",
+                    "title": "PHP Data Objects (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m13-l03",
+                "title": "Transactions, Repositories and Working with MySQL",
+                "type": "text",
+                "bodyFile": "lessons/m13/l03-transactions-repositories-and-working-with-mysql.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.transactions.php",
+                    "title": "Transactions and auto-commit (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.pdo-sqlite.php",
+                    "title": "SQLite PDO driver (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/ref.pdo-mysql.php",
+                    "title": "MySQL PDO driver (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m13-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m13-l04",
+                "title": "Practice: PDO and Database Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m13/l04-practice-pdo-and-database-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m13-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m13-l05",
+                "title": "Quiz: PDO, Prepared Statements and Transactions",
+                "type": "text",
+                "bodyFile": "lessons/m13/l05-quiz-pdo-prepared-statements-and-transactions.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m13-l06",
+                "title": "Assignment: Bookstore Data Layer",
+                "type": "text",
+                "bodyFile": "lessons/m13/l06-assignment-bookstore-data-layer.md",
+                "durationMinutes": 60,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m13-source-code.txt",
+                    "title": "Module 13 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m14",
+        "title": "Authentication and Web Security",
+        "description": "Store passwords safely, log users in and keep them logged in, decide what each user may do, and defend PHP applications against XSS, CSRF, SQL injection, unsafe uploads and misconfiguration.",
+        "sections": [
+          {
+            "key": "m14-s1",
+            "title": "Authentication and Security Concepts",
+            "description": "Password hashing, login, sessions, authorisation, XSS, CSRF, SQL injection and secure configuration.",
+            "lessons": [
+              {
+                "key": "m14-l01",
+                "title": "Password Hashing and a Secure Login Service",
+                "type": "text",
+                "bodyFile": "lessons/m14/l01-password-hashing-and-a-secure-login-service.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.password-hash.php",
+                    "title": "password_hash (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.password-verify.php",
+                    "title": "password_verify (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+                    "title": "Password Storage Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l02",
+                "title": "Sessions, Remember-Me Tokens and Authorisation",
+                "type": "text",
+                "bodyFile": "lessons/m14/l02-sessions-remember-me-tokens-and-authorisation.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.session-regenerate-id.php",
+                    "title": "session_regenerate_id (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/session.security.php",
+                    "title": "Session security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+                    "title": "Session Management Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l03",
+                "title": "Preventing XSS and CSRF",
+                "type": "text",
+                "bodyFile": "lessons/m14/l03-preventing-xss-and-csrf.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.htmlspecialchars.php",
+                    "title": "htmlspecialchars (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+                    "title": "Cross Site Scripting Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+                    "title": "Cross-Site Request Forgery Prevention Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m14-l04",
+                "title": "SQL Injection, Validation and Secure Configuration",
+                "type": "text",
+                "bodyFile": "lessons/m14/l04-sql-injection-validation-and-secure-configuratio.md",
+                "durationMinutes": 55,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+                    "title": "SQL Injection Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+                    "title": "Prepared statements and stored procedures (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.filter-var.php",
+                    "title": "filter_var (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m14-l05",
+                "title": "Authentication and Security Practice Lab",
+                "type": "text",
+                "bodyFile": "lessons/m14/l05-authentication-and-security-practice-lab.md",
+                "durationMinutes": 75,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+                    "title": "Password Storage Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.random-bytes.php",
+                    "title": "random_bytes (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m14-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m14-l06",
+                "title": "Authentication and Security Quiz",
+                "type": "text",
+                "bodyFile": "lessons/m14/l06-authentication-and-security-quiz.md",
+                "durationMinutes": 25,
+                "resources": []
+              },
+              {
+                "key": "m14-l07",
+                "title": "Authentication and Security Assignment: Secure Guestbook",
+                "type": "text",
+                "bodyFile": "lessons/m14/l07-authentication-and-security-assignment-secure-gu.md",
+                "durationMinutes": 120,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m14-source-code.txt",
+                    "title": "Module 14 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m15",
+        "title": "REST APIs and HTTP Status Codes",
+        "description": "HTTP methods and status codes, resource-oriented design, a front controller and router, validation and uniform errors, pagination, bearer authentication, CORS and rate limiting.",
+        "sections": [
+          {
+            "key": "m15-s1",
+            "title": "REST API design",
+            "description": "HTTP semantics, routing, JSON handlers and API security with runnable examples.",
+            "lessons": [
+              {
+                "key": "m15-l01",
+                "title": "REST and HTTP: Methods, Status Codes and Headers",
+                "type": "text",
+                "bodyFile": "lessons/m15/l01-rest-and-http-methods-status-codes-and-headers.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+                    "title": "HTTP request methods (MDN)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+                    "title": "HTTP response status codes (MDN)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=Q-BpqyOT3a8",
+                    "title": "Video: What Is A RESTful API? Explanation of REST & HTTP (Traversy Media)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+                    "title": "REST Security Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l02",
+                "title": "Building a REST API: Front Controller, Router and JSON Handlers",
+                "type": "text",
+                "bodyFile": "lessons/m15/l02-building-a-rest-api-front-controller-router-and-.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.header.php",
+                    "title": "header (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.json.php",
+                    "title": "JSON (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=OEWXbpUMODk",
+                    "title": "Video: PHP REST API From Scratch [1] - Database & Read (Traversy Media)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+                    "title": "HTTP response status codes (MDN)"
+                  }
+                ]
+              },
+              {
+                "key": "m15-l03",
+                "title": "API Design in Practice: Pagination, Authentication, CORS and Limits",
+                "type": "text",
+                "bodyFile": "lessons/m15/l03-api-design-in-practice-pagination-authentication.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+                    "title": "REST Security Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+                    "title": "HTTP response status codes (MDN)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.random-bytes.php",
+                    "title": "random_bytes (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.hash-equals.php",
+                    "title": "hash_equals (PHP Manual)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m15-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m15-l04",
+                "title": "Practice: REST API Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m15/l04-practice-rest-api-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m15-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m15-l05",
+                "title": "Quiz: REST APIs and HTTP",
+                "type": "text",
+                "bodyFile": "lessons/m15/l05-quiz-rest-apis-and-http.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m15-l06",
+                "title": "Assignment: Library REST API",
+                "type": "text",
+                "bodyFile": "lessons/m15/l06-assignment-library-rest-api.md",
+                "durationMinutes": 70,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m15-source-code.txt",
+                    "title": "Module 15 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m16",
+        "title": "Composer, Namespaces, PSR-4 and MVC",
+        "description": "Namespaces and autoloading, Composer and composer.json, PSR-4 mapping, and structuring a project with models, views, controllers and dependency injection.",
+        "sections": [
+          {
+            "key": "m16-s1",
+            "title": "Project structure with Composer and MVC",
+            "description": "Namespaces, autoloading, Composer and a small MVC application you can run.",
+            "lessons": [
+              {
+                "key": "m16-l01",
+                "title": "Namespaces and Autoloading",
+                "type": "text",
+                "bodyFile": "lessons/m16/l01-namespaces-and-autoloading.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.namespaces.php",
+                    "title": "Namespaces (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.autoload.php",
+                    "title": "Autoloading classes (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.spl-autoload-register.php",
+                    "title": "spl_autoload_register (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php-fig.org/psr/psr-4/",
+                    "title": "PSR-4: Autoloader (PHP-FIG)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l02",
+                "title": "Composer: Dependencies, composer.json and PSR-4 Autoloading",
+                "type": "text",
+                "bodyFile": "lessons/m16/l02-composer-dependencies-composer-json-and-psr-4-au.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://getcomposer.org/doc/00-intro.md",
+                    "title": "Introduction (Composer documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://getcomposer.org/doc/01-basic-usage.md",
+                    "title": "Basic usage (Composer documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php-fig.org/psr/psr-4/",
+                    "title": "PSR-4: Autoloader (PHP-FIG)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=BUCiSSyIGGU",
+                    "title": "Video: PHP For Beginners | 3+ Hour Crash Course (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m16-l03",
+                "title": "MVC: Models, Views, Controllers and a Front Controller",
+                "type": "text",
+                "bodyFile": "lessons/m16/l03-mvc-models-views-controllers-and-a-front-control.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.oop5.php",
+                    "title": "Classes and Objects (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.namespaces.php",
+                    "title": "Namespaces (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+                    "title": "Cross Site Scripting Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=FhbP6bF21Cs",
+                    "title": "Video: PHP Front To Back [Part 20] - OOP (Traversy Media)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m16-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m16-l04",
+                "title": "Practice: Namespaces, Composer and MVC Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m16/l04-practice-namespaces-composer-and-mvc-exercises.md",
+                "durationMinutes": 55,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m16-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m16-l05",
+                "title": "Quiz: Namespaces, Composer and MVC",
+                "type": "text",
+                "bodyFile": "lessons/m16/l05-quiz-namespaces-composer-and-mvc.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m16-l06",
+                "title": "Assignment: Restructure a Script into a Composer MVC Project",
+                "type": "text",
+                "bodyFile": "lessons/m16/l06-assignment-restructure-a-script-into-a-composer-.md",
+                "durationMinutes": 75,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m16-source-code.txt",
+                    "title": "Module 16 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m17",
+        "title": "Real-World Capstone Project",
+        "description": "Plan, design and build a helpdesk ticket system: requirements and data model, migrations, repositories and services with transactions, HTTP layer, authentication, CSRF protection and tests.",
+        "sections": [
+          {
+            "key": "m17-s1",
+            "title": "Capstone design and implementation",
+            "description": "Requirements, data model, services, HTTP layer, security and tests for a complete application.",
+            "lessons": [
+              {
+                "key": "m17-l01",
+                "title": "Capstone Planning: Requirements, Data Model and Architecture",
+                "type": "text",
+                "bodyFile": "lessons/m17/l01-capstone-planning-requirements-data-model-and-ar.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/book.pdo.php",
+                    "title": "PHP Data Objects (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/language.enumerations.php",
+                    "title": "Enumerations (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.transactions.php",
+                    "title": "Transactions and auto-commit (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=kEW6f7Pilc4",
+                    "title": "Video: PDO Crash Course (PHP) (Traversy Media)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l02",
+                "title": "Capstone Core: Repositories, Services and Transactions",
+                "type": "text",
+                "bodyFile": "lessons/m17/l02-capstone-core-repositories-services-and-transact.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.transactions.php",
+                    "title": "Transactions and auto-commit (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.password-hash.php",
+                    "title": "password_hash (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+                    "title": "Prepared statements and stored procedures (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/class.exception.php",
+                    "title": "Exception class (PHP Manual)"
+                  }
+                ]
+              },
+              {
+                "key": "m17-l03",
+                "title": "Capstone Delivery: HTTP Layer, Authorisation, Security and Tests",
+                "type": "text",
+                "bodyFile": "lessons/m17/l03-capstone-delivery-http-layer-authorisation-secur.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/function.session-regenerate-id.php",
+                    "title": "session_regenerate_id (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+                    "title": "Cross-Site Request Forgery Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://phpunit.de/",
+                    "title": "PHPUnit"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=OEWXbpUMODk",
+                    "title": "Video: PHP REST API From Scratch [1] - Database & Read (Traversy Media)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m17-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m17-l04",
+                "title": "Practice: Extending the Capstone",
+                "type": "text",
+                "bodyFile": "lessons/m17/l04-practice-extending-the-capstone.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m17-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m17-l05",
+                "title": "Quiz: Planning and Building a Real Project",
+                "type": "text",
+                "bodyFile": "lessons/m17/l05-quiz-planning-and-building-a-real-project.md",
+                "durationMinutes": 20,
+                "resources": []
+              },
+              {
+                "key": "m17-l06",
+                "title": "Capstone Project: Helpdesk Ticket System",
+                "type": "text",
+                "bodyFile": "lessons/m17/l06-capstone-project-helpdesk-ticket-system.md",
+                "durationMinutes": 120,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m17-source-code.txt",
+                    "title": "Module 17 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "m18",
+        "title": "Security Review and Final Assessment",
+        "description": "Systematic security review, hardening and deployment, testing and code quality, and the final assessment covering the whole course.",
+        "sections": [
+          {
+            "key": "m18-s1",
+            "title": "Security review and hardening",
+            "description": "Finding and fixing vulnerabilities, secure configuration, logging, testing and next steps.",
+            "lessons": [
+              {
+                "key": "m18-l01",
+                "title": "Security Review: Finding and Fixing Common Vulnerabilities",
+                "type": "text",
+                "bodyFile": "lessons/m18/l01-security-review-finding-and-fixing-common-vulner.md",
+                "durationMinutes": 50,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/security.php",
+                    "title": "Security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+                    "title": "SQL Injection Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+                    "title": "Cross Site Scripting Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+                    "title": "Cross-Site Request Forgery Prevention Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+                    "title": "Password Storage Cheat Sheet (OWASP)"
+                  }
+                ]
+              },
+              {
+                "key": "m18-l02",
+                "title": "Hardening and Deployment: Configuration, Headers, Secrets and Logging",
+                "type": "text",
+                "bodyFile": "lessons/m18/l02-hardening-and-deployment-configuration-headers-s.md",
+                "durationMinutes": 45,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/security.php",
+                    "title": "Security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php.net/manual/en/session.security.php",
+                    "title": "Session security (PHP Manual)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+                    "title": "Session Management Cheat Sheet (OWASP)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://getcomposer.org/doc/01-basic-usage.md",
+                    "title": "Basic usage (Composer documentation)"
+                  }
+                ]
+              },
+              {
+                "key": "m18-l03",
+                "title": "Testing, Code Quality and Your Next Steps",
+                "type": "text",
+                "bodyFile": "lessons/m18/l03-testing-code-quality-and-your-next-steps.md",
+                "durationMinutes": 40,
+                "resources": [
+                  {
+                    "kind": "link",
+                    "url": "https://phpunit.de/",
+                    "title": "PHPUnit"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.php-fig.org/psr/psr-12/",
+                    "title": "PSR-12: Extended Coding Style (PHP-FIG)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://getcomposer.org/doc/00-intro.md",
+                    "title": "Introduction (Composer documentation)"
+                  },
+                  {
+                    "kind": "link",
+                    "url": "https://www.youtube.com/watch?v=BUCiSSyIGGU",
+                    "title": "Video: PHP For Beginners | 3+ Hour Crash Course (Traversy Media)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "key": "m18-s2",
+            "title": "Practice",
+            "description": "Graded exercises with debugging tasks and solutions.",
+            "lessons": [
+              {
+                "key": "m18-l04",
+                "title": "Practice: Security Review Exercises",
+                "type": "text",
+                "bodyFile": "lessons/m18/l04-practice-security-review-exercises.md",
+                "durationMinutes": 60,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "key": "m18-s3",
+            "title": "Assessment",
+            "description": "Knowledge check and a graded assignment.",
+            "lessons": [
+              {
+                "key": "m18-l05",
+                "title": "Final Assessment: PHP Programming",
+                "type": "text",
+                "bodyFile": "lessons/m18/l05-final-assessment-php-programming.md",
+                "durationMinutes": 60,
+                "resources": []
+              },
+              {
+                "key": "m18-l06",
+                "title": "Assignment: Security Audit and Remediation",
+                "type": "text",
+                "bodyFile": "lessons/m18/l06-assignment-security-audit-and-remediation.md",
+                "durationMinutes": 90,
+                "resources": [
+                  {
+                    "kind": "file",
+                    "path": "files/code/m18-source-code.txt",
+                    "title": "Module 18 source code (all examples)",
+                    "downloadable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

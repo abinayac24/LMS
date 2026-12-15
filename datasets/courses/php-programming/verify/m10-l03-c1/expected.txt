@@ -1,0 +1,3 @@
+Order 1: net 10.00 gross 12.00 (new)
+Order 2: net 25.50 gross 30.60 (paid)
+Orders created: 2

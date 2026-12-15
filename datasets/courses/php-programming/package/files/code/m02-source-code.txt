@@ -1,0 +1,292 @@
+PHP-101 PHP Programming - Module 2: Variables, Data Types and Operators
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Variables and their types [m02-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$name = "Asha";
+$age = 21;
+$height = 1.68;
+$isStudent = true;
+$nickname = null;
+
+echo "Name: $name\n";
+echo "Age next year: " . ($age + 1) . "\n";
+var_dump($age);
+var_dump($height);
+var_dump($isStudent);
+var_dump($nickname);
+var_dump($name);
+echo gettype($height), "\n";
+echo get_debug_type($height), "\n";
+
+=== Single quotes, double quotes and braces [m02-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+$item = "coffee";
+$price = 3.5;
+$qty = 3;
+
+echo 'Single: $item costs $price\n', "\n";
+echo "Double: $item costs $price\n";
+echo "Braces: {$item}s are popular\n";
+
+$total = $qty * $price;
+echo "Total for $qty: $total\n";
+echo "Escaped dollar: \$total\n";
+
+=== Automatic conversion and casts [m02-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+var_dump("5" + 3);
+var_dump("2.5" * 2);
+var_dump(10 / 4);
+var_dump(10 / 5);
+var_dump(intdiv(10, 4));
+var_dump("10" . 5);
+var_dump((int) "42abc");
+var_dump((int) 9.99);
+var_dump((bool) "0");
+var_dump((bool) "0.0");
+var_dump((bool) []);
+var_dump((string) false);
+var_dump(0.1 + 0.2 == 0.3);
+var_dump(abs((0.1 + 0.2) - 0.3) < 0.000001);
+
+=== strict_types and TypeError [m02-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+function double(int $n): int
+{
+    return $n * 2;
+}
+
+echo double(21), "\n";
+
+try {
+    echo double("21"), "\n";
+} catch (TypeError $e) {
+    $message = strstr($e->getMessage(), ', called', true);
+    echo "TypeError: ", $message, "\n";
+}
+
+echo double((int) "21"), "\n";
+
+=== Constants and integer limits [m02-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+const APP_NAME = "Library";
+define("MAX_LOANS", 5);
+
+echo APP_NAME, " allows ", MAX_LOANS, " loans\n";
+echo "PHP major version: ", PHP_MAJOR_VERSION, "\n";
+echo "Integer size: ", PHP_INT_SIZE, " bytes\n";
+echo "Largest int: ", PHP_INT_MAX, "\n";
+var_dump(PHP_INT_MAX + 1);
+var_dump(defined("MAX_LOANS"));
+var_dump(defined("MIN_LOANS"));
+
+=== Arithmetic and assignment operators [m02-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+$a = 17;
+$b = 5;
+echo "$a + $b = ", $a + $b, "\n";
+echo "$a - $b = ", $a - $b, "\n";
+echo "$a * $b = ", $a * $b, "\n";
+echo "$a / $b = ", $a / $b, "\n";
+echo "$a % $b = ", $a % $b, "\n";
+echo "$a ** $b = ", $a ** $b, "\n";
+echo "intdiv($a, $b) = ", intdiv($a, $b), "\n";
+echo "-17 % 5 = ", -17 % 5, "\n";
+
+$count = 10;
+$count += 5;
+$count -= 3;
+$count *= 2;
+$count /= 4;
+echo "count = $count\n";
+
+$message = "Hi";
+$message .= " there";
+echo $message, "\n";
+
+$i = 5;
+echo $i++, " then ", $i, "\n";
+echo ++$i, "\n";
+
+=== Comparison: loose, strict and spaceship [m02-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+var_dump(5 == "5");
+var_dump(5 === "5");
+var_dump(5 != "5");
+var_dump(5 !== "5");
+var_dump(0 == "a");
+var_dump("1" == "01");
+var_dump("abc" == "ABC");
+var_dump(null == false);
+var_dump(null === false);
+var_dump(1 <=> 2);
+var_dump("b" <=> "a");
+var_dump([1, 2] <=> [1, 2]);
+
+=== Logic, defaults and precedence [m02-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+$age = 20;
+$hasTicket = true;
+var_dump($age >= 18 && $hasTicket);
+var_dump(!$hasTicket || $age > 65);
+var_dump(true xor true);
+
+$stock = 0;
+echo $stock > 0 ? "In stock" : "Sold out", "\n";
+
+$settings = ["theme" => "dark", "pageSize" => 0];
+$theme = $settings["theme"] ?? "light";
+$lang = $settings["lang"] ?? "en";
+echo "$theme $lang\n";
+echo "pageSize with ?: ", $settings["pageSize"] ?: 20, "\n";
+echo "pageSize with ?? ", $settings["pageSize"] ?? 20, "\n";
+
+$settings["lang"] ??= "fr";
+$settings["theme"] ??= "light";
+echo $settings["lang"], " ", $settings["theme"], "\n";
+
+echo 2 + 3 * 4 ** 2, "\n";
+echo (2 + 3) * 4, "\n";
+echo 2 ** 3 ** 2, "\n";
+
+$ok = false or true;
+var_dump($ok);
+$ok = (false || true);
+var_dump($ok);
+
+=== Solution 1: temperature converter [m02-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+$celsius = 25;
+$fahrenheit = $celsius * 9 / 5 + 32;
+$kelvin = $celsius + 273.15;
+
+echo "$celsius C = $fahrenheit F\n";
+echo "$celsius C = $kelvin K\n";
+
+=== Solution 2: type report [m02-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+$quantity = "12";
+$unitPrice = 2.5;
+$inStock = "0";
+$discount = null;
+
+echo get_debug_type($quantity), " ", get_debug_type($unitPrice), " ",
+    get_debug_type($inStock), " ", get_debug_type($discount), "\n";
+
+$qty = (int) $quantity;
+$total = $qty * $unitPrice;
+$available = (bool) $inStock;
+$appliedDiscount = $discount ?? 0;
+
+echo "Quantity as int: $qty\n";
+echo "Total: $total\n";
+echo "In stock: ", $available ? "yes" : "no", "\n";
+echo "Discount: $appliedDiscount\n";
+
+=== Solution 3: time breakdown [m02-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+$seconds = 100000;
+$days = intdiv($seconds, 86400);
+$rest = $seconds % 86400;
+$hours = intdiv($rest, 3600);
+$rest %= 3600;
+$minutes = intdiv($rest, 60);
+$secs = $rest % 60;
+
+echo "$seconds seconds = $days day(s), $hours hour(s), $minutes minute(s), $secs second(s)\n";
+
+=== Solution 4: the fixed total [m02-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+$price = 19.99;
+$quantity = (int) "3";
+if ($quantity === 3) {
+    echo "Three items\n";
+}
+$total = $price * $quantity;
+echo "Total: $total\n";
+
+=== Solution 5: invoice line [m02-l04-c5]  ===
+<?php
+declare(strict_types=1);
+
+const DISCOUNT_RATE = 0.10;
+const TAX_RATE = 0.18;
+
+$unitPrice = 249.50;
+$quantity = 3;
+
+$subtotal = $unitPrice * $quantity;
+$discount = $subtotal * DISCOUNT_RATE;
+$taxable = $subtotal - $discount;
+$tax = $taxable * TAX_RATE;
+$total = $taxable + $tax;
+
+echo "Subtotal: ", number_format($subtotal, 2), "\n";
+echo "Discount: -", number_format($discount, 2), "\n";
+echo "Taxable:  ", number_format($taxable, 2), "\n";
+echo "Tax 18%:  ", number_format($tax, 2), "\n";
+echo "Total:    ", number_format($total, 2), "\n";
+
+=== cart.php [m02-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+const TAX_RATE = 0.08;
+const FREE_SHIPPING_THRESHOLD = 50.0;
+const SHIPPING_FEE = 4.99;
+
+$item1Name = "Notebook";
+$item1Price = 3.25;
+$item1Qty = 4;
+$item2Name = "Pen";
+$item2Price = 1.10;
+$item2Qty = 10;
+$item3Name = "Backpack";
+$item3Price = 24.90;
+$item3Qty = 1;
+$order = ["coupon" => 5.0];
+
+$line1 = $item1Price * $item1Qty;
+$line2 = $item2Price * $item2Qty;
+$line3 = $item3Price * $item3Qty;
+$subtotal = $line1 + $line2 + $line3;
+
+$coupon = $order["coupon"] ?? 0.0;
+$taxable = $subtotal - $coupon;
+$tax = round($taxable * TAX_RATE, 2);
+$shipping = $subtotal >= FREE_SHIPPING_THRESHOLD ? 0.0 : SHIPPING_FEE;
+$total = $taxable + $tax + $shipping;
+
+printf("%-10s %3d x %7.2f = %8.2f\n", $item1Name, $item1Qty, $item1Price, $line1);
+printf("%-10s %3d x %7.2f = %8.2f\n", $item2Name, $item2Qty, $item2Price, $line2);
+printf("%-10s %3d x %7.2f = %8.2f\n", $item3Name, $item3Qty, $item3Price, $line3);
+printf("%-26s %8.2f\n", "Subtotal:", $subtotal);
+printf("%-26s %8.2f\n", "Coupon:", -$coupon);
+printf("%-26s %8.2f\n", "Tax (8%):", $tax);
+printf("%-26s %8.2f\n", "Shipping:", $shipping);
+printf("%-26s %8.2f\n", "Total:", $total);

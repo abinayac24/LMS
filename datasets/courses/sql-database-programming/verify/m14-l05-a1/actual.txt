@@ -1,0 +1,8 @@
+ appt_id |  doctor   |  specialty  | patient | appt_date  | slot_code | total_cents | cancelled 
+---------+-----------+-------------+---------+------------+-----------+-------------+-----------
+       1 | Dr. Mehta | Cardiology  | Asha    | 2026-12-15 | 09:00     |        5500 | t
+       2 | Dr. Mehta | Cardiology  | Bilal   | 2026-12-15 | 09:00     |        5500 | f
+       3 | Dr. Lin   | Dermatology | Asha    | 2026-12-15 | 10:00     |        4400 | f
+(3 rows)
+
+

@@ -1,0 +1,11 @@
+PASS injection string finds nothing
+PASS literal percent is matched, not a wildcard
+PASS XSS is encoded
+PASS GET delete refused
+PASS missing CSRF token refused
+PASS foreign note looks missing
+PASS own note deleted
+PASS weak password refused
+PASS password stored hashed
+PASS include path is allow-listed
+passed: 10, failed: 0

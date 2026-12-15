@@ -1,0 +1,9 @@
+Error: Mark 105 is outside 0..100
+Error: Unknown roll number R09
+Error: Roll number R01 is already enrolled
+Report for PHP-101
+R01  Amara     86.5  A
+R02  Bilal     67.0  C
+R03  Chen      51.5  C
+Class average: 68.3
+Top student: Amara

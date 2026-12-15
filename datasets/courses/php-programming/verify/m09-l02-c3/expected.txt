@@ -1,0 +1,4 @@
+name,comment
+Meera,Great!
+"'=HYPERLINK(""http://evil.example"",""click"")","'+1 555 0100"
+'@SUM(A1:A9),note

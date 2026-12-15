@@ -1,0 +1,188 @@
+CS-101 C# Programming - Module 7: Object-Oriented Programming: Classes, Properties and Records
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Encapsulated BankAccount with init/private-set properties and invariants [m07-l01-c1]  ===
+var acct = new BankAccount("Asha", 500m);
+acct.Deposit(250m);
+Console.WriteLine($"Withdraw 900 ok? {acct.Withdraw(900m)}");
+Console.WriteLine($"Withdraw 120 ok? {acct.Withdraw(120m)}");
+Console.WriteLine($"{acct.Owner}: {acct.Balance:F2}, TxCount={acct.Transactions.Count}");
+
+class BankAccount
+{
+    private readonly List<string> _tx = [];
+    public string Owner { get; }
+    public decimal Balance { get; private set; }
+    public IReadOnlyList<string> Transactions => _tx;
+
+    public BankAccount(string owner, decimal initialBalance = 0m)
+    {
+        if (string.IsNullOrWhiteSpace(owner)) throw new ArgumentException("Owner required");
+        if (initialBalance < 0m) throw new ArgumentOutOfRangeException(nameof(initialBalance));
+        Owner = owner.Trim();
+        Balance = initialBalance;
+    }
+
+    public bool Deposit(decimal amount)
+    {
+        if (amount <= 0m) return false;
+        Balance += amount;
+        _tx.Add($"+{amount:F2}");
+        return true;
+    }
+
+    public bool Withdraw(decimal amount)
+    {
+        if (amount <= 0m || amount > Balance) return false;
+        Balance -= amount;
+        _tx.Add($"-{amount:F2}");
+        return true;
+    }
+}
+
+=== record value equality, ToString and non-destructive with expressions [m07-l02-c1]  ===
+var b1 = new Book("978-01", "CLR via C#", 2012);
+var b2 = new Book("978-01", "CLR via C#", 2012);
+var b3 = b1 with { Year = 2024 };
+
+Console.WriteLine($"b1 == b2: {b1 == b2}");
+Console.WriteLine($"ReferenceEquals(b1, b2): {ReferenceEquals(b1, b2)}");
+Console.WriteLine(b1);
+Console.WriteLine(b3);
+
+// Class still uses reference equality by default
+var p1 = new MutablePoint(1, 2);
+var p2 = new MutablePoint(1, 2);
+Console.WriteLine($"Class == : {p1 == p2}");
+
+public record Book(string Isbn, string Title, int Year);
+public class MutablePoint(int x, int y) { public int X { get; set; } = x; public int Y { get; set; } = y; }
+
+=== Solutions 1, 2, 3 & 5: Rectangle, OrderLine, Playlist and Money record struct [m07-l03-c1]  ===
+var rect = new Rectangle(3.5, 4.0);
+Console.WriteLine($"Ex1: Area={rect.Area:F2}, Perim={rect.Perimeter:F2}");
+
+var l1 = new OrderLine("KB-1", 2, 75.00m);
+var l2 = l1 with { Qty = 3 };
+Console.WriteLine($"Ex2: l1={l1.LineTotal:F2}, l2={l2.LineTotal:F2}");
+
+var pl = new Playlist("Focus");
+pl.AddTrack("Track A");
+pl.AddTrack("Track A"); // duplicate ignored
+pl.AddTrack("Track B");
+Console.WriteLine($"Ex3: {pl.Title} ({pl.Tracks.Count}): {string.Join(", ", pl.Tracks)}");
+
+var m1 = new Money(1250, "USD");
+var m2 = new Money(750, "USD");
+Console.WriteLine($"Ex5: {m1.Add(m2)}");
+
+public class Rectangle(double width, double height)
+{
+    public double Width { get; } = width > 0 ? width : throw new ArgumentOutOfRangeException(nameof(width));
+    public double Height { get; } = height > 0 ? height : throw new ArgumentOutOfRangeException(nameof(height));
+    public double Area => Width * Height;
+    public double Perimeter => 2 * (Width + Height);
+}
+
+public record OrderLine(string Sku, int Qty, decimal UnitPrice)
+{
+    public decimal LineTotal => Qty * UnitPrice;
+}
+
+public class Playlist(string title)
+{
+    private readonly List<string> _tracks = [];
+    public string Title { get; } = title;
+    public IReadOnlyList<string> Tracks => _tracks;
+    public bool AddTrack(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || _tracks.Contains(name, StringComparer.OrdinalIgnoreCase)) return false;
+        _tracks.Add(name.Trim());
+        return true;
+    }
+}
+
+public readonly record struct Money(long Cents, string Currency)
+{
+    public Money Add(Money other)
+        => Currency == other.Currency
+            ? new Money(Cents + other.Cents, Currency)
+            : throw new InvalidOperationException($"Currency mismatch: {Currency} vs {other.Currency}");
+    public override string ToString() => $"{Currency} {Cents / 100m:F2}";
+}
+
+=== Library catalog reference solution [m07-l05-a1]  ===
+var lib = new LibraryCatalog();
+Console.WriteLine($"Add 978-01: {lib.AddBook("978-01", "C# in Depth")}");
+Console.WriteLine($"Add 978-02: {lib.AddBook("978-02", "CLR via C#")}");
+Console.WriteLine($"Dup 978-01: {lib.AddBook("978-01", "Duplicate")}");
+
+Console.WriteLine($"Borrow 978-01 (Asha): {lib.Borrow("978-01", "Asha")}");
+Console.WriteLine($"Borrow 978-01 again: {lib.Borrow("978-01", "Bilal")}");
+Console.WriteLine($"Available: {lib.AvailableCount}");
+
+Console.WriteLine($"Return 978-01: {lib.Return("978-01")}");
+Console.WriteLine($"Available after return: {lib.AvailableCount}");
+foreach (var r in lib.Receipts) Console.WriteLine(r);
+
+public record LoanReceipt(string Isbn, string Member, bool Returned);
+
+public class BookItem
+{
+    public string Isbn { get; }
+    public string Title { get; }
+    public bool IsAvailable { get; private set; } = true;
+
+    public BookItem(string isbn, string title)
+    {
+        if (string.IsNullOrWhiteSpace(isbn)) throw new ArgumentException("ISBN required");
+        if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Title required");
+        Isbn = isbn.Trim();
+        Title = title.Trim();
+    }
+
+    public bool Checkout()
+    {
+        if (!IsAvailable) return false;
+        IsAvailable = false;
+        return true;
+    }
+
+    public bool ReturnBook()
+    {
+        if (IsAvailable) return false;
+        IsAvailable = true;
+        return true;
+    }
+}
+
+public class LibraryCatalog
+{
+    private readonly Dictionary<string, BookItem> _books = new(StringComparer.OrdinalIgnoreCase);
+    private readonly List<LoanReceipt> _receipts = [];
+    public IReadOnlyList<LoanReceipt> Receipts => _receipts;
+    public int AvailableCount => _books.Values.Count(b => b.IsAvailable);
+
+    public bool AddBook(string isbn, string title)
+    {
+        if (_books.ContainsKey(isbn.Trim())) return false;
+        var b = new BookItem(isbn, title);
+        _books[b.Isbn] = b;
+        return true;
+    }
+
+    public bool Borrow(string isbn, string member)
+    {
+        if (!_books.TryGetValue(isbn, out var book) || !book.Checkout()) return false;
+        _receipts.Add(new LoanReceipt(book.Isbn, member, false));
+        return true;
+    }
+
+    public bool Return(string isbn)
+    {
+        if (!_books.TryGetValue(isbn, out var book) || !book.ReturnBook()) return false;
+        int idx = _receipts.FindLastIndex(r => r.Isbn.Equals(book.Isbn, StringComparison.OrdinalIgnoreCase) && !r.Returned);
+        if (idx >= 0) _receipts[idx] = _receipts[idx] with { Returned = true };
+        return true;
+    }
+}

@@ -1,0 +1,4 @@
+card: pay 1020.00 (fee 20.00)
+card: invalid details
+upi: pay 1000.00 (fee 0.00)
+cod: pay 1040.00 (fee 40.00)

@@ -1,0 +1,20 @@
+register lena: 201 registered
+register omar (moderator): 201 registered
+register lena again: 409 name taken
+register bad name: 422 invalid name
+lena wrong password: 401 invalid name or password
+lena login: 200 logged in
+omar login: 200 logged in
+lena posts: 201 message #1
+omar posts: 201 message #2
+forged post (no token): 403 forbidden
+empty post: 422 message must be 1-500 characters
+lena deletes #2: 403 not your message
+lena uses omar token: 403 forbidden
+omar deletes #9: 404 not found
+omar deletes #1: 200 deleted
+lena posts again: 201 message #3
+<ul>
+  <li>#2 <strong>omar</strong>: Meeting on Friday, don&#039;t forget.</li>
+  <li>#3 <strong>lena</strong>: Sorry, plain text only now.</li>
+</ul>

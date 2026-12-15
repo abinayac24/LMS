@@ -1,0 +1,4 @@
+Asha   2 orders, 120.50
+Ravi   1 orders, 20.00
+Meera  0 orders, 0.00
+blocked: SQLSTATE[23000]: Integrity constraint violation: 19 FOREIGN KEY constraint failed

@@ -1,0 +1,6 @@
+result: 2.5
+finished 10 / 4
+caught: Divisor must not be zero
+finished 1 / 0
+DivisionByZeroError: Division by zero
+ArgumentCountError: strlen() expects exactly 1 argument, 0 given

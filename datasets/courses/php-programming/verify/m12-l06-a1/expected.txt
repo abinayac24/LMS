@@ -1,0 +1,6 @@
+Order 1 confirmed: 4 x PEN = 6.00 (attempt 1)
+FAILED OutOfStock: Out of stock: BOOK (only 2 left)
+Order 3 confirmed: 1 x BOOK = 12.00 (attempt 2)
+FAILED PaymentDeclined: Gateway timeout for order 4
+FAILED InvalidOrder: Order 5 is incomplete or invalid
+stock: {"PEN":6,"BOOK":1}

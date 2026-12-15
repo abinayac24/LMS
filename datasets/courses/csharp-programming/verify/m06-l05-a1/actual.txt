@@ -1,0 +1,8 @@
+=== Log Summary ===
+  ERROR : 2
+  INFO  : 1
+  WARN  : 1
+Avg latency: 165.75 ms
+Errors:
+  - user=[email] db timeout
+  - payment failed for [email]

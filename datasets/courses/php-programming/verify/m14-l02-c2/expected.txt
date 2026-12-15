@@ -1,0 +1,4 @@
+Vic  viewer  post.read=yes post.create=no post.delete=no edit#10=no edit#11=no
+Ana  author  post.read=yes post.create=yes post.delete=no edit#10=yes edit#11=no
+Eli  editor  post.read=yes post.create=yes post.delete=yes edit#10=yes edit#11=yes
+Gus  guest   post.read=no post.create=no post.delete=no edit#10=no edit#11=no

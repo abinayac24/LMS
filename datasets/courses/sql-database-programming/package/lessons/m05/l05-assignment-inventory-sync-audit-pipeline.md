@@ -6,7 +6,7 @@
 
 ## Design notes and edge cases
 
-Build `stock` and `incoming_shipment` tables. Upsert incoming shipments so existing SKUs increment `qty` and update `unit_cents` only when changed, mark zero-quantity discontinued items for archival using `DELETE ... RETURNING` into `discontinued_stock`, and print the final active and discontinued inventory tables sorted cleanly by SKU.
+Build `stock` and `incoming_shipment` tables. Upsert incoming shipments so existing SKUs increment `qty` and update `unit_cents` only when changed, mark zero-quantity discontinued items for archival using `DELETE ... RETURNING` into `discontinued_stock`, and print the final active and discontinued inventory tables sorted cleanly by SKU so automated verification stays deterministic.
 
 ## Assignment: Inventory sync and archival
 

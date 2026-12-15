@@ -20,7 +20,7 @@ By the end of this lesson you will be able to:
 
 ## Real-world application and common mistakes
 
-Finance dashboards, cohort analytics, and inventory rollups depend on `GROUP BY` + `HAVING` + `ROLLUP`. Never put a row-level filter like `WHERE region = 'North'` into `HAVING region = 'North'` — putting it in `WHERE` discards irrelevant rows early before grouping work begins! Note also that `GROUP BY` treats all `NULL` values in the grouping column as equal (putting all `NULL` rows into one single `NULL` bucket), and PostgreSQL supports `GROUPING SETS` and `CUBE` alongside `ROLLUP` when you need cross-tabbed subtotals across multiple dimensions in a single pass.
+Finance dashboards, cohort analytics, and inventory rollups depend on `GROUP BY` + `HAVING` + `ROLLUP`. Never put a row-level filter like `WHERE region = 'North'` into `HAVING region = 'North'` — putting it in `WHERE` discards irrelevant rows early before grouping work begins! Note also that `GROUP BY` treats all `NULL` values in the grouping column as equal (putting all `NULL` rows into one single `NULL` bucket), and PostgreSQL supports `GROUPING SETS` and `CUBE` alongside `ROLLUP` when you need cross-tabbed subtotals across multiple dimensions in a single pass rather than unioning multiple `GROUP BY` queries manually across large tables.
 
 #### Example: GROUP BY, HAVING and ROLLUP subtotals
 

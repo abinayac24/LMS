@@ -1,0 +1,2 @@
+File name: events.csv | Extension: .csv
+Error rows: 1 -> ERROR,Timeout contacting cache
