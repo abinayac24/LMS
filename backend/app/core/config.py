@@ -94,7 +94,7 @@ class Settings(BaseSettings):
 
     # --- Object storage (logos, exports later). Development uses a local directory; production
     # uses an S3-compatible bucket through core/storage_s3.py (signed requests over httpx, no SDK).
-    storage_backend: Literal["local", "s3"] = "local"
+    storage_backend: Literal["local", "s3", "postgres"] = "local"  # postgres = chunked BYTEA (0035); off by default
     storage_local_root: str = "./var/storage"
     storage_s3_endpoint: str | None = None  # e.g. MinIO / R2; unset = AWS
     storage_s3_bucket: str | None = None
