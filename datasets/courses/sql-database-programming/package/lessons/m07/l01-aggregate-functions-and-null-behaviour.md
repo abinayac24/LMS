@@ -27,7 +27,7 @@ FROM orders;
 
 ## Dialect notes and common mistakes
 
-PostgreSQL and SQLite support `FILTER (WHERE ...)`; MySQL and SQL Server still require `CASE WHEN` inside `SUM`/`COUNT`. Remember also that `SUM(col)` returns `NULL` (not `0`) when zero non-null rows match, so wrap totals in `COALESCE(SUM(...), 0)`. Likewise, `AVG(col)` returns `NULL` on empty sets and ignores `NULL` inputs — if `NULL` means `0` in your domain (such as unapplied discounts), write `AVG(COALESCE(col, 0))` explicitly. For `STRING_AGG` and `ARRAY_AGG`, always include an `ORDER BY` inside the aggregate call (`STRING_AGG(name, ', ' ORDER BY name)`) so results stay reproducible across runs and platforms!
+PostgreSQL and SQLite support `FILTER (WHERE ...)`; MySQL and SQL Server still require `CASE WHEN` inside `SUM`/`COUNT`. Remember also that `SUM(col)` returns `NULL` (not `0`) when zero non-null rows match, so wrap totals in `COALESCE(SUM(...), 0)`. Likewise, `AVG(col)` returns `NULL` on empty sets and ignores `NULL` inputs — if `NULL` means `0` in your domain (such as unapplied discounts), write `AVG(COALESCE(col, 0))` explicitly. For `STRING_AGG` and `ARRAY_AGG`, always include an `ORDER BY` inside the aggregate call (`STRING_AGG(name, ', ' ORDER BY name)`) so results stay reproducible across runs and platforms without relying on physical heap scan order, which can change after row updates, concurrent inserts, or table vacuuming!
 
 #### Example: Aggregates, COUNT(*) vs COUNT(col), STRING_AGG and FILTER
 

@@ -1,0 +1,25 @@
+    plan    | month_start |  mrr  | prev_mrr | mom_delta | cum_mrr 
+------------+-------------+-------+----------+-----------+---------
+ Enterprise | 2026-10-01  | 20000 |          |           |   20000
+ Enterprise | 2026-11-01  | 25000 |    20000 |      5000 |   45000
+ Enterprise | 2026-12-01  | 30000 |    25000 |      5000 |   75000
+ Pro        | 2026-10-01  |  8000 |          |           |    8000
+ Pro        | 2026-11-01  |  5000 |     8000 |     -3000 |   13000
+ Pro        | 2026-12-01  |  9000 |     5000 |      4000 |   22000
+(6 rows)
+
+    plan    | customer | total_mrr 
+------------+----------+-----------
+ Enterprise | Delta    |     45000
+ Pro        | Acme     |     10000
+(2 rows)
+
+ step |               chain               
+------+-----------------------------------
+    0 | Free
+    1 | Free -> Pro
+    2 | Free -> Pro -> Team
+    3 | Free -> Pro -> Team -> Enterprise
+(4 rows)
+
+

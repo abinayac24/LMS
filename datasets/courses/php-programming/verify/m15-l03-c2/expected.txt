@@ -1,0 +1,5 @@
+401 Missing bearer token
+200 OK for asha
+403 Missing scope books:write
+401 Token expired
+401 Invalid token

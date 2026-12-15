@@ -1,0 +1,2 @@
+the: 3
+Longest word: quick (5 letters)

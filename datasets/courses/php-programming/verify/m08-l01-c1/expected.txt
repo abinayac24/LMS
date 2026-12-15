@@ -1,0 +1,7 @@
+Set-Cookie: theme=dark%20mode; Max-Age=2592000; Path=/; Secure; HttpOnly; SameSite=Lax
+Array
+(
+    [theme] => dark mode
+    [lang] => en
+    [empty] => 
+)

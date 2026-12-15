@@ -1,0 +1,5 @@
+App\Http\HomeController    => src/Http/HomeController.php
+App\Legacy\OldReport       => legacy/OldReport.php
+Monolog\Logger             => (another package / not mapped)
+runtime requirements: php, monolog/monolog
+dev tools: phpunit/phpunit

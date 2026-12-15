@@ -1,0 +1,5 @@
+Mean: 20, Empty: 0
+TryParsePositive('42'): True (42), ('-3'): False
+DigitSum(90417) = 21
+Palindrome 'radar': True, 'hello': False
+Search 18: 3, 9: -1

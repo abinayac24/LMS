@@ -1,0 +1,4 @@
+A: 200
+B: 412 {"error":"Resource changed, fetch it again"}
+no header: 428
+B after refetch: 200

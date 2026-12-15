@@ -1,0 +1,6 @@
+Asha  90
+Meera 90
+Ravi  75
+Zoya  75
+Kabir 60
+{"90":2,"75":2,"60":1}

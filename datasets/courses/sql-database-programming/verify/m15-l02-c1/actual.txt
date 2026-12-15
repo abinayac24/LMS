@@ -1,0 +1,10 @@
+ cid | name 
+-----+------
+   1 | Asha
+(1 row)
+
+ cid | name 
+-----+------
+(0 rows)
+
+

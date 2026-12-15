@@ -1,0 +1,9 @@
+Name           Email                      Phone         Status
+==============================================================
+Priya Nair     priya.nair@example.com     555-123-4567  OK
+John Smith     john.smith@example         555-987-6543  INVALID EMAIL
+Maria Garcia   maria@example.org          555-222-3333  OK
+Lee Wong       lee.wong@example.net       n/a           OK
+Omar Ali       omar@@example.com          555-444-1111  INVALID EMAIL
+==============================================================
+Valid: 3, invalid: 2

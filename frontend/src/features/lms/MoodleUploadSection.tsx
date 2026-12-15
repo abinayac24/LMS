@@ -96,18 +96,17 @@ export function MoodleUploadSection() {
   };
 
   return (
-    <section aria-labelledby="moodle-upload-h" data-testid="moodle-upload" className="space-y-4 rounded-lg border border-border p-4">
+    <section aria-labelledby="moodle-upload-h" data-testid="moodle-upload" className="space-y-3 rounded-md border border-border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id="moodle-upload-h" className="flex items-center gap-2 text-base font-semibold"><Upload className="size-4" aria-hidden /> Upload a Moodle backup</h3>
         <Badge variant={availability.variant} dot data-testid="moodle-availability">{availability.label}</Badge>
       </div>
 
-      <ol aria-label="How a Moodle backup becomes a course" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+      <ol aria-label="How a Moodle backup becomes a course" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-xs">
         {WORKFLOW.map((w, n) => (
-          <li key={w.id} className="rounded-md border border-border bg-muted/30 p-2.5">
-            <p className="text-xs font-semibold text-primary">Step {n + 1}</p>
-            <p className="text-sm font-medium">{w.title}</p>
-            <p className="text-xs text-muted-foreground">{w.text}</p>
+          <li key={w.id} className="flex items-center gap-1" title={w.text}>
+            <span className="rounded border border-border bg-muted/40 px-2 py-1 font-medium">{w.title}</span>
+            {n < WORKFLOW.length - 1 && <span aria-hidden className="text-muted-foreground">→</span>}
           </li>
         ))}
       </ol>

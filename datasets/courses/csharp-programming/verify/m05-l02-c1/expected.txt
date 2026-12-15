@@ -1,0 +1,12 @@
+Count: 4
+1. Check calendar
+2. Write report
+3. Email client
+4. Book meeting room
+Removed 'Email client': True
+Contains 'Write report': True
+Index of 'Book meeting room': 1
+Sorted: Archive files | Book meeting room | Plan sprint | Write report
+Removed 2 negative readings: 12, 40, 0, 150, 75
+First reading above 100: 150
+Any zero reading: True

@@ -1,0 +1,363 @@
+PHP-101 PHP Programming - Module 3: Control Flow: Conditions and Loops
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Grades with elseif and a nested decision [m03-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$score = 78;
+
+if ($score >= 90) {
+    $grade = "A";
+} elseif ($score >= 75) {
+    $grade = "B";
+} elseif ($score >= 60) {
+    $grade = "C";
+} else {
+    $grade = "F";
+}
+echo "Score $score gives grade $grade\n";
+
+if ($score >= 60) {
+    echo "Result: pass\n";
+    if ($score >= 75) {
+        echo "Eligible for the merit list\n";
+    }
+} else {
+    echo "Result: fail\n";
+}
+
+=== Combined conditions and truthiness [m03-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+$year = 2024;
+$isLeap = ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0;
+echo $year, $isLeap ? " is" : " is not", " a leap year\n";
+
+$year = 1900;
+$isLeap = ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0;
+echo $year, $isLeap ? " is" : " is not", " a leap year\n";
+
+$year = 2000;
+$isLeap = ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0;
+echo $year, $isLeap ? " is" : " is not", " a leap year\n";
+
+$username = "";
+if ($username) {
+    echo "Welcome, $username\n";
+} else {
+    echo "Please enter a username\n";
+}
+
+$form = ["email" => "ana@example.com", "quantity" => "0"];
+if (isset($form["email"])) {
+    echo "Email given: ", $form["email"], "\n";
+}
+if (!isset($form["phone"])) {
+    echo "No phone number\n";
+}
+if (empty($form["quantity"])) {
+    echo "empty() treats quantity \"0\" as empty\n";
+}
+
+=== switch with grouping and fall-through [m03-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+$day = "Sat";
+switch ($day) {
+    case "Sat":
+    case "Sun":
+        $type = "weekend";
+        break;
+    case "Fri":
+        $type = "almost weekend";
+        break;
+    default:
+        $type = "weekday";
+}
+echo "$day is a $type\n";
+
+$level = 2;
+echo "Membership level $level includes:\n";
+switch ($level) {
+    case 1:
+        echo "- Bronze perks\n";
+        // no break: higher levels also get lower perks
+    case 2:
+        echo "- Silver perks\n";
+        // no break
+    case 3:
+        echo "- Gold perks\n";
+}
+
+$input = "1";
+switch ($input) {
+    case 1:
+        echo "switch matched the string \"1\" with the int 1\n";
+        break;
+}
+
+=== match expressions [m03-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+$status = 404;
+$message = match ($status) {
+    200, 201 => "OK",
+    301, 302 => "Redirect",
+    404 => "Not found",
+    500 => "Server error",
+    default => "Unknown",
+};
+echo "$status: $message\n";
+
+$score = 82;
+$grade = match (true) {
+    $score >= 90 => "A",
+    $score >= 75 => "B",
+    $score >= 60 => "C",
+    default => "F",
+};
+echo "Grade: $grade\n";
+
+echo match ("1") {
+    1 => "int one",
+    "1" => "string one",
+}, "\n";
+
+$size = "XL";
+try {
+    $price = match ($size) {
+        "S" => 10,
+        "M" => 12,
+        "L" => 14,
+    };
+    echo "Price: $price\n";
+} catch (UnhandledMatchError $e) {
+    echo get_class($e), ": ", $e->getMessage(), "\n";
+}
+
+=== while and do-while [m03-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+$balance = 1000.0;
+$years = 0;
+while ($balance < 2000) {
+    $balance *= 1.08;
+    $years++;
+}
+echo "Doubled after $years years: ", number_format($balance, 2), "\n";
+
+$attempt = 0;
+do {
+    $attempt++;
+    echo "Attempt $attempt\n";
+} while ($attempt < 3);
+
+$n = 10;
+do {
+    echo "Runs once even though $n is not below 5\n";
+} while ($n < 5);
+
+$count = 0;
+while ($count > 0) {
+    echo "This line never prints\n";
+}
+echo "Done\n";
+
+=== for loops and a nested table [m03-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+for ($i = 10; $i > 0; $i -= 3) {
+    echo $i, " ";
+}
+echo "\n";
+
+for ($i = 1; $i <= 4; $i++) {
+    for ($j = 1; $j <= 4; $j++) {
+        printf("%4d", $i * $j);
+    }
+    echo "\n";
+}
+
+for ($row = 1; $row <= 4; $row++) {
+    echo str_repeat("*", $row), "\n";
+}
+
+=== foreach with break and continue [m03-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+$temperatures = ["Mon" => 31, "Tue" => 35, "Wed" => -999, "Thu" => 29, "Fri" => 38, "Sat" => 41, "Sun" => 30];
+
+$sum = 0;
+$count = 0;
+foreach ($temperatures as $day => $t) {
+    if ($t === -999) {
+        echo "$day: sensor error, skipped\n";
+        continue;
+    }
+    if ($t >= 40) {
+        echo "$day: heat alert at $t, stopping\n";
+        break;
+    }
+    $sum += $t;
+    $count++;
+}
+echo "Days averaged: $count\n";
+echo "Average: ", round($sum / $count, 1), "\n";
+
+=== Solution 1: FizzBuzz [m03-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+for ($n = 1; $n <= 15; $n++) {
+    echo match (true) {
+        $n % 15 === 0 => "FizzBuzz",
+        $n % 3 === 0 => "Fizz",
+        $n % 5 === 0 => "Buzz",
+        default => (string) $n,
+    }, "\n";
+}
+
+=== Solution 2: digits of a number [m03-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+$number = 9071;
+$rest = $number;
+$sum = 0;
+$digits = 0;
+$reversed = 0;
+
+while ($rest > 0) {
+    $digit = $rest % 10;
+    $sum += $digit;
+    $digits++;
+    $reversed = $reversed * 10 + $digit;
+    $rest = intdiv($rest, 10);
+}
+
+echo "Number: $number\n";
+echo "Sum of digits: $sum\n";
+echo "Digit count: $digits\n";
+echo "Reversed: $reversed\n";
+
+=== Solution 3: prime numbers up to 50 [m03-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+$primes = "";
+for ($n = 2; $n <= 50; $n++) {
+    $isPrime = true;
+    for ($d = 2; $d * $d <= $n; $d++) {
+        if ($n % $d === 0) {
+            $isPrime = false;
+            break;
+        }
+    }
+    if ($isPrime) {
+        $primes .= $n . " ";
+    }
+}
+echo trim($primes), "\n";
+
+=== Solution 4: fixed odd-number loop [m03-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+for ($i = 1; $i < 10; $i++) {
+    if ($i % 2 === 0) {
+        continue;
+    }
+    echo $i, " ";
+}
+echo "\n";
+
+=== Solution 5: cash machine [m03-l04-c5]  ===
+<?php
+declare(strict_types=1);
+
+$amount = 2780;
+$notes = [2000, 500, 200, 100, 50, 20, 10];
+
+if ($amount <= 0 || $amount % 10 !== 0) {
+    echo "Error: amount must be a positive multiple of 10\n";
+} else {
+    echo "Dispensing $amount:\n";
+    $remaining = $amount;
+    $noteCount = 0;
+    foreach ($notes as $note) {
+        if ($remaining < $note) {
+            continue;
+        }
+        $howMany = intdiv($remaining, $note);
+        $remaining -= $howMany * $note;
+        $noteCount += $howMany;
+        echo "  $note x $howMany\n";
+    }
+    echo "Notes used: $noteCount\n";
+}
+
+=== results.php [m03-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+$students = ["Asha" => 91, "Ben" => 58, "Carlos" => 76, "Dina" => 64, "Eli" => 45, "Fatima" => 88, "Gita" => 105];
+
+$gradeCounts = ["A" => 0, "B" => 0, "C" => 0, "D" => 0, "F" => 0];
+$validCount = 0;
+$passed = 0;
+$sum = 0;
+$highest = -1;
+$highestName = "";
+$lowest = 101;
+$lowestName = "";
+
+foreach ($students as $name => $score) {
+    if ($score < 0 || $score > 100) {
+        echo "$name: invalid score $score, skipped\n";
+        continue;
+    }
+
+    $grade = match (true) {
+        $score >= 90 => "A",
+        $score >= 75 => "B",
+        $score >= 60 => "C",
+        $score >= 50 => "D",
+        default => "F",
+    };
+    $isPass = $grade !== "F";
+    printf("%-8s %3d  %s  %s\n", $name, $score, $grade, $isPass ? "pass" : "fail");
+
+    $validCount++;
+    $sum += $score;
+    $gradeCounts[$grade]++;
+    if ($isPass) {
+        $passed++;
+    }
+    if ($score > $highest) {
+        $highest = $score;
+        $highestName = $name;
+    }
+    if ($score < $lowest) {
+        $lowest = $score;
+        $lowestName = $name;
+    }
+}
+
+echo "Valid scores: $validCount\n";
+echo "Passed: $passed, failed: ", $validCount - $passed, "\n";
+echo "Highest: $highestName ($highest)\n";
+echo "Lowest: $lowestName ($lowest)\n";
+echo "Average: ", number_format($sum / $validCount, 2), "\n";
+
+$line = "Grades:";
+foreach ($gradeCounts as $grade => $count) {
+    $line .= " $grade=$count";
+}
+echo $line, "\n";

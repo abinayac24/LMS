@@ -1,0 +1,10 @@
+=== Region Revenue ===
+East: $1050.00
+Central: $360.00
+West: $300.00
+=== Category Summary ===
+Peripherals: 10 units, $750.00
+Displays: 2 units, $600.00
+Docks: 3 units, $360.00
+Top Category: Peripherals ($750.00)
+Hardware Avg Price: $0.00

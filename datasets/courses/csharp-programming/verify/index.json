@@ -1,0 +1,739 @@
+{
+ "course": "CS-101",
+ "ext": "cs",
+ "stats": {
+  "modules": 18,
+  "sections": 53,
+  "lessons": 92,
+  "code_blocks": 103,
+  "runnable": 101,
+  "not_runnable": 2,
+  "links": 85,
+  "quiz_questions": 131,
+  "assignments": 18,
+  "files": 18
+ },
+ "examples": [
+  {
+   "id": "m01-l03-c1",
+   "name": "Hello world with top-level statements",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c2",
+   "name": "An explicit Main method with command-line arguments",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c3",
+   "name": "Reading a line of input",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l03-c4",
+   "name": "A compile error: missing semicolon",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "none"
+  },
+  {
+   "id": "m01-l04-c1",
+   "name": "Solution 1: banner",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "name": "Solution 2: arithmetic in output",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c3",
+   "name": "Solution 3: greeting from input",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c4",
+   "name": "Solution 4: listing arguments",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c5",
+   "name": "Solution 5: the corrected program",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c6",
+   "name": "Solution 6: caf\u00e9 receipt header",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l06-a1",
+   "name": "Introduction card",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "name": "Declaring variables of the built-in types",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "name": "Ranges, sizes and double versus decimal",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c3",
+   "name": "Copying values and working with char",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "name": "Implicit conversions, casts and rounding",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "name": "Parsing user input safely with TryParse",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c3",
+   "name": "Constants and nullable types",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "name": "Arithmetic, integer division and increments",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "name": "Comparison, logic, precedence and overflow",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c3",
+   "name": "The Math class and number formatting",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c1",
+   "name": "Solution 1: temperature converter",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "name": "Solution 2: seconds to hours, minutes and seconds",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "name": "Solution 3: safe quantity input",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "name": "Solution 4: savings growth",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c5",
+   "name": "Solution 5: the corrected average",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c6",
+   "name": "Solution 6: electricity bill",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "name": "Shopping bill calculator",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "name": "if/else, switch statement and relational switch expression",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "name": "for, foreach, while GCD and break/continue",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: shipping switch, primes, FizzBuzz and tariff",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l05-a1",
+   "name": "Command-driven number analyser reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "name": "Expression-bodied methods, named args, overloading and tuples",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "name": "ref swap, out TryDivide, params Sum and memoized recursion",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: params, TryParsePositive, recursive palindrome and binary search",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l05-a1",
+   "name": "Loan and statistics reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "name": "One-dimensional arrays and the Array class",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c2",
+   "name": "A rectangular array as a sales table",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c3",
+   "name": "A jagged array: Pascal's triangle",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "name": "A to-do list with List<T>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c2",
+   "name": "Counting words with a Dictionary",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c3",
+   "name": "A price list: adding, updating and safe lookups",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "name": "Set operations with HashSet<T>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c2",
+   "name": "A service queue and a navigation stack",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c3",
+   "name": "Collection expressions and the spread element",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c1",
+   "name": "Solution 1: temperature statistics",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c2",
+   "name": "Solution 2: distinct tags in order",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c3",
+   "name": "Solution 3: balanced brackets with a stack",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c4",
+   "name": "Solution 4: the two bugs fixed",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l04-c5",
+   "name": "Solution 5: warehouse stock check",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l06-a1",
+   "name": "Grade book",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "name": "String interpolation, StringBuilder and OrdinalIgnoreCase",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "name": "Regex named groups, redaction and zero-copy ReadOnlySpan<char>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "name": "Solutions 1, 3, 4 & 5: normalization, Regex extraction, immutability fix and Span parser",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l05-a1",
+   "name": "Log processor reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "name": "Encapsulated BankAccount with init/private-set properties and invariants",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "name": "record value equality, ToString and non-destructive with expressions",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: Rectangle, OrderLine, Playlist and Money record struct",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l05-a1",
+   "name": "Library catalog reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "name": "Static registry counter and string extension methods",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "name": "readonly struct, [Flags] enum and IDisposable using block",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "name": "Solutions 1, 2 & 5: int extensions, Flags permissions and safe Enum.TryParse",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l05-a1",
+   "name": "Audit scope reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "name": "Polymorphic Employee hierarchy with base, virtual, override and sealed",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "name": "Template Method abstract class and System.Object overrides",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "name": "Solutions 2 & 3: DiscountRule polymorphism and arithmetic Expr AST",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l05-a1",
+   "name": "Polymorphic billing reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "name": "Multiple interfaces and constructor dependency injection",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "name": "Property patterns, logical patterns and C# 11 list patterns",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "name": "Solutions 1, 2, 3 & 5: type patterns, ITextRule pipeline, list patterns and Shipment",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l05-a1",
+   "name": "Command and rule engine reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "name": "Custom Exception, when filter, throw; and .NET 8 throw helpers",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "name": "Nullable reference type narrowing and ArgumentOutOfRangeException guards",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "name": "Solutions 1, 2 & 5: throw helpers, InnerException wrapping and finally rollback",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l05-a1",
+   "name": "Config loader reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "name": "Generic Result<T>, constrained MaxOf<T> and EqualityComparer<T>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "name": "Generic IRepository<T>, IComparable<T> and covariance with IEnumerable<out T>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "name": "Solutions 1, 2 & 5: generic Clamp<T>, BoundedStack<T> and FifoCache<TKey, TValue>",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l05-a1",
+   "name": "Generic RingQueue reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "name": "Action, Func pipelines and closure loop-variable safety",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "name": "Standard EventHandler<T> publisher-subscriber with safe ?.Invoke",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "name": "Solutions 1, 2 & 5: Retry<Func>, Thermostat event and IDisposable unsubscriber",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l05-a1",
+   "name": "Event-driven order pipeline reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "name": "Method syntax, query syntax and deferred execution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c1",
+   "name": "SelectMany, GroupBy, Join and MaxBy analytics",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "name": "DistinctBy, Skip/Take pagination, Chunk and DefaultIfEmpty",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-a1",
+   "name": "LINQ sales analytics reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "name": "Path.Combine, Directory, StreamWriter and lazy File.ReadLines",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "name": "JsonSerializer with CamelCase, enums, attributes and null-safe deserialize",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c1",
+   "name": "Path-traversal guard and JSON round-trip",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l05-a1",
+   "name": "Log summarizer & JSON report reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "name": "Sequential vs Task.WhenAll concurrent execution and Task.WhenAny",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "name": "CancellationToken timeout and IAsyncEnumerable streaming",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-c1",
+   "name": "Bounded async concurrency and collecting all WhenAll exceptions",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l05-a1",
+   "name": "Concurrent batch fetcher with linked timeout cancellation",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l01-c1",
+   "name": "EF Core DbContext, AsNoTracking read and parameterized LINQ (reference snippet)",
+   "lang": "csharp",
+   "runnable": false,
+   "reason": "Requires Microsoft.EntityFrameworkCore NuGet package"
+  },
+  {
+   "id": "m17-l01-c2",
+   "name": "Testable IProductRepository implementation using pure .NET 8",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l02-c1",
+   "name": "ASP.NET Core Minimal API and xUnit pattern (reference snippet)",
+   "lang": "csharp",
+   "runnable": false,
+   "reason": "Requires Microsoft.AspNetCore.App SDK (create with dotnet new webapi)"
+  },
+  {
+   "id": "m17-l02-c2",
+   "name": "Runnable HTTP REST Server (HttpListener) + HttpClient integration check",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l03-c1",
+   "name": "AAA unit tests with FakeTimeProvider and exception assertions",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m17-l05-a1",
+   "name": "Testable REST task router & AAA test suite reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l01-c1",
+   "name": "End-to-end modern C# clean domain pattern showcase",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l02-c1",
+   "name": "Production bug fixes verified with regression assertions",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  },
+  {
+   "id": "m18-l03-a1",
+   "name": "Capstone Personal Finance & Budget Manager reference solution",
+   "lang": "csharp",
+   "runnable": true,
+   "check": "exact"
+  }
+ ]
+}

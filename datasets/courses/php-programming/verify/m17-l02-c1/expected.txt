@@ -1,0 +1,9 @@
+opened ticket 1 as: Wi-Fi is down in lab 2
+ravi reads asha ticket   NotFound: Ticket 1 not found
+asha changes status      Forbidden: Only agents can change the status
+agent jumps to resolved  InvalidTransition: open -> resolved is not allowed
+agent starts work        ok
+agent resolves           ok
+empty title              InvalidArgumentException: Title (max 120) and description are required
+audit trail: - -> open | open -> in_progress | in_progress -> resolved
+assignee: 3

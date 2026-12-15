@@ -1,0 +1,8 @@
+t=0 200 remaining=2
+t=5 200 remaining=1
+t=10 200 remaining=0
+t=15 429 remaining=0 retry-after=45
+t=59 429 remaining=0 retry-after=1
+t=60 200 remaining=2
+{"Access-Control-Allow-Origin":"https:\/\/app.example","Access-Control-Allow-Methods":"GET, POST, PUT, DELETE","Access-Control-Allow-Headers":"Authorization, Content-Type","Vary":"Origin"}
+[]

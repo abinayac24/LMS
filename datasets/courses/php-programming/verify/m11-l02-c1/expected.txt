@@ -1,0 +1,2 @@
+EMAIL to asha@example.com: Order of 49.90 received
+1 message recorded: test@example.com|Order of 10.00 received

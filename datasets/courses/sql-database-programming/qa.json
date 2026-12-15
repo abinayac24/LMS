@@ -1,8 +1,8 @@
 {
  "course": "SQL-101",
  "lessons": 83,
- "words": 33035,
- "minWords": 280,
+ "words": 33165,
+ "minWords": 300,
  "medianWords": 328,
  "videos": 0,
  "docLinks": 38,
@@ -332,18 +332,7 @@
    ]
   }
  ],
- "problems": [
-  "m05-l02: only 282 words",
-  "m05-l05: only 299 words",
-  "m07-l01: only 285 words",
-  "m07-l02: only 291 words",
-  "m07-l03: only 281 words",
-  "m08-l03: only 295 words",
-  "m09-l03: only 296 words",
-  "m11-l03: only 292 words",
-  "m12-l03: only 280 words",
-  "m16-l02: only 297 words"
- ],
+ "problems": [],
  "lessonStats": [
   {
    "key": "m01-l01",
@@ -498,7 +487,7 @@
   {
    "key": "m05-l02",
    "title": "Safe UPDATE and DELETE Operations",
-   "words": 282,
+   "words": 303,
    "codeBlocks": 1
   },
   {
@@ -516,7 +505,7 @@
   {
    "key": "m05-l05",
    "title": "Assignment: Inventory Sync & Audit Pipeline",
-   "words": 299,
+   "words": 304,
    "codeBlocks": 1
   },
   {
@@ -552,19 +541,19 @@
   {
    "key": "m07-l01",
    "title": "Aggregate Functions and NULL Behaviour",
-   "words": 285,
+   "words": 303,
    "codeBlocks": 1
   },
   {
    "key": "m07-l02",
    "title": "GROUP BY, HAVING and Multi-Level Grouping (ROLLUP)",
-   "words": 291,
+   "words": 302,
    "codeBlocks": 1
   },
   {
    "key": "m07-l03",
    "title": "Practice: Aggregation and Grouping",
-   "words": 281,
+   "words": 304,
    "codeBlocks": 1
   },
   {
@@ -594,7 +583,7 @@
   {
    "key": "m08-l03",
    "title": "Practice: Joins and Set Operations",
-   "words": 295,
+   "words": 302,
    "codeBlocks": 1
   },
   {
@@ -624,7 +613,7 @@
   {
    "key": "m09-l03",
    "title": "Practice: Subqueries and Views",
-   "words": 296,
+   "words": 304,
    "codeBlocks": 1
   },
   {
@@ -684,7 +673,7 @@
   {
    "key": "m11-l03",
    "title": "Practice: PL/pgSQL Functions and Procedures",
-   "words": 292,
+   "words": 300,
    "codeBlocks": 1
   },
   {
@@ -714,7 +703,7 @@
   {
    "key": "m12-l03",
    "title": "Practice: Triggers and Audit Design",
-   "words": 280,
+   "words": 305,
    "codeBlocks": 1
   },
   {
@@ -828,7 +817,7 @@
   {
    "key": "m16-l02",
    "title": "Practice: SQL Code Review and Query Debugging Drills",
-   "words": 297,
+   "words": 301,
    "codeBlocks": 1
   },
   {

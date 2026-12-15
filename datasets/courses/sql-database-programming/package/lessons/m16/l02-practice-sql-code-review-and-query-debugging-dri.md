@@ -19,7 +19,7 @@ Inspect the fixed query below: instead of joining two independent child tables (
 
 ## Self-check verification drill
 
-Before starting the capstone, review these three questions: (1) Why does `COUNT(o.order_id)` return `0` for `Bilal` while `COUNT(*)` would return `1` on a `LEFT JOIN`? (2) Why does wrapping `WHERE` conditions with `COALESCE` around nullable columns block standard B-tree index seeks? (3) Why must every paginated `ORDER BY` end with a unique key tie-breaker? Confirm your answers against the refactored query below and verify that `Bilal` appears with `0` orders and `0` spend.
+Before starting the capstone, review these three questions: (1) Why does `COUNT(o.order_id)` return `0` for `Bilal` while `COUNT(*)` would return `1` on a `LEFT JOIN`? (2) Why does wrapping `WHERE` conditions with `COALESCE` around nullable columns block standard B-tree index seeks? (3) Why must every paginated `ORDER BY` end with a unique key tie-breaker? Confirm your answers against the refactored query below and verify that `Bilal` appears with `0` orders, `0` spend, and `0` support tickets cleanly.
 
 #### Example: Fan-out-safe multi-child customer summary with CTEs
 

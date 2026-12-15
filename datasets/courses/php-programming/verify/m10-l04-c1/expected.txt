@@ -1,0 +1,3 @@
+4x2.5: area 10.00, perimeter 13.00, square: no
+3x3: area 9.00, perimeter 12.00, square: yes
+Rejected: Sides must be greater than zero

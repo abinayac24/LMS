@@ -1,0 +1,5 @@
+first run: 001_users, 002_tickets
+second run: []
+third run: 003_comments
+CHECK constraint rejected the role
+foreign key rejected a missing requester

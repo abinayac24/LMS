@@ -1,0 +1,12 @@
+ acct_id | owner | balance_cents 
+---------+-------+---------------
+       1 | Asha  |          5950
+       2 | Bilal |          6500
+(2 rows)
+
+ entry_id | kind  | amount_cents |        note        
+----------+-------+--------------+--------------------
+        1 | debit |         4050 | transfer out + fee
+(1 row)
+
+

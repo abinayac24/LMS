@@ -1,0 +1,4 @@
+Notebook    2 x   3.49 =    6.98
+Pen         3 x   1.20 =    3.60
+Units: 5
+Total: 10.58

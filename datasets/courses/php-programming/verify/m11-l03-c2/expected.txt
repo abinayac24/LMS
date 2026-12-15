@@ -1,0 +1,3 @@
+INR 25.00
+Cannot modify readonly property Money::$cents
+Currency mismatch

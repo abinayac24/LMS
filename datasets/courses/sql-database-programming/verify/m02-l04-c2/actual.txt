@@ -1,0 +1,7 @@
+ event_id |      title       |  city  
+----------+------------------+--------
+        1 | SQL Meetup       | Pune
+        2 | Database Webinar | Online
+(2 rows)
+
+

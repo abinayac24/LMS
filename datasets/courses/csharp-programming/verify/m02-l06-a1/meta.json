@@ -1,0 +1,1 @@
+{"file": "main.cs", "stdin": "Notebook\n3.50\n4\nPen\n1.20\n10\nBackpack\n34.99\n1\n", "check": "exact", "args": [], "expect_fail": false}

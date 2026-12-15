@@ -1,0 +1,272 @@
+PHP-101 PHP Programming - Module 6: Strings and Regular Expressions
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Quotes and interpolation [m06-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$name = "Asha";
+$course = ["code" => "PHP-101", "hours" => 70];
+$price = 49.5;
+
+echo 'Single: Hello $name\n', "\n";
+echo "Double: Hello $name\n";
+echo "Course {$course['code']} takes {$course['hours']} hours\n";
+echo "Price: \$" . $price . "\n";
+echo "Tab\tseparated\tvalues\n";
+
+$line = "Report";
+$line .= " for ";
+$line .= $name;
+echo $line, "\n";
+echo "Length of name: " . strlen($name) . "\n";
+echo "First letter: {$name[0]}, last letter: {$name[-1]}\n";
+
+=== Heredoc and nowdoc templates [m06-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+$order = ["id" => 1042, "customer" => "Ravi", "total" => 89.9];
+
+$email = <<<MAIL
+    Dear {$order['customer']},
+    your order #{$order['id']} has been received.
+    Amount due: {$order['total']} EUR
+    MAIL;
+
+$raw = <<<'TXT'
+    Variables like $order stay as written here.
+    Even \n is not an escape.
+    TXT;
+
+echo $email, "\n";
+echo "---\n";
+echo $raw, "\n";
+
+=== Searching, extracting and replacing [m06-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+$file = "  Annual-Report_2026.PDF  ";
+$clean = strtolower(trim($file));
+echo "Clean name: [$clean]\n";
+
+var_dump(str_ends_with($clean, ".pdf"));
+var_dump(strpos($clean, "annual"));
+var_dump(strpos($clean, "budget"));
+
+$year = substr($clean, -8, 4);
+echo "Year: $year\n";
+
+$slug = str_replace(["_", "."], ["-", "-"], $clean);
+echo "Slug: $slug\n";
+echo "Hyphens: " . substr_count($slug, "-") . "\n";
+
+$title = ucwords(str_replace("-", " ", substr($clean, 0, 13)));
+echo "Title: $title\n";
+
+=== Splitting, padding and formatting a price list [m06-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+$csvLine = "Keyboard:29.9,Mouse:12.5,Monitor:189,USB cable:4.75";
+$total = 0.0;
+
+printf("%-12s %10s\n", "Item", "Price");
+echo str_repeat("-", 23), "\n";
+foreach (explode(",", $csvLine) as $entry) {
+    [$name, $price] = explode(":", $entry);
+    $total += (float) $price;
+    printf("%-12s %10s\n", $name, number_format((float) $price, 2));
+}
+echo str_repeat("-", 23), "\n";
+printf("%-12s %10s\n", "Total", number_format($total, 2));
+echo sprintf("Average: %.3f", $total / 4), "\n";
+echo "European: " . number_format(1234.5, 2, ',', '.') . "\n";
+echo "Discount: " . sprintf("%d%%", 15) . "\n";
+echo "[" . str_pad("7", 3, "0", STR_PAD_LEFT) . "] [" . str_pad("ok", 6, "*", STR_PAD_BOTH) . "]\n";
+
+=== UTF-8 text with mb functions [m06-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+$name = "Zoë Müller";
+echo "strlen:    " . strlen($name) . "\n";
+echo "mb_strlen: " . mb_strlen($name) . "\n";
+echo "mb_substr: " . mb_substr($name, 0, 3) . "\n";
+echo "upper:     " . mb_strtoupper($name) . "\n";
+echo "initials:  " . mb_substr($name, 0, 1) . mb_substr($name, mb_strpos($name, " ") + 1, 1) . "\n";
+
+=== Validating codes and capturing parts [m06-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+$codes = ["PHP-101", "php-101", "JAVA-2", "SQL-310"];
+foreach ($codes as $code) {
+    $ok = preg_match('/^[A-Z]{3,4}-\d{3}$/', $code);
+    echo str_pad($code, 8) . ($ok === 1 ? "valid" : "invalid") . "\n";
+}
+
+$date = "Invoice date: 2026-12-14";
+if (preg_match('/(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/', $date, $m)) {
+    echo "Full match: {$m[0]}\n";
+    echo "Day {$m['day']}, month {$m['month']}, year {$m['year']}\n";
+}
+
+=== Finding, replacing and splitting [m06-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+$text = "Call 555-0142 or 555-0199. Office: 555-0100.";
+$count = preg_match_all('/\d{3}-(\d{4})/', $text, $m);
+echo "Found $count numbers: " . implode(", ", $m[0]) . "\n";
+echo "Extensions: " . implode(", ", $m[1]) . "\n";
+
+echo preg_replace('/\d{3}-(\d{4})/', 'XXX-$1', $text), "\n";
+
+$tags = preg_split('/[\s,;]+/', " php, web;;backend   api ", -1, PREG_SPLIT_NO_EMPTY);
+print_r($tags);
+
+$title = preg_replace_callback('/\b[a-z]/', fn(array $x): string => strtoupper($x[0]), "the art of clean code");
+echo $title, "\n";
+
+$spaces = preg_replace('/\s+/', ' ', "too    many\t\tspaces");
+echo $spaces, "\n";
+
+=== Solution 1: Name badge [m06-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+$first = "  aNIta ";
+$last = "sharma";
+
+$cleanFirst = ucfirst(strtolower(trim($first)));
+$cleanLast = strtoupper($last);
+$full = "$cleanFirst $cleanLast";
+
+echo "| $full |\n";
+echo "Characters: " . strlen($full) . "\n";
+
+=== Solution 2: Word statistics [m06-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+$sentence = "The quick brown fox jumps over the lazy dog the end";
+$words = explode(" ", strtolower($sentence));
+$counts = array_count_values($words);
+
+foreach ($counts as $word => $n) {
+    if ($n > 1) {
+        echo "$word: $n\n";
+    }
+}
+
+$longest = "";
+foreach ($words as $word) {
+    if (strlen($word) > strlen($longest)) {
+        $longest = $word;
+    }
+}
+echo "Longest word: $longest (" . strlen($longest) . " letters)\n";
+
+=== Solution 3: Log line parser [m06-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+function parseLogLine(string $line): ?array
+{
+    $pattern = '/^(?<date>\d{4}-\d{2}-\d{2}) (?<time>\d{2}:\d{2}:\d{2}) \[(?<level>[A-Z]+)\] (?<message>.+)$/';
+    if (preg_match($pattern, $line, $m) !== 1) {
+        return null;
+    }
+    return ["date" => $m['date'], "time" => $m['time'], "level" => $m['level'], "message" => $m['message']];
+}
+
+$lines = [
+    "2026-12-14 09:15:02 [ERROR] Disk full on /dev/sda1",
+    "2026-12-14 09:16:10 [INFO] Backup started",
+    "garbage line",
+    "2026-12-14 09:20:45 [ERROR] Backup failed",
+    "2026-12-14 09:21:00 [WARN] Retrying in 60 seconds",
+];
+
+$perLevel = [];
+foreach ($lines as $line) {
+    $entry = parseLogLine($line);
+    if ($entry === null) {
+        echo "Skipped: $line\n";
+        continue;
+    }
+    $perLevel[$entry['level']] = ($perLevel[$entry['level']] ?? 0) + 1;
+}
+ksort($perLevel);
+foreach ($perLevel as $level => $n) {
+    printf("%-6s %d\n", $level, $n);
+}
+$first = parseLogLine($lines[0]);
+echo "First message: {$first['message']} at {$first['time']}\n";
+
+=== Solution 5: Clean product codes [m06-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+function normaliseCode(string $raw): ?string
+{
+    $code = strtoupper(str_replace("_", "-", trim($raw)));
+    if (preg_match('/^([A-Z]{2})-?(\d{1,4})$/', $code, $m) !== 1) {
+        return null;
+    }
+    return $m[1] . "-" . str_pad($m[2], 4, "0", STR_PAD_LEFT);
+}
+
+$raw = [" ab-12 ", "AB_0034", "ab12", "XY-7", "bad code"];
+foreach ($raw as $value) {
+    $code = normaliseCode($value);
+    printf("%-10s => %s\n", "'" . $value . "'", $code ?? "REJECTED");
+}
+
+=== Contact report [m06-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+const EMAIL_PATTERN = '/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/';
+
+function cleanName(string $name): string
+{
+    return ucwords(strtolower(trim($name)));
+}
+
+function cleanPhone(string $phone): string
+{
+    $digits = preg_replace('/\D+/', '', $phone);
+    if (strlen($digits) !== 10) {
+        return "n/a";
+    }
+    return substr($digits, 0, 3) . "-" . substr($digits, 3, 3) . "-" . substr($digits, 6);
+}
+
+$raw = <<<DATA
+  priya NAIR ; Priya.Nair@Example.com ; 555 123 4567
+JOHN smith;john.smith@example;555-987-6543
+
+maria garcia ;maria@example.org; (555) 222-3333
+  lee wong;LEE.WONG@EXAMPLE.NET;12345
+omar ali; omar@@example.com ;555.444.1111
+DATA;
+
+$valid = 0;
+$invalid = 0;
+printf("%-14s %-26s %-13s %s\n", "Name", "Email", "Phone", "Status");
+echo str_repeat("=", 62), "\n";
+foreach (explode("\n", $raw) as $line) {
+    if (trim($line) === "") {
+        continue;
+    }
+    [$name, $email, $phone] = array_map('trim', explode(";", $line));
+    $email = strtolower($email);
+    $ok = preg_match(EMAIL_PATTERN, $email) === 1;
+    $ok ? $valid++ : $invalid++;
+    printf("%-14s %-26s %-13s %s\n", cleanName($name), $email, cleanPhone($phone), $ok ? "OK" : "INVALID EMAIL");
+}
+echo str_repeat("=", 62), "\n";
+echo "Valid: $valid, invalid: $invalid\n";

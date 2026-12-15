@@ -1,0 +1,4 @@
+Welcome to PHP-101!
+PHP major.minor: 8.3
+Operating family: Linux
+Running via CLI SAPI? yes

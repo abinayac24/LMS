@@ -1,0 +1,16 @@
+    normalized    
+------------------
+ asha@example.com
+(1 row)
+
+ sku  | qty 
+------+-----
+ KB-1 |  17
+(1 row)
+
+ log_id | sku  | added 
+--------+------+-------
+      1 | KB-1 |    12
+(1 row)
+
+

@@ -1,0 +1,4 @@
+<ul>
+  <li><a href="https://mira.example" rel="nofollow">Mira</a>: Great post!<br />Thanks.</li>
+  <li>&lt;b&gt;Max&lt;/b&gt;: I &lt;3 PHP &amp; SQL</li>
+</ul>

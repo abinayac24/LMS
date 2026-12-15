@@ -1,0 +1,4 @@
+GET / -> 200 home page
+GET /pages/about -> 200 page about
+POST /pages/about -> 405 Method Not Allowed (allow: GET)
+GET /missing -> 404 Not Found

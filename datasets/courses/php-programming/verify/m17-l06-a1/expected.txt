@@ -1,0 +1,13 @@
+PASS wrong password gives null
+PASS requester sees own ticket
+PASS other requester gets 404
+PASS requester cannot change status (403)
+PASS missing csrf token (403)
+PASS illegal transition (409)
+PASS agent starts work (200)
+PASS invalid comment (422)
+PASS anonymous request (401)
+PASS closed ticket refuses comments (409)
+PASS history recorded in order
+trail: ->open open>in_progress in_progress>resolved resolved>closed
+passed: 11, failed: 0

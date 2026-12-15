@@ -1,0 +1,2 @@
+GET /api/items/1 -> 200: {"Id":1,"Name":"Keyboard"}
+GET /api/items/99 -> 404: {"error":"Not Found"}

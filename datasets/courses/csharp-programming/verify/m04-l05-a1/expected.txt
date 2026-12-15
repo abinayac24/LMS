@@ -1,0 +1,8 @@
+EMI 9%: 8745.15
+EMI 0%: 1000.00
+Invalid EMI ok? False
+Stats: min=3, max=29, mean=14.0
+Empty stats: (0, 0, 0)
+2^10 = 1024, 3^5 = 243
+7 is odd
+3.1

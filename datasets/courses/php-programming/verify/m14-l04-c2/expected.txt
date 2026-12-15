@@ -1,0 +1,8 @@
+Form 0: valid
+Form 1: {"username":"use 3-20 lowercase letters, digits or _","age":"must be a whole number from 13 to 120","country":"choose a country from the list"}
+Form 2: {"username":"use 3-20 lowercase letters, digits or _","age":"must be a whole number from 13 to 120","country":"choose a country from the list"}
+avatar.PNG  accepted as image/png
+photo.png   rejected: content is text/x-php
+tool.exe    rejected: .exe files are not allowed
+scan.pdf    rejected: larger than 2 MB
+(none)      rejected: upload error 4

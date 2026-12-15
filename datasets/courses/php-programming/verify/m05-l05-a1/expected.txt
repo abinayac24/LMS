@@ -1,0 +1,9 @@
+Sellable list contiguous? yes
+  MN-02 (Displays): $1,200.00
+  DK-04 (Peripherals): $750.00
+  KB-01 (Peripherals): $750.00
+Category totals:
+  Peripherals => $1,500.00
+  Displays => $1,200.00
+Grand valuation: $2,700.00
+Lookup DK-04 price: $125.00

@@ -1,0 +1,3 @@
+{"Asha":700,"Ravi":500}
+transfer failed and was rolled back: {"Asha":700,"Ravi":500}
+bool(false)

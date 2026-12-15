@@ -1,0 +1,512 @@
+{
+ "course": "SQL-101",
+ "runtime": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+ "image": "postgres:16",
+ "examined": 83,
+ "run": 83,
+ "passed": 83,
+ "failed": 0,
+ "not_runnable": [],
+ "seconds": 100,
+ "results": [
+  {
+   "id": "m01-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l02-c2",
+   "ok": true,
+   "rc": 3,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l04-c2",
+   "ok": true,
+   "rc": 3,
+   "check": "lines"
+  },
+  {
+   "id": "m01-l05-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l05-c3",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m01-l07-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l01-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l02-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l03-c2",
+   "ok": true,
+   "rc": 3,
+   "check": "lines"
+  },
+  {
+   "id": "m02-l04-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c3",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l04-c4",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m02-l06-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l01-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l02-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l03-c3",
+   "ok": true,
+   "rc": 3,
+   "check": "lines"
+  },
+  {
+   "id": "m03-l04-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c2",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l04-c3",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m03-l06-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m04-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m05-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m06-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m07-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m08-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m09-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m10-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m11-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m12-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m13-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m14-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l03-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m15-l05-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l01-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l02-c1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  },
+  {
+   "id": "m16-l03-a1",
+   "ok": true,
+   "rc": 0,
+   "check": "exact"
+  }
+ ],
+ "when": "2026-12-14 12:42:32"
+}

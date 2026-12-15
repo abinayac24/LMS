@@ -1,0 +1,7 @@
+ cid | name  | orders | spend_cents | tickets 
+-----+-------+--------+-------------+---------
+   1 | Asha  |      2 |        1200 |       3
+   2 | Bilal |      0 |           0 |       0
+(2 rows)
+
+

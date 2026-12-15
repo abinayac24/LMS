@@ -89,6 +89,8 @@ class StudentCreate(StrictRequest):
     full_name: Annotated[str, StringConstraints(min_length=2, max_length=120)]
     phone: Phone | None = None
     enrollment_no: Annotated[str, StringConstraints(min_length=1, max_length=40)]
+    # Mandatory: validated against this institution's ACTIVE campuses on the server.
+    campus_id: uuid.UUID
     date_of_birth: date | None = None
     gender: Gender | None = None
     guardian_name: Text120 | None = None
@@ -110,6 +112,7 @@ class StudentCreate(StrictRequest):
 class StudentUpdate(StrictRequest):
     full_name: Annotated[str, StringConstraints(min_length=2, max_length=120)] | None = None
     phone: Phone | None = None
+    campus_id: uuid.UUID | None = None  # reassignment; a student can never be left without a campus
     date_of_birth: date | None = None
     gender: Gender | None = None
     guardian_name: Text120 | None = None
@@ -238,7 +241,7 @@ def student_select() -> Select[Any]:
         )
         .outerjoin(Program, Program.id == StudentEnrollment.program_id)
         .outerjoin(Department, Department.id == Program.department_id)
-        .outerjoin(Campus, Campus.id == Department.campus_id)
+        .outerjoin(Campus, Campus.id == StudentProfile.campus_id)
         .outerjoin(Batch, Batch.id == StudentEnrollment.batch_id)
         .outerjoin(Section, Section.id == StudentEnrollment.section_id)
     )
@@ -256,6 +259,7 @@ SORTABLE = {
     "enrollmentNo": StudentProfile.enrollment_no,
     "status": StudentProfile.status,
     "programName": Program.name,
+    "campusName": Campus.name,
     "batchName": Batch.name,
     "sectionName": Section.name,
     "createdAt": StudentProfile.created_at,
@@ -299,6 +303,26 @@ async def _documents(session: AsyncSession, student_id: uuid.UUID) -> list[Docum
         )
     ).all()
     return [DocumentOut.model_validate(r[0], from_attributes=True) for r in rows]
+
+
+async def validate_campus(ctx: AuthContext, campus_id: uuid.UUID) -> Campus:
+    """The campus must be an ACTIVE campus of this institution the actor may manage.
+
+    The session is tenant-bound (forced RLS), so another institution's campus is simply not found; the
+    foreign key ``(tenant_id, campus_id)`` is the second line of defence. Ids never come from trust.
+    """
+    campus = await ctx.db.get(Campus, campus_id)
+    if campus is None:
+        raise ValidationFailedError(
+            "Select a valid campus", details=[{"field": "campusId", "message": "Unknown campus"}]
+        )
+    await ctx.authz.authorize(P.PEOPLE_STUDENT_MANAGE, ResourceRef("campus", campus.id))
+    if campus.status != "active":
+        raise ValidationFailedError(
+            "Select an active campus",
+            details=[{"field": "campusId", "message": "The campus is not active"}],
+        )
+    return campus
 
 
 async def _authorize_student(ctx: AuthContext, permission: str, student_id: uuid.UUID) -> None:
@@ -460,6 +484,7 @@ async def create_student(
         raise ForbiddenError(
             "Scoped administrators must enroll the student into a section or batch"
         )
+    await validate_campus(ctx, body.campus_id)
     guard = await idem.begin(ctx, request, response, body)
     if guard.replay is not None:
         return guard.replay
@@ -487,6 +512,7 @@ async def create_student(
                 tenant_id=ctx.tenant_id,
                 user_id=account.user_id,
                 enrollment_no=body.enrollment_no,
+                campus_id=body.campus_id,
                 date_of_birth=body.date_of_birth,
                 gender=body.gender,
                 guardian_name=body.guardian_name,
@@ -502,7 +528,7 @@ async def create_student(
             "people.student.created",
             "student",
             student_id,
-            {"enrollment_no": body.enrollment_no},
+            {"enrollment_no": body.enrollment_no, "campus_id": str(body.campus_id)},
         )
         out = _to_out(StudentCreated, await _fetch(ctx, student_id))
         # The stored (replayable) response never carries the temporary password.
@@ -559,6 +585,16 @@ async def update_student(
     if profile is None:
         raise NotFoundError("Student not found")
     changes = body.model_dump(exclude_unset=True)
+    if "campus_id" in changes:
+        if changes["campus_id"] is None:
+            raise ValidationFailedError(
+                "A student must belong to a campus",
+                details=[{"field": "campusId", "message": "Select a campus"}],
+            )
+        if changes["campus_id"] == profile.campus_id:
+            del changes["campus_id"]  # unchanged: no re-validation, so legacy edits stay possible
+        else:
+            await validate_campus(ctx, changes["campus_id"])
     user_changes = {k: changes.pop(k) for k in ("full_name", "phone") if k in changes}
     before = {k: getattr(profile, k) for k in changes}
     for key, value in changes.items():

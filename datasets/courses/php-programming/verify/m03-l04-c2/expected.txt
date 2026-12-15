@@ -1,0 +1,4 @@
+Number: 9071
+Sum of digits: 17
+Digit count: 4
+Reversed: 1709

@@ -1,0 +1,331 @@
+PHP-101 PHP Programming - Module 7: HTML Forms, GET/POST, Validation and XSS Prevention
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Reading request data with defaults [m07-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+// Simulated request data (in a real script these arrays are filled by PHP).
+$_GET  = ['q' => 'php arrays', 'page' => '2'];
+$_POST = ['name' => 'Maya', 'newsletter' => 'on'];
+
+$query = $_GET['q'] ?? '';
+$page = (int) ($_GET['page'] ?? 1);
+$sort = $_GET['sort'] ?? 'date';          // not sent: default is used
+$wantsNewsletter = isset($_POST['newsletter']);   // checkbox: key present only when ticked
+$age = $_POST['age'] ?? null;             // not sent at all
+
+echo "query=$query page=$page sort=$sort\n";
+echo 'newsletter: ' . ($wantsNewsletter ? 'yes' : 'no') . "\n";
+var_dump($age);
+var_dump($_GET['page']);
+
+=== A handler that is a function, not a script [m07-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+/** @param array<string,mixed> $post */
+function handle_contact(array $post): string
+{
+    $name = trim((string) ($post['name'] ?? ''));
+    $message = trim((string) ($post['message'] ?? ''));
+    if ($name === '' || $message === '') {
+        return 'Please fill in every field.';
+    }
+    return 'Thank you, ' . $name . '. We received ' . strlen($message) . ' characters.';
+}
+
+echo handle_contact([]), "\n";
+echo handle_contact(['name' => '  Ravi ', 'message' => 'Hello there']), "\n";
+
+=== Post/Redirect/Get and method detection (simulated) [m07-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+function route(string $method, array $post): string
+{
+    if ($method === 'POST') {
+        // ... validate and save, then redirect so a refresh does not resubmit
+        return 'header("Location: /thanks.php"); exit;  (after saving ' . count($post) . ' fields)';
+    }
+    return 'render the empty form';
+}
+
+echo route('GET', []), "\n";
+echo route('POST', ['a' => '1', 'b' => '2']), "\n";
+
+=== Validating a registration form [m07-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+/**
+ * @param array<string,mixed> $in
+ * @return array{values: array<string,mixed>, errors: array<string,string>}
+ */
+function validate_registration(array $in): array
+{
+    $errors = [];
+    $name = trim((string) ($in['name'] ?? ''));
+    $email = trim((string) ($in['email'] ?? ''));
+    $age = filter_var($in['age'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 18, 'max_range' => 120]]);
+    $plan = (string) ($in['plan'] ?? '');
+
+    if ($name === '' || mb_strlen($name) > 50) {
+        $errors['name'] = 'Name is required and must be at most 50 characters.';
+    }
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors['email'] = 'Enter a valid e-mail address.';
+    }
+    if ($age === false) {
+        $errors['age'] = 'Age must be a whole number from 18 to 120.';
+    }
+    if (!in_array($plan, ['free', 'pro', 'team'], true)) {
+        $errors['plan'] = 'Choose one of the listed plans.';
+    }
+    return ['values' => ['name' => $name, 'email' => $email, 'age' => $age, 'plan' => $plan], 'errors' => $errors];
+}
+
+$good = validate_registration(['name' => ' Ananya ', 'email' => 'ananya@example.com', 'age' => '29', 'plan' => 'pro']);
+echo 'valid: ', json_encode($good['values']), "\n";
+
+$bad = validate_registration(['name' => '', 'email' => 'not-an-email', 'age' => '17', 'plan' => 'gold']);
+foreach ($bad['errors'] as $field => $message) {
+    echo "$field: $message\n";
+}
+
+=== Multi-byte length and sanitising helpers [m07-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+$name = 'Zoë Åström';
+echo 'strlen: ', strlen($name), ', mb_strlen: ', mb_strlen($name), "\n";
+
+function digits_only(string $s): string
+{
+    return preg_replace('/\D+/', '', $s) ?? '';
+}
+
+echo digits_only('+91 (98765) 43-210'), "\n";
+var_dump(filter_var('0', FILTER_VALIDATE_INT));
+var_dump(filter_var('12abc', FILTER_VALIDATE_INT));
+var_dump(filter_var('yes', FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+var_dump(filter_var('maybe', FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE));
+
+=== Sticky values and an error summary [m07-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+function field(string $name, array $old, array $errors): string
+{
+    $value = $old[$name] ?? '';
+    $html = '<input name="' . $name . '" value="' . htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8') . '">';
+    if (isset($errors[$name])) {
+        $html .= ' <span class="error">' . htmlspecialchars($errors[$name], ENT_QUOTES, 'UTF-8') . '</span>';
+    }
+    return $html;
+}
+
+$old = ['email' => 'bad"address'];
+$errors = ['email' => 'Enter a valid e-mail address.'];
+echo field('email', $old, $errors), "\n";
+echo field('name', $old, $errors), "\n";
+
+=== Escaping untrusted text [m07-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+$comment = '<script>alert("hacked")</script> Nice <b>post</b> & "great"';
+echo '<p>' . $comment . "</p>\n";          // unsafe: the browser would run the script
+echo '<p>' . e($comment) . "</p>\n";       // safe: shown as text
+echo '<input value="' . e("O'Brien \" onfocus=\"evil()") . '">' . "\n";
+
+=== Context-specific encoding: URL and JavaScript [m07-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+$search = 'cats & dogs/<3';
+echo 'https://shop.example/search?' . http_build_query(['q' => $search, 'page' => 2]) . "\n";
+echo 'segment: ' . rawurlencode($search) . "\n";
+
+$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+$user = ['name' => '</script><script>alert(1)</script>', 'id' => 7];
+echo '<script>const user = ' . json_encode($user, $flags) . ";</script>\n";
+
+=== A tiny escaped template [m07-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function render_comments(array $comments): string
+{
+    $out = "<ul>\n";
+    foreach ($comments as $c) {
+        $out .= '  <li><strong>' . e($c['author']) . '</strong>: ' . e($c['text']) . "</li>\n";
+    }
+    return $out . "</ul>\n";
+}
+
+echo render_comments([
+    ['author' => 'Asha', 'text' => 'Great article!'],
+    ['author' => '<img src=x onerror=steal()>', 'text' => 'I <3 PHP & XSS tests'],
+]);
+
+=== B1/B2 solution [m07-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+
+function greeting(array $get): string
+{
+    $name = trim((string) ($get['name'] ?? ''));
+    return 'Hello, ' . ($name === '' ? 'guest' : e($name)) . '!';
+}
+
+function is_checked(array $post, string $field): bool
+{
+    return isset($post[$field]);
+}
+
+echo greeting([]), "\n", greeting(['name' => ' <b>Eve</b> ']), "\n";
+var_dump(is_checked(['news' => 'on'], 'news'), is_checked([], 'news'));
+
+=== I1/I2 solution [m07-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+/** @return list<string> */
+function validate_login(array $post): array
+{
+    $errors = [];
+    $user = (string) ($post['username'] ?? '');
+    $pass = (string) ($post['password'] ?? '');
+    if (preg_match('/^[A-Za-z0-9]{3,20}$/', $user) !== 1) {
+        $errors[] = 'Username must be 3-20 letters or digits.';
+    }
+    if (mb_strlen($pass) < 8) {
+        $errors[] = 'Password must be at least 8 characters.';
+    }
+    return $errors;
+}
+
+function parse_quantity(mixed $raw): ?int
+{
+    $n = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 99]]);
+    return $n === false ? null : $n;
+}
+
+print_r(validate_login(['username' => 'ab', 'password' => 'short']));
+print_r(validate_login(['username' => 'asha99', 'password' => 'long-enough']));
+var_dump(parse_quantity('12'), parse_quantity(0), parse_quantity('100'), parse_quantity('7x'));
+
+=== A1 solution: rule-driven validator [m07-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+/**
+ * Rules: 'required', 'int:min:max', 'max:n', 'email'.
+ * @return array<string,string>
+ */
+function validate(array $data, array $rules): array
+{
+    $errors = [];
+    foreach ($rules as $field => $fieldRules) {
+        $value = trim((string) ($data[$field] ?? ''));
+        foreach ($fieldRules as $rule) {
+            [$name, $a, $b] = array_pad(explode(':', $rule), 3, null);
+            $message = match ($name) {
+                'required' => $value === '' ? "$field is required" : null,
+                'int' => ($value !== '' && filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => (int) $a, 'max_range' => (int) $b]]) === false)
+                    ? "$field must be a whole number from $a to $b" : null,
+                'max' => mb_strlen($value) > (int) $a ? "$field must be at most $a characters" : null,
+                'email' => ($value !== '' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) ? "$field must be a valid e-mail" : null,
+            };
+            if ($message !== null) {
+                $errors[$field] = $message;
+                break;    // first failing rule per field
+            }
+        }
+    }
+    return $errors;
+}
+
+$rules = ['name' => ['required', 'max:10'], 'age' => ['required', 'int:18:120'], 'mail' => ['email']];
+print_r(validate(['name' => 'Bartholomew-Longname', 'age' => '15', 'mail' => 'x@'], $rules));
+print_r(validate(['name' => 'Eva', 'age' => '33', 'mail' => ''], $rules));
+
+=== Scenario solution: search parameters [m07-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+
+function search_params(array $get): array
+{
+    $q = trim((string) ($get['q'] ?? ''));
+    $category = in_array($get['category'] ?? '', ['books', 'games', 'music'], true) ? $get['category'] : 'all';
+    $page = filter_var($get['page'] ?? 1, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $page = $page === false ? 1 : $page;
+    $headline = $q === '' ? 'All items' : 'Results for "' . e($q) . '"';
+    return compact('q', 'category', 'page', 'headline');
+}
+
+print_r(search_params(['q' => 'php <3', 'category' => 'books', 'page' => '3']));
+print_r(search_params(['category' => 'weapons', 'page' => '-4']));
+
+=== Registration handler reference solution [m07-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+
+function validate_registration(array $post): array
+{
+    $errors = [];
+    $name = trim((string) ($post['name'] ?? ''));
+    $email = trim((string) ($post['email'] ?? ''));
+    $tickets = filter_var($post['tickets'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 5]]);
+    $session = (string) ($post['session'] ?? '');
+    $newsletter = isset($post['newsletter']);
+
+    if ($name === '' || mb_strlen($name) > 50) { $errors['name'] = 'Name is required (max 50 characters).'; }
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) { $errors['email'] = 'A valid e-mail is required.'; }
+    if ($tickets === false) { $errors['tickets'] = 'Tickets must be a number from 1 to 5.'; }
+    if (!in_array($session, ['morning', 'afternoon', 'evening'], true)) { $errors['session'] = 'Pick a session.'; }
+
+    return ['values' => compact('name', 'email', 'tickets', 'session', 'newsletter'), 'errors' => $errors];
+}
+
+function render(array $values, array $errors): string
+{
+    $html = "<form method=\"post\">\n";
+    foreach ($errors as $field => $message) {
+        $html .= '  <p class="error">' . e($message) . "</p>\n";
+    }
+    $html .= '  <input name="name" value="' . e((string) $values['name']) . "\">\n";
+    $html .= '  <input name="email" value="' . e((string) $values['email']) . "\">\n";
+    return $html . "</form>\n";
+}
+
+function confirmation(array $v): string
+{
+    return sprintf('%s booked %d ticket(s) for the %s session.', e($v['name']), $v['tickets'], e($v['session']));
+}
+
+$ok = validate_registration(['name' => 'Meera', 'email' => 'meera@example.com', 'tickets' => '2', 'session' => 'evening']);
+echo $ok['errors'] === [] ? confirmation($ok['values']) : render($ok['values'], $ok['errors']), "\n";
+
+$bad = validate_registration(['name' => '', 'email' => 'nope', 'tickets' => '9', 'session' => 'night']);
+echo render($bad['values'], $bad['errors']);
+
+$evil = validate_registration(['name' => '<script>x()</script>', 'email' => 'e@example.com', 'tickets' => '1', 'session' => 'morning']);
+echo confirmation($evil['values']), "\n";

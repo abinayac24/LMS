@@ -1,0 +1,3 @@
+42
+TypeError: double(): Argument #1 ($n) must be of type int, string given
+42

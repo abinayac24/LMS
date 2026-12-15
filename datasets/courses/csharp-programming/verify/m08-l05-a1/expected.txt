@@ -1,0 +1,9 @@
+Asha can Read|Export? True
+Asha can Write? False
+[open] DailyReport
+Inside s1: active=1
+[close] DailyReport
+After s1: active=0, done=1
+[open] RiskyJob
+[close] RiskyJob
+Caught: simulated failure; active=0, done=2

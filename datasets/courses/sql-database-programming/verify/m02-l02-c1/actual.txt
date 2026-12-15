@@ -1,0 +1,16 @@
+ customer_id |    name    | country | is_active 
+-------------+------------+---------+-----------
+           1 | Asha Rao   | India   | t
+           2 | Ben Okafor | India   | t
+           3 | Carla Diaz | Spain   | t
+(3 rows)
+
+ column_name | data_type | is_nullable | column_default 
+-------------+-----------+-------------+----------------
+ customer_id | integer   | NO          | 
+ name        | text      | NO          | 
+ country     | text      | NO          | 'India'::text
+ is_active   | boolean   | NO          | true
+(4 rows)
+
+

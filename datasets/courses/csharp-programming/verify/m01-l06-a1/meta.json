@@ -1,0 +1,1 @@
+{"file": "main.cs", "stdin": "Ada\nLondon\nBecome a .NET developer\n", "check": "exact", "args": [], "expect_fail": false}

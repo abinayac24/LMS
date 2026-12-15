@@ -1,0 +1,8 @@
+Clean name: [annual-report_2026.pdf]
+bool(true)
+int(0)
+bool(false)
+Year: 2026
+Slug: annual-report-2026-pdf
+Hyphens: 3
+Title: Annual Report

@@ -64,7 +64,6 @@ export const adminNav: NavGroup[] = [
           { label: "Faculty", to: "/app/people/faculty", icon: UsersRound, anyOf: [P.FACULTY_READ] },
           { label: "Trainers", to: "/app/people/trainers", icon: Dumbbell, anyOf: [P.TRAINER_READ] },
           { label: "Dataset setup", to: "/app/institution/dataset-setup", icon: Database, anyOf: [P.COURSE_CREATE] },
-          { label: "Course library", to: "/app/institution/course-library", icon: BookOpen, anyOf: [P.COURSE_CREATE] },
           { label: "Email settings", to: "/app/institution/email-settings", icon: Mail, anyOf: [P.INSTITUTION_EMAIL_MANAGE] },
           { label: "My plan", to: "/app/plan", icon: CreditCard, anyOf: [P.PLAN_VIEW] },
           { label: "Billing", to: "/app/billing", icon: Receipt, anyOf: [P.PLAN_VIEW] },
@@ -82,7 +81,6 @@ export const adminNav: NavGroup[] = [
       { label: "Students", to: "/app/people/students", icon: UserRound, anyOf: [P.STUDENT_READ] },
       { label: "Department heads", to: "/app/people/department-heads", icon: UserCog, anyOf: [P.HEAD_READ] },
       { label: "Enrollment", to: "/app/people/enrollment", icon: ClipboardList, anyOf: [P.ENROLLMENT_READ] },
-      { label: "Bulk import", to: "/app/people/import", icon: Upload, anyOf: [P.IMPORT_MANAGE] },
     ],
   },
   {

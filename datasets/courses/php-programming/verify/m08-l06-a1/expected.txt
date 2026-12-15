@@ -1,0 +1,7 @@
+rejected: bad token
+rejected: bad credentials
+logged in
+maya
+anonymous
+[["warning","Session expired."]]
+[["info","Signed out."]] anonymous

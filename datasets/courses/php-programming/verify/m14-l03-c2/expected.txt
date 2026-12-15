@@ -1,0 +1,7 @@
+Token length: 64
+Same token for the next form: true
+Genuine form:   200 OK: transferred 50
+No token:       403 Forbidden: invalid CSRF token
+Guessed token:  403 Forbidden: invalid CSRF token
+Array injected: 403 Forbidden: invalid CSRF token
+Other session:  403 Forbidden: invalid CSRF token

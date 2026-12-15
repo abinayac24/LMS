@@ -1,0 +1,3 @@
+Max(3, 9) = 9, Max("pear", "apple") = pear
+Index of 20: 1
+ok=True:42, err=False:not found

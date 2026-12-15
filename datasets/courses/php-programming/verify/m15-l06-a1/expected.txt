@@ -1,0 +1,15 @@
+GET /books                  200 {"data":[{"id":2,"title":"PHP Security","year":2019},{"id":1,"title":"Learning PHP","year":2021}],"meta":{"total":2,"page":1,"per_page":10}}
+GET /books                  200 {"data":[{"id":3,"title":"Web APIs","year":2023}],"meta":{"total":3,"page":2,"per_page":2}}
+POST /books                 401 {"WWW-Authenticate":"Bearer"} {"error":{"code":"unauthenticated","message":"Bearer token required"}}
+POST /books                 403 {"error":{"code":"forbidden","message":"Librarian role required"}}
+POST /books                 400 {"error":{"code":"invalid_json","message":"Body is not valid JSON"}}
+POST /books                 422 {"error":{"code":"validation_failed","message":"title is required and year must be 1400-2100"}}
+POST /books                 201 {"Location":"\/books\/4"} {"data":{"id":4,"title":"Clean Code","year":2008}}
+POST /books/1/reservations  201 {"data":{"book":1,"member":"asha"}}
+POST /books/1/reservations  409 {"error":{"code":"already_reserved","message":"You already reserved this book"}}
+POST /books/99/reservations 404 {"error":{"code":"not_found","message":"Book 99 not found"}}
+DELETE /books/2             403 {"error":{"code":"forbidden","message":"Librarian role required"}}
+DELETE /books/2             204 (no body)
+DELETE /books/2             404 {"error":{"code":"not_found","message":"Book 2 not found"}}
+PUT /books                  405 {"Allow":"GET, POST"} {"error":{"code":"method_not_allowed","message":"Use GET or POST"}}
+GET /shelves                404 {"error":{"code":"not_found","message":"No such route"}}

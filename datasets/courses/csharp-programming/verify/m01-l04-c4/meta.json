@@ -1,0 +1,1 @@
+{"file": "main.cs", "stdin": "", "check": "exact", "args": ["red", "green", "blue"], "expect_fail": false}

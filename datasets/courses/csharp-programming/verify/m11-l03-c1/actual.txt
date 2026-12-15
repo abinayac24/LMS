@@ -1,0 +1,4 @@
+Ex1 blank sku: ArgumentException
+Ex1 bad qty: qty
+Ex2: Failed to parse settings JSON -> inner=JsonReaderException
+Ex5 caught: remote ledger timeout, balance=100, lockOpen=False

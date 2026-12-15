@@ -1,0 +1,11 @@
+{"id":7,"name":"Caf\u00e9 mug","price":12,"tags":["kitchen","gift"],"dims":null,"meta":[]}
+{"id":7,"name":"Café mug","price":12.0,"tags":["kitchen","gift"],"dims":null,"meta":[]}
+{
+    "a": 1,
+    "b": [
+        1,
+        2
+    ]
+}
+Mug b 8.5
+int(10)

@@ -1,0 +1,303 @@
+CS-101 C# Programming - Module 17: Entity Framework Core, ASP.NET Core Minimal APIs & Testing
+Every example of this module. Save each block under the file name shown and run it.
+
+=== EF Core DbContext, AsNoTracking read and parameterized LINQ (reference snippet) [m17-l01-c1]  ===
+using Microsoft.EntityFrameworkCore;
+
+public sealed class Product
+{
+    public int Id { get; set; }
+    public string Sku { get; set; } = "";
+    public decimal Price { get; set; }
+}
+
+public sealed class StoreDbContext(DbContextOptions<StoreDbContext> options) : DbContext(options)
+{
+    public DbSet<Product> Products => Set<Product>();
+}
+
+// Inside an endpoint / service:
+// var affordable = await db.Products
+//     .AsNoTracking()
+//     .Where(p => p.Price <= 50m)
+//     .OrderBy(p => p.Sku)
+//     .ToListAsync(ct);
+
+=== Testable IProductRepository implementation using pure .NET 8 [m17-l01-c2]  ===
+IProductRepository repo = new InMemoryProductRepository();
+repo.Add(new ProductItem(1, "KB-01", 79m));
+repo.Add(new ProductItem(2, "MS-02", 39m));
+repo.Add(new ProductItem(3, "MN-03", 249m));
+
+var under100 = repo.FindUnderPrice(100m);
+Console.WriteLine("Under $100: " + string.Join(", ", under100.Select(p => $"{p.Sku}=${p.Price:F0}")));
+
+public sealed record ProductItem(int Id, string Sku, decimal Price);
+
+public interface IProductRepository
+{
+    void Add(ProductItem item);
+    IReadOnlyList<ProductItem> FindUnderPrice(decimal maxPrice);
+}
+
+public sealed class InMemoryProductRepository : IProductRepository
+{
+    private readonly List<ProductItem> _items = [];
+    public void Add(ProductItem item) => _items.Add(item);
+    public IReadOnlyList<ProductItem> FindUnderPrice(decimal maxPrice) =>
+        _items.Where(p => p.Price <= maxPrice).OrderBy(p => p.Price).ToList();
+}
+
+=== ASP.NET Core Minimal API and xUnit pattern (reference snippet) [m17-l02-c1]  ===
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+
+// Program.cs (ASP.NET Core Web SDK):
+// var builder = WebApplication.CreateBuilder(args);
+// builder.Services.AddSingleton<TaskStore>();
+// var app = builder.Build();
+// app.MapGet("/tasks/{id:int}", (int id, TaskStore store) =>
+//     store.Find(id) is { } t ? Results.Ok(t) : Results.NotFound());
+// app.MapPost("/tasks", (TaskInput input, TaskStore store) =>
+// {
+//     var created = store.Create(input.Title);
+//     return Results.Created($"/tasks/{created.Id}", created);
+// });
+// app.Run();
+
+=== Runnable HTTP REST Server (HttpListener) + HttpClient integration check [m17-l02-c2]  ===
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+
+int port = GetFreePort();
+string baseUrl = $"http://127.0.0.1:{port}/";
+using var listener = new HttpListener();
+listener.Prefixes.Add(baseUrl);
+listener.Start();
+
+var items = new Dictionary<int, string> { [1] = "Keyboard", [2] = "Mouse" };
+var serverTask = Task.Run(async () =>
+{
+    for (int i = 0; i < 2; i++)
+    {
+        var ctx = await listener.GetContextAsync();
+        string path = ctx.Request.Url?.AbsolutePath ?? "/";
+        byte[] body;
+        if (path == "/api/items/1")
+        {
+            ctx.Response.StatusCode = 200;
+            body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new { Id = 1, Name = items[1] }));
+        }
+        else
+        {
+            ctx.Response.StatusCode = 404;
+            body = Encoding.UTF8.GetBytes("{\"error\":\"Not Found\"}");
+        }
+        ctx.Response.ContentType = "application/json";
+        await ctx.Response.OutputStream.WriteAsync(body);
+        ctx.Response.Close();
+    }
+});
+
+using var client = new HttpClient { BaseAddress = new Uri(baseUrl) };
+var okResp = await client.GetAsync("api/items/1");
+Console.WriteLine($"GET /api/items/1 -> {(int)okResp.StatusCode}: {await okResp.Content.ReadAsStringAsync()}");
+
+var missingResp = await client.GetAsync("api/items/99");
+Console.WriteLine($"GET /api/items/99 -> {(int)missingResp.StatusCode}: {await missingResp.Content.ReadAsStringAsync()}");
+
+await serverTask;
+listener.Stop();
+
+static int GetFreePort()
+{
+    using var tcp = new TcpListener(IPAddress.Loopback, 0);
+    tcp.Start();
+    return ((IPEndPoint)tcp.LocalEndpoint).Port;
+}
+
+=== AAA unit tests with FakeTimeProvider and exception assertions [m17-l03-c1]  ===
+var tests = new List<(string Name, Action Run)>
+{
+    ("Valid coupon succeeds before expiry", () =>
+    {
+        var clock = new FixedClock(new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero));
+        var service = new CouponService(clock);
+        var expires = new DateTimeOffset(2026, 6, 10, 0, 0, 0, TimeSpan.Zero);
+        AssertEqual(80m, service.Apply("SAVE20", 100m, 0.20m, expires));
+    }),
+    ("Expired coupon throws InvalidOperationException", () =>
+    {
+        var clock = new FixedClock(new DateTimeOffset(2026, 6, 15, 0, 0, 0, TimeSpan.Zero));
+        var service = new CouponService(clock);
+        var expires = new DateTimeOffset(2026, 6, 10, 0, 0, 0, TimeSpan.Zero);
+        AssertThrows<InvalidOperationException>(() => service.Apply("SAVE20", 100m, 0.20m, expires));
+    }),
+    ("Negative price throws ArgumentOutOfRangeException", () =>
+    {
+        var clock = new FixedClock(DateTimeOffset.UnixEpoch);
+        var service = new CouponService(clock);
+        AssertThrows<ArgumentOutOfRangeException>(() => service.Apply("X", -5m, 0.10m, DateTimeOffset.MaxValue));
+    }),
+};
+
+int passed = 0;
+foreach (var (name, run) in tests)
+{
+    run();
+    passed++;
+    Console.WriteLine($"[PASS] {name}");
+}
+Console.WriteLine($"Tests passed: {passed}/{tests.Count}");
+
+static void AssertEqual<T>(T expected, T actual)
+{
+    if (!EqualityComparer<T>.Default.Equals(expected, actual))
+        throw new Exception($"Expected {expected}, got {actual}");
+}
+
+static void AssertThrows<TEx>(Action act) where TEx : Exception
+{
+    try { act(); }
+    catch (TEx) { return; }
+    throw new Exception($"Expected {typeof(TEx).Name} to be thrown");
+}
+
+public sealed class FixedClock(DateTimeOffset now) : TimeProvider
+{
+    public override DateTimeOffset GetUtcNow() => now;
+}
+
+public sealed class CouponService(TimeProvider clock)
+{
+    public decimal Apply(string code, decimal amount, decimal rate, DateTimeOffset expiresUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        if (clock.GetUtcNow() > expiresUtc)
+            throw new InvalidOperationException("Coupon expired.");
+        return Math.Round(amount * (1m - rate), 2);
+    }
+}
+
+=== Testable REST task router & AAA test suite reference solution [m17-l05-a1]  ===
+using System.Text.Json;
+
+var tests = new List<(string Name, Action Run)>
+{
+    ("POST /tasks returns 201 and assigns sequential Id", () =>
+    {
+        var router = new TaskRouter(new InMemoryTaskRepository());
+        var res = router.Handle("POST", "/tasks", "{\"title\":\"Write EF tests\"}");
+        AssertEq(201, res.StatusCode);
+        var created = JsonSerializer.Deserialize<TaskRecord>(res.Json)!;
+        AssertEq(1, created.Id);
+        AssertEq(false, created.Done);
+    }),
+    ("POST /tasks with blank title returns 400", () =>
+    {
+        var router = new TaskRouter(new InMemoryTaskRepository());
+        var res = router.Handle("POST", "/tasks", "{\"title\":\"   \"}");
+        AssertEq(400, res.StatusCode);
+    }),
+    ("GET /tasks/999 returns 404 Not Found", () =>
+    {
+        var router = new TaskRouter(new InMemoryTaskRepository());
+        var res = router.Handle("GET", "/tasks/999");
+        AssertEq(404, res.StatusCode);
+    }),
+    ("PATCH /tasks/1/complete marks task Done", () =>
+    {
+        var router = new TaskRouter(new InMemoryTaskRepository());
+        router.Handle("POST", "/tasks", "{\"title\":\"Ship API\"}");
+        var res = router.Handle("PATCH", "/tasks/1/complete");
+        AssertEq(200, res.StatusCode);
+        var updated = JsonSerializer.Deserialize<TaskRecord>(res.Json)!;
+        AssertEq(true, updated.Done);
+    }),
+};
+
+foreach (var (name, run) in tests)
+{
+    run();
+    Console.WriteLine($"[PASS] {name}");
+}
+Console.WriteLine($"All {tests.Count} API tests passed.");
+
+static void AssertEq<T>(T expected, T actual)
+{
+    if (!EqualityComparer<T>.Default.Equals(expected, actual))
+        throw new Exception($"Expected {expected}, got {actual}");
+}
+
+public sealed record TaskRecord(int Id, string Title, bool Done);
+public sealed record CreateTaskInput(string? Title);
+public sealed record ApiResponse(int StatusCode, string Json);
+
+public interface ITaskRepository
+{
+    TaskRecord Add(string title);
+    IReadOnlyList<TaskRecord> All();
+    TaskRecord? Get(int id);
+    TaskRecord? Complete(int id);
+}
+
+public sealed class InMemoryTaskRepository : ITaskRepository
+{
+    private readonly List<TaskRecord> _items = [];
+    private int _nextId = 1;
+
+    public TaskRecord Add(string title)
+    {
+        var item = new TaskRecord(_nextId++, title.Trim(), false);
+        _items.Add(item);
+        return item;
+    }
+
+    public IReadOnlyList<TaskRecord> All() => _items.AsReadOnly();
+    public TaskRecord? Get(int id) => _items.FirstOrDefault(x => x.Id == id);
+
+    public TaskRecord? Complete(int id)
+    {
+        int idx = _items.FindIndex(x => x.Id == id);
+        if (idx < 0) return null;
+        _items[idx] = _items[idx] with { Done = true };
+        return _items[idx];
+    }
+}
+
+public sealed class TaskRouter(ITaskRepository repo)
+{
+    private static readonly JsonSerializerOptions Opts = new() { PropertyNameCaseInsensitive = true };
+
+    public ApiResponse Handle(string method, string path, string? bodyJson = null)
+    {
+        if (method == "GET" && path == "/tasks")
+            return Ok(200, repo.All());
+
+        if (method == "POST" && path == "/tasks")
+        {
+            var input = string.IsNullOrWhiteSpace(bodyJson)
+                ? null
+                : JsonSerializer.Deserialize<CreateTaskInput>(bodyJson, Opts);
+            if (input is null || string.IsNullOrWhiteSpace(input.Title))
+                return Ok(400, new { error = "Title is required." });
+            return Ok(201, repo.Add(input.Title));
+        }
+
+        if (method == "GET" && path.StartsWith("/tasks/") && int.TryParse(path[7..], out int getId))
+            return repo.Get(getId) is { } found ? Ok(200, found) : Ok(404, new { error = "Not found." });
+
+        if (method == "PATCH" && path.StartsWith("/tasks/") && path.EndsWith("/complete") &&
+            int.TryParse(path[7..^9], out int patchId))
+            return repo.Complete(patchId) is { } done ? Ok(200, done) : Ok(404, new { error = "Not found." });
+
+        return Ok(404, new { error = "Unknown route." });
+    }
+
+    private static ApiResponse Ok(int code, object payload) =>
+        new(code, JsonSerializer.Serialize(payload));
+}

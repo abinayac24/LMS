@@ -590,7 +590,7 @@ Format strings go after a colon in interpolation (`$"{value:F2}"`) or into `ToSt
 |---|---|---|
 | `F2` | fixed-point, 2 decimals | `1234.50` |
 | `N2` | with group separators, 2 decimals | `1,234.50` |
-| `F0` | no decimals (rounded) | `1235` |
+| `F0` | no decimals (rounded to even) | `1234` |
 | `E2` | scientific | `1.23E+003` |
 | `D5` | integers only: at least 5 digits | `00042` for 42 |
 
@@ -720,7 +720,7 @@ Console.WriteLine($"[{42,6}] [{42,-6}] [{total,10:F1}]");''',
 3.1416
 F2: 1234.50
 N2: 1,234.50
-F0: 1235
+F0: 1234
 D5: 00042
 [    42] [42    ] [    1234.5]''',
                             "explain": r'''- `Math.Sqrt` and `Math.Pow` return `double`; whole results print without a decimal point.

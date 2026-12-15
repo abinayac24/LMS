@@ -1,0 +1,6 @@
+Person Zed
+Person Ravi, salary 50000.00
+Person Asha, salary 90000.00, manages 2
+bool(true)
+bool(true)
+bool(false)

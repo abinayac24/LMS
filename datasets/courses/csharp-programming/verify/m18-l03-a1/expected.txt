@@ -1,0 +1,5 @@
+Income=$3000.00 Expense=$280.00 Net=$2720.00
+  Food: $170.00
+  Cloud: $110.00
+Alerts: Food:85%, Cloud:110%
+Capstone verification: ALL CHECKS PASSED

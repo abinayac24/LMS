@@ -1,0 +1,6 @@
+a = 5, b = 10
+first = Hello, second = Hello world
+C has the code 67
+The next letter is D
+Is it a letter? True; a digit? False
+default(int) = 0

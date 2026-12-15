@@ -1,0 +1,10 @@
+ cat_id | depth |                path                
+--------+-------+------------------------------------
+      1 |     0 | Electronics
+      5 |     1 | Electronics > Audio
+      2 |     1 | Electronics > Computers
+      4 |     2 | Electronics > Computers > Desktops
+      3 |     2 | Electronics > Computers > Laptops
+(5 rows)
+
+

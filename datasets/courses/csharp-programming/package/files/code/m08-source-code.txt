@@ -1,0 +1,142 @@
+CS-101 C# Programming - Module 8: Encapsulation, Static Members, Structs and Enums
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Static registry counter and string extension methods [m08-l01-c1]  ===
+Console.WriteLine("C# Extension Methods".Truncate(12));
+Console.WriteLine($"Slug: {"  Hello, .NET 8!  ".ToSlug()}");
+
+var t1 = new Ticket("Fix login");
+var t2 = new Ticket("Add metrics");
+Console.WriteLine($"#{t1.Id} {t1.Title}, #{t2.Id} {t2.Title}, Total={Ticket.CreatedCount}");
+
+public class Ticket(string title)
+{
+    private static int _seq;
+    public int Id { get; } = Interlocked.Increment(ref _seq);
+    public string Title { get; } = title;
+    public static int CreatedCount => _seq;
+}
+
+public static class StringExtensions
+{
+    public static string Truncate(this string s, int maxLen)
+        => s.Length <= maxLen ? s : s[..maxLen] + "...";
+
+    public static string ToSlug(this string s)
+    {
+        var chars = s.Trim().ToLowerInvariant()
+            .Select(c => char.IsLetterOrDigit(c) ? c : '-')
+            .ToArray();
+        return string.Join('-', new string(chars).Split('-', StringSplitOptions.RemoveEmptyEntries));
+    }
+}
+
+=== readonly struct, [Flags] enum and IDisposable using block [m08-l02-c1]  ===
+var v1 = new Vec2(3, 4);
+var v2 = v1; // value copy!
+Console.WriteLine($"v1={v1}, len={v1.Length():F1}, same={v1.Equals(v2)}");
+
+var perms = FilePerms.Read | FilePerms.Write;
+Console.WriteLine($"Perms={perms}, CanWrite={perms.HasFlag(FilePerms.Write)}, CanExec={perms.HasFlag(FilePerms.Execute)}");
+Console.WriteLine($"IsDefined(99)? {Enum.IsDefined(typeof(OrderState), 99)}");
+
+using (var scope = new TraceScope("ImportBatch"))
+{
+    Console.WriteLine("  inside scope work...");
+}
+Console.WriteLine("After using block.");
+
+public readonly record struct Vec2(double X, double Y)
+{
+    public double Length() => Math.Sqrt(X * X + Y * Y);
+}
+
+[Flags]
+public enum FilePerms { None = 0, Read = 1, Write = 2, Execute = 4 }
+public enum OrderState { Draft = 1, Paid = 2, Shipped = 3 }
+
+public sealed class TraceScope : IDisposable
+{
+    private readonly string _label;
+    public TraceScope(string label) { _label = label; Console.WriteLine($"+ enter {_label}"); }
+    public void Dispose() => Console.WriteLine($"- dispose {_label}");
+}
+
+=== Solutions 1, 2 & 5: int extensions, Flags permissions and safe Enum.TryParse [m08-l03-c1]  ===
+Console.WriteLine($"Ex1: 7 even={7.IsEven()}, clamp(15,0,10)={15.Clamp(0, 10)}");
+
+Access user = Access.View | Access.Edit;
+Console.WriteLine($"Ex2 HasAll(View|Edit): {HasAll(user, Access.View | Access.Edit)}, Delete: {HasAll(user, Access.Delete)}");
+
+foreach (string raw in new[] { "paid", "SHIPPED", "999", "unknown" })
+{
+    bool ok = Enum.TryParse<OrderState>(raw, ignoreCase: true, out var st) && Enum.IsDefined(st);
+    Console.WriteLine($"Ex5 '{raw}' -> ok={ok}, val={st}");
+}
+
+bool HasAll(Access held, Access req) => (held & req) == req;
+
+[Flags]
+public enum Access { None = 0, View = 1, Edit = 2, Delete = 4, Admin = View | Edit | Delete }
+public enum OrderState { Draft = 1, Paid = 2, Shipped = 3 }
+
+public static class IntExtensions
+{
+    public static bool IsEven(this int n) => n % 2 == 0;
+    public static int Clamp(this int n, int min, int max) => Math.Min(max, Math.Max(min, n));
+}
+
+=== Audit scope reference solution [m08-l05-a1]  ===
+var asha = new AuthContext("Asha", RolePerm.Read | RolePerm.Export);
+Console.WriteLine($"Asha can Read|Export? {asha.Can(RolePerm.Read | RolePerm.Export)}");
+Console.WriteLine($"Asha can Write? {asha.Can(RolePerm.Write)}");
+
+using (var s1 = new AuditSession("DailyReport"))
+{
+    Console.WriteLine($"Inside s1: active={AuditSession.ActiveSessions}");
+}
+Console.WriteLine($"After s1: active={AuditSession.ActiveSessions}, done={AuditSession.CompletedSessions}");
+
+try
+{
+    using var s2 = new AuditSession("RiskyJob");
+    throw new InvalidOperationException("simulated failure");
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine($"Caught: {ex.Message}; active={AuditSession.ActiveSessions}, done={AuditSession.CompletedSessions}");
+}
+
+[Flags]
+public enum RolePerm { None = 0, Read = 1, Write = 2, Export = 4, Admin = Read | Write | Export }
+
+public readonly record struct AuthContext(string User, RolePerm Perms);
+
+public static class AuthExtensions
+{
+    public static bool Can(this AuthContext ctx, RolePerm required) => (ctx.Perms & required) == required;
+}
+
+public sealed class AuditSession : IDisposable
+{
+    private bool _disposed;
+    public static int ActiveSessions { get; private set; }
+    public static int CompletedSessions { get; private set; }
+    public string Name { get; }
+
+    public AuditSession(string name)
+    {
+        Name = name;
+        ActiveSessions++;
+        Console.WriteLine($"[open] {Name}");
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        ActiveSessions--;
+        CompletedSessions++;
+        Console.WriteLine($"[close] {Name}");
+    }
+}

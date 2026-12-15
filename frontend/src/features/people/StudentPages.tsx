@@ -1,6 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRightLeft, Eye, FilePlus2, Repeat, Send } from "lucide-react";
 import * as React from "react";
+import { useAuth } from "@/stores/authStore";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { ConfirmDialog, FieldShell, PermissionGate, StatusBadge } from "@/components/app/Common";
 import { FormDialog, type FieldConfig } from "@/components/app/FormDialog";
@@ -13,6 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CredentialsDialog, useCredentials } from "@/features/people/shared";
 import { ResourcePage, useInvalidate, type ResourceConfig, type Row } from "@/features/resource/ResourcePage";
+import { ImportPage } from "@/features/people/ImportPage";
 import { api, errorMessage } from "@/lib/api";
 import { P } from "@/lib/permissions";
 import { formatDate } from "@/lib/utils";
@@ -215,13 +218,15 @@ function StudentDetail({ studentId, onClose, onEnroll }: { studentId: string | n
 /* --------------------------------------------------------------- pages */
 const studentColumns: ResourceConfig["columns"] = [
   { id: "person", header: "Student", sortKey: "fullName", cell: (r) => <div><div className="font-medium">{r.fullName}</div><div className="text-xs text-muted-foreground">{r.email}</div></div> },
-  { id: "no", header: "Enrollment no.", sortKey: "enrollmentNo", cell: (r) => r.enrollmentNo },
+  { id: "no", header: "Student ID", sortKey: "enrollmentNo", cell: (r) => r.enrollmentNo },
+  { id: "campus", header: "Campus", sortKey: "campusName", cell: (r) => (r.campusName ? r.campusName : <span className="text-muted-foreground italic">Not assigned</span>) },
   { id: "program", header: "Program", sortKey: "programName", cell: (r) => <div>{dash(r.programName)}<div className="text-xs text-muted-foreground">{r.departmentName}</div></div> },
   { id: "batch", header: "Batch / section", cell: (r) => (r.batchName ? `${r.batchName}${r.sectionName ? ` · ${r.sectionName}` : ""}` : dash(null)) },
   { id: "status", header: "Status", sortKey: "status", cell: (r) => <StatusBadge status={r.status} /> },
 ];
 
 const studentFilters: ResourceConfig["filters"] = [
+  { name: "campusId", label: "Campus", optionsFrom: { endpoint: "/campuses", label: (r) => r.name } },
   { name: "programId", label: "Program", optionsFrom: { endpoint: "/programs", label: (r) => r.name } },
   { name: "sectionId", label: "Section", optionsFrom: { endpoint: "/sections", label: (r) => `${r.batchName} · ${r.name}` } },
   { name: "status", label: "Student status", options: STUDENT_STATUSES },
@@ -239,8 +244,35 @@ async function resendInvitation(r: Row) {
 
 const INVITATION_LABEL: Record<string, string> = { pending: "Email queued", sent: "Email sent", failed: "Email failed - resend", expired: "Expired - resend" };
 
+type StudentTab = "all" | "import";
+
+function StudentStats() {
+  const count = (status?: string) => useQuery({
+    queryKey: ["/students/stat", status ?? "all"],
+    queryFn: async () => (await api.get<any[]>("/students", { pageSize: 1, ...(status ? { status } : {}) })).meta.total as number,
+  });
+  const total = count(); const active = count("active");
+  const items: [string, number | undefined][] = [["Total students", total.data], ["Active", active.data], ["Inactive / other", total.data !== undefined && active.data !== undefined ? total.data - active.data : undefined]];
+  return (
+    <div className="grid gap-3 sm:grid-cols-3" data-testid="student-stats">
+      {items.map(([k, v]) => (
+        <div key={k} className="rounded-md border border-border bg-card px-4 py-3">
+          <div className="text-xs uppercase tracking-wide text-muted-foreground">{k}</div>
+          <div className="mt-1 text-2xl font-semibold tabular-nums">{v ?? "—"}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StudentsPage() {
   const cred = useCredentials();
+  const can = useAuth((st) => st.can);
+  const [params, setParams] = useSearchParams();
+  const tab: StudentTab = params.get("tab") === "import" && can(P.IMPORT_MANAGE) ? "import" : "all";
+  const [createSignal, setCreateSignal] = React.useState(0);
+  const mayCreate = can(P.STUDENT_MANAGE);
+  const mayImport = can(P.IMPORT_MANAGE);
   const [detail, setDetail] = React.useState<string | null>(null);
   const [enroll, setEnroll] = React.useState<Row | null>(null);
   const [status, setStatus] = React.useState<Row | null>(null);
@@ -254,16 +286,17 @@ export function StudentsPage() {
     filters: studentFilters,
     columns: studentColumns,
     fields: [
-      { name: "email", label: "Email", type: "email", required: true, createOnly: true },
-      { name: "fullName", label: "Full name", required: true, maxLength: 120 },
-      { name: "enrollmentNo", label: "Enrollment number", required: true, createOnly: true, maxLength: 40 },
-      { name: "phone", label: "Phone", maxLength: 40 },
-      { name: "gender", label: "Gender", type: "select", options: [{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "other", label: "Other" }, { value: "undisclosed", label: "Prefer not to say" }] },
-      { name: "dateOfBirth", label: "Date of birth", type: "date" },
-      { name: "guardianName", label: "Guardian name", maxLength: 120 },
-      { name: "guardianPhone", label: "Guardian phone", maxLength: 40 },
-      { name: "address", label: "Address", type: "textarea", maxLength: 300 },
-      ...enrollmentFields().map((f) => ({ ...f, required: false, createOnly: true, label: `Enroll · ${f.label}` })),
+      { name: "fullName", label: "Full name", required: true, maxLength: 120, group: "Personal information" },
+      { name: "email", label: "Email", type: "email", required: true, createOnly: true, group: "Personal information" },
+      { name: "phone", label: "Phone", maxLength: 40, group: "Personal information" },
+      { name: "gender", label: "Gender", type: "select", group: "Personal information", options: [{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "other", label: "Other" }, { value: "undisclosed", label: "Prefer not to say" }] },
+      { name: "dateOfBirth", label: "Date of birth", type: "date", group: "Personal information" },
+      { name: "guardianName", label: "Guardian name", maxLength: 120, group: "Personal information" },
+      { name: "guardianPhone", label: "Guardian phone", maxLength: 40, group: "Personal information" },
+      { name: "address", label: "Address", type: "textarea", maxLength: 300, group: "Personal information" },
+      { name: "enrollmentNo", label: "Student ID / enrollment number", required: true, createOnly: true, maxLength: 40, group: "Academic and institution information" },
+      { name: "campusId", label: "Campus", type: "select", required: true, searchable: true, group: "Academic and institution information", optionsFrom: { endpoint: "/campuses", label: (r) => `${r.name} (${r.code})` }, hint: "Only active campuses of this institution." },
+      ...enrollmentFields().map((f) => ({ ...f, required: false, createOnly: true, group: "Academic and institution information", label: `Enroll · ${f.label}` })),
     ],
     transformCreate: (p) => {
       const { programId, batchId, sectionId, academicYearId, startedOn, ...rest } = p;
@@ -282,9 +315,25 @@ export function StudentsPage() {
     ],
     onRowClick: (r) => setDetail(r.id),
   };
+  const onTab = (v: string) => {
+    if (v === "add") { setParams({}); setCreateSignal((n) => n + 1); return; }
+    setParams(v === "import" ? { tab: "import" } : {});
+  };
   return (
     <>
-      <ResourcePage config={{ ...config, statusActions: false }} />
+      <Tabs value={tab} onValueChange={onTab} className="mb-4">
+        <TabsList aria-label="Student sections">
+          <TabsTrigger value="all">All students</TabsTrigger>
+          {mayCreate && <TabsTrigger value="add">Add student</TabsTrigger>}
+          {mayImport && <TabsTrigger value="import">Bulk import</TabsTrigger>}
+        </TabsList>
+      </Tabs>
+      {tab === "import" ? <ImportPage embedded /> : (
+        <>
+          <div className="mb-4"><StudentStats /></div>
+          <ResourcePage config={{ ...config, statusActions: false, createSignal }} />
+        </>
+      )}
       <CredentialsDialog credentials={cred.credentials} onClose={cred.close} />
       <StudentDetail studentId={detail} onClose={() => setDetail(null)} onEnroll={(s) => setEnroll(s)} />
       <EnrollDialog student={enroll} open={!!enroll} onOpenChange={(o) => !o && setEnroll(null)} />

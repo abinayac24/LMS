@@ -1,0 +1,13 @@
+ user_id |     email     | theme | is_deleted 
+---------+---------------+-------+------------
+       1 | asha@app.test | dark  | t
+       2 | asha@app.test | light | f
+(2 rows)
+
+ line_id | qty | unit_cents | line_cents 
+---------+-----+------------+------------
+       1 |   3 |       1500 |       4500
+       2 |   2 |       4200 |       8400
+(2 rows)
+
+

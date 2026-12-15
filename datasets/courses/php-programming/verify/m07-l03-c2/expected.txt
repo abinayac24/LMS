@@ -1,0 +1,3 @@
+https://shop.example/search?q=cats+%26+dogs%2F%3C3&page=2
+segment: cats%20%26%20dogs%2F%3C3
+<script>const user = {"name":"\u003C\/script\u003E\u003Cscript\u003Ealert(1)\u003C\/script\u003E","id":7};</script>

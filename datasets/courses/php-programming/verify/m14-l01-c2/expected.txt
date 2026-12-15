@@ -1,0 +1,10 @@
+register: registered user #1
+register: email already registered
+register: invalid email
+register: password too short
+login: welcome, user #1
+login: invalid email or password
+wrong guess 1: invalid email or password
+wrong guess 2: invalid email or password
+wrong guess 3: invalid email or password
+correct after lock: account locked, reset your password

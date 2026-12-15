@@ -1,0 +1,6 @@
+{
+  "id": 101,
+  "status": "Completed",
+  "createdUtc": "2026-03-15T09:30:00Z"
+}
+Restored #101 status=Completed token=<ignored>

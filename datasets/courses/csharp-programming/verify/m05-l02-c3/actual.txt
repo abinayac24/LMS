@@ -1,0 +1,7 @@
+TryAdd coffee again: False
+coffee still costs 2.50
+Juice is not on the menu.
+Reading prices["cake"] threw KeyNotFoundException.
+Removed muffin: True, entries left: 2
+coffee: 2.50
+tea: 1.95

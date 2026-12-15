@@ -1,0 +1,175 @@
+CS-101 C# Programming - Module 11: Exception Handling, Null Safety and Debugging
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Custom Exception, when filter, throw; and .NET 8 throw helpers [m11-l01-c1]  ===
+foreach (string? raw in new[] { "8080", "99999", "  ", "abc" })
+{
+    try
+    {
+        int port = ParsePort(raw);
+        Console.WriteLine($"Valid port: {port}");
+    }
+    catch (ConfigException ex) when (ex.Field == "port")
+    {
+        Console.WriteLine($"Config error on '{ex.Field}': {ex.Message}");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Arg error: {ex.Message}");
+    }
+}
+
+static int ParsePort(string? raw)
+{
+    ArgumentException.ThrowIfNullOrWhiteSpace(raw);
+    if (!int.TryParse(raw, out int port))
+        throw new ConfigException("port", $"Not an integer: '{raw}'");
+    if (port is < 1 or > 65535)
+        throw new ConfigException("port", $"Out of range: {port}");
+    return port;
+}
+
+public sealed class ConfigException(string field, string message, Exception? inner = null)
+    : Exception(message, inner)
+{
+    public string Field { get; } = field;
+}
+
+=== Nullable reference type narrowing and ArgumentOutOfRangeException guards [m11-l02-c1]  ===
+var repo = new Dictionary<int, User> { [1] = new("Asha", "Ash"), [2] = new("Bilal", null) };
+
+foreach (int id in new[] { 1, 2, 99 })
+{
+    Console.WriteLine(FormatGreeting(repo.GetValueOrDefault(id)));
+}
+
+static string FormatGreeting(User? user)
+{
+    if (user is null) return "Guest";
+    string label = user.Nickname ?? user.FullName;
+    return $"Hello, {label} ({label.Length} chars)";
+}
+
+public record User(string FullName, string? Nickname);
+
+=== Solutions 1, 2 & 5: throw helpers, InnerException wrapping and finally rollback [m11-l03-c1]  ===
+using System.Text.Json;
+
+try { CreateOrder(" ", 2); }
+catch (ArgumentException ex) { Console.WriteLine($"Ex1 blank sku: {ex.GetType().Name}"); }
+
+try { CreateOrder("KB-1", 0); }
+catch (ArgumentOutOfRangeException ex) { Console.WriteLine($"Ex1 bad qty: {ex.ParamName}"); }
+
+try { LoadPort("{bad"); }
+catch (SettingsException ex) { Console.WriteLine($"Ex2: {ex.Message} -> inner={ex.InnerException?.GetType().Name}"); }
+
+var state = new Ledger(100);
+try
+{
+    state.TransferWithFault(40);
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine($"Ex5 caught: {ex.Message}, balance={state.Balance}, lockOpen={state.LockOpen}");
+}
+
+static void CreateOrder(string sku, int qty)
+{
+    ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+    ArgumentOutOfRangeException.ThrowIfNegativeOrZero(qty);
+}
+
+static int LoadPort(string json)
+{
+    try
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.GetProperty("port").GetInt32();
+    }
+    catch (JsonException ex)
+    {
+        throw new SettingsException("Failed to parse settings JSON", ex);
+    }
+}
+
+public sealed class SettingsException(string msg, Exception inner) : Exception(msg, inner);
+
+public sealed class Ledger(int initial)
+{
+    public int Balance { get; private set; } = initial;
+    public bool LockOpen { get; private set; }
+    public void TransferWithFault(int amt)
+    {
+        LockOpen = true;
+        int snapshot = Balance;
+        try
+        {
+            Balance -= amt;
+            throw new InvalidOperationException("remote ledger timeout");
+        }
+        catch
+        {
+            Balance = snapshot;
+            throw;
+        }
+        finally
+        {
+            LockOpen = false;
+        }
+    }
+}
+
+=== Config loader reference solution [m11-l05-a1]  ===
+var loader = new ConfigLoader();
+loader.Reload("# App config\nhost = 127.0.0.1\nport = 8080\n");
+Console.WriteLine($"Loaded port={loader.GetOptionalInt("port")}, missing={loader.GetOptionalInt("timeout")?.ToString() ?? "null"}");
+
+foreach (string bad in new[] { "host = a\nbad_line\n", "port = 80\nport = 443\n" })
+{
+    try
+    {
+        loader.Reload(bad);
+    }
+    catch (ConfigParseException ex) when (ex.LineNumber >= 1)
+    {
+        Console.WriteLine($"Rejected line {ex.LineNumber}: {ex.Message}");
+    }
+}
+Console.WriteLine($"Preserved port={loader.GetOptionalInt("port")}");
+
+public sealed class ConfigParseException(int lineNumber, string message, Exception? inner = null)
+    : Exception(message, inner)
+{
+    public int LineNumber { get; } = lineNumber;
+}
+
+public sealed class ConfigLoader
+{
+    private Dictionary<string, string> _values = new(StringComparer.OrdinalIgnoreCase);
+
+    public void Reload(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var fresh = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string[] lines = text.Replace("\r\n", "\n").Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i].Trim();
+            if (line.Length == 0 || line.StartsWith('#')) continue;
+            int eq = line.IndexOf('=');
+            if (eq < 0) throw new ConfigParseException(i + 1, "missing '='");
+            string key = line[..eq].Trim();
+            string val = line[(eq + 1)..].Trim();
+            if (key.Length == 0) throw new ConfigParseException(i + 1, "empty key");
+            if (!fresh.TryAdd(key, val)) throw new ConfigParseException(i + 1, $"duplicate key '{key}'");
+        }
+        _values = fresh;
+    }
+
+    public int? GetOptionalInt(string key)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        return _values.TryGetValue(key, out string? raw) && int.TryParse(raw, out int n) ? n : null;
+    }
+}

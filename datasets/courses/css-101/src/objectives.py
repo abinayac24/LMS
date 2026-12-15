@@ -1,0 +1,10 @@
+OBJECTIVES = ['Link and write CSS in three ways and explain how the cascade, inheritance and specificity decide which rule wins.',
+    'Select elements precisely with type, class, ID, attribute, combinator and modern functional selectors.',
+    'Apply colour systems, backgrounds, gradients and professional typography including web-safe and variable fonts.',
+    'Control element size and spacing with the box model, margins, padding, borders, box-sizing and logical properties.',
+    'Position elements with display, position, stacking contexts and z-index and avoid common overlap problems.',
+    'Build one-dimensional layouts with Flexbox and two-dimensional layouts with CSS Grid.',
+    'Design mobile-first responsive pages with fluid units, media queries and container queries.',
+    'Add polish with transitions, transforms and keyframe animations while respecting reduced-motion preferences.',
+    'Use custom properties, pseudo-classes and pseudo-elements to build maintainable, interactive styles.',
+    'Organise, debug, optimise and document stylesheets for large projects, then build a complete responsive website.']

@@ -1,0 +1,4 @@
+29.97
+rejected: Quantity must be 1-1000, got 0
+rejected: Unit price must be positive
+TypeError: line_total(): Argument #1 ($qty) must be of type int, string...

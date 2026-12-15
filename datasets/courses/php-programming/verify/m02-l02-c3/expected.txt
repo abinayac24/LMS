@@ -1,0 +1,7 @@
+Library allows 5 loans
+PHP major version: 8
+Integer size: 8 bytes
+Largest int: 9223372036854775807
+float(9.223372036854776E+18)
+bool(true)
+bool(false)

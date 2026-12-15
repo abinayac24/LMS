@@ -1,0 +1,6 @@
+Dear Ravi,
+your order #1042 has been received.
+Amount due: 89.9 EUR
+---
+Variables like $order stay as written here.
+Even \n is not an escape.

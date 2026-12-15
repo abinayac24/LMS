@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { EmptyState, ErrorState } from "@/components/app/States";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { MoodleUploadSection, useMoodleStatus } from "./MoodleUploadSection";
@@ -66,25 +65,16 @@ export function MoodleImportPanel({ pick }: { pick?: CatalogPickProps }) {
   const status = useMoodleStatus().availability;
 
   return (
-    <Card id="moodle-import">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><FileArchive className="size-5 text-primary" aria-hidden /> Moodle course backups
-          <Badge variant={status.variant} dot className="ml-1 font-normal" data-testid="moodle-header-status">{status.label}</Badge>
-        </CardTitle>
-        <CardDescription>
-          Courses that began as a Moodle backup (.mbz) and were converted to an AgnoHire course package. They are listed apart from
-          native AgnoHire packages and go through extra checks before they can be imported.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div role="note" className="flex items-start gap-2 rounded-md border border-info/40 bg-info-subtle p-3 text-sm text-info-text">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
-            Each backup is checked by the server, then its rights, privacy, unsupported activities and malware scan are approved by a
-            platform reviewer. Only an approved package can be imported, and importing creates a <strong>draft</strong> course for your
-            institution; nothing is published automatically.
-          </span>
+    <section id="moodle-import" aria-label="Moodle course backups" className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-4 py-3">
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 text-sm font-semibold"><FileArchive className="size-4 text-primary" aria-hidden /> Moodle Course Backups
+            <Badge variant={status.variant} dot className="font-normal" data-testid="moodle-header-status">{status.label}</Badge>
+          </h2>
+          <p className="text-xs text-muted-foreground">Converted .mbz backups are reviewed by a platform reviewer and imported as draft courses only.</p>
         </div>
+      </div>
+      <div className="space-y-4">
         <MoodleUploadSection />
 
         {catalog.isLoading ? (
@@ -179,8 +169,8 @@ export function MoodleImportPanel({ pick }: { pick?: CatalogPickProps }) {
             </ul>
           </>
         )}
-      </CardContent>
+      </div>
       <CatalogDetailDialog datasetKey={selected} onClose={() => setSelected(null)} />
-    </Card>
+    </section>
   );
 }

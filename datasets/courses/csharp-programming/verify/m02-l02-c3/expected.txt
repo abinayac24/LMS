@@ -1,0 +1,7 @@
+Green Grocer, VAT rate 0.20
+Stock known? False
+Stock shown: 0
+Stock known? True, value 12
+Nickname: (none)
+Length via ?.: []
+Nickname now: Ace, length 3

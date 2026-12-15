@@ -1,0 +1,157 @@
+CS-101 C# Programming - Module 3: Control Flow: Conditionals and Loops
+Every example of this module. Save each block under the file name shown and run it.
+
+=== if/else, switch statement and relational switch expression [m03-l01-c1]  ===
+int[] scores = [95, 82, 74, 58];
+foreach (int s in scores)
+{
+    string grade = s switch
+    {
+        >= 90 => "A",
+        >= 80 => "B",
+        >= 70 => "C",
+        >= 60 => "D",
+        _ => "F"
+    };
+    string status = s >= 60 ? "Pass" : "Retake";
+    Console.WriteLine($"{s} -> {grade} ({status})");
+}
+
+string role = "editor";
+switch (role)
+{
+    case "admin":
+    case "editor":
+        Console.WriteLine("Write access granted");
+        break;
+    default:
+        Console.WriteLine("Read-only access");
+        break;
+}
+
+=== for, foreach, while GCD and break/continue [m03-l02-c1]  ===
+// Sum odd numbers below 10 using continue
+int oddSum = 0;
+for (int i = 1; i < 10; i++)
+{
+    if (i % 2 == 0) continue;
+    oddSum += i;
+}
+Console.WriteLine($"Odd sum 1..9: {oddSum}");
+
+// Euclid GCD with while
+int a = 84, b = 36;
+while (b != 0)
+{
+    (a, b) = (b, a % b);
+}
+Console.WriteLine($"GCD(84, 36) = {a}");
+
+// Search with foreach and break
+string[] tags = ["beta", "sql", "dotnet", "cloud"];
+foreach (string t in tags)
+{
+    if (t.StartsWith("dot"))
+    {
+        Console.WriteLine($"Found tag: {t}");
+        break;
+    }
+}
+
+=== Solutions 1, 2, 3 & 5: shipping switch, primes, FizzBuzz and tariff [m03-l03-c1]  ===
+decimal ShippingFee(double kg) => kg switch
+{
+    <= 1.0 => 5.00m,
+    <= 5.0 => 12.00m,
+    <= 20.0 => 25.00m,
+    _ => 40.00m
+};
+Console.WriteLine($"Shipping 3.2kg: {ShippingFee(3.2):F2}, 25kg: {ShippingFee(25):F2}");
+
+var primes = new List<int>();
+for (int n = 2; n < 30; n++)
+{
+    bool prime = true;
+    for (int d = 2; d * d <= n; d++)
+    {
+        if (n % d == 0) { prime = false; break; }
+    }
+    if (prime) primes.Add(n);
+}
+Console.WriteLine("Primes < 30: " + string.Join(", ", primes));
+
+var fb = new List<string>();
+for (int i = 1; i <= 15; i++)
+{
+    fb.Add((i % 3 == 0, i % 5 == 0) switch
+    {
+        (true, true) => "FizzBuzz",
+        (true, false) => "Fizz",
+        (false, true) => "Buzz",
+        _ => i.ToString()
+    });
+}
+Console.WriteLine(string.Join(" ", fb));
+
+decimal ElectricBill(int kwh)
+{
+    int t1 = Math.Min(kwh, 100);
+    int t2 = Math.Max(0, Math.Min(kwh - 100, 200));
+    int t3 = Math.Max(0, kwh - 300);
+    return t1 * 0.12m + t2 * 0.16m + t3 * 0.22m;
+}
+Console.WriteLine($"Bill 350 kWh: {ElectricBill(350):F2}");
+
+=== Command-driven number analyser reference solution [m03-l05-a1]  ===
+bool IsPrime(int n)
+{
+    if (n < 2) return false;
+    for (int d = 2; d * d <= n; d++)
+    {
+        if (n % d == 0) return false;
+    }
+    return true;
+}
+
+var nums = new List<int>();
+while (Console.ReadLine() is string raw)
+{
+    string[] parts = raw.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    if (parts.Length == 0) continue;
+    if (parts[0] == "quit") break;
+
+    switch (parts[0])
+    {
+        case "add" when parts.Length == 2 && int.TryParse(parts[1], out int val):
+            nums.Add(val);
+            break;
+        case "stats":
+            if (nums.Count == 0)
+            {
+                Console.WriteLine("No numbers recorded.");
+                break;
+            }
+            long sum = 0;
+            int min = nums[0], max = nums[0], evens = 0;
+            foreach (int x in nums)
+            {
+                sum += x;
+                if (x < min) min = x;
+                if (x > max) max = x;
+                if (x % 2 == 0) evens++;
+            }
+            Console.WriteLine($"count={nums.Count}, sum={sum}, min={min}, max={max}, evens={evens}");
+            break;
+        case "primes":
+            var found = new List<int>();
+            foreach (int x in nums)
+            {
+                if (IsPrime(x)) found.Add(x);
+            }
+            Console.WriteLine($"primes ({found.Count}): {string.Join(" ", found)}");
+            break;
+        default:
+            Console.WriteLine($"Unknown command: {raw}");
+            break;
+    }
+}

@@ -1,0 +1,637 @@
+PHP-101 PHP Programming - Module 11: Inheritance, Interfaces, Traits and Enums
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Extending a class and calling the parent [m11-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+class Person
+{
+    public function __construct(protected string $name) {}
+
+    public function describe(): string
+    {
+        return "Person {$this->name}";
+    }
+}
+
+class Employee extends Person
+{
+    public function __construct(string $name, private float $salary)
+    {
+        parent::__construct($name);
+    }
+
+    #[\Override]
+    public function describe(): string
+    {
+        return parent::describe() . sprintf(', salary %.2f', $this->salary);
+    }
+}
+
+final class Manager extends Employee
+{
+    private array $team = [];
+
+    public function add(Person $p): void { $this->team[] = $p; }
+
+    #[\Override]
+    public function describe(): string
+    {
+        return parent::describe() . ', manages ' . count($this->team);
+    }
+}
+
+$m = new Manager('Asha', 90000);
+$m->add(new Employee('Ravi', 50000));
+$m->add(new Person('Guest'));
+echo (new Person('Zed'))->describe(), "\n", (new Employee('Ravi', 50000))->describe(), "\n", $m->describe(), "\n";
+var_dump($m instanceof Person, $m instanceof Employee, (new Person('x')) instanceof Employee);
+
+=== Abstract class and polymorphism [m11-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+abstract class Shape
+{
+    abstract public function area(): float;
+
+    public function describe(): string
+    {
+        return sprintf('%s with area %.2f', static::class, $this->area());
+    }
+}
+
+final class Circle extends Shape
+{
+    public function __construct(private float $r) {}
+    public function area(): float { return M_PI * $this->r ** 2; }
+}
+
+final class Rectangle extends Shape
+{
+    public function __construct(private float $w, private float $h) {}
+    public function area(): float { return $this->w * $this->h; }
+}
+
+$shapes = [new Circle(2), new Rectangle(3, 4.5), new Circle(0.5)];
+$total = 0.0;
+foreach ($shapes as $s) {
+    echo $s->describe(), "\n";
+    $total += $s->area();
+}
+printf("total area %.2f\n", $total);
+
+try {
+    $x = new Shape();
+} catch (Error $e) {
+    echo get_class($e), ': ', $e->getMessage(), "\n";
+}
+
+=== Template method: the parent defines the algorithm [m11-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+abstract class Report
+{
+    final public function render(array $rows): string
+    {
+        $out = $this->header() . "\n";
+        foreach ($rows as $row) {
+            $out .= $this->line($row) . "\n";
+        }
+        return $out . $this->footer(count($rows));
+    }
+
+    abstract protected function header(): string;
+    abstract protected function line(array $row): string;
+
+    protected function footer(int $n): string { return "($n rows)"; }
+}
+
+final class CsvReport extends Report
+{
+    protected function header(): string { return 'name,score'; }
+    protected function line(array $row): string { return $row['name'] . ',' . $row['score']; }
+}
+
+final class TextReport extends Report
+{
+    protected function header(): string { return strtoupper('scores'); }
+    protected function line(array $row): string { return sprintf('%-6s %3d', $row['name'], $row['score']); }
+    protected function footer(int $n): string { return "total: $n"; }
+}
+
+$rows = [['name' => 'Asha', 'score' => 91], ['name' => 'Ravi', 'score' => 78]];
+echo (new CsvReport())->render($rows), "\n\n", (new TextReport())->render($rows), "\n";
+
+=== An interface and two implementations [m11-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+interface Notifier
+{
+    public function send(string $to, string $message): bool;
+}
+
+final class EmailNotifier implements Notifier
+{
+    public function send(string $to, string $message): bool
+    {
+        echo "EMAIL to $to: $message\n";
+        return true;
+    }
+}
+
+final class FakeNotifier implements Notifier
+{
+    /** @var list<string> */
+    public array $sent = [];
+
+    public function send(string $to, string $message): bool
+    {
+        $this->sent[] = "$to|$message";
+        return true;
+    }
+}
+
+final class OrderService
+{
+    public function __construct(private Notifier $notifier) {}
+
+    public function place(string $customer, float $total): void
+    {
+        // ... save the order ...
+        $this->notifier->send($customer, sprintf('Order of %.2f received', $total));
+    }
+}
+
+(new OrderService(new EmailNotifier()))->place('asha@example.com', 49.9);
+
+$fake = new FakeNotifier();
+(new OrderService($fake))->place('test@example.com', 10);
+echo count($fake->sent), ' message recorded: ', $fake->sent[0], "\n";
+
+=== Built-in interfaces: Countable, IteratorAggregate, ArrayAccess [m11-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class Basket implements Countable, IteratorAggregate, ArrayAccess
+{
+    private array $items = [];
+
+    public function count(): int { return array_sum($this->items); }
+    public function getIterator(): Iterator { return new ArrayIterator($this->items); }
+    public function offsetExists(mixed $offset): bool { return isset($this->items[$offset]); }
+    public function offsetGet(mixed $offset): mixed { return $this->items[$offset] ?? 0; }
+    public function offsetSet(mixed $offset, mixed $value): void { $this->items[$offset] = $value; }
+    public function offsetUnset(mixed $offset): void { unset($this->items[$offset]); }
+}
+
+$b = new Basket();
+$b['apple'] = 3;
+$b['pear'] = 2;
+$b['apple'] = $b['apple'] + 1;
+unset($b['pear']);
+$b['plum'] = 5;
+
+echo count($b), " pieces\n";
+foreach ($b as $name => $qty) {
+    echo "$name: $qty\n";
+}
+var_dump(isset($b['pear']), $b['pear']);
+
+=== Traits: reuse, conflict resolution and abstract methods [m11-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+trait Timestamps
+{
+    private string $createdAt = '2026-01-01';
+    public function createdAt(): string { return $this->createdAt; }
+}
+
+trait Greets
+{
+    public function hello(): string { return 'Hello from ' . $this->name(); }
+    abstract protected function name(): string;      // the using class must provide it
+}
+
+trait Polite
+{
+    public function hello(): string { return 'Good day from ' . $this->name(); }
+}
+
+final class Customer
+{
+    use Timestamps;
+    use Greets, Polite {
+        Polite::hello insteadof Greets;        // resolve the name clash
+        Greets::hello as casualHello;          // keep the other one under a new name
+    }
+    protected function name(): string { return 'Customer'; }
+}
+
+$c = new Customer();
+echo $c->hello(), "\n", $c->casualHello(), "\n", $c->createdAt(), "\n";
+var_dump(in_array('Timestamps', class_uses($c), true));
+
+=== Backed enum with methods and match [m11-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+enum Status: string
+{
+    case Pending = 'pending';
+    case Shipped = 'shipped';
+    case Delivered = 'delivered';
+    case Cancelled = 'cancelled';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'Waiting for dispatch',
+            self::Shipped => 'On the way',
+            self::Delivered => 'Delivered',
+            self::Cancelled => 'Cancelled',
+        };
+    }
+
+    public function isFinal(): bool
+    {
+        return in_array($this, [self::Delivered, self::Cancelled], true);
+    }
+
+    /** @return list<self> */
+    public function next(): array
+    {
+        return match ($this) {
+            self::Pending => [self::Shipped, self::Cancelled],
+            self::Shipped => [self::Delivered],
+            default => [],
+        };
+    }
+}
+
+foreach (Status::cases() as $s) {
+    printf("%-10s %-22s final=%s next=%s\n", $s->value, $s->label(), $s->isFinal() ? 'yes' : 'no',
+        implode(',', array_map(fn (Status $n) => $n->name, $s->next())) ?: '-');
+}
+var_dump(Status::tryFrom('shipped'), Status::tryFrom('lost'));
+try {
+    Status::from('lost');
+} catch (ValueError $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== Readonly value object with withers [m11-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class Money
+{
+    public function __construct(
+        public readonly int $cents,
+        public readonly string $currency = 'INR',
+    ) {
+        if ($cents < 0) { throw new InvalidArgumentException('Negative amount'); }
+    }
+
+    public function add(Money $other): self
+    {
+        if ($other->currency !== $this->currency) { throw new InvalidArgumentException('Currency mismatch'); }
+        return new self($this->cents + $other->cents, $this->currency);
+    }
+
+    public function __toString(): string
+    {
+        return sprintf('%s %d.%02d', $this->currency, intdiv($this->cents, 100), $this->cents % 100);
+    }
+}
+
+$a = new Money(1999);
+$b = new Money(cents: 501);
+echo $a->add($b), "\n";
+try {
+    $a->cents = 5;
+} catch (Error $e) {
+    echo $e->getMessage(), "\n";
+}
+try {
+    $a->add(new Money(100, 'USD'));
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== Enum implementing an interface and first-class callables [m11-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+interface HasLabel
+{
+    public function label(): string;
+}
+
+enum Priority: int implements HasLabel
+{
+    case Low = 1;
+    case Normal = 5;
+    case High = 10;
+
+    public const DEFAULT = self::Normal;
+
+    public function label(): string { return ucfirst(strtolower($this->name)) . " ({$this->value})"; }
+
+    public static function fromScore(int $score): self
+    {
+        return match (true) {
+            $score >= 8 => self::High,
+            $score >= 4 => self::Normal,
+            default => self::Low,
+        };
+    }
+}
+
+$labels = array_map(fn (Priority $p) => $p->label(), Priority::cases());
+echo implode(', ', $labels), "\n";
+echo Priority::fromScore(9)->label(), ' / ', Priority::DEFAULT->label(), "\n";
+
+$upper = strtoupper(...);                  // first-class callable syntax
+echo implode(' ', array_map($upper, ['low', 'normal'])), "\n";
+$label = Priority::High->label(...);
+echo $label(), "\n";
+
+=== B1/B2 solution [m11-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+abstract class Animal
+{
+    abstract public function sound(): string;
+}
+final class Dog extends Animal { public function sound(): string { return 'Woof'; } }
+final class Cat extends Animal { public function sound(): string { return 'Meow'; } }
+
+function chorus(Animal ...$animals): string
+{
+    return implode(' ', array_map(fn (Animal $a) => $a->sound(), $animals));
+}
+
+enum Weekday: int
+{
+    case Monday = 1; case Tuesday = 2; case Wednesday = 3; case Thursday = 4;
+    case Friday = 5; case Saturday = 6; case Sunday = 7;
+
+    public function isWeekend(): bool { return $this->value >= 6; }
+}
+
+echo chorus(new Dog(), new Cat(), new Dog()), "\n";
+foreach ([Weekday::Friday, Weekday::Saturday, Weekday::Sunday] as $d) {
+    echo $d->name, ': ', $d->isWeekend() ? 'weekend' : 'weekday', "\n";
+}
+
+=== I1/I2 solution [m11-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+interface Discount { public function apply(float $price): float; }
+final class Percentage implements Discount
+{
+    public function __construct(private float $percent) {}
+    public function apply(float $price): float { return $price * (1 - $this->percent / 100); }
+}
+final class FixedAmount implements Discount
+{
+    public function __construct(private float $amount) {}
+    public function apply(float $price): float { return max(0.0, $price - $this->amount); }
+}
+final class NoDiscount implements Discount
+{
+    public function apply(float $price): float { return $price; }
+}
+
+final class Cart
+{
+    public function __construct(private float $subtotal, private Discount $discount = new NoDiscount()) {}
+    public function total(): float { return round($this->discount->apply($this->subtotal), 2); }
+}
+
+trait HasEvents
+{
+    private array $events = [];
+    public function record(string $event): void { $this->events[] = $event; }
+    public function events(): array { return $this->events; }
+}
+final class Invoice { use HasEvents; }
+final class Customer { use HasEvents; }
+
+foreach ([new Percentage(15), new FixedAmount(500), new FixedAmount(5000), new NoDiscount()] as $d) {
+    echo get_class($d), ': ', (new Cart(1200, $d))->total(), "\n";
+}
+echo (new Cart(80))->total(), "\n";
+$i = new Invoice(); $i->record('created'); $i->record('paid');
+$c = new Customer(); $c->record('registered');
+echo implode(',', $i->events()), ' | ', implode(',', $c->events()), "\n";
+
+=== A1 solution: order state machine with an enum [m11-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+enum OrderState: string
+{
+    case New = 'new';
+    case Paid = 'paid';
+    case Packed = 'packed';
+    case Shipped = 'shipped';
+    case Cancelled = 'cancelled';
+
+    /** @return list<self> */
+    public function allowed(): array
+    {
+        return match ($this) {
+            self::New => [self::Paid, self::Cancelled],
+            self::Paid => [self::Packed, self::Cancelled],
+            self::Packed => [self::Shipped],
+            self::Shipped, self::Cancelled => [],
+        };
+    }
+
+    public function canMoveTo(self $to): bool { return in_array($to, $this->allowed(), true); }
+}
+
+final class Order
+{
+    private array $history = [];
+    public function __construct(private OrderState $state = OrderState::New) { $this->history[] = $state->value; }
+
+    public function moveTo(OrderState $to): void
+    {
+        if (!$this->state->canMoveTo($to)) {
+            throw new LogicException("Cannot go from {$this->state->value} to {$to->value}");
+        }
+        $this->state = $to;
+        $this->history[] = $to->value;
+    }
+
+    public function history(): string { return implode(' > ', $this->history); }
+}
+
+$o = new Order();
+$o->moveTo(OrderState::Paid);
+$o->moveTo(OrderState::Packed);
+try {
+    $o->moveTo(OrderState::Cancelled);
+} catch (LogicException $e) {
+    echo $e->getMessage(), "\n";
+}
+$o->moveTo(OrderState::Shipped);
+echo $o->history(), "\n";
+
+=== Scenario solution: payment methods [m11-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+enum PaymentType: string
+{
+    case Card = 'card';
+    case Upi = 'upi';
+    case Cod = 'cod';
+}
+
+interface PaymentMethod
+{
+    public function type(): PaymentType;
+    public function fee(float $amount): float;
+    public function validate(array $details): bool;
+}
+
+final class Card implements PaymentMethod
+{
+    public function type(): PaymentType { return PaymentType::Card; }
+    public function fee(float $amount): float { return round($amount * 0.02, 2); }
+    public function validate(array $d): bool { return preg_match('/^\d{16}$/', $d['number'] ?? '') === 1; }
+}
+final class Upi implements PaymentMethod
+{
+    public function type(): PaymentType { return PaymentType::Upi; }
+    public function fee(float $amount): float { return 0.0; }
+    public function validate(array $d): bool { return preg_match('/^[\w.\-]+@[\w]+$/', $d['id'] ?? '') === 1; }
+}
+final class Cod implements PaymentMethod
+{
+    public function type(): PaymentType { return PaymentType::Cod; }
+    public function fee(float $amount): float { return 40.0; }
+    public function validate(array $d): bool { return true; }
+}
+
+function checkout(PaymentMethod $m, float $amount, array $details): string
+{
+    if (!$m->validate($details)) {
+        return $m->type()->value . ': invalid details';
+    }
+    return sprintf('%s: pay %.2f (fee %.2f)', $m->type()->value, $amount + $m->fee($amount), $m->fee($amount));
+}
+
+echo checkout(new Card(), 1000, ['number' => '4111111111111111']), "\n";
+echo checkout(new Card(), 1000, ['number' => '41']), "\n";
+echo checkout(new Upi(), 1000, ['id' => 'asha@bank']), "\n";
+echo checkout(new Cod(), 1000, []), "\n";
+
+=== Library model reference solution [m11-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+enum ItemStatus: string
+{
+    case Available = 'available';
+    case OnLoan = 'on_loan';
+    case Lost = 'lost';
+
+    public function canBorrow(): bool { return $this === self::Available; }
+}
+
+interface Auditable
+{
+    /** @return list<string> */
+    public function auditTrail(): array;
+}
+
+trait RecordsAudit
+{
+    private array $audit = [];
+    protected function record(string $entry): void { $this->audit[] = $entry; }
+    public function auditTrail(): array { return $this->audit; }
+}
+
+abstract class Item
+{
+    public ItemStatus $status = ItemStatus::Available;
+
+    public function __construct(public readonly int $id, public readonly string $title) {}
+
+    abstract public function loanDays(): int;
+    abstract protected function lateFeePerDay(): float;
+
+    final public function lateFee(int $daysKept): float
+    {
+        return max(0, $daysKept - $this->loanDays()) * $this->lateFeePerDay();
+    }
+}
+
+final class Book extends Item
+{
+    public function loanDays(): int { return 21; }
+    protected function lateFeePerDay(): float { return 0.50; }
+}
+final class Dvd extends Item
+{
+    public function loanDays(): int { return 7; }
+    protected function lateFeePerDay(): float { return 2.00; }
+}
+final class EBook extends Item
+{
+    public function loanDays(): int { return 14; }
+    protected function lateFeePerDay(): float { return 0.0; }
+}
+
+final class Library implements Auditable
+{
+    use RecordsAudit;
+
+    public function checkout(Item $item, string $member): void
+    {
+        if (!$item->status->canBorrow()) {
+            throw new LogicException("{$item->title} is {$item->status->value}");
+        }
+        $item->status = ItemStatus::OnLoan;
+        $this->record("checkout:{$item->id}:$member");
+    }
+
+    public function giveBack(Item $item, int $daysKept): float
+    {
+        if ($item->status !== ItemStatus::OnLoan) {
+            throw new LogicException("{$item->title} was not on loan");
+        }
+        $item->status = ItemStatus::Available;
+        $fee = $item->lateFee($daysKept);
+        $this->record(sprintf('return:%d:%d days:fee %.2f', $item->id, $daysKept, $fee));
+        return $fee;
+    }
+}
+
+$lib = new Library();
+$book = new Book(1, 'PHP Basics');
+$dvd = new Dvd(2, 'Web Documentary');
+$ebook = new EBook(3, 'Modern PHP');
+
+$lib->checkout($book, 'asha');
+$lib->checkout($dvd, 'ravi');
+try {
+    $lib->checkout($book, 'meera');
+} catch (LogicException $e) {
+    echo 'Refused: ', $e->getMessage(), "\n";
+}
+printf("%.2f %.2f\n", $lib->giveBack($book, 20), $lib->giveBack($dvd, 12));
+$lib->checkout($ebook, 'asha');
+printf("%.2f\n", $lib->giveBack($ebook, 40));
+echo implode("\n", $lib->auditTrail()), "\n";

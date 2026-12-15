@@ -1,0 +1,148 @@
+CS-101 C# Programming - Module 14: LINQ and Functional Data Processing
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Method syntax, query syntax and deferred execution [m14-l01-c1]  ===
+var orders = new List<Order>
+{
+    new("O-101", "Alice", 120m, true),
+    new("O-102", "Bob", 45m, true),
+    new("O-103", "Alice", 260m, false),
+    new("O-104", "Cara", 180m, true),
+};
+
+// Deferred query (not evaluated yet)
+var bigPaid = orders
+    .Where(o => o.Paid && o.Total >= 100m)
+    .OrderByDescending(o => o.Total)
+    .Select(o => $"{o.Id}:{o.Customer} (${o.Total:F2})");
+
+// Query syntax equivalent
+var aliceOrders =
+    from o in orders
+    where o.Customer == "Alice"
+    orderby o.Total descending
+    select o.Id;
+
+// Materialize snapshot before mutating source
+var snapshot = bigPaid.ToList();
+orders.Add(new("O-105", "Dan", 500m, true));
+
+Console.WriteLine("Snapshot (before O-105): " + string.Join(", ", snapshot));
+Console.WriteLine("Deferred re-run (sees O-105): " + string.Join(", ", bigPaid));
+Console.WriteLine("Alice IDs: " + string.Join(", ", aliceOrders));
+Console.WriteLine($"Any unpaid? {orders.Any(o => !o.Paid)} | First > 200: {orders.FirstOrDefault(o => o.Total > 200m)?.Id}");
+
+public sealed record Order(string Id, string Customer, decimal Total, bool Paid);
+
+=== SelectMany, GroupBy, Join and MaxBy analytics [m14-l02-c1]  ===
+var customers = new[] { new Customer(1, "Northwind"), new Customer(2, "Contoso") };
+var invoices = new[]
+{
+    new Invoice("INV-1", 1, [new Line("Compute", 2, 50m), new Line("Storage", 1, 20m)]),
+    new Invoice("INV-2", 2, [new Line("Compute", 4, 50m)]),
+    new Invoice("INV-3", 1, [new Line("Storage", 3, 20m), new Line("Support", 1, 80m)]),
+};
+
+var allLines = invoices.SelectMany(
+    inv => inv.Lines,
+    (inv, line) => new { inv.Id, inv.CustomerId, line.Category, Amount = line.Qty * line.UnitPrice });
+
+var byCategory = allLines
+    .GroupBy(x => x.Category)
+    .Select(g => new { Category = g.Key, Total = g.Sum(x => x.Amount), Lines = g.Count() })
+    .OrderByDescending(x => x.Total);
+
+Console.WriteLine("By Category:");
+foreach (var c in byCategory)
+    Console.WriteLine($"  {c.Category}: ${c.Total:F2} ({c.Lines} lines)");
+
+var topCategory = byCategory.MaxBy(c => c.Total);
+Console.WriteLine($"Top Category: {topCategory?.Category} (${topCategory?.Total:F2})");
+
+var customerTotals = invoices
+    .Join(customers, i => i.CustomerId, c => c.Id, (inv, cust) => new { cust.Name, Total = inv.Lines.Sum(l => l.Qty * l.UnitPrice) })
+    .GroupBy(x => x.Name)
+    .Select(g => $"{g.Key}: ${g.Sum(x => x.Total):F2}");
+
+Console.WriteLine("By Customer: " + string.Join(" | ", customerTotals));
+
+public sealed record Customer(int Id, string Name);
+public sealed record Line(string Category, int Qty, decimal UnitPrice);
+public sealed record Invoice(string Id, int CustomerId, List<Line> Lines);
+
+=== DistinctBy, Skip/Take pagination, Chunk and DefaultIfEmpty [m14-l03-c1]  ===
+var events = new[]
+{
+    new SkuHit("SKU-C", 30),
+    new SkuHit("SKU-A", 10),
+    new SkuHit("SKU-A", 99), // duplicate SKU ignored by DistinctBy
+    new SkuHit("SKU-D", 40),
+    new SkuHit("SKU-B", 20),
+};
+
+var orderedUnique = events.DistinctBy(e => e.Sku).OrderBy(e => e.Sku).ToList();
+var page2 = orderedUnique.Skip(2).Take(2);
+Console.WriteLine("Page 2: " + string.Join(", ", page2.Select(e => $"{e.Sku}={e.Score}")));
+
+foreach (var (batch, idx) in orderedUnique.Chunk(2).Select((b, i) => (b, i + 1)))
+    Console.WriteLine($"Batch {idx}: max={batch.Max(x => x.Score)}");
+
+var emptyScores = Array.Empty<int>();
+double safeAvg = emptyScores.Select(x => (double)x).DefaultIfEmpty(0).Average();
+Console.WriteLine($"Safe empty average: {safeAvg:F1}");
+
+public sealed record SkuHit(string Sku, int Score);
+
+=== LINQ sales analytics reference solution [m14-l05-a1]  ===
+var regions = new[] { new Region(1, "West"), new Region(2, "East"), new Region(3, "Central") };
+var sales = new[]
+{
+    new Sale(1, "KB-1", "Peripherals", 4, 75m, false),
+    new Sale(2, "MN-9", "Displays", 2, 300m, false),
+    new Sale(1, "MN-9", "Displays", 1, 300m, true),   // refunded: ignore
+    new Sale(2, "KB-1", "Peripherals", 6, 75m, false),
+    new Sale(3, "DK-2", "Docks", 3, 120m, false),
+};
+
+var validJoined = sales
+    .Where(s => !s.Refunded)
+    .Join(regions, s => s.RegionId, r => r.Id, (s, r) => new
+    {
+        Region = r.Name,
+        s.Category,
+        s.Units,
+        s.UnitPrice,
+        Revenue = s.Units * s.UnitPrice
+    })
+    .ToList();
+
+Console.WriteLine("=== Region Revenue ===");
+foreach (var r in validJoined.GroupBy(x => x.Region)
+    .Select(g => new { Region = g.Key, Revenue = g.Sum(x => x.Revenue) })
+    .OrderByDescending(x => x.Revenue))
+{
+    Console.WriteLine($"{r.Region}: ${r.Revenue:F2}");
+}
+
+var categoryReport = validJoined
+    .GroupBy(x => x.Category)
+    .Select(g => new { Category = g.Key, Units = g.Sum(x => x.Units), Revenue = g.Sum(x => x.Revenue) })
+    .OrderByDescending(x => x.Revenue)
+    .ToList();
+
+Console.WriteLine("=== Category Summary ===");
+foreach (var c in categoryReport)
+    Console.WriteLine($"{c.Category}: {c.Units} units, ${c.Revenue:F2}");
+
+var top = categoryReport.MaxBy(c => c.Revenue);
+Console.WriteLine($"Top Category: {top?.Category} (${top?.Revenue:F2})");
+
+decimal hardwareAvg = validJoined
+    .Where(x => x.Category == "Hardware")
+    .Select(x => x.UnitPrice)
+    .DefaultIfEmpty(0m)
+    .Average();
+Console.WriteLine($"Hardware Avg Price: ${hardwareAvg:F2}");
+
+public sealed record Region(int Id, string Name);
+public sealed record Sale(int RegionId, string Sku, string Category, int Units, decimal UnitPrice, bool Refunded);

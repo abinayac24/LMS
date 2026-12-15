@@ -33,7 +33,7 @@ Use `LEFT JOIN LATERAL` to show each customer alongside their single most recent
 
 ## Self-check challenge
 
-Update Exercise 5 to fetch the **top 2** most recent orders per customer by changing `LIMIT 1` to `LIMIT 2`, and verify that customers with zero orders still appear once with `NULL` order fields. Compare `EXPLAIN` output of `EXISTS` vs `IN` on a nullable foreign key column to observe how PostgreSQL optimizes semi-joins cleanly.
+Update Exercise 5 to fetch the **top 2** most recent orders per customer by changing `LIMIT 1` to `LIMIT 2`, and verify that customers with zero orders still appear once with `NULL` order fields. Compare `EXPLAIN` output of `EXISTS` vs `IN` on a nullable foreign key column to observe how PostgreSQL optimizes semi-joins cleanly without falling into the three-valued `NULL` trap.
 
 #### Example: Solutions 1, 3 & 5: correlated average, safe view and LATERAL latest order
 

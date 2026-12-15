@@ -1,0 +1,10 @@
+OBJECTIVES = ['Install Bootstrap 5.3 from a CDN or locally and build a correct starter template with the viewport meta tag.',
+    'Lay out pages with containers, breakpoints, the 12-column grid, gutters, ordering and alignment.',
+    'Use Bootstrap typography, colour, background, border and other utility classes to style without writing CSS.',
+    'Control spacing, sizing, display and flex utilities responsively.',
+    'Build responsive navigation with the navbar, collapse and offcanvas components.',
+    'Use buttons, button groups, cards, badges and list groups to compose interfaces.',
+    'Create accessible forms with Bootstrap form controls, layout, input groups and client-side validation styles.',
+    'Present data with tables, lists, pagination and breadcrumbs.', "Add interactive components: modals, dropdowns, tooltips, popovers, toasts and offcanvas panels, with Bootstrap's JavaScript.", 'Use alerts, accordions, carousels, collapse, progress bars and spinners appropriately and accessibly.',
+    'Design a responsive administration dashboard with sidebar, statistics cards, tables and forms.',
+    'Customise and theme Bootstrap with CSS variables, colour modes and custom styles, and deliver a complete professional project.']

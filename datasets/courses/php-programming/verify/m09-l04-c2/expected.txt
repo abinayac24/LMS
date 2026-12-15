@@ -1,0 +1,9 @@
+[{"id":"1","name":"Asha"},{"id":"3","name":"Ravi"}]
+Array
+(
+    [the] => 3
+    [and] => 2
+    [bird] => 1
+    [cat] => 1
+    [dog] => 1
+)

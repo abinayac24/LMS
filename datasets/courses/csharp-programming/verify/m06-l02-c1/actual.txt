@@ -1,0 +1,3 @@
+Date=2026-12-10, Level=ERROR, Code=503
+2026-12-10 [ERROR] code=503 user=[REDACTED]
+Parsed span id=1042, rest=89.50

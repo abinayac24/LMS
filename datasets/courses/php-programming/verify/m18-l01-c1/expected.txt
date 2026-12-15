@@ -1,0 +1,4 @@
+normal, vulnerable: [{"email":"asha@school.test","role":"requester"}]
+attack, vulnerable: 2 rows leaked
+attack, safe: 0 rows
+normal, safe: [{"email":"asha@school.test","role":"requester"}]

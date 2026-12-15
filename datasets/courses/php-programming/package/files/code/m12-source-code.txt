@@ -1,0 +1,547 @@
+PHP-101 PHP Programming - Module 12: Exceptions and Error Handling
+Every example of this module. Save each block under the file name shown and run it.
+
+=== try, catch and finally [m12-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+function divide(int $a, int $b): float
+{
+    if ($b === 0) {
+        throw new InvalidArgumentException('Divisor must not be zero');
+    }
+    return $a / $b;
+}
+
+function attempt(int $a, int $b): void
+{
+    try {
+        echo 'result: ' . divide($a, $b) . "\n";
+    } catch (InvalidArgumentException $e) {
+        echo 'caught: ', $e->getMessage(), "\n";
+    } finally {
+        echo "finished $a / $b\n";
+    }
+}
+
+attempt(10, 4);
+attempt(1, 0);
+
+try {
+    echo intdiv(1, 0);
+} catch (DivisionByZeroError $e) {
+    echo get_class($e), ': ', $e->getMessage(), "\n";
+}
+try {
+    strlen();
+} catch (ArgumentCountError $e) {
+    echo get_class($e), ': ', $e->getMessage(), "\n";
+}
+
+=== Order of catch blocks and multi-catch [m12-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+function classify(callable $work): string
+{
+    try {
+        $work();
+        return 'ok';
+    } catch (InvalidArgumentException $e) {
+        return 'invalid argument: ' . $e->getMessage();
+    } catch (RuntimeException | LogicException $e) {
+        return get_class($e) . ': ' . $e->getMessage();
+    } catch (Exception $e) {
+        return 'other exception: ' . $e->getMessage();
+    } finally {
+        // cleanup would go here
+    }
+}
+
+echo classify(fn () => null), "\n";
+echo classify(fn () => throw new InvalidArgumentException('bad input')), "\n";
+echo classify(fn () => throw new OutOfRangeException('index 9')), "\n";
+echo classify(fn () => throw new UnexpectedValueException('odd value')), "\n";
+echo classify(fn () => throw new Exception('generic')), "\n";
+
+=== Exception details and chaining a previous exception [m12-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class ConfigError extends RuntimeException {}
+
+function read_config(string $json): array
+{
+    try {
+        return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+    } catch (JsonException $e) {
+        throw new ConfigError('Configuration is not valid JSON', 1001, $e);
+    }
+}
+
+try {
+    read_config('{"debug": }');
+} catch (ConfigError $e) {
+    echo get_class($e), ' (code ', $e->getCode(), '): ', $e->getMessage(), "\n";
+    echo 'caused by ', get_class($e->getPrevious()), ': ', $e->getPrevious()->getMessage(), "\n";
+    echo 'thrown at line ', $e->getLine(), ' of ', basename($e->getFile()), "\n";
+}
+
+=== A small exception hierarchy with context [m12-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+class BankException extends RuntimeException {}
+
+final class InsufficientFunds extends BankException
+{
+    private function __construct(string $message, public readonly float $balance, public readonly float $requested)
+    {
+        parent::__construct($message);
+    }
+
+    public static function forWithdrawal(float $balance, float $requested): self
+    {
+        return new self(sprintf('Cannot withdraw %.2f: balance is %.2f', $requested, $balance), $balance, $requested);
+    }
+
+    public function shortfall(): float { return $this->requested - $this->balance; }
+}
+
+final class AccountFrozen extends BankException {}
+
+final class Account
+{
+    public function __construct(private float $balance, private bool $frozen = false) {}
+
+    public function withdraw(float $amount): float
+    {
+        if ($this->frozen) { throw new AccountFrozen('Account is frozen'); }
+        if ($amount <= 0) { throw new InvalidArgumentException('Amount must be positive'); }
+        if ($amount > $this->balance) { throw InsufficientFunds::forWithdrawal($this->balance, $amount); }
+        return $this->balance -= $amount;
+    }
+}
+
+foreach ([[new Account(100), 30], [new Account(100), 250], [new Account(100, true), 10], [new Account(100), -5]] as [$acc, $amt]) {
+    try {
+        printf("balance after withdrawal: %.2f\n", $acc->withdraw($amt));
+    } catch (InsufficientFunds $e) {
+        printf("refused (short by %.2f): %s\n", $e->shortfall(), $e->getMessage());
+    } catch (BankException $e) {
+        echo 'bank problem: ', $e->getMessage(), "\n";
+    } catch (InvalidArgumentException $e) {
+        echo 'bad call: ', $e->getMessage(), "\n";
+    }
+}
+
+=== Mapping exceptions to user messages at the boundary [m12-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+class AppException extends RuntimeException
+{
+    public function userMessage(): string { return 'Something went wrong. Please try again later.'; }
+}
+final class NotFound extends AppException
+{
+    public function userMessage(): string { return 'We could not find what you asked for.'; }
+}
+final class Forbidden extends AppException
+{
+    public function userMessage(): string { return 'You do not have access to this page.'; }
+}
+
+function controller(string $case, array &$log): string
+{
+    try {
+        match ($case) {
+            'missing' => throw new NotFound('Product 99 not found in table products'),
+            'denied' => throw new Forbidden('User 5 lacks role admin'),
+            'db' => throw new AppException('SQLSTATE[HY000]: connection refused to 10.0.0.5'),
+            'bug' => throw new TypeError('internal bug'),
+            default => null,
+        };
+        return '200 OK';
+    } catch (AppException $e) {
+        $log[] = '[app] ' . $e->getMessage();            // full detail for the log
+        return ($e instanceof NotFound ? '404 ' : ($e instanceof Forbidden ? '403 ' : '500 ')) . $e->userMessage();
+    } catch (Throwable $e) {
+        $log[] = '[bug] ' . get_class($e) . ': ' . $e->getMessage();
+        return '500 Something went wrong. Please try again later.';
+    }
+}
+
+$log = [];
+foreach (['ok', 'missing', 'denied', 'db', 'bug'] as $case) {
+    echo str_pad($case, 8) . controller($case, $log) . "\n";
+}
+echo "--- log (never shown to users) ---\n", implode("\n", $log), "\n";
+
+=== Turning warnings into exceptions with set_error_handler [m12-l02-c3]  ===
+<?php
+declare(strict_types=1);
+
+set_error_handler(function (int $severity, string $message, string $file, int $line): bool {
+    throw new ErrorException($message, 0, $severity, $file, $line);
+});
+
+try {
+    $value = file_get_contents('/definitely/missing/file.txt');
+} catch (ErrorException $e) {
+    echo 'caught: ', $e->getMessage(), "\n";
+}
+
+try {
+    $list = [1, 2, 3];
+    echo $list[10];
+} catch (ErrorException $e) {
+    echo 'caught: ', $e->getMessage(), "\n";
+}
+restore_error_handler();
+echo "handler restored\n";
+
+=== Guard clauses and strict types [m12-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function line_total(int $qty, float $unitPrice): float
+{
+    if ($qty < 1 || $qty > 1000) {
+        throw new InvalidArgumentException("Quantity must be 1-1000, got $qty");
+    }
+    if ($unitPrice <= 0) {
+        throw new InvalidArgumentException('Unit price must be positive');
+    }
+    return round($qty * $unitPrice, 2);
+}
+
+foreach ([[3, 9.99], [0, 5.0], [2, -1.0]] as [$q, $p]) {
+    try {
+        echo line_total($q, $p), "\n";
+    } catch (InvalidArgumentException $e) {
+        echo 'rejected: ', $e->getMessage(), "\n";
+    }
+}
+try {
+    echo line_total('3', 9.99);
+} catch (TypeError $e) {
+    echo 'TypeError: ', substr($e->getMessage(), 0, 60), "...\n";
+}
+
+=== A tiny PSR-3 style logger with context [m12-l03-c2]  ===
+<?php
+declare(strict_types=1);
+
+interface Logger
+{
+    public function log(string $level, string $message, array $context = []): void;
+}
+
+final class MemoryLogger implements Logger
+{
+    /** @var list<string> */
+    public array $lines = [];
+
+    public function log(string $level, string $message, array $context = []): void
+    {
+        $replace = [];
+        foreach ($context as $key => $value) {
+            $replace['{' . $key . '}'] = is_scalar($value) ? (string) $value : json_encode($value);
+        }
+        $this->lines[] = sprintf('[%s] %s', strtoupper($level), strtr($message, $replace));
+    }
+}
+
+final class PaymentService
+{
+    public function __construct(private Logger $log) {}
+
+    public function charge(int $orderId, float $amount): bool
+    {
+        $this->log->log('info', 'Charging order {order} for {amount}', ['order' => $orderId, 'amount' => $amount]);
+        if ($amount > 5000) {
+            $this->log->log('warning', 'Order {order} exceeds the limit', ['order' => $orderId]);
+            return false;
+        }
+        return true;
+    }
+}
+
+$logger = new MemoryLogger();
+$svc = new PaymentService($logger);
+$svc->charge(101, 250.0);
+$svc->charge(102, 9000.0);
+echo implode("\n", $logger->lines), "\n";
+
+=== assert and error-reporting configuration [m12-l03-c3]  ===
+<?php
+declare(strict_types=1);
+
+ini_set('zend.assertions', '1');
+ini_set('assert.exception', '1');
+
+function average(array $numbers): float
+{
+    assert($numbers !== [], 'average() needs at least one number');
+    return array_sum($numbers) / count($numbers);
+}
+
+echo average([2, 4, 9]), "\n";
+try {
+    average([]);
+} catch (AssertionError $e) {
+    echo 'AssertionError: ', $e->getMessage(), "\n";
+}
+
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+echo 'display_errors=', var_export(ini_get('display_errors'), true), ' log_errors=', var_export(ini_get('log_errors'), true), "\n";
+
+=== B1/B2 solution [m12-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+function safe_divide(float $a, float $b): float
+{
+    if ($b == 0.0) {
+        throw new DivisionByZeroError('Cannot divide by zero');
+    }
+    return $a / $b;
+}
+
+function parse_age(string $s): int
+{
+    $age = filter_var($s, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 150]]);
+    if ($age === false) {
+        throw new InvalidArgumentException("'$s' is not an age from 0 to 150");
+    }
+    return $age;
+}
+
+try {
+    echo safe_divide(9, 3), "\n";
+    echo safe_divide(1, 0), "\n";
+} catch (DivisionByZeroError $e) {
+    echo 'friendly message: ', $e->getMessage(), "\n";
+}
+foreach (['42', '0', '-3', '200', 'abc', ''] as $s) {
+    try {
+        echo parse_age($s), "\n";
+    } catch (InvalidArgumentException $e) {
+        echo $e->getMessage(), "\n";
+    }
+}
+
+=== I1/I2 solution [m12-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class ValidationException extends InvalidArgumentException
+{
+    /** @param array<string,string> $errors */
+    public function __construct(private array $errors)
+    {
+        parent::__construct('Validation failed for: ' . implode(', ', array_keys($errors)));
+    }
+    public function errors(): array { return $this->errors; }
+}
+
+function check_signup(array $in): void
+{
+    $errors = [];
+    if (strlen((string) ($in['name'] ?? '')) < 2) { $errors['name'] = 'too short'; }
+    if (!filter_var($in['email'] ?? '', FILTER_VALIDATE_EMAIL)) { $errors['email'] = 'invalid'; }
+    if ($errors !== []) { throw new ValidationException($errors); }
+}
+
+function retry(callable $fn, int $times): mixed
+{
+    $last = null;
+    for ($attempt = 1; $attempt <= $times; $attempt++) {
+        try {
+            return $fn($attempt);
+        } catch (Throwable $e) {
+            $last = $e;
+            echo "attempt $attempt failed: {$e->getMessage()}\n";
+        }
+    }
+    throw $last;
+}
+
+try {
+    check_signup(['name' => 'A', 'email' => 'nope']);
+} catch (ValidationException $e) {
+    echo $e->getMessage(), ' ', json_encode($e->errors()), "\n";
+}
+
+echo retry(fn (int $n) => $n < 3 ? throw new RuntimeException('not yet') : "success on $n", 5), "\n";
+try {
+    retry(fn () => throw new RuntimeException('always fails'), 2);
+} catch (RuntimeException $e) {
+    echo 'gave up: ', $e->getMessage(), "\n";
+}
+
+=== A1 solution: transaction helper [m12-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class Connection
+{
+    public array $log = [];
+    public function begin(): void { $this->log[] = 'begin'; }
+    public function commit(): void { $this->log[] = 'commit'; }
+    public function rollback(): void { $this->log[] = 'rollback'; }
+    public function release(): void { $this->log[] = 'release'; }
+}
+
+function transaction(Connection $c, callable $work): mixed
+{
+    $c->begin();
+    try {
+        $result = $work();
+        $c->commit();
+        return $result;
+    } catch (Throwable $e) {
+        $c->rollback();
+        throw $e;
+    } finally {
+        $c->release();
+    }
+}
+
+$c = new Connection();
+echo transaction($c, fn () => 'saved'), ' -> ', implode(',', $c->log), "\n";
+
+$c2 = new Connection();
+try {
+    transaction($c2, fn () => throw new RuntimeException('constraint violated'));
+} catch (RuntimeException $e) {
+    echo $e->getMessage(), ' -> ', implode(',', $c2->log), "\n";
+}
+
+=== Scenario solution: import with collected errors [m12-l04-c4]  ===
+<?php
+declare(strict_types=1);
+
+final class ImportFailed extends RuntimeException
+{
+    /** @param array<int,string> $rowErrors */
+    public function __construct(public readonly array $rowErrors, public readonly int $imported)
+    {
+        parent::__construct(sprintf('%d row(s) failed, %d imported', count($rowErrors), $imported));
+    }
+}
+
+function import_row(array $row): array
+{
+    if (($row['sku'] ?? '') === '') { throw new InvalidArgumentException('missing SKU'); }
+    if (!is_numeric($row['qty'] ?? null) || (int) $row['qty'] < 0) { throw new InvalidArgumentException('bad quantity'); }
+    return ['sku' => $row['sku'], 'qty' => (int) $row['qty']];
+}
+
+function import_all(array $rows): array
+{
+    $done = [];
+    $errors = [];
+    foreach ($rows as $i => $row) {
+        try {
+            $done[] = import_row($row);
+        } catch (InvalidArgumentException $e) {
+            $errors[$i + 1] = $e->getMessage();
+        }
+    }
+    if ($errors !== []) {
+        throw new ImportFailed($errors, count($done));
+    }
+    return $done;
+}
+
+$rows = [['sku' => 'A1', 'qty' => '5'], ['sku' => '', 'qty' => '1'], ['sku' => 'B2', 'qty' => 'x'], ['sku' => 'C3', 'qty' => '0']];
+try {
+    import_all($rows);
+} catch (ImportFailed $e) {
+    echo $e->getMessage(), "\n";
+    foreach ($e->rowErrors as $row => $why) { echo "  row $row: $why\n"; }
+}
+echo count(import_all([['sku' => 'Z9', 'qty' => '2']])), " row imported cleanly\n";
+
+=== Order processor reference solution [m12-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+class OrderException extends RuntimeException {}
+final class InvalidOrder extends OrderException {}
+final class OutOfStock extends OrderException
+{
+    public function __construct(public readonly string $sku, public readonly int $available)
+    {
+        parent::__construct("Out of stock: $sku (only $available left)");
+    }
+}
+final class PaymentDeclined extends OrderException {}
+
+final class PaymentGateway
+{
+    private array $failuresLeft;
+    public function __construct(array $failFirstAttempts = []) { $this->failuresLeft = $failFirstAttempts; }
+    public function charge(int $orderId, float $amount): void
+    {
+        if (($this->failuresLeft[$orderId] ?? 0) > 0) {
+            $this->failuresLeft[$orderId]--;
+            throw new PaymentDeclined("Gateway timeout for order $orderId");
+        }
+    }
+}
+
+function validate(array $o): void
+{
+    if (!isset($o['id'], $o['sku'], $o['qty'], $o['price']) || $o['qty'] < 1 || $o['price'] <= 0) {
+        throw new InvalidOrder('Order ' . ($o['id'] ?? '?') . ' is incomplete or invalid');
+    }
+}
+
+function process(array $o, array &$stock, PaymentGateway $gw): string
+{
+    validate($o);
+    $available = $stock[$o['sku']] ?? 0;
+    if ($available < $o['qty']) {
+        throw new OutOfStock($o['sku'], $available);
+    }
+    $stock[$o['sku']] -= $o['qty'];                        // reserve
+    $total = $o['qty'] * $o['price'];
+    try {
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                $gw->charge($o['id'], $total);
+                return sprintf('Order %d confirmed: %d x %s = %.2f (attempt %d)', $o['id'], $o['qty'], $o['sku'], $total, $attempt);
+            } catch (PaymentDeclined $e) {
+                if ($attempt >= 2) { throw $e; }
+            }
+        }
+    } catch (PaymentDeclined $e) {
+        $stock[$o['sku']] += $o['qty'];                    // give the reservation back
+        throw $e;
+    }
+}
+
+$stock = ['PEN' => 10, 'BOOK' => 2];
+$gateway = new PaymentGateway([3 => 1, 4 => 5]);
+$orders = [
+    ['id' => 1, 'sku' => 'PEN', 'qty' => 4, 'price' => 1.5],
+    ['id' => 2, 'sku' => 'BOOK', 'qty' => 5, 'price' => 12.0],
+    ['id' => 3, 'sku' => 'BOOK', 'qty' => 1, 'price' => 12.0],
+    ['id' => 4, 'sku' => 'PEN', 'qty' => 2, 'price' => 1.5],
+    ['id' => 5, 'sku' => 'PEN', 'qty' => 0, 'price' => 1.5],
+];
+$report = [];
+foreach ($orders as $order) {
+    try {
+        $report[] = process($order, $stock, $gateway);
+    } catch (OrderException $e) {
+        $report[] = 'FAILED ' . get_class($e) . ': ' . $e->getMessage();
+    }
+}
+echo implode("\n", $report), "\n";
+echo 'stock: ', json_encode($stock), "\n";

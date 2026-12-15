@@ -1,0 +1,7 @@
+<p>&lt;script&gt;alert(&quot;hacked&quot;)&lt;/script&gt;</p>
+<p>O&#039;Brien &amp; Sons</p>
+<input value="&quot; onmouseover=&quot;alert(1)">
+<a href="/search?q=fish%20%26%20chips">search</a>
+<script>const data = {"note":"\u003C\/script\u003E\u003Cb\u003Ebold\u003C\/b\u003E"};</script>
+<a href="https://example.com/docs?a=1&amp;b=2">docs</a>
+<a href="#">profile</a>

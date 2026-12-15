@@ -1,0 +1,9 @@
+GET    auth=1 allowed=1 exists=1 json=1 valid=1 conflict=0 -> 200
+GET    auth=0 allowed=1 exists=1 json=1 valid=1 conflict=0 -> 401
+DELETE auth=1 allowed=0 exists=1 json=1 valid=1 conflict=0 -> 403
+GET    auth=1 allowed=1 exists=0 json=1 valid=1 conflict=0 -> 404
+POST   auth=1 allowed=1 exists=0 json=0 valid=1 conflict=0 -> 400
+POST   auth=1 allowed=1 exists=0 json=1 valid=0 conflict=0 -> 422
+POST   auth=1 allowed=1 exists=0 json=1 valid=1 conflict=1 -> 409
+POST   auth=1 allowed=1 exists=0 json=1 valid=1 conflict=0 -> 201
+DELETE auth=1 allowed=1 exists=1 json=1 valid=1 conflict=0 -> 204

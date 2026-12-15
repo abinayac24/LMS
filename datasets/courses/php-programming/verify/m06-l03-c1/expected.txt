@@ -1,0 +1,6 @@
+PHP-101 valid
+php-101 invalid
+JAVA-2  invalid
+SQL-310 valid
+Full match: 2026-12-14
+Day 14, month 12, year 2026

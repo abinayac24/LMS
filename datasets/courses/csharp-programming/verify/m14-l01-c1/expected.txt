@@ -1,0 +1,4 @@
+Snapshot (before O-105): O-104:Cara ($180.00), O-101:Alice ($120.00)
+Deferred re-run (sees O-105): O-105:Dan ($500.00), O-104:Cara ($180.00), O-101:Alice ($120.00)
+Alice IDs: O-103, O-101
+Any unpaid? True | First > 200: O-103

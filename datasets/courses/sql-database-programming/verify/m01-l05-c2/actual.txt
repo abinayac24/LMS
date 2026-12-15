@@ -1,0 +1,8 @@
+  sku  |   name   | price  
+-------+----------+--------
+ MN-03 | Monitor  | 189.00
+ KB-01 | Keyboard |  49.90
+ MS-02 | Mouse    |  19.50
+(3 rows)
+
+

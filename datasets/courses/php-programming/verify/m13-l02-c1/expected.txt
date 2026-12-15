@@ -1,0 +1,3 @@
+SQL: SELECT id, name FROM users WHERE name = 'admin' --' AND password = 'wrong'
+unsafe rows: 1
+prepared rows: 0

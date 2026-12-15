@@ -1,0 +1,3 @@
+A saves, new version 2
+B: The ticket was changed by someone else; reload and try again
+stored: Edited by A v2

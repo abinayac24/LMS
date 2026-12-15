@@ -1,0 +1,9 @@
+Add 978-01: True
+Add 978-02: True
+Dup 978-01: False
+Borrow 978-01 (Asha): True
+Borrow 978-01 again: False
+Available: 1
+Return 978-01: True
+Available after return: 2
+LoanReceipt { Isbn = 978-01, Member = Asha, Returned = True }

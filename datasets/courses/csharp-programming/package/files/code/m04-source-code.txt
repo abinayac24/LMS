@@ -1,0 +1,170 @@
+CS-101 C# Programming - Module 4: Methods, Parameters and Recursion
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Expression-bodied methods, named args, overloading and tuples [m04-l01-c1]  ===
+string FormatMoney(decimal amount, string currency = "USD", int decimals = 2)
+    => $"{currency} {amount.ToString($"F{decimals}")}";
+
+(int Min, int Max, double Avg) Summarize(int[] values)
+{
+    if (values.Length == 0) return (0, 0, 0.0);
+    int lo = values[0], hi = values[0];
+    long sum = 0;
+    foreach (int v in values)
+    {
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+        sum += v;
+    }
+    return (lo, hi, (double)sum / values.Length);
+}
+
+Console.WriteLine(FormatMoney(42.5m));
+Console.WriteLine(FormatMoney(1500m, decimals: 0, currency: "JPY"));
+Console.WriteLine($"Overloads: {Ops.MaxOf(3, 9)} / {Ops.MaxOf(2.5, 1.4)}");
+
+var (min, max, avg) = Summarize([10, 4, 18, 8]);
+Console.WriteLine($"min={min} max={max} avg={avg:F1}");
+
+static class Ops
+{
+    public static int MaxOf(int a, int b) => a > b ? a : b;
+    public static double MaxOf(double a, double b) => a > b ? a : b;
+}
+
+=== ref swap, out TryDivide, params Sum and memoized recursion [m04-l02-c1]  ===
+void Swap(ref int a, ref int b)
+{
+    (a, b) = (b, a);
+}
+
+bool TryDivide(double num, double den, out double result)
+{
+    if (den == 0.0) { result = 0.0; return false; }
+    result = num / den;
+    return true;
+}
+
+int SumAll(params int[] numbers)
+{
+    int total = 0;
+    foreach (int n in numbers) total += n;
+    return total;
+}
+
+var memo = new Dictionary<int, long> { [0] = 0, [1] = 1 };
+long Fib(int n)
+{
+    if (memo.TryGetValue(n, out long cached)) return cached;
+    long val = Fib(n - 1) + Fib(n - 2);
+    memo[n] = val;
+    return val;
+}
+
+int x = 10, y = 25;
+Swap(ref x, ref y);
+Console.WriteLine($"After swap: x={x}, y={y}");
+
+if (TryDivide(15, 4, out double q)) Console.WriteLine($"15 / 4 = {q}");
+Console.WriteLine($"15 / 0 ok? {TryDivide(15, 0, out _)}");
+Console.WriteLine($"SumAll(2, 4, 6, 8) = {SumAll(2, 4, 6, 8)}");
+Console.WriteLine($"Fib(45) = {Fib(45)}");
+
+=== Solutions 1, 2, 3 & 5: params, TryParsePositive, recursive palindrome and binary search [m04-l03-c1]  ===
+double Mean(params double[] values)
+{
+    if (values.Length == 0) return 0.0;
+    double sum = 0;
+    foreach (double v in values) sum += v;
+    return sum / values.Length;
+}
+
+bool TryParsePositive(string raw, out int value)
+{
+    if (int.TryParse(raw, out value) && value > 0) return true;
+    value = 0;
+    return false;
+}
+
+int DigitSum(int n) => n < 10 ? n : (n % 10) + DigitSum(n / 10);
+
+bool IsPalindrome(string s, int l, int r)
+{
+    if (l >= r) return true;
+    return s[l] == s[r] && IsPalindrome(s, l + 1, r - 1);
+}
+
+int BinarySearch(int[] sorted, int target, int lo, int hi)
+{
+    if (lo > hi) return -1;
+    int mid = lo + (hi - lo) / 2;
+    if (sorted[mid] == target) return mid;
+    return sorted[mid] < target
+        ? BinarySearch(sorted, target, mid + 1, hi)
+        : BinarySearch(sorted, target, lo, mid - 1);
+}
+
+Console.WriteLine($"Mean: {Mean(10, 20, 30)}, Empty: {Mean()}");
+Console.WriteLine($"TryParsePositive('42'): {TryParsePositive("42", out int p)} ({p}), ('-3'): {TryParsePositive("-3", out _)}");
+Console.WriteLine($"DigitSum(90417) = {DigitSum(90417)}");
+Console.WriteLine($"Palindrome 'radar': {IsPalindrome("radar", 0, 4)}, 'hello': {IsPalindrome("hello", 0, 4)}");
+int[] arr = [3, 7, 12, 18, 25, 31];
+Console.WriteLine($"Search 18: {BinarySearch(arr, 18, 0, arr.Length - 1)}, 9: {BinarySearch(arr, 9, 0, arr.Length - 1)}");
+
+=== Loan and statistics reference solution [m04-l05-a1]  ===
+bool TryComputeEmi(decimal principal, double annualRatePct, int months, out decimal emi)
+{
+    if (principal <= 0 || months <= 0 || annualRatePct < 0)
+    {
+        emi = 0m;
+        return false;
+    }
+    if (annualRatePct == 0)
+    {
+        emi = Math.Round(principal / months, 2);
+        return true;
+    }
+    double r = annualRatePct / 12.0 / 100.0;
+    double factor = Math.Pow(1.0 + r, months);
+    double raw = (double)principal * r * factor / (factor - 1.0);
+    emi = Math.Round((decimal)raw, 2);
+    return true;
+}
+
+(int Min, int Max, double Mean) Analyze(params int[] nums)
+{
+    if (nums.Length == 0) return (0, 0, 0.0);
+    int lo = nums[0], hi = nums[0];
+    long sum = 0;
+    foreach (int x in nums)
+    {
+        if (x < lo) lo = x;
+        if (x > hi) hi = x;
+        sum += x;
+    }
+    return (lo, hi, (double)sum / nums.Length);
+}
+
+long Power(long b, int exp)
+{
+    if (exp == 0) return 1;
+    long half = Power(b, exp / 2);
+    return exp % 2 == 0 ? half * half : b * half * half;
+}
+
+if (TryComputeEmi(100000m, 9.0, 12, out decimal emi1)) Console.WriteLine($"EMI 9%: {emi1:F2}");
+if (TryComputeEmi(12000m, 0.0, 12, out decimal emi0)) Console.WriteLine($"EMI 0%: {emi0:F2}");
+Console.WriteLine($"Invalid EMI ok? {TryComputeEmi(-100m, 5.0, 12, out _)}");
+
+var stats = Analyze(14, 3, 29, 8, 16);
+Console.WriteLine($"Stats: min={stats.Min}, max={stats.Max}, mean={stats.Mean:F1}");
+Console.WriteLine($"Empty stats: {Analyze()}");
+Console.WriteLine($"2^10 = {Power(2, 10)}, 3^5 = {Power(3, 5)}");
+Formatter.Describe(7);
+Formatter.Describe(3.14159);
+
+static class Formatter
+{
+    public static void Describe(int n) => Console.WriteLine($"{n} is {(n % 2 == 0 ? "even" : "odd")}");
+    public static void Describe(double d) => Console.WriteLine($"{d:F1}");
+}

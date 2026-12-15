@@ -1,0 +1,2 @@
+secure=true httponly=true samesite=Lax
+use_only_cookies=1

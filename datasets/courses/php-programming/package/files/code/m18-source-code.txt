@@ -1,0 +1,413 @@
+PHP-101 PHP Programming - Module 18: Security Review and Final Assessment
+Every example of this module. Save each block under the file name shown and run it.
+
+=== SQL injection: vulnerable vs fixed [m18-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo->exec("CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, role TEXT);
+    INSERT INTO users (email, role) VALUES ('asha@school.test', 'requester'), ('root@school.test', 'admin');");
+
+function find_vulnerable(PDO $pdo, string $email): array
+{
+    return $pdo->query("SELECT email, role FROM users WHERE email = '$email'")->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function find_safe(PDO $pdo, string $email): array
+{
+    $stmt = $pdo->prepare('SELECT email, role FROM users WHERE email = :email');
+    $stmt->execute([':email' => $email]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+$attack = "x' OR '1'='1";
+echo 'normal, vulnerable: ', json_encode(find_vulnerable($pdo, 'asha@school.test')), "\n";
+echo 'attack, vulnerable: ', count(find_vulnerable($pdo, $attack)), " rows leaked\n";
+echo 'attack, safe: ', count(find_safe($pdo, $attack)), " rows\n";
+echo 'normal, safe: ', json_encode(find_safe($pdo, 'asha@school.test')), "\n";
+
+=== Broken access control: the IDOR fix [m18-l01-c2]  ===
+<?php
+declare(strict_types=1);
+
+$invoices = [
+    1 => ['id' => 1, 'owner' => 10, 'total' => 120],
+    2 => ['id' => 2, 'owner' => 11, 'total' => 999],
+];
+
+function show_vulnerable(array $invoices, array $user, int $id): ?array
+{
+    return $invoices[$id] ?? null;                     // any logged-in user can read any id
+}
+
+function show_safe(array $invoices, array $user, int $id): ?array
+{
+    $inv = $invoices[$id] ?? null;
+    if ($inv === null || ($inv['owner'] !== $user['id'] && $user['role'] !== 'admin')) {
+        return null;                                    // same answer for "missing" and "not yours"
+    }
+    return $inv;
+}
+
+$user = ['id' => 10, 'role' => 'customer'];
+echo 'vulnerable, own invoice: ', json_encode(show_vulnerable($invoices, $user, 1)), "\n";
+echo 'vulnerable, invoice 2: ', json_encode(show_vulnerable($invoices, $user, 2)), "\n";
+echo 'safe, invoice 2: ', json_encode(show_safe($invoices, $user, 2)), "\n";
+echo 'safe, missing invoice: ', json_encode(show_safe($invoices, $user, 77)), "\n";
+echo 'safe, admin reads 2: ', json_encode(show_safe($invoices, ['id' => 1, 'role' => 'admin'], 2)), "\n";
+
+=== Safe file upload checks [m18-l01-c3]  ===
+<?php
+declare(strict_types=1);
+
+function check_upload(string $originalName, string $content, int $maxBytes = 1_000_000): array
+{
+    $problems = [];
+    if (strlen($content) === 0 || strlen($content) > $maxBytes) {
+        $problems[] = 'size out of range';
+    }
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->buffer($content);
+    $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'text/plain' => 'txt'];
+    if (!isset($allowed[$mime])) {
+        $problems[] = "type $mime not allowed";
+    }
+    $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+    if (isset($allowed[$mime]) && $ext !== $allowed[$mime] && !($mime === 'image/jpeg' && $ext === 'jpeg')) {
+        $problems[] = "extension .$ext does not match content";
+    }
+    $stored = $problems === [] ? bin2hex(random_bytes(8)) . '.' . $allowed[$mime] : null;   // our own name, never the client's
+    return ['ok' => $problems === [], 'problems' => $problems, 'stored_as_ext' => $stored === null ? null : pathinfo($stored, PATHINFO_EXTENSION)];
+}
+
+$png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==');
+echo json_encode(check_upload('photo.png', $png)), "\n";
+echo json_encode(check_upload('shell.php', "<?php system(\$_GET['c']);")), "\n";
+echo json_encode(check_upload('evil.png', "<?php echo 'hi';")), "\n";
+echo json_encode(check_upload('notes.txt', 'plain notes')), "\n";
+echo json_encode(check_upload('empty.txt', '')), "\n";
+
+=== Security headers and an environment-based config [m18-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+function security_headers(bool $https): array
+{
+    $h = [
+        'Content-Security-Policy' => "default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+        'X-Content-Type-Options' => 'nosniff',
+        'Referrer-Policy' => 'strict-origin-when-cross-origin',
+        'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+    ];
+    if ($https) {
+        $h['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+    }
+    return $h;
+}
+
+final class Config
+{
+    public function __construct(private array $env) {}
+
+    public function required(string $key): string
+    {
+        $value = $this->env[$key] ?? '';
+        if ($value === '') {
+            throw new RuntimeException("Missing required setting $key");
+        }
+        return $value;
+    }
+
+    public function get(string $key, string $default): string
+    {
+        return ($this->env[$key] ?? '') !== '' ? $this->env[$key] : $default;
+    }
+}
+
+foreach (security_headers(true) as $name => $value) {
+    echo "$name: $value\n";
+}
+echo count(security_headers(false)), " headers without HTTPS\n";
+
+$config = new Config(['DB_DSN' => 'sqlite:/var/app/app.db', 'APP_ENV' => 'production']);
+echo $config->required('DB_DSN'), ' ', $config->get('LOG_LEVEL', 'warning'), "\n";
+try {
+    $config->required('JWT_SECRET');
+} catch (RuntimeException $e) {
+    echo $e->getMessage(), "\n";
+}
+
+=== Safe logging: redaction and log-forging protection [m18-l02-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class SecurityLog
+{
+    private const SENSITIVE = ['password', 'token', 'authorization', 'session_id', 'card'];
+
+    /** @var list<string> */
+    public array $lines = [];
+
+    public function event(string $event, array $context = []): void
+    {
+        foreach ($context as $k => $v) {
+            $context[$k] = in_array(strtolower((string) $k), self::SENSITIVE, true) ? '[redacted]' : $this->clean((string) $v);
+        }
+        ksort($context);
+        $pairs = array_map(fn ($k, $v) => "$k=\"$v\"", array_keys($context), $context);
+        $this->lines[] = "event=$event " . implode(' ', $pairs);
+    }
+
+    private function clean(string $value): string
+    {
+        return mb_substr(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $value) ?? '', 0, 100);   // no line breaks, bounded length
+    }
+}
+
+$log = new SecurityLog();
+$log->event('login_failed', ['email' => "asha@school.test\nevent=login_ok user=admin", 'password' => 'hunter2', 'ip' => '203.0.113.9']);
+$log->event('login_ok', ['user' => '7', 'token' => 'abc123']);
+$log->event('note', ['text' => str_repeat('x', 300)]);
+foreach ($log->lines as $line) {
+    echo strlen($line) > 120 ? substr($line, 0, 117) . '...' : $line, "\n";
+}
+echo count($log->lines), " log lines (one per event)\n";
+
+=== A data-provider style test of a validator [m18-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function is_valid_username(string $name): bool
+{
+    return preg_match('/^[a-z][a-z0-9_]{2,19}$/D', $name) === 1;
+}
+
+/** @return list<array{string, bool}> */
+function username_cases(): array
+{
+    return [
+        ['asha', true],
+        ['a1_', true],
+        ['ab', false],
+        ['1abc', false],
+        ['Asha', false],
+        [str_repeat('a', 20), true],
+        [str_repeat('a', 21), false],
+        ["asha\n", false],
+        ['', false],
+        ['rm -rf', false],
+    ];
+}
+
+$failures = 0;
+foreach (username_cases() as $i => [$input, $expected]) {
+    $actual = is_valid_username($input);
+    $ok = $actual === $expected;
+    $failures += $ok ? 0 : 1;
+    printf("%2d %-6s %s\n", $i + 1, $ok ? 'PASS' : 'FAIL', json_encode($input));
+}
+echo $failures === 0 ? "all cases passed\n" : "$failures failed\n";
+
+=== B1 and I2 solution [m18-l04-c1]  ===
+<?php
+declare(strict_types=1);
+
+function greeting(string $name): string
+{
+    return '<p>Hello ' . htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p>';
+}
+
+function safe_redirect(string $target, array $allowedHosts, string $fallback = '/'): string
+{
+    if ($target === '' || str_contains($target, '\\') || preg_match('/[\x00-\x1F]/', $target) === 1) {
+        return $fallback;
+    }
+    if (str_starts_with($target, '/') && !str_starts_with($target, '//')) {
+        return $target;                                      // local path
+    }
+    $host = parse_url($target, PHP_URL_HOST);
+    $scheme = parse_url($target, PHP_URL_SCHEME);
+    if ($scheme === 'https' && is_string($host) && in_array(strtolower($host), $allowedHosts, true)) {
+        return $target;
+    }
+    return $fallback;
+}
+
+echo greeting('<script>alert(1)</script>'), "\n";
+$hosts = ['school.example'];
+foreach (['/dashboard', '//evil.example/x', 'https://school.example/a', 'https://evil.example/', 'javascript:alert(1)', "/ok\r\nSet-Cookie: x=1", '/\\evil.example'] as $t) {
+    echo str_pad(json_encode($t), 40), safe_redirect($t, $hosts), "\n";
+}
+
+=== I1 solution: password reset tokens [m18-l04-c2]  ===
+<?php
+declare(strict_types=1);
+
+final class ResetTokens
+{
+    /** @var array<string, array{user:int, expires:int, used:bool}> hash => record */
+    private array $store = [];
+
+    public function issue(int $userId, int $now, int $ttl = 3600): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $this->store[hash('sha256', $token)] = ['user' => $userId, 'expires' => $now + $ttl, 'used' => false];
+        return $token;
+    }
+
+    public function consume(string $token, int $now): ?int
+    {
+        $key = hash('sha256', $token);
+        $rec = $this->store[$key] ?? null;
+        if ($rec === null || $rec['used'] || $rec['expires'] < $now) {
+            return null;
+        }
+        $this->store[$key]['used'] = true;
+        return $rec['user'];
+    }
+}
+
+$tokens = new ResetTokens();
+$t = $tokens->issue(42, 1000);
+echo 'token length: ', strlen($t), "\n";
+var_dump($tokens->consume($t, 1500));
+var_dump($tokens->consume($t, 1501));
+$t2 = $tokens->issue(42, 2000);
+var_dump($tokens->consume($t2, 2000 + 3601));
+var_dump($tokens->consume(md5('42'), 2000));
+
+=== A1 solution: login throttling without revealing accounts [m18-l04-c3]  ===
+<?php
+declare(strict_types=1);
+
+final class LoginThrottle
+{
+    /** @var array<string, list<int>> */
+    private array $failures = [];
+
+    public function __construct(private int $max = 5, private int $window = 600, private int $lock = 900) {}
+
+    public function isLocked(string $key, int $now): bool
+    {
+        $recent = array_filter($this->failures[$key] ?? [], fn (int $t) => $t > $now - $this->window);
+        if (count($recent) < $this->max) {
+            return false;
+        }
+        return max($recent) + $this->lock > $now;
+    }
+
+    public function fail(string $key, int $now): void
+    {
+        $this->failures[$key][] = $now;
+    }
+}
+
+function attempt(LoginThrottle $t, string $email, string $password, int $now, array $users): string
+{
+    $key = strtolower($email);                              // tracked for unknown emails too
+    if ($t->isLocked($key, $now)) {
+        return 'Too many attempts, try again later';
+    }
+    $hash = $users[$key] ?? password_hash('dummy', PASSWORD_DEFAULT);
+    if (password_verify($password, $hash) && isset($users[$key])) {
+        return 'Welcome';
+    }
+    $t->fail($key, $now);
+    return 'Invalid email or password';
+}
+
+$users = ['asha@school.test' => password_hash('correct-password', PASSWORD_DEFAULT)];
+$t = new LoginThrottle();
+foreach ([0, 10, 20, 30, 40] as $time) {
+    echo attempt($t, 'asha@school.test', 'guess', $time, $users), "\n";
+}
+echo attempt($t, 'asha@school.test', 'correct-password', 50, $users), "\n";
+echo attempt($t, 'asha@school.test', 'correct-password', 1000, $users), "\n";
+echo attempt($t, 'ghost@school.test', 'x', 1001, $users), "\n";
+
+=== Audit and remediation reference solution [m18-l06-a1]  ===
+<?php
+declare(strict_types=1);
+
+/*
+ * Findings
+ * 1 SQL injection (search)      high    concatenated $_GET['q']             -> prepared statement + escaped LIKE
+ * 2 SQL injection (delete)      high    concatenated $_GET['delete']        -> prepared statement, integer id
+ * 3 Stored/reflected XSS        high    raw title/body in HTML              -> htmlspecialchars
+ * 4 CSRF / unsafe method        high    state change through GET            -> POST + CSRF token
+ * 5 Broken access control       high    anyone can delete any note          -> ownership check
+ * 6 Weak password storage       high    md5 without salt                    -> password_hash
+ * 7 File inclusion              critical include of user-chosen path        -> allow list
+ * 8 Missing validation          medium  email/password not validated        -> validation rules
+ */
+
+final class NotesApp
+{
+    private const PAGES = ['home' => 'home.php', 'about' => 'about.php'];
+
+    public function __construct(private PDO $pdo) {}
+
+    public function search(string $q): array
+    {
+        $stmt = $this->pdo->prepare("SELECT id, title FROM notes WHERE title LIKE :t ESCAPE '\\' ORDER BY id");
+        $stmt->execute([':t' => '%' . addcslashes($q, '%_\\') . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function render(array $rows): string
+    {
+        return implode('', array_map(fn ($r) => '<h2>' . htmlspecialchars($r['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</h2>', $rows));
+    }
+
+    public function delete(array $user, string $method, string $csrf, string $token, int $id): string
+    {
+        if ($method !== 'POST') { return '405'; }
+        if (!hash_equals($token, $csrf)) { return '403 csrf'; }
+        $stmt = $this->pdo->prepare('SELECT owner_id FROM notes WHERE id = ?');
+        $stmt->execute([$id]);
+        $owner = $stmt->fetchColumn();
+        if ($owner === false || ((int) $owner !== $user['id'] && $user['role'] !== 'admin')) { return '404'; }
+        $this->pdo->prepare('DELETE FROM notes WHERE id = ?')->execute([$id]);
+        return '204';
+    }
+
+    public function register(string $email, string $password): string
+    {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { return '422 email'; }
+        if (strlen($password) < 10) { return '422 password'; }
+        $this->pdo->prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)')->execute([strtolower($email), password_hash($password, PASSWORD_DEFAULT)]);
+        return '201';
+    }
+
+    public function page(string $key): string
+    {
+        return self::PAGES[$key] ?? self::PAGES['home'];
+    }
+}
+
+$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo->exec("CREATE TABLE notes (id INTEGER PRIMARY KEY, owner_id INTEGER, title TEXT, body TEXT);
+    CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE, password_hash TEXT);
+    INSERT INTO notes (owner_id, title, body) VALUES (1, 'Shopping <b>list</b>', 'milk'), (2, '100% done', 'secret'), (1, 'Ideas', 'x');");
+$app = new NotesApp($pdo);
+$user = ['id' => 1, 'role' => 'user'];
+$csrf = bin2hex(random_bytes(8));
+
+$passed = 0; $failed = 0;
+$check = function (string $name, bool $cond) use (&$passed, &$failed): void {
+    $cond ? $passed++ : $failed++;
+    echo ($cond ? 'PASS ' : 'FAIL '), $name, "\n";
+};
+
+$check('injection string finds nothing', $app->search("x' OR '1'='1") === []);
+$check('literal percent is matched, not a wildcard', count($app->search('%')) === 1);
+$check('XSS is encoded', str_contains($app->render($app->search('Shopping')), '&lt;b&gt;list&lt;/b&gt;'));
+$check('GET delete refused', $app->delete($user, 'GET', $csrf, $csrf, 1) === '405');
+$check('missing CSRF token refused', $app->delete($user, 'POST', '', $csrf, 1) === '403 csrf');
+$check('foreign note looks missing', $app->delete($user, 'POST', $csrf, $csrf, 2) === '404');
+$check('own note deleted', $app->delete($user, 'POST', $csrf, $csrf, 1) === '204');
+$check('weak password refused', $app->register('a@school.test', 'short') === '422 password');
+$check('password stored hashed', $app->register('a@school.test', 'long-enough-pass') === '201' && str_starts_with((string) $pdo->query('SELECT password_hash FROM users')->fetchColumn(), '$'));
+$check('include path is allow-listed', $app->page('../../etc/passwd') === 'home.php' && $app->page('about') === 'about.php');
+echo "passed: $passed, failed: $failed\n";

@@ -1,0 +1,7 @@
+hash looks like a bcrypt/argon hash: yes
+hash is salted (two hashes differ): yes
+int(7)
+NULL
+NULL
+Password must have at least 10 characters
+needs rehash: no

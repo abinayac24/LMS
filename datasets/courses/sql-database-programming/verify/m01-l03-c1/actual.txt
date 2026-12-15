@@ -1,0 +1,11 @@
+ major_version 
+---------------
+            16
+(1 row)
+
+ encoding 
+----------
+ UTF8
+(1 row)
+
+

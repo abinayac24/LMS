@@ -1,0 +1,6 @@
+Total: 24.49 USD
+Price unchanged: 19.99 USD
+bool(true)
+bool(false)
+bool(true)
+Currency mismatch

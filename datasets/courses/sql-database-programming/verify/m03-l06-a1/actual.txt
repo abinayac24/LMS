@@ -1,0 +1,19 @@
+      email       |  ticket  | price  | days_before_event |   meal   
+------------------+----------+--------+-------------------+----------
+ zara@example.com | vip      | 450.00 |                50 | vegan
+ amit@example.com | student  |  60.00 |                21 | none
+ lena@example.com | standard | 180.00 |                19 | standard
+ chen@example.com | standard | 180.00 |                10 | none
+ ola@example.com  | vip      | 450.00 |                 2 | halal
+(5 rows)
+
+  ticket  |      email       | price  
+----------+------------------+--------
+ standard | chen@example.com | 180.00
+ standard | lena@example.com | 180.00
+ student  | amit@example.com |  60.00
+ vip      | ola@example.com  | 450.00
+ vip      | zara@example.com | 450.00
+(5 rows)
+
+

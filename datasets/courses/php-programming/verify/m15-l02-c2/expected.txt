@@ -1,0 +1,9 @@
+POST /books     201 {"data":{"id":1,"title":"Learning PHP","price":3000}}
+POST /books     422 {"error":{"code":"validation_failed","message":"Validation failed","details":{"title":"required, at most 100 characters","price":"must be a non-negative integer (cents)"}}}
+POST /books     400 {"error":{"code":"invalid_json","message":"Body is not valid JSON"}}
+GET /books/1    200 {"data":{"id":1,"title":"Learning PHP","price":3000}}
+PUT /books/1    200 {"data":{"id":1,"title":"Learning PHP 8","price":3500}}
+GET /books      200 {"data":[{"id":1,"title":"Learning PHP 8","price":3500}]}
+DELETE /books/1 204 (no body)
+GET /books/1    404 {"error":{"code":"not_found","message":"Book 1 not found"}}
+PATCH /books    404 {"error":{"code":"not_found","message":"No such route"}}

@@ -1,0 +1,6 @@
+Rank: 2, rows: 2, columns: 3, cells: 6
+
+Store    Jan   Feb   Mar  Total
+North    120   135   150    405
+South     90   110    95    295
+All      210   245   245    700

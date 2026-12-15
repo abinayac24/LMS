@@ -1,0 +1,1 @@
+100000 seconds = 1 day(s), 3 hour(s), 46 minute(s), 40 second(s)

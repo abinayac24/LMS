@@ -1,0 +1,3 @@
+[INFO] Charging order 101 for 250
+[INFO] Charging order 102 for 9000
+[WARNING] Order 102 exceeds the limit

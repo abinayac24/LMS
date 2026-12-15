@@ -1,0 +1,2 @@
+<input name="email" value="bad&quot;address"> <span class="error">Enter a valid e-mail address.</span>
+<input name="name" value="">

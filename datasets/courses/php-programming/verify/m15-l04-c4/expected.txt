@@ -1,0 +1,9 @@
+POST /tasks     201 {"id":1,"title":"Write module","done":false}
+POST /tasks     201 {"id":2,"title":"Review quiz","done":false}
+POST /tasks     422 {"error":"title is required"}
+PATCH /tasks/1  200 {"id":1,"title":"Write module","done":true}
+GET /tasks      200 [{"id":1,"title":"Write module","done":true}]
+GET /tasks      400 {"error":"done must be true or false"}
+DELETE /tasks/2 204 (no body)
+PATCH /tasks/2  404 {"error":"Task not found"}
+GET /tasks      200 [{"id":1,"title":"Write module","done":true}]

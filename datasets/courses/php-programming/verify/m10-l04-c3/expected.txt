@@ -1,0 +1,5 @@
+98.6 F = 37.0 C
+100 C = 212.0 F
+Fever check: 38.5 C (original still 37.0 C)
+bool(true)
+Below absolute zero: -300 C

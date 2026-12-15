@@ -1,0 +1,2 @@
+Cannot go from packed to cancelled
+new > paid > packed > shipped

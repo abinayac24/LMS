@@ -1,0 +1,21 @@
+ ticket_id | priority |   owner    |          subject           
+-----------+----------+------------+----------------------------
+         1 |        1 | Asha       | Checkout timeout on mobile
+         3 |        2 | Bilal      | Gateway TIMEOUT under load
+         4 |        2 | Unassigned | Export CSV missing header
+         2 |        4 | Unassigned | Update FAQ link
+(4 rows)
+
+ ticket_id |   status    |          subject           
+-----------+-------------+----------------------------
+         1 | open        | Checkout timeout on mobile
+         3 | in_progress | Gateway TIMEOUT under load
+(2 rows)
+
+ ticket_id | priority |          subject           
+-----------+----------+----------------------------
+         3 |        2 | Gateway TIMEOUT under load
+         4 |        2 | Export CSV missing header
+(2 rows)
+
+

@@ -1,0 +1,5 @@
+b1 == b2: True
+ReferenceEquals(b1, b2): False
+Book { Isbn = 978-01, Title = CLR via C#, Year = 2012 }
+Book { Isbn = 978-01, Title = CLR via C#, Year = 2024 }
+Class == : False

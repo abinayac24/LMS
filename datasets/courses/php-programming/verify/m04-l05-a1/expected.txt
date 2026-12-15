@@ -1,0 +1,4 @@
+Standard 200: $162.00
+Tax-free 120: $82.00
+Tiny order  : $0.00
+Caught invalid discount: Discount percent must be in [0, 100).

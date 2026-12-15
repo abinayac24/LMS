@@ -1,0 +1,6 @@
+HD-000042 HD-123456
+comment id 1
+OutOfBoundsException: Ticket not found
+Conflict: Closed tickets accept no comments
+InvalidArgumentException: Comment must have 1-2000 characters
+comment id 2

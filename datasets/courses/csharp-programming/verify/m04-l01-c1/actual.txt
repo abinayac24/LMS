@@ -1,0 +1,4 @@
+USD 42.50
+JPY 1500
+Overloads: 9 / 2.5
+min=4 max=18 avg=10.0

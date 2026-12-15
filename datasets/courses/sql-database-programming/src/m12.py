@@ -215,7 +215,7 @@ Log only actual column changes (`title`, `status`) into `change_history` using `
 
 ## Self-check challenge
 
-Try running `UPDATE audit_events SET note = 'tampered' WHERE id = 1;` inside a `DO $$ ... EXCEPTION` block to confirm the `BEFORE UPDATE OR DELETE` trigger blocks tampering cleanly, and verify what happens when you attempt to order `50` units from `'USB-1'` (`stock` stays intact because `CHECK (qty >= 0)` aborts the trigger's `UPDATE` and rolls back the originating `INSERT` atomically without leaving partial records behind! Confirm also that updating a row's non-audited column (`name`) does not insert spurious entries into `price_audit`.
+Try running `UPDATE audit_events SET note = 'tampered' WHERE id = 1;` inside a `DO $$ ... EXCEPTION` block to confirm the `BEFORE UPDATE OR DELETE` trigger blocks tampering cleanly, and verify what happens when you attempt to order `50` units from `'USB-1'` (`stock` stays intact because `CHECK (qty >= 0)` aborts the trigger's `UPDATE` and rolls back the originating `INSERT` atomically without leaving partial records behind! Confirm also that updating a row's non-audited column (`name`) does not insert spurious entries into `price_audit` when `IS DISTINCT FROM` guards the trigger.
 """, code=[
     C("Solutions 1 & 2: immutable audit protection and stock-sync trigger", r"""
 CREATE TABLE inventory (sku text PRIMARY KEY, qty integer NOT NULL CHECK (qty >= 0));

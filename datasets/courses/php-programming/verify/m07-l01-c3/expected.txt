@@ -1,0 +1,2 @@
+render the empty form
+header("Location: /thanks.php"); exit;  (after saving 2 fields)

@@ -107,6 +107,8 @@ export interface ResourceConfig {
   readOnly?: boolean;
   /** The API has `DELETE {endpoint}/{id}`: adds Delete to the row menu (needs the deactivate permission). */
   deletable?: boolean;
+  /** Increment to open the create dialog from outside (e.g. an "Add" tab). */
+  createSignal?: number;
 }
 
 function FilterSelect({ filter, value, onChange }: { filter: FilterConfig; value: string; onChange: (v: string) => void }) {
@@ -164,6 +166,7 @@ export function ResourcePage({ config }: { config: ResourceConfig }) {
   const [filterValues, setFilterValues] = React.useState<Record<string, string>>({});
   const [editing, setEditing] = React.useState<Row | null>(null);
   const [creating, setCreating] = React.useState(false);
+  React.useEffect(() => { if (config.createSignal) setCreating(true); }, [config.createSignal]);
   const [confirm, setConfirm] = React.useState<{ row: Row; to: "activate" | "deactivate" } | null>(null);
   const [deleting, setDeleting] = React.useState<Row | null>(null);
   const invalidate = useInvalidate();

@@ -1,0 +1,5 @@
+vulnerable, own invoice: {"id":1,"owner":10,"total":120}
+vulnerable, invoice 2: {"id":2,"owner":11,"total":999}
+safe, invoice 2: null
+safe, missing invoice: null
+safe, admin reads 2: {"id":2,"owner":11,"total":999}

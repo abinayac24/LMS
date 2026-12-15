@@ -1,0 +1,6 @@
+Percentage: 1020
+FixedAmount: 700
+FixedAmount: 0
+NoDiscount: 1200
+80
+created,paid | registered

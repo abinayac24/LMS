@@ -1,0 +1,3 @@
+Received: Page-1
+Received: Page-2
+Stream cancelled cleanly after 2 items.

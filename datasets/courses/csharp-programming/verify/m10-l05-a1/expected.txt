@@ -1,0 +1,7 @@
+> add KB-1 2 => Added 2 x KB-1
+> add MS-2 4 => Added 4 x MS-2
+> add BAD -1 => Invalid add arguments
+> vip on => VIP enabled
+> checkout => Total = 153.90
+> unknown cmd => Unknown command
+SINK: Units=6, Vip=True, Final=153.90

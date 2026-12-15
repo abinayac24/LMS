@@ -1,0 +1,14 @@
+/books -> 200
+<ul>
+  <li><a href="/books/1">Learning PHP</a> by A. Rao</li>
+  <li><a href="/books/2">Tom &amp; Jerry &lt;Guide&gt;</a> by S. Mehta</li>
+</ul>
+
+/books/2 -> 200
+<h1>Tom &amp; Jerry &lt;Guide&gt;</h1><p>S. Mehta</p>
+
+/books/9 -> 404
+<h1>Not found</h1>
+
+/nowhere -> 404
+<h1>Not found</h1>

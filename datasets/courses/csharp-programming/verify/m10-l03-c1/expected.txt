@@ -1,0 +1,7 @@
+Text: HELLO
+Text: WORLD
+Int sum: 35
+Ex2: [HELLO_C#_12]
+Add 'Write tests'
+Set port=8080
+Ex5 intl express: 45

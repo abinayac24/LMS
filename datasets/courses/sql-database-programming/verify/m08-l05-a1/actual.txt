@@ -1,0 +1,24 @@
+ course_code |      title      | enrolled 
+-------------+-----------------+----------
+ DB-301      | Distributed DB  |        0
+ PY-101      | Python Basics   |        1
+ SQL-101     | SQL Foundations |        2
+ SQL-201     | Query Tuning    |        1
+(4 rows)
+
+ course_code |      title      |  prerequisite   
+-------------+-----------------+-----------------
+ DB-301      | Distributed DB  | Query Tuning
+ PY-101      | Python Basics   | None
+ SQL-101     | SQL Foundations | None
+ SQL-201     | Query Tuning    | SQL Foundations
+(4 rows)
+
+ student_id 
+------------
+          2
+          3
+          4
+(3 rows)
+
+

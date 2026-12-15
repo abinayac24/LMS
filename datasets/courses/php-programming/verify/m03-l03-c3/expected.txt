@@ -1,0 +1,4 @@
+Wed: sensor error, skipped
+Sat: heat alert at 41, stopping
+Days averaged: 4
+Average: 33.3

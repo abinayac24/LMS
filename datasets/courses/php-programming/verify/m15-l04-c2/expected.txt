@@ -1,0 +1,8 @@
+NULL
+NULL
+NULL
+string(11) "abc.def-123"
+200 {"id":1,"title":"New"}
+404 {"error":"Book not found"}
+422 {"error":"title is required"}
+422 {"error":"title is required"}

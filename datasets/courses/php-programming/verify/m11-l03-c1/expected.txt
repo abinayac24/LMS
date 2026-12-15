@@ -1,0 +1,7 @@
+pending    Waiting for dispatch   final=no next=Shipped,Cancelled
+shipped    On the way             final=no next=Delivered
+delivered  Delivered              final=yes next=-
+cancelled  Cancelled              final=yes next=-
+enum(Status::Shipped)
+NULL
+"lost" is not a valid backing value for enum Status

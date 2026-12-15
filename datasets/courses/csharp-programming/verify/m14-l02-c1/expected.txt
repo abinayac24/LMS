@@ -1,0 +1,6 @@
+By Category:
+  Compute: $300.00 (2 lines)
+  Storage: $80.00 (2 lines)
+  Support: $80.00 (1 lines)
+Top Category: Compute ($300.00)
+By Customer: Northwind: $260.00 | Contoso: $200.00

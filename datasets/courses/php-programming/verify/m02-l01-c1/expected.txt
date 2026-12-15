@@ -1,0 +1,9 @@
+Name: Asha
+Age next year: 22
+int(21)
+float(1.68)
+bool(true)
+NULL
+string(4) "Asha"
+double
+float

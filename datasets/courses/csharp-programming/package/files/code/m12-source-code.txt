@@ -1,0 +1,199 @@
+CS-101 C# Programming - Module 12: Generics and Constraints
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Generic Result<T>, constrained MaxOf<T> and EqualityComparer<T> [m12-l01-c1]  ===
+Console.WriteLine($"Max(3, 9) = {MaxOf(3, 9)}, Max(\"pear\", \"apple\") = {MaxOf("pear", "apple")}");
+Console.WriteLine($"Index of 20: {IndexOf([10, 20, 30], 20)}");
+
+var ok = Result<int>.Ok(42);
+var err = Result<int>.Fail("not found");
+Console.WriteLine($"ok={ok.IsSuccess}:{ok.Value}, err={err.IsSuccess}:{err.Error}");
+
+static T MaxOf<T>(T a, T b) where T : IComparable<T>
+    => a.CompareTo(b) >= 0 ? a : b;
+
+static int IndexOf<T>(IReadOnlyList<T> items, T target)
+{
+    var cmp = EqualityComparer<T>.Default;
+    for (int i = 0; i < items.Count; i++)
+    {
+        if (cmp.Equals(items[i], target)) return i;
+    }
+    return -1;
+}
+
+public sealed class Result<T>
+{
+    public bool IsSuccess { get; }
+    public T? Value { get; }
+    public string? Error { get; }
+    private Result(bool ok, T? val, string? err) { IsSuccess = ok; Value = val; Error = err; }
+    public static Result<T> Ok(T value) => new(true, value, null);
+    public static Result<T> Fail(string error) => new(false, default, error);
+}
+
+=== Generic IRepository<T>, IComparable<T> and covariance with IEnumerable<out T> [m12-l02-c1]  ===
+var repo = new InMemoryRepo<int, Product>();
+repo.Save(1, new Product("Keyboard", 85m));
+repo.Save(2, new Product("Mouse", 25m));
+repo.Save(3, new Product("Monitor", 240m));
+
+var sorted = repo.All().Order().ToList();
+foreach (var p in sorted) Console.WriteLine($"{p.Name}: {p.Price:F2}");
+
+// Covariance: IReadOnlyList<out T> accepts List<Dog> as IReadOnlyList<Animal>
+IReadOnlyList<Dog> dogs = [new Dog("Rex"), new Dog("Luna")];
+IReadOnlyList<Animal> animals = dogs;
+foreach (Animal a in animals) Console.WriteLine($"Animal: {a.Name}");
+
+public interface IRepository<TKey, TValue> where TKey : notnull
+{
+    void Save(TKey id, TValue item);
+    TValue? Find(TKey id);
+    IEnumerable<TValue> All();
+}
+
+public sealed class InMemoryRepo<TKey, TValue> : IRepository<TKey, TValue> where TKey : notnull
+{
+    private readonly Dictionary<TKey, TValue> _store = [];
+    public void Save(TKey id, TValue item) => _store[id] = item;
+    public TValue? Find(TKey id) => _store.GetValueOrDefault(id);
+    public IEnumerable<TValue> All() => _store.Values;
+}
+
+public sealed record Product(string Name, decimal Price) : IComparable<Product>
+{
+    public int CompareTo(Product? other) => other is null ? 1 : Price.CompareTo(other.Price);
+}
+
+public class Animal(string name) { public string Name { get; } = name; }
+public sealed class Dog(string name) : Animal(name);
+
+=== Solutions 1, 2 & 5: generic Clamp<T>, BoundedStack<T> and FifoCache<TKey, TValue> [m12-l03-c1]  ===
+Console.WriteLine($"Ex1 int: {Clamp(15, 0, 10)}, date: {Clamp(new DateOnly(2026, 1, 1), new DateOnly(2026, 3, 1), new DateOnly(2026, 12, 31))}");
+
+var st = new BoundedStack<string>(2);
+Console.WriteLine($"Push A: {st.TryPush("A")}, B: {st.TryPush("B")}, C: {st.TryPush("C")}");
+while (st.TryPop(out string? top)) Console.WriteLine($"Popped: {top}");
+
+var cache = new FifoCache<string, int>(2);
+cache.Set("a", 1);
+cache.Set("b", 2);
+cache.Set("c", 3); // evicts "a"
+Console.WriteLine($"Ex5 cache has 'a': {cache.TryGet("a", out _)}, 'c': {cache.TryGet("c", out int cv)} ({cv})");
+
+static T Clamp<T>(T val, T min, T max) where T : IComparable<T>
+    => val.CompareTo(min) < 0 ? min : (val.CompareTo(max) > 0 ? max : val);
+
+public sealed class BoundedStack<T>(int capacity)
+{
+    private readonly List<T> _items = new(capacity);
+    public bool TryPush(T item)
+    {
+        if (_items.Count >= capacity) return false;
+        _items.Add(item);
+        return true;
+    }
+    public bool TryPop(out T? item)
+    {
+        if (_items.Count == 0) { item = default; return false; }
+        item = _items[^1];
+        _items.RemoveAt(_items.Count - 1);
+        return true;
+    }
+}
+
+public sealed class FifoCache<TKey, TValue>(int capacity) where TKey : notnull
+{
+    private readonly Dictionary<TKey, TValue> _map = [];
+    private readonly Queue<TKey> _order = [];
+    public void Set(TKey key, TValue val)
+    {
+        if (!_map.ContainsKey(key))
+        {
+            if (_map.Count >= capacity) _map.Remove(_order.Dequeue());
+            _order.Enqueue(key);
+        }
+        _map[key] = val;
+    }
+    public bool TryGet(TKey key, out TValue? val) => _map.TryGetValue(key, out val);
+}
+
+=== Generic RingQueue reference solution [m12-l05-a1]  ===
+using System.Collections;
+
+var q1 = new RingQueue<int>(4);
+foreach (int x in new[] { 1, 2, 3, 4 }) Console.WriteLine($"Enqueue {x}: {q1.TryEnqueue(x)}");
+Console.WriteLine($"Enqueue 5 (full): {q1.TryEnqueue(5)}");
+q1.TryDequeue(out int d1);
+q1.TryDequeue(out int d2);
+q1.TryEnqueue(5);
+q1.TryEnqueue(6);
+
+var q2 = new RingQueue<int>(4);
+foreach (int x in new[] { 3, 4, 5, 6 }) q2.TryEnqueue(x);
+Console.WriteLine($"q1=[{string.Join(", ", q1)}], q2=[{string.Join(", ", q2)}], equal={q1.SequenceEquals(q2)}");
+
+var jobs = new RingQueue<string>(3);
+jobs.TryEnqueue("build");
+jobs.TryEnqueue("test");
+Console.WriteLine($"jobs[0]={jobs[0]}, count={jobs.Count}");
+
+public sealed class RingQueue<T> : IEnumerable<T>
+{
+    private readonly T[] _buf;
+    private int _head, _tail;
+    public int Count { get; private set; }
+    public bool IsFull => Count == _buf.Length;
+
+    public RingQueue(int capacity)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
+        _buf = new T[capacity];
+    }
+
+    public bool TryEnqueue(T item)
+    {
+        if (IsFull) return false;
+        _buf[_tail] = item;
+        _tail = (_tail + 1) % _buf.Length;
+        Count++;
+        return true;
+    }
+
+    public bool TryDequeue(out T? item)
+    {
+        if (Count == 0) { item = default; return false; }
+        item = _buf[_head];
+        _buf[_head] = default!;
+        _head = (_head + 1) % _buf.Length;
+        Count--;
+        return true;
+    }
+
+    public T this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
+            return _buf[(_head + index) % _buf.Length];
+        }
+    }
+
+    public bool SequenceEquals(RingQueue<T> other)
+    {
+        if (Count != other.Count) return false;
+        var cmp = EqualityComparer<T>.Default;
+        for (int i = 0; i < Count; i++)
+        {
+            if (!cmp.Equals(this[i], other[i])) return false;
+        }
+        return true;
+    }
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        for (int i = 0; i < Count; i++) yield return this[i];
+    }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}

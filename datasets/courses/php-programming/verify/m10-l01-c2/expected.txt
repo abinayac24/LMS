@@ -1,0 +1,5 @@
+first: 1, second: 1
+after addThree: 4
+other: 0
+bool(true)
+bool(false)

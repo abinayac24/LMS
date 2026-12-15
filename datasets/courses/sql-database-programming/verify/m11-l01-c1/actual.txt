@@ -1,0 +1,12 @@
+ sku |   name   | taxed_cents 
+-----+----------+-------------
+ B2  | Keyboard |        9350
+ C3  | Dock     |       15400
+(2 rows)
+
+ ok_ratio | zero_ratio 
+----------+------------
+     2.50 |           
+(1 row)
+
+

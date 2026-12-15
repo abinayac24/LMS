@@ -1,0 +1,5 @@
+Host=localhost Port=6432 Timeout=30
+isset('note'): false
+key_exists('note'): true
+Destructured: localhost:6432
+Reindexed list? yes: a, c

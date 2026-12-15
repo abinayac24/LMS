@@ -1,0 +1,6 @@
+Ex1: Modern C# Strings
+Ex3 tags: #csharp12, #dotnet8
+SKU valid AB-123? True, bad? False
+  host -> localhost
+  port -> 5432
+  tls -> true

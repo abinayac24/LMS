@@ -1,0 +1,5 @@
+ok
+invalid argument: bad input
+OutOfRangeException: index 9
+UnexpectedValueException: odd value
+other exception: generic

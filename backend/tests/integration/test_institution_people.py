@@ -25,6 +25,15 @@ class Client:
         self.api, self.tenant, self.token = api, tenant, token
 
     async def call(self, method: str, path: str, json: Any = None, params: Any = None) -> Response:
+        if method == "POST" and path == "/students" and isinstance(json, dict) and "campusId" not in json:
+            # A campus is mandatory for a new student. Legacy tests do not care which one, so they get the
+            # institution's first active campus; tests of the rule itself send "campusId" explicitly.
+            first = await self.api.request(
+                "GET", "/api/v1/campuses", params={"status": "active", "pageSize": 1, "sort": "name"},
+                headers={**self.tenant.headers, "Authorization": f"Bearer {self.token}"},
+            )
+            if first.status_code == 200 and first.json()["data"]:
+                json = {**json, "campusId": first.json()["data"][0]["id"]}
         return await self.api.request(
             method,
             f"/api/v1{path}",
@@ -414,10 +423,11 @@ async def test_other_tenants_cannot_see_or_touch_data(
     )
     assert cross.status_code == 400
     # cannot enroll into / assign across tenants
+    campus_b = await admin_b.ok("POST", "/campuses", {"code": "CB", "name": "Campus B", "city": "Pune"}, status=201)
     other_student = await admin_b.ok(
         "POST",
         "/students",
-        {"email": "b1@b.test", "fullName": "B One", "enrollmentNo": "B-1", "password": PASSWORD},
+        {"email": "b1@b.test", "fullName": "B One", "enrollmentNo": "B-1", "password": PASSWORD, "campusId": campus_b["id"]},
         status=201,
     )
     cross_enroll = await admin_b.call(
@@ -1271,11 +1281,11 @@ async def test_bulk_import_dry_run_partial_commit_and_skips(
     t: TenantData = await make_tenant()
     admin = await admin_of(api, t)
     h = await build_hierarchy(admin)
-    header = "email,full_name,enrollment_no,program_code,batch_name,section_name,academic_year\n"
+    header = "email,full_name,enrollment_no,campus,program_code,batch_name,section_name,academic_year\n"
     good = (
         header
-        + "i1@x.test,Imp One,I-1,P1,B1,A,2025-26\n"
-        + "i2@x.test,Imp Two,I-2,P1,B1,B,2025-26\n"
+        + "i1@x.test,Imp One,I-1,C1,P1,B1,A,2025-26\n"
+        + "i2@x.test,Imp Two,I-2,C1,P1,B1,B,2025-26\n"
     )
 
     template = await admin.ok("GET", "/imports/students/template")
@@ -1289,9 +1299,9 @@ async def test_bulk_import_dry_run_partial_commit_and_skips(
 
     bad_csv = (
         header
-        + "ok@x.test,Fine Row,I-9,P1,B1,A,2025-26\n"
-        + "bad,X,I-10,NOPE,B1,A,2025-26\n"
-        + "ok@x.test,Dupe,I-9,P1,B1,A,2025-26\n"
+        + "ok@x.test,Fine Row,I-9,C1,P1,B1,A,2025-26\n"
+        + "bad,X,I-10,C1,NOPE,B1,A,2025-26\n"
+        + "ok@x.test,Dupe,I-9,C1,P1,B1,A,2025-26\n"
     )
     # Students: the valid row is imported, the bad row fails, the repeated row is skipped.
     partial = await admin.ok("POST", "/imports/students", {"csv": bad_csv, "dryRun": False})

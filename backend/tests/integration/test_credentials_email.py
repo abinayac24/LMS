@@ -127,9 +127,9 @@ async def test_bulk_import_queues_one_invitation_per_student_and_the_worker_emai
     admin = await admin_of(api, t)
     await build_hierarchy(admin)
     csv = (
-        "email,full_name,enrollment_no,program_code,batch_name,section_name\n"
-        "a1@x.test,Student One,E1,P1,B1,A\n"
-        "a2@x.test,Student Two,E2,P1,B1,A\n"
+        "email,full_name,enrollment_no,campus,program_code,batch_name,section_name\n"
+        "a1@x.test,Student One,E1,C1,P1,B1,A\n"
+        "a2@x.test,Student Two,E2,C1,P1,B1,A\n"
     )
     result = await admin.ok("POST", "/imports/students", {"csv": csv, "dryRun": False})
     assert result["status"] == "committed"

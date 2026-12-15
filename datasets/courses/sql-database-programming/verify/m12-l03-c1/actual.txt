@@ -1,0 +1,12 @@
+  sku  | qty 
+-------+-----
+ USB-1 |  10
+(1 row)
+
+ id |        note         
+----+---------------------
+  1 | sold 4 of USB-1
+  2 | restored 4 of USB-1
+(2 rows)
+
+

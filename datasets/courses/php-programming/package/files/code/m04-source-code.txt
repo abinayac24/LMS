@@ -1,0 +1,158 @@
+PHP-101 PHP Programming - Module 4: Functions, Type Declarations and Closures
+Every example of this module. Save each block under the file name shown and run it.
+
+=== Typed functions, strict_types, union types and named arguments [m04-l01-c1]  ===
+<?php
+declare(strict_types=1);
+
+function formatMoney(int|float $amount, string $currency = 'USD', int $decimals = 2): string
+{
+    return $currency . ' ' . number_format((float) $amount, $decimals);
+}
+
+function findCode(?string $raw): ?string
+{
+    if ($raw === null) {
+        return null;
+    }
+    $clean = strtoupper(trim($raw));
+    return $clean === '' ? null : $clean;
+}
+
+echo formatMoney(49.5) . "\n";
+echo formatMoney(decimals: 0, amount: 1500, currency: 'JPY') . "\n";
+echo "Null test: " . (findCode(null) ?? 'none') . "\n";
+echo "Code test: " . (findCode('  php-8 ') ?? 'none') . "\n";
+
+try {
+    // strict_types=1 rejects string '10' for int $decimals
+    echo formatMoney(10, decimals: '2');
+} catch (TypeError $e) {
+    echo "Caught TypeError: strict types rejected string!\n";
+}
+
+=== Scope isolation, closures with use(), arrow functions and recursion [m04-l02-c1]  ===
+<?php
+declare(strict_types=1);
+
+$taxRate = 0.10;
+$addTax = fn(float $price): float => round($price * (1.0 + $taxRate), 2);
+
+$applyDiscount = function (float $price, string $tier) use ($addTax): float {
+    $factor = match ($tier) {
+        'vip' => 0.85,
+        'member' => 0.95,
+        default => 1.0,
+    };
+    return $addTax($price * $factor);
+};
+
+echo "Regular 100: " . number_format($applyDiscount(100.0, 'std'), 2) . "\n";
+echo "VIP 100    : " . number_format($applyDiscount(100.0, 'vip'), 2) . "\n";
+
+// Recursive memoized Fibonacci
+function fib(int $n, array &$memo = []): int
+{
+    if ($n <= 1) {
+        return $n;
+    }
+    if (isset($memo[$n])) {
+        return $memo[$n];
+    }
+    return $memo[$n] = fib($n - 1, $memo) + fib($n - 2, $memo);
+}
+
+echo "Fib(10) = " . fib(10) . ", Fib(35) = " . fib(35) . "\n";
+
+=== Solutions 1, 2, 3 & 5: clampInt, retry callable, closure factory and recursive sum [m04-l03-c1]  ===
+<?php
+declare(strict_types=1);
+
+function clampInt(int $val, int $min, int $max): int
+{
+    return max($min, min($max, $val));
+}
+
+function makeMultiplier(float $factor): Closure
+{
+    return fn(int|float $n): float => $n * $factor;
+}
+
+function retryOp(callable $op, int $maxAttempts): mixed
+{
+    for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
+        try {
+            return $op($attempt);
+        } catch (RuntimeException $e) {
+            if ($attempt === $maxAttempts) {
+                throw $e;
+            }
+        }
+    }
+    return null;
+}
+
+function sumNested(array $items): int
+{
+    $total = 0;
+    foreach ($items as $item) {
+        $total += is_array($item) ? sumNested($item) : (int) $item;
+    }
+    return $total;
+}
+
+echo "Clamp: " . clampInt(-5, 0, 10) . ", " . clampInt(7, 0, 10) . ", " . clampInt(99, 0, 10) . "\n";
+$double = makeMultiplier(2.5);
+echo "2.5 x 4 = " . $double(4) . "\n";
+
+$res = retryOp(function (int $try): string {
+    if ($try < 3) {
+        throw new RuntimeException("Temporary hiccup #$try");
+    }
+    return "Connected on try #$try";
+}, 4);
+echo $res . "\n";
+echo "Nested sum: " . sumNested([1, [2, [3, 4]], 5]) . "\n";
+
+=== Functional pricing pipeline reference solution [m04-l05-a1]  ===
+<?php
+declare(strict_types=1);
+
+function makePercentDiscount(float $percent): Closure
+{
+    if ($percent < 0.0 || $percent >= 100.0) {
+        throw new InvalidArgumentException("Discount percent must be in [0, 100).");
+    }
+    return fn(float $total): float => $total * (1.0 - $percent / 100.0);
+}
+
+function makeFlatCoupon(int|float $off): Closure
+{
+    if ($off < 0) {
+        throw new InvalidArgumentException("Coupon cannot be negative.");
+    }
+    return fn(float $total): float => max(0.0, $total - (float) $off);
+}
+
+function applyPipeline(int|float $basePrice, array $steps, float $taxRate = 0.08): float
+{
+    if ($basePrice < 0) {
+        throw new InvalidArgumentException("Base price cannot be negative.");
+    }
+    $current = (float) $basePrice;
+    foreach ($steps as $step) {
+        $current = (float) $step($current);
+    }
+    return round($current * (1.0 + $taxRate), 2);
+}
+
+$rules = [makePercentDiscount(15.0), makeFlatCoupon(20)];
+echo "Standard 200: $" . number_format(applyPipeline(200, $rules), 2) . "\n";
+echo "Tax-free 120: $" . number_format(applyPipeline(taxRate: 0.0, steps: $rules, basePrice: 120), 2) . "\n";
+echo "Tiny order  : $" . number_format(applyPipeline(15, [makeFlatCoupon(50)]), 2) . "\n";
+
+try {
+    makePercentDiscount(120.0);
+} catch (InvalidArgumentException $e) {
+    echo "Caught invalid discount: " . $e->getMessage() . "\n";
+}

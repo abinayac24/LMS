@@ -1,0 +1,17 @@
+{
+    "validRows": 4,
+    "revenue": 82.5,
+    "byProduct": {
+        "Book": 60.0,
+        "Pen": 22.5
+    },
+    "bestDay": {
+        "date": "2026-05-01",
+        "revenue": 39.0
+    }
+}
+rejected line 5: invalid date
+rejected line 6: invalid quantity
+rejected line 8: missing product
+rejected line 9: invalid price
+rejected line 10: wrong number of columns

@@ -1,0 +1,23 @@
+    title     | first_tag | n_tags 
+--------------+-----------+--------
+ Intro to SQL | sql       |      2
+ Indexing     | sql       |      2
+(2 rows)
+
+     title     | words | author | has_draft_flag 
+---------------+-------+--------+----------------
+ Intro to SQL  |  1200 | Asha   | f
+ Indexing      |  2400 | Ben    | t
+ Python basics |   900 |        | f
+(3 rows)
+
+ article_id |     tag     
+------------+-------------
+          1 | beginner
+          1 | sql
+          2 | performance
+          2 | sql
+          3 | python
+(5 rows)
+
+

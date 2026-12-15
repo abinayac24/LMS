@@ -1,0 +1,7 @@
+Asha has 350.50 EUR
+bool(false)
+bool(true)
+Now: 300.00 EUR
+Error: Deposit must be positive
+Error: Cannot modify readonly property BankAccount::$owner
+Error: Cannot access private property BankAccount::$balance

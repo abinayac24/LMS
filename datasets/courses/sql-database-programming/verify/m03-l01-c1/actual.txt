@@ -1,0 +1,12 @@
+ numeric_sum | numeric_equal | float_equal 
+-------------+---------------+-------------
+         0.3 | t             | f
+(1 row)
+
+ item | amount | weight_kg | three_items 
+------+--------+-----------+-------------
+ Rice |  12.00 |         5 |       36.00
+ Tea  |   3.46 |      0.25 |       10.38
+(2 rows)
+
+

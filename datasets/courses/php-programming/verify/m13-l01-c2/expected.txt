@@ -1,0 +1,8 @@
+[{"id":1,"name":"Asha","city":"Pune"},{"id":2,"name":"Ravi","city":"Delhi"},{"id":3,"name":"Meera","city":"Pune"}]
+[1,"Asha","Pune"]
+{"1":"Asha","2":"Ravi","3":"Meera"}
+["Asha","Ravi","Meera"]
+Asha (Pune)
+Ravi (Delhi)
+Meera (Pune)
+{"Delhi":[1],"Pune":[2]}

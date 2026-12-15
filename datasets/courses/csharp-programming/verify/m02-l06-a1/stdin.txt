@@ -1,0 +1,9 @@
+Notebook
+3.50
+4
+Pen
+1.20
+10
+Backpack
+34.99
+1

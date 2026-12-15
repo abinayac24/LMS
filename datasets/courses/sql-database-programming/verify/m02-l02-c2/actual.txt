@@ -1,0 +1,23 @@
+   name   
+----------
+ Finance
+ Research
+(2 rows)
+
+   name   
+----------
+ Finance
+ Research
+(2 rows)
+
+     datname     
+-----------------
+ sql101_m02_demo
+(1 row)
+
+ still_there 
+-------------
+           0
+(1 row)
+
+

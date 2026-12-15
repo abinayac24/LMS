@@ -1,0 +1,3 @@
+line 2: ERROR disk full
+line 4: ERROR timeout
+2 error lines out of 5

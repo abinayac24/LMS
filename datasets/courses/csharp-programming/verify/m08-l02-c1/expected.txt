@@ -1,0 +1,7 @@
+v1=Vec2 { X = 3, Y = 4 }, len=5.0, same=True
+Perms=Read, Write, CanWrite=True, CanExec=False
+IsDefined(99)? False
++ enter ImportBatch
+  inside scope work...
+- dispose ImportBatch
+After using block.

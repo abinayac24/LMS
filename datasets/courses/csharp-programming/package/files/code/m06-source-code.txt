@@ -1,0 +1,130 @@
+CS-101 C# Programming - Module 6: Strings, StringBuilder and Regular Expressions
+Every example of this module. Save each block under the file name shown and run it.
+
+=== String interpolation, StringBuilder and OrdinalIgnoreCase [m06-l01-c1]  ===
+using System.Globalization;
+using System.Text;
+
+string raw = "  CS-101: C# Programming  ";
+string clean = raw.Trim();
+Console.WriteLine($"Equal ignoring case? {clean.StartsWith("cs-101", StringComparison.OrdinalIgnoreCase)}");
+
+var sb = new StringBuilder();
+for (int i = 1; i <= 4; i++)
+{
+    if (i > 1) sb.Append(" | ");
+    sb.Append($"item-{i}");
+}
+Console.WriteLine(sb.ToString());
+
+decimal price = decimal.Parse("19.95", CultureInfo.InvariantCulture);
+Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Price: {price:F2}"));
+
+string jsonSample = """
+{"course": "CS-101", "version": 8}
+""";
+Console.WriteLine(jsonSample);
+
+=== Regex named groups, redaction and zero-copy ReadOnlySpan<char> [m06-l02-c1]  ===
+using System.Text.RegularExpressions;
+
+string log = "2026-12-10 [ERROR] code=503 user=asha@shop.test";
+var rx = new Regex(@"^(\d{4}-\d{2}-\d{2})\s+\[(?<lvl>[A-Z]+)\]\s+code=(?<code>\d+)");
+Match m = rx.Match(log);
+if (m.Success)
+{
+    Console.WriteLine($"Date={m.Groups[1].Value}, Level={m.Groups["lvl"].Value}, Code={m.Groups["code"].Value}");
+}
+
+string masked = Regex.Replace(log, @"[\w.+-]+@[\w-]+\.[a-z]{2,}", "[REDACTED]");
+Console.WriteLine(masked);
+
+// Zero-allocation ReadOnlySpan<char> parsing
+ReadOnlySpan<char> csv = "1042,89.50".AsSpan();
+int comma = csv.IndexOf(',');
+int id = int.Parse(csv[..comma]);
+Console.WriteLine($"Parsed span id={id}, rest={csv[(comma + 1)..].ToString()}");
+
+=== Solutions 1, 3, 4 & 5: normalization, Regex extraction, immutability fix and Span parser [m06-l03-c1]  ===
+using System.Text;
+using System.Text.RegularExpressions;
+
+string messy = "   modern   c#   strings  ";
+string[] words = messy.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+var sb = new StringBuilder();
+for (int i = 0; i < words.Length; i++)
+{
+    if (i > 0) sb.Append(' ');
+    sb.Append(char.ToUpperInvariant(words[i][0])).Append(words[i][1..]);
+}
+Console.WriteLine($"Ex1: {sb}");
+
+string post = "Shipping #dotnet8 and #csharp12 today! #DotNet8";
+var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+foreach (Match m in Regex.Matches(post, @"#[A-Za-z0-9_]+"))
+{
+    tags.Add(m.Value.ToLowerInvariant());
+}
+Console.WriteLine("Ex3 tags: " + string.Join(", ", tags.OrderBy(t => t)));
+Console.WriteLine($"SKU valid AB-123? {Regex.IsMatch("AB-123", @"^[A-Z]{2,4}-\d{3,4}$")}, bad? {Regex.IsMatch("A-12", @"^[A-Z]{2,4}-\d{3,4}$")}");
+
+// Ex5: ReadOnlySpan<char> key=value scan
+ReadOnlySpan<char> span = "host=localhost;port=5432;tls=true".AsSpan();
+while (!span.IsEmpty)
+{
+    int semi = span.IndexOf(';');
+    ReadOnlySpan<char> pair = semi >= 0 ? span[..semi] : span;
+    int eq = pair.IndexOf('=');
+    Console.WriteLine($"  {pair[..eq].ToString()} -> {pair[(eq + 1)..].ToString()}");
+    span = semi >= 0 ? span[(semi + 1)..] : ReadOnlySpan<char>.Empty;
+}
+
+=== Log processor reference solution [m06-l05-a1]  ===
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+
+string[] lines =
+[
+    "2026-12-10 [INFO] ms=18 user=asha@app.test login ok",
+    "2026-12-10 [error] ms=240 user=bilal@app.test db timeout",
+    "2026-12-10 [WARN] ms=95 retry scheduled",
+    "2026-12-10 [ERROR] ms=310 payment failed for cara@shop.test",
+];
+
+var emailRx = new Regex(@"[\w.+-]+@[\w-]+\.[a-z]{2,}", RegexOptions.IgnoreCase);
+var lineRx = new Regex(@"^\d{4}-\d{2}-\d{2}\s+\[(?<level>[A-Za-z]+)\]\s+ms=(?<ms>\d+)\s+(?<msg>.+)$");
+
+var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+var errors = new List<string>();
+long totalMs = 0;
+int parsed = 0;
+
+foreach (string raw in lines)
+{
+    string safe = emailRx.Replace(raw, "[email]");
+    Match m = lineRx.Match(safe);
+    if (!m.Success) continue;
+
+    string level = m.Groups["level"].Value.ToUpperInvariant();
+    int ms = int.Parse(m.Groups["ms"].ValueSpan, CultureInfo.InvariantCulture);
+    string msg = m.Groups["msg"].Value;
+
+    counts[level] = counts.GetValueOrDefault(level) + 1;
+    totalMs += ms;
+    parsed++;
+    if (level.Equals("ERROR", StringComparison.Ordinal)) errors.Add(msg);
+}
+
+var sb = new StringBuilder();
+sb.AppendLine("=== Log Summary ===");
+foreach (var kv in counts.OrderBy(k => k.Key, StringComparer.Ordinal))
+{
+    sb.AppendLine(string.Create(CultureInfo.InvariantCulture, $"  {kv.Key,-6}: {kv.Value}"));
+}
+double avg = parsed > 0 ? (double)totalMs / parsed : 0.0;
+sb.AppendLine(string.Create(CultureInfo.InvariantCulture, $"Avg latency: {avg:F2} ms"));
+sb.AppendLine("Errors:");
+foreach (string e in errors) sb.AppendLine($"  - {e}");
+
+Console.Write(sb.ToString());

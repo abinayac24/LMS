@@ -1,0 +1,5 @@
+A     ok=True  detail=200 OK
+B     ok=True  detail=200 OK
+FAIL  ok=False detail=503 Service Unavailable
+C     ok=True  detail=200 OK
+SLOW  ok=False detail=Timeout (>80ms)

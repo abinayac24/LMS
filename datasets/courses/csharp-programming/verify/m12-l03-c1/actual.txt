@@ -1,0 +1,5 @@
+Ex1 int: 10, date: 03/01/2026
+Push A: True, B: True, C: False
+Popped: B
+Popped: A
+Ex5 cache has 'a': False, 'c': True (3)

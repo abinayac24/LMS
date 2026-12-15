@@ -1,0 +1,7 @@
+Asha borrowed Dune
+Asha borrowed Emma
+Asha has reached the limit of 2 loans
+Dune is already lent to Asha
+Asha returned Dune
+Ben borrowed Dune
+Asha borrowed Ulysses
