@@ -1,0 +1,198 @@
+All checks passed!
+unformatted: File would be reformatted
+   --> app/modules/console/service.py:766:1
+    |
+765 |     return _entitlements_dict(row), applied
+    -
+    -
+    - # ------------------------------------------------------------- invitation list and revoke
+    - _STATE_OUT = {
+    -     "invited": "pending",
+    -     "invitation_expired": "expired",
+    -     "active": "accepted",
+    -     "suspended": "suspended",
+    - }
+    -
+    -
+    - async def list_admin_invitations(db: AsyncSession) -> s.InvitationList:
+    -     """Every organization's administrators with the newest invitation of each (no tokens)."""
+    -     tenants = [
+    -         (t.id, t.name)
+    -         for t in (await db.execute(select(Tenant).order_by(Tenant.created_at.desc()))).scalars()
+    -     ]
+    -     items: list[s.InvitationRow] = []
+    -     for tenant_id, name in tenants:
+    -         await switch_tenant(db, tenant_id)
+    -         try:
+    -             institution = await db.scalar(
+    -                 select(Institution).where(Institution.tenant_id == tenant_id)
+    -             )
+    -             code = institution.institution_code if institution else None
+    -             admins = await _admins(db)
+    -             latest = {
+    -                 row.user_id: row
+    -                 for row in (
+    -                     await db.execute(
+    -                         select(
+    -                             UserInvitation.user_id,
+    -                             UserInvitation.created_at,
+    -                             UserInvitation.expires_at,
+    -                             UserInvitation.accepted_at,
+    -                         )
+    -                         .distinct(UserInvitation.user_id)
+    -                         .order_by(UserInvitation.user_id, UserInvitation.created_at.desc())
+    -                     )
+    -                 ).all()
+    -             }
+    -         finally:
+    -             await clear_tenant(db)
+    -         for admin in admins:
+    -             inv = latest.get(admin.user_id)
+    -             items.append(
+    -                 s.InvitationRow(
+    -                     organization_id=tenant_id,
+    -                     organization_name=name,
+    -                     organization_code=code,
+    -                     user_id=admin.user_id,
+    -                     full_name=admin.full_name,
+    -                     email=admin.email,
+    -                     state=_STATE_OUT[admin.state],  # type: ignore[arg-type]
+    -                     sent_at=inv.created_at if inv else None,
+    -                     expires_at=inv.expires_at if inv else None,
+    -                     accepted_at=inv.accepted_at if inv else None,
+    -                 )
+    -             )
+    -     return s.InvitationList(items=items)
+    -
+    -
+    - async def revoke_admin_invitation(
+    -     db: AsyncSession, tenant_id: uuid.UUID, user_id: uuid.UUID
+    - ) -> s.InvitationRevoked:
+    -     """End the administrator's open invitation now: the link stops working at once. The account
+    -     and everything else stay as they are; a new invitation can be issued afterwards."""
+    -     if await db.get(Tenant, tenant_id) is None:
+    -         raise NotFoundError("Organization not found")
+    -     await switch_tenant(db, tenant_id)
+    -     try:
+    -         admin = next((a for a in await _admins(db) if a.user_id == user_id), None)
+    -         if admin is None:
+    -             raise NotFoundError("Administrator not found")
+    -         if admin.state != "invited":
+    -             raise BusinessRuleError(
+    -                 "There is no open invitation to revoke", code="NO_OPEN_INVITATION"
+    -             )
+    -         now = datetime.now(UTC)
+    -         result = await db.execute(
+    -             update(UserInvitation)
+    -             .where(
+    -                 UserInvitation.user_id == user_id,
+    -                 UserInvitation.accepted_at.is_(None),
+    -                 UserInvitation.expires_at > now,
+    -             )
+    -             .values(expires_at=now)
+    -         )
+    -         revoked = int(result.rowcount or 0)  # type: ignore[attr-defined]
+    -     finally:
+    -         await clear_tenant(db)
+    -     await db.commit()
+    -     return s.InvitationRevoked(user_id=user_id, revoked=revoked)
+766 +
+767 +
+768 + # ------------------------------------------------------------- invitation list and revoke
+769 + _STATE_OUT = {
+770 +     "invited": "pending",
+771 +     "invitation_expired": "expired",
+772 +     "active": "accepted",
+773 +     "suspended": "suspended",
+774 + }
+775 +
+776 +
+777 + async def list_admin_invitations(db: AsyncSession) -> s.InvitationList:
+778 +     """Every organization's administrators with the newest invitation of each (no tokens)."""
+779 +     tenants = [
+780 +         (t.id, t.name)
+781 +         for t in (await db.execute(select(Tenant).order_by(Tenant.created_at.desc()))).scalars()
+782 +     ]
+783 +     items: list[s.InvitationRow] = []
+784 +     for tenant_id, name in tenants:
+785 +         await switch_tenant(db, tenant_id)
+786 +         try:
+787 +             institution = await db.scalar(
+788 +                 select(Institution).where(Institution.tenant_id == tenant_id)
+789 +             )
+790 +             code = institution.institution_code if institution else None
+791 +             admins = await _admins(db)
+792 +             latest = {
+793 +                 row.user_id: row
+794 +                 for row in (
+795 +                     await db.execute(
+796 +                         select(
+797 +                             UserInvitation.user_id,
+798 +                             UserInvitation.created_at,
+799 +                             UserInvitation.expires_at,
+800 +                             UserInvitation.accepted_at,
+801 +                         )
+802 +                         .distinct(UserInvitation.user_id)
+803 +                         .order_by(UserInvitation.user_id, UserInvitation.created_at.desc())
+804 +                     )
+805 +                 ).all()
+806 +             }
+807 +         finally:
+808 +             await clear_tenant(db)
+809 +         for admin in admins:
+810 +             inv = latest.get(admin.user_id)
+811 +             items.append(
+812 +                 s.InvitationRow(
+813 +                     organization_id=tenant_id,
+814 +                     organization_name=name,
+815 +                     organization_code=code,
+816 +                     user_id=admin.user_id,
+817 +                     full_name=admin.full_name,
+818 +                     email=admin.email,
+819 +                     state=_STATE_OUT[admin.state],  # type: ignore[arg-type]
+820 +                     sent_at=inv.created_at if inv else None,
+821 +                     expires_at=inv.expires_at if inv else None,
+822 +                     accepted_at=inv.accepted_at if inv else None,
+823 +                 )
+824 +             )
+825 +     return s.InvitationList(items=items)
+826 +
+827 +
+828 + async def revoke_admin_invitation(
+829 +     db: AsyncSession, tenant_id: uuid.UUID, user_id: uuid.UUID
+830 + ) -> s.InvitationRevoked:
+831 +     """End the administrator's open invitation now: the link stops working at once. The account
+832 +     and everything else stay as they are; a new invitation can be issued afterwards."""
+833 +     if await db.get(Tenant, tenant_id) is None:
+834 +         raise NotFoundError("Organization not found")
+835 +     await switch_tenant(db, tenant_id)
+836 +     try:
+837 +         admin = next((a for a in await _admins(db) if a.user_id == user_id), None)
+838 +         if admin is None:
+839 +             raise NotFoundError("Administrator not found")
+840 +         if admin.state != "invited":
+841 +             raise BusinessRuleError(
+842 +                 "There is no open invitation to revoke", code="NO_OPEN_INVITATION"
+843 +             )
+844 +         now = datetime.now(UTC)
+845 +         result = await db.execute(
+846 +             update(UserInvitation)
+847 +             .where(
+848 +                 UserInvitation.user_id == user_id,
+849 +                 UserInvitation.accepted_at.is_(None),
+850 +                 UserInvitation.expires_at > now,
+851 +             )
+852 +             .values(expires_at=now)
+853 +         )
+854 +         revoked = int(result.rowcount or 0)  # type: ignore[attr-defined]
+855 +     finally:
+856 +         await clear_tenant(db)
+857 +     await db.commit()
+858 +     return s.InvitationRevoked(user_id=user_id, revoked=revoked)
+    |
+
+1 file would be reformatted, 7 files already formatted
+app/modules/console/service.py:105: error: Unused "type: ignore" comment  [unused-ignore]
+app/modules/console/service.py:819: error: Unused "type: ignore" comment  [unused-ignore]
+Found 2 errors in 1 file (checked 8 source files)
+exit=1

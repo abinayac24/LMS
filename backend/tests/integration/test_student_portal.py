@@ -72,7 +72,7 @@ async def test_generated_password_is_emailed_by_the_worker_and_change_is_enforce
     mail = sent[0]
     assert mail.subject == "Welcome to AgnoHire LMS – Your Student Login Details"
     assert "Username:" in mail.text and "portal.one@x.test" in mail.text
-    assert "localhost:8443" in mail.text  # STUDENT_LOGIN_URL_TEMPLATE, not the admin address
+    assert "localhost:5174/login/" in mail.text  # STUDENT_LOGIN_URL_TEMPLATE, not the admin address
     password = temporary_password(mail)
 
     # the plaintext does not stay in the database once the mail was accepted

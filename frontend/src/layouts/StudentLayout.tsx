@@ -1,7 +1,8 @@
-import { ChevronDown, KeyRound, LogOut, Menu, X } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Menu, Moon, Sun } from "lucide-react";
 import * as React from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -10,6 +11,7 @@ import { levelForPath } from "@/lib/planAccess";
 import { studentNav, studentNavGroups } from "@/navigation/nav";
 import { cn, initials } from "@/lib/utils";
 import { useAuth } from "@/stores/authStore";
+import { useTheme } from "@/stores/themeStore";
 
 const COLLAPSE_KEY = "student.sidebar.collapsed";
 
@@ -42,7 +44,7 @@ function Sidebar({ collapsed = false, onNavigate }: { collapsed?: boolean; onNav
   const toggle = (label: string) => setToggled((t) => ({ ...t, [label]: !(t[label] ?? true) }));
 
   return (
-    <nav aria-label="Student navigation" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden py-4", collapsed ? "px-2" : "px-3")}>
+    <nav aria-label="Student navigation" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden py-4", collapsed ? "px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "px-3 [scrollbar-width:thin]")}>
       {studentNavGroups.map((raw, i) => {
         const g = { ...raw, items: raw.items.filter((it) => levelForPath(featureAccess, it.to) !== "hidden") };
         if (g.items.length === 0) return null;
@@ -106,15 +108,11 @@ export function StudentLayout() {
   const session = useAuth((s) => s.session)!;
   const logout = useAuth((s) => s.logout);
   const navigate = useNavigate();
+  const theme = useTheme((s) => s.theme);
+  const toggleTheme = useTheme((s) => s.toggle);
   const { pathname } = useLocation();
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => setOpen(false), [pathname]);
-  React.useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
 
   const [collapsed, setCollapsed] = React.useState(readCollapsed);
   const toggleCollapsed = () =>
@@ -123,16 +121,28 @@ export function StudentLayout() {
       return !c;
     });
 
-  const brand = (compact: boolean) => (
-    <div className={cn("flex h-14 shrink-0 items-center border-b border-border", compact ? "justify-center px-2" : "gap-2.5 px-4")} title={compact ? session.tenant.name : undefined}>
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden>
-        {initials(session.tenant.name) || "A"}
-      </span>
-      {!compact && (
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold leading-tight">{session.tenant.name}</p>
-          <p className="text-xs text-muted-foreground">Student Portal</p>
-        </div>
+  // Same pattern as the Super Admin console: the hamburger lives in the sidebar header and collapses it.
+  const brand = (compact: boolean, toggle = false) => (
+    <div className={cn("flex h-14 shrink-0 items-center border-b border-border", compact ? "justify-center px-2" : "gap-2.5 px-4")}>
+      {compact && toggle ? (
+        <Button variant="ghost" size="icon" onClick={toggleCollapsed} aria-label="Expand sidebar" title="Expand sidebar" aria-expanded={false}><Menu /></Button>
+      ) : (
+        <>
+          <div className="flex min-w-0 flex-1 items-center gap-2.5" title={compact ? session.tenant.name : undefined}>
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden>
+              {initials(session.tenant.name) || "A"}
+            </span>
+            {!compact && (
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold leading-tight">{session.tenant.name}</p>
+                <p className="text-xs text-muted-foreground">Student Portal</p>
+              </div>
+            )}
+          </div>
+          {toggle && (
+            <Button variant="ghost" size="icon" className="shrink-0" onClick={toggleCollapsed} aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded><Menu /></Button>
+          )}
+        </>
       )}
     </div>
   );
@@ -145,22 +155,19 @@ export function StudentLayout() {
       </a>
 
       <aside className="sticky top-0 hidden h-screen min-h-0 flex-col overflow-hidden border-r border-border bg-sidebar lg:flex">
-        {brand(collapsed)}
+        {brand(collapsed, true)}
         <Sidebar collapsed={collapsed} />
       </aside>
 
-      {open && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button className="absolute inset-0 bg-foreground/40" aria-label="Close navigation" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-sidebar shadow-lg">
-            <div className="flex items-center justify-between pr-2">
-              <div className="flex-1">{brand(false)}</div>
-              <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu"><X /></Button>
-            </div>
-            <Sidebar onNavigate={() => setOpen(false)} />
-          </aside>
-        </div>
-      )}
+      {/* Mobile drawer: Radix Dialog gives the focus trap, Escape, scroll lock and focus return. */}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="top-0 left-0 flex h-full max-h-full w-72 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none bg-sidebar p-0 lg:hidden">
+          <DialogTitle className="sr-only">Navigation</DialogTitle>
+          <DialogDescription className="sr-only">Student navigation</DialogDescription>
+          {brand(false)}
+          <Sidebar onNavigate={() => setOpen(false)} />
+        </DialogContent>
+      </Dialog>
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6">
@@ -168,10 +175,6 @@ export function StudentLayout() {
             <Button
               variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}
               aria-label="Open menu"
-            ><Menu /></Button>
-            <Button
-              variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={toggleCollapsed}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed}
             ><Menu /></Button>
             <div className="ml-1 flex min-w-0 items-center gap-2 text-sm">
               <span className="hidden truncate text-muted-foreground sm:inline">{session.tenant.name}</span>
@@ -196,6 +199,9 @@ export function StudentLayout() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => navigate("/student/profile")}>My profile</DropdownMenuItem>
+                <DropdownMenuItem onSelect={(e) => { e.preventDefault(); toggleTheme(); }}>
+                  {theme === "dark" ? <Sun /> : <Moon />} {theme === "dark" ? "Light mode" : "Dark mode"}
+                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate("/change-password")}><KeyRound /> Change password</DropdownMenuItem>
                 <DropdownMenuItem onSelect={async () => { await logout(); navigate("/login"); }}><LogOut /> Sign out</DropdownMenuItem>
               </DropdownMenuContent>

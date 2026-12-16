@@ -35,7 +35,7 @@ x-backend-env: &backend-env
   # is down only hides those parts of the page.
   CONSOLE_URL: ${CONSOLE_URL:-http://agnohire-lms-platform-api-1:8000}
   # Student invitations link to the separate Student Portal (HTTPS gateway port 8443 in development).
-  STUDENT_LOGIN_URL_TEMPLATE: ${STUDENT_LOGIN_URL_TEMPLATE:-https://localhost:8443/login}
+  STUDENT_LOGIN_URL_TEMPLATE: ${STUDENT_LOGIN_URL_TEMPLATE:-http://localhost:5174/login/{slug}}
   # Dataset governance: the backend sends package contents to the clamav service (clamd INSTREAM over the
   # internal network); an unreachable scanner means "unavailable", never "clean" (fail closed).
   MALWARE_SCANNER: ${MALWARE_SCANNER:-clamd}

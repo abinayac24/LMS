@@ -23,6 +23,7 @@ from app.modules.audit.service import RequestMeta, record_audit
 from app.modules.identity.models import UserCredential
 from app.modules.notifications.crypto import decrypt_secret
 from app.modules.notifications.email import OutgoingEmail, send_emails_detailed
+from app.modules.notifications.portal_url import student_login_url
 from app.modules.notifications.smtp_config import enforce_public_target, resolve_smtp
 from app.modules.notifications.templates import student_invitation_email
 from app.modules.people.models import CredentialDelivery
@@ -87,7 +88,7 @@ async def deliver_tenant(factory: SessionFactory, settings: Settings, tenant_id:
                 await session.commit()
                 return attempted
             config, _source = resolve_smtp(settings, tenant.settings)
-            login_url = settings.student_login_url_template.replace("{slug}", tenant.slug)
+            login_url = student_login_url(settings, tenant.settings, tenant.slug)
 
             todo: list[CredentialDelivery] = []
             mails: list[OutgoingEmail] = []
