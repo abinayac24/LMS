@@ -103,7 +103,12 @@ export function AppShell() {
               </>
             )}
           </div>
-          <div className="flex-1 overflow-y-auto overflow-x-hidden px-2 py-3">
+          <div
+            className={cn(
+              "flex-1 overflow-y-auto overflow-x-hidden px-2 py-3",
+              isCollapsed ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "[scrollbar-width:thin]",
+            )}
+          >
             <SidebarNav collapsed={isCollapsed} />
           </div>
         </div>

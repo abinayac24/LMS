@@ -90,7 +90,7 @@ class Settings(BaseSettings):
     # then settles anyway.
     console_payment_timeout_seconds: float = Field(default=90.0, gt=0)
     # Student invitations link to the Student Portal (separate origin). "{slug}" is supported.
-    student_login_url_template: str = "https://localhost:8443/login"
+    student_login_url_template: str = "http://localhost:5174/login/{slug}"
 
     # --- Object storage (logos, exports later). Development uses a local directory; production
     # uses an S3-compatible bucket through core/storage_s3.py (signed requests over httpx, no SDK).

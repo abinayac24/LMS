@@ -6,16 +6,20 @@ import { RouterProvider, type createBrowserRouter } from "react-router-dom";
 import { Toaster } from "sonner";
 import { queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/stores/authStore";
+import { applyTheme, useTheme } from "@/stores/themeStore";
+
+applyTheme(useTheme.getState().theme);
 
 function App({ router }: { router: ReturnType<typeof createBrowserRouter> }) {
   const bootstrap = useAuth((s) => s.bootstrap);
   React.useEffect(() => {
     void bootstrap();
   }, [bootstrap]);
+  const theme = useTheme((s) => s.theme);
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
-      <Toaster position="top-right" richColors closeButton />
+      <Toaster position="top-right" richColors closeButton theme={theme} />
     </QueryClientProvider>
   );
 }

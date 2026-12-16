@@ -57,6 +57,49 @@
   --radius: 0.5rem;
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark theme: opt-in via the account menu (default is light). Same token names, so components need no changes. */
+.dark {
+  --background: #0b1220;
+  --foreground: #e6ebf5;
+  --card: #121a2b;
+  --card-foreground: #e6ebf5;
+  --popover: #121a2b;
+  --popover-foreground: #e6ebf5;
+
+  --primary: #5b86f8;
+  --primary-foreground: #0b1220;
+  --primary-hover: #7a9bfa;
+
+  --secondary: #1a2438;
+  --secondary-foreground: #e6ebf5;
+  --muted: #1a2438;
+  --muted-foreground: #9fb0c8;
+  --accent: #1e2c52;
+  --accent-foreground: #b9ccff;
+
+  --border: #263247;
+  --input: #3a4a66;
+  --ring: #5b86f8;
+
+  --success: #22c55e;
+  --success-subtle: #12301f;
+  --success-text: #86efac;
+  --warning: #f59e0b;
+  --warning-subtle: #35260a;
+  --warning-text: #fcd34d;
+  --danger: #ef4444;
+  --danger-subtle: #3a1416;
+  --danger-text: #fca5a5;
+  --info: #3b82f6;
+  --info-subtle: #14264a;
+  --info-text: #93c5fd;
+
+  --destructive-foreground: #ffffff;
+  --sidebar: #0f1626;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

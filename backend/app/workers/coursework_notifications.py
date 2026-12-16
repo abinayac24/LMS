@@ -50,6 +50,7 @@ from app.modules.lms.models import (
     CourseAssignment,
 )
 from app.modules.notifications.email import OutgoingEmail, send_emails_detailed
+from app.modules.notifications.portal_url import student_portal_base
 from app.modules.notifications.smtp_config import enforce_public_target, resolve_smtp
 from app.modules.outbox.models import OutboxEvent
 from app.modules.outbox.service import emit_event
@@ -72,7 +73,7 @@ def _when(value: datetime | None) -> str:
 
 
 def _link(settings: Settings, tenant: Tenant, assignment_id: uuid.UUID) -> str:
-    base = settings.student_login_url_template.replace("{slug}", tenant.slug).rsplit("/login", 1)[0]
+    base = student_portal_base(settings, tenant.settings)
     return f"{base}/student/assignments/{assignment_id}"
 
 

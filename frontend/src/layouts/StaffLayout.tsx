@@ -1,7 +1,8 @@
-import { ChevronDown, KeyRound, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Menu, Moon, Sun } from "lucide-react";
 import * as React from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { NotificationBell } from "@/features/notifications/NotificationBell";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { PlanBanner } from "@/features/plan/PlanBanner";
@@ -9,6 +10,7 @@ import { levelForPath } from "@/lib/planAccess";
 import { filterGroups, isSection, staffNavFor, type NavEntry, type NavItem } from "@/navigation/nav";
 import { cn, initials } from "@/lib/utils";
 import { useAuth } from "@/stores/authStore";
+import { useTheme } from "@/stores/themeStore";
 
 const COLLAPSE_KEY = "lms.sidebar.collapsed";
 
@@ -60,7 +62,7 @@ function Sidebar({ onNavigate, collapsed = false }: { onNavigate?: () => void; c
   );
 
   return (
-    <nav aria-label="Main navigation" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden py-4", collapsed ? "px-2" : "px-3")}>
+    <nav aria-label="Main navigation" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden py-4", collapsed ? "px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "px-3 [scrollbar-width:thin]")}>
       {groups.map((g, i) => {
         const gKey = g.label ?? `g${i}`;
         const gActive = g.items.some((e) => entryActive(e, pathname));
@@ -122,6 +124,8 @@ export function StaffLayout() {
   const session = useAuth((s) => s.session)!;
   const logout = useAuth((s) => s.logout);
   const navigate = useNavigate();
+  const theme = useTheme((s) => s.theme);
+  const toggleTheme = useTheme((s) => s.toggle);
   const location = useLocation();
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => setOpen(false), [location.pathname]);
@@ -143,34 +147,34 @@ export function StaffLayout() {
       title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
       aria-expanded={!collapsed}
     >
-      {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+      <Menu />
     </Button>
   );
 
-  // `toggle` is true only for the desktop sidebar; the mobile drawer has its own close button.
+  // Same pattern as the Super Admin console: the hamburger lives in the sidebar header and collapses it.
+  // `toggle` is true only for the desktop sidebar (the mobile drawer is closed by its own X / Escape).
   const brandFor = (compact: boolean, toggle = false) => (
-    <div
-      className={cn(
-        "flex items-center border-b border-border",
-        compact ? "flex-col gap-2 px-2 py-2" : "h-14 gap-2.5 px-4",
-      )}
-    >
-      {toggle && compact && toggleButton}
-      <div className="flex min-w-0 flex-1 items-center gap-2.5" title={compact ? session.tenant.name : undefined}>
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden>
-          {initials(session.tenant.name) || "A"}
-        </span>
-        {!compact && (
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">{session.tenant.name}</p>
-            <p className="text-xs text-muted-foreground">AgnoHire LMS</p>
+    <div className={cn("flex h-14 shrink-0 items-center border-b border-border", compact ? "justify-center px-2" : "gap-2.5 px-4")}>
+      {compact && toggle ? (
+        toggleButton
+      ) : (
+        <>
+          <div className="flex min-w-0 flex-1 items-center gap-2.5" title={compact ? session.tenant.name : undefined}>
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden>
+              {initials(session.tenant.name) || "A"}
+            </span>
+            {!compact && (
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold leading-tight">{session.tenant.name}</p>
+                <p className="text-xs text-muted-foreground">AgnoHire LMS</p>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {toggle && !compact && toggleButton}
+          {toggle && toggleButton}
+        </>
+      )}
     </div>
   );
-  const brand = brandFor(false);
 
   return (
     <div
@@ -187,18 +191,15 @@ export function StaffLayout() {
         <Sidebar collapsed={collapsed} />
       </aside>
 
-      {open && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button className="absolute inset-0 bg-foreground/40" aria-label="Close navigation" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-sidebar shadow-lg">
-            <div className="flex items-center justify-between pr-2">
-              <div className="flex-1">{brand}</div>
-              <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu"><X /></Button>
-            </div>
-            <Sidebar onNavigate={() => setOpen(false)} />
-          </aside>
-        </div>
-      )}
+      {/* Mobile drawer: Radix Dialog gives the focus trap, Escape, scroll lock and focus return. */}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="top-0 left-0 flex h-full max-h-full w-72 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none bg-sidebar p-0 lg:hidden">
+          <DialogTitle className="sr-only">Navigation</DialogTitle>
+          <DialogDescription className="sr-only">Main navigation</DialogDescription>
+          {brandFor(false)}
+          <Sidebar onNavigate={() => setOpen(false)} />
+        </DialogContent>
+      </Dialog>
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/90 px-4 backdrop-blur sm:px-6">
@@ -221,6 +222,9 @@ export function StaffLayout() {
                 <span className="block font-normal">{session.user.email}</span>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={(e) => { e.preventDefault(); toggleTheme(); }}>
+                {theme === "dark" ? <Sun /> : <Moon />} {theme === "dark" ? "Light mode" : "Dark mode"}
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => navigate("/change-password")}>
                 <KeyRound /> Change password
               </DropdownMenuItem>
