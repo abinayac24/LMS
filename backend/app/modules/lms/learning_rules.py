@@ -13,6 +13,7 @@ from sqlalchemy import Select, func, literal_column, or_, select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.authz.context import AuthContext
+from app.modules.institution.models import Batch
 from app.modules.lms.models import (
     Course,
     CourseAssignment,
@@ -37,14 +38,23 @@ async def active_student_id(ctx: AuthContext) -> uuid.UUID | None:
 
 
 def assigned_course_ids(student_id: uuid.UUID) -> Select[tuple[uuid.UUID]]:
-    """Courses assigned to a batch/section where the student has an ACTIVE enrolment."""
+    """Courses assigned to a batch/section where the student has an ACTIVE enrolment in an ACTIVE
+    (not closed) batch. A batch assignment covers all of its sections; a section assignment only that
+    section. A closed batch's students no longer see the course (the assignment rows are kept)."""
     mine = (
         StudentEnrollment.student_id == student_id,
         StudentEnrollment.status == "active",
+        Batch.status == "active",
     )
-    batches = select(StudentEnrollment.batch_id).where(*mine)
-    sections = select(StudentEnrollment.section_id).where(
-        *mine, StudentEnrollment.section_id.is_not(None)
+    batches = (
+        select(StudentEnrollment.batch_id)
+        .join(Batch, Batch.id == StudentEnrollment.batch_id)
+        .where(*mine)
+    )
+    sections = (
+        select(StudentEnrollment.section_id)
+        .join(Batch, Batch.id == StudentEnrollment.batch_id)
+        .where(*mine, StudentEnrollment.section_id.is_not(None))
     )
     return select(CourseAssignment.course_id).where(
         or_(CourseAssignment.batch_id.in_(batches), CourseAssignment.section_id.in_(sections))
