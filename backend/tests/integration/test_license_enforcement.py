@@ -96,3 +96,29 @@ async def test_a_suspended_license_without_enforcement_blocks_nothing(console: A
     soft["mode"] = "report_only"
     await put(console, org["id"], soft)
     assert (await add_campus(console, org["slug"], token, "C1")).status_code == 201
+
+
+async def test_a_set_or_unlimited_campus_override_is_enforced_by_the_campus_trigger(
+    console: AsyncClient,
+) -> None:
+    """Regression: the campus DB trigger read only tenant_limits (set at creation), so a License
+    override that reached tenant_entitlements showed on My plan but creation stopped at the old limit."""
+    created = await create(console, limit=1)  # tenant_limits.max_campuses = 1
+    org, invitation = created["organization"], created["invitation"]
+    await accept(console, org["slug"], invitation["token"])
+    token = await admin_token(console, org["slug"], invitation["email"])
+
+    body = licensed(10, "active")
+    body["limits"] = {"max_campuses": 3}  # an override `set` 3 (effective limit in the snapshot)
+    assert (await put(console, org["id"], body)).status_code == 200
+    for code in ("C1", "C2", "C3"):
+        ok = await add_campus(console, org["slug"], token, code)
+        assert ok.status_code == 201, ok.text
+    refused = await add_campus(console, org["slug"], token, "C4")
+    assert refused.status_code in (402, 409), refused.text
+
+    body = licensed(11, "active")
+    body["limits"] = {"max_campuses": None}  # an `unlimited` override
+    assert (await put(console, org["id"], body)).status_code == 200
+    again = await add_campus(console, org["slug"], token, "C4")
+    assert again.status_code == 201, again.text

@@ -469,6 +469,7 @@ async def duplicate_course(
         raise NotFoundError("Course not found")
     await ctx.authz.authorize(P.COURSE_VIEW, ResourceRef("course", course_id))
     await ensure_not_importing(ctx, course_id)
+    await limits.ensure_capacity(ctx.db, ctx.tenant_id, ctx.user_type, "max_courses")
 
     new_title = body.new_title or f"{course.title} (Copy)"
     new_code = (body.new_code or f"{course.code}-COPY").strip().upper()

@@ -43,12 +43,21 @@ async def _current(ctx: AuthContext, course_id: uuid.UUID) -> AssignmentOut:
             batch_ids.append(r.batch_id)
         elif r.section_id is not None:
             section_ids.append(r.section_id)
+    # Names carry the status and the campus/batch ids so the dialog can show assigned items that are
+    # closed / inactive (they are not in the "assignable" lists) and still let the admin un-assign them.
     batches = (
-        await ctx.db.execute(select(Batch.id, Batch.name).where(Batch.id.in_(batch_ids)))
+        await ctx.db.execute(
+            select(Batch.id, Batch.name, Batch.status, Batch.campus_id, Batch.program_id).where(
+                Batch.id.in_(batch_ids)
+            )
+        )
     ).all()
     sections = (
         await ctx.db.execute(
-            select(Section.id, Section.name, Batch.name)
+            select(
+                Section.id, Section.name, Batch.name, Section.status, Batch.id, Batch.campus_id,
+                Batch.program_id,
+            )
             .join(Batch, Batch.id == Section.batch_id)
             .where(Section.id.in_(section_ids))
         )
@@ -56,8 +65,22 @@ async def _current(ctx: AuthContext, course_id: uuid.UUID) -> AssignmentOut:
     return AssignmentOut(
         batch_ids=batch_ids,
         section_ids=section_ids,
-        batches=[{"id": str(i), "name": n} for i, n in batches],
-        sections=[{"id": str(i), "name": f"{b} / {n}"} for i, n, b in sections],
+        batches=[
+            {"id": str(i), "name": n, "status": st, "campusId": str(c), "programId": str(p)}
+            for i, n, st, c, p in batches
+        ],
+        sections=[
+            {
+                "id": str(i),
+                "name": f"{b} / {n}",
+                "sectionName": n,
+                "status": st,
+                "batchId": str(bid),
+                "campusId": str(c),
+                "programId": str(p),
+            }
+            for i, n, b, st, bid, c, p in sections
+        ],
     )
 
 

@@ -34,6 +34,7 @@ from app.core.config import Settings
 from app.core.logging import get_logger
 from app.db.tenant_context import bind_tenant
 from app.modules.identity.models import User
+from app.modules.institution.models import Batch
 from app.modules.lms.models import (
     Assignment,
     AssignmentSubmission,
@@ -107,10 +108,12 @@ async def cohort_users(session: AsyncSession, course_id: uuid.UUID) -> list[uuid
         .select_from(StudentEnrollment)
         .join(StudentProfile, StudentProfile.id == StudentEnrollment.student_id)
         .join(User, User.id == StudentProfile.user_id)
+        .join(Batch, Batch.id == StudentEnrollment.batch_id)
         .where(
             StudentEnrollment.status == "active",
             StudentProfile.status == "active",
             User.status == "active",
+            Batch.status == "active",  # closed batches no longer see the course
             or_(
                 StudentEnrollment.batch_id.in_(batches),
                 StudentEnrollment.section_id.in_(sections),

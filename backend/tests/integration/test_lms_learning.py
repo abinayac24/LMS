@@ -266,3 +266,56 @@ async def test_assignment_rules_and_tenant_isolation(
     other_student = Client(api, other, await access_token(api, other, "student"))
     assert (await other_student.get("/learn/courses")).json()["data"] == []
     assert (await other_student.call("GET", f"/learn/courses/{course}")).status_code == 404
+
+
+async def test_audience_batch_section_visibility_and_closed_batch(
+    api: AsyncClient,
+    make_tenant: Callable[..., Any],
+    owner_sessions: async_sessionmaker[AsyncSession],
+) -> None:
+    """Batch = all its sections; section = only that section; unticking hides at once; a closed
+    batch hides the course while its assignment rows stay (and can still be removed)."""
+    t: TenantData = await make_tenant()
+    admin = await admin_of(api, t)
+    student = Client(api, t, await access_token(api, t, "student"))
+    h = await enrol_seeded_student(t, admin, owner_sessions)  # the student is in section A
+
+    course = (await new_course(admin, "AUD-1"))["id"]
+    module = await new_module(admin, course, "Module 1")
+    await publish_text_lesson(admin, course, module["id"], "Lesson")
+    await publish_module(admin, course, module)
+    await admin.ok("POST", f"/courses/{course}/publish")
+
+    # section B only: the student (section A) must not see it
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"sectionIds": [h["b"]]})
+    assert await student_titles(student) == []
+    # section A only: visible
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"sectionIds": [h["a"]]})
+    assert await student_titles(student) == ["Course AUD-1"]
+    # the whole batch includes every section
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"batchIds": [h["batch"]]})
+    assert await student_titles(student) == ["Course AUD-1"]
+    # unticking everything hides it immediately
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"batchIds": [], "sectionIds": []})
+    assert await student_titles(student) == []
+
+    # the assignment read-back carries status, campus and batch ids for the dialog
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"sectionIds": [h["a"]]})
+    out = (await admin.get(f"/courses/{course}/assignments")).json()["data"]
+    assert out["sections"][0]["status"] == "active" and out["sections"][0]["batchId"] == h["batch"]
+    assert out["sections"][0]["campusId"]
+
+    # a closed batch no longer shows the course (batch and section assignments alike) ...
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"batchIds": [h["batch"]]})
+    assert await student_titles(student) == ["Course AUD-1"]
+    await admin.ok("POST", f"/batches/{h['batch']}/close")
+    assert await student_titles(student) == []
+    assert (await student.call("GET", f"/learn/courses/{course}")).status_code == 404
+    # ... but the rows are kept, reported as closed, and can still be removed
+    out = (await admin.get(f"/courses/{course}/assignments")).json()["data"]
+    assert out["batchIds"] == [h["batch"]] and out["batches"][0]["status"] == "closed"
+    await admin.ok("POST", f"/batches/{h['batch']}/reopen", {"reason": "Late admissions"})
+    assert await student_titles(student) == ["Course AUD-1"]
+    await admin.ok("POST", f"/batches/{h['batch']}/close")
+    await admin.ok("PUT", f"/courses/{course}/assignments", {"batchIds": []})
+    assert (await admin.get(f"/courses/{course}/assignments")).json()["data"]["batchIds"] == []

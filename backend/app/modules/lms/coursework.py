@@ -40,6 +40,7 @@ from app.authz.context import AuthContext
 from app.authz.dependencies import require_permission
 from app.authz.permissions import P
 from app.core.errors import (
+    AppError,
     BusinessRuleError,
     ConflictError,
     NotFoundError,
@@ -48,6 +49,7 @@ from app.core.errors import (
 from app.core.responses import Envelope, ok
 from app.core.schemas import CamelModel, StrictRequest
 from app.core.storage import StorageLimitExceeded
+from app.entitlements import limits
 from app.modules.crud.ratelimit import write_rate_limit
 from app.modules.crud.toolkit import ListParams, audit, list_params
 from app.modules.lms.common import course_for, user_names
@@ -1479,6 +1481,8 @@ async def upload_submission_file(
             f"Files can be at most {limit // (1024 * 1024)} MB for this assignment.",
             code="FILE_TOO_LARGE",
         )
+    if declared is not None and declared.isdigit():  # plan limits, early on the declared size
+        await limits.ensure_upload(ctx.db, ctx.tenant_id, ctx.user_type, int(declared))
     storage = storage_for(request)
     file_id = uuid.uuid4()
     key = file_key(ctx.tenant_id, file_id)
@@ -1498,6 +1502,11 @@ async def upload_submission_file(
     if size == 0:
         await storage.delete(key)
         raise ValidationFailedError("The file is empty")
+    try:  # plan limits again on the real size (the declared one can be missing or wrong)
+        await limits.ensure_upload(ctx.db, ctx.tenant_id, ctx.user_type, size)
+    except AppError:
+        await storage.delete(key)
+        raise
     head = bytearray()
     async for block in storage.iter_range(key, 0, min(size, SNIFF_BYTES) - 1):
         head.extend(block)

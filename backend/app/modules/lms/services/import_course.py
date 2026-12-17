@@ -48,6 +48,7 @@ from app.core.errors import (
 )
 from app.core.logging import get_logger
 from app.core.storage import ObjectStorage, StorageLimitExceeded
+from app.entitlements import limits
 from app.modules.audit.bulk import BulkAuditCollector
 from app.modules.crud.toolkit import audit
 from app.modules.lms.content_rules import clean_markdown
@@ -667,6 +668,11 @@ class _Importer:
             )
         if size > max_bytes(self.settings, kind.category):
             raise ImportFailure("IMPORT_INVALID_CONTENT", "A file is too large.", entry.path)
+
+        try:  # plan limits: size of one file and total storage
+            await limits.ensure_upload(ctx.db, ctx.tenant_id, ctx.user_type, size)
+        except AppError as exc:
+            raise ImportFailure("PLAN_LIMIT_REACHED", exc.message[:300], entry.path) from exc
 
         file_id = file_id_for(self.row_id, entry.path)
         target = file_key(ctx.tenant_id, file_id)

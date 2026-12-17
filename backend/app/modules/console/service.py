@@ -758,6 +758,19 @@ async def put_entitlements(
                     "version": body.version,
                 },
             )
+            # Keep the legacy campus-limit row in step for screens that still read it. The campus
+            # trigger itself follows the snapshot above (migration 0035); an unlimited campus limit
+            # leaves the mirror as it was (the table has no NULL and no DELETE for the app role).
+            campuses = body.limits.get("max_campuses")
+            if campuses is not None:
+                await db.execute(
+                    text(
+                        "INSERT INTO tenant_limits (tenant_id, max_campuses) VALUES (:t, :m) "
+                        "ON CONFLICT (tenant_id) DO UPDATE SET max_campuses = EXCLUDED.max_campuses, "
+                        "version = tenant_limits.version + 1, updated_at = now()"
+                    ),
+                    {"t": tenant_id, "m": max(0, min(campuses, 1000))},
+                )
         row = (await db.execute(_ENTITLEMENTS_SELECT, {"t": tenant_id})).one()
     finally:
         await clear_tenant(db)
