@@ -33,6 +33,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.core.config import Settings
 from app.core.logging import get_logger
 from app.db.tenant_context import bind_tenant
+from app.modules.assessments.models import Assessment, AssessmentAttempt, AssessmentAudience
 from app.modules.identity.models import User
 from app.modules.institution.models import Batch
 from app.modules.lms.models import (
@@ -64,6 +65,9 @@ HANDLED = frozenset(
         "lms.course.published",
         "lms.lesson.revision_published",
         "lms.course.completed",
+        "assessment.published",
+        "assessment.attempt_graded",
+        "assessment.attempt_terminated",
     }
 )
 REMIND_WITHIN = timedelta(hours=24)
@@ -317,6 +321,91 @@ async def _course_completed(session: AsyncSession, event: OutboxEvent) -> list[d
     ]
 
 
+async def _assessment_published(session: AsyncSession, event: OutboxEvent) -> list[dict[str, Any]]:
+    """Students in the assessment's audience (batches / sections) when it is published."""
+    a = await session.get(Assessment, event.entity_id)
+    if a is None or a.status != "published":
+        return []
+    aud = (
+        await session.execute(
+            select(AssessmentAudience.batch_id, AssessmentAudience.section_id).where(
+                AssessmentAudience.assessment_id == a.id
+            )
+        )
+    ).all()
+    batches = [b for b, _ in aud if b is not None]
+    sections = [s for _, s in aud if s is not None]
+    if not batches and not sections:
+        return []
+    rows = await session.execute(
+        select(StudentProfile.user_id)
+        .select_from(StudentEnrollment)
+        .join(StudentProfile, StudentProfile.id == StudentEnrollment.student_id)
+        .join(User, User.id == StudentProfile.user_id)
+        .join(Batch, Batch.id == StudentEnrollment.batch_id)
+        .where(
+            StudentEnrollment.status == "active",
+            StudentProfile.status == "active",
+            User.status == "active",
+            Batch.status == "active",
+            or_(
+                StudentEnrollment.batch_id.in_(batches),
+                StudentEnrollment.section_id.in_(sections),
+            ),
+        )
+        .distinct()
+    )
+    fields = {
+        "category": "learning",
+        "kind": "assessment_published",
+        "title": f"New assessment: {a.title}",
+        "body": (
+            f"Opens {_when(a.open_at)} · Closes {_when(a.close_at)}"
+            if a.open_at or a.close_at
+            else "Available now"
+        ),
+        "priority": "normal",
+        "resource_type": "assessment",
+        "resource_id": a.id,
+        "course_id": a.course_id,
+    }
+    return [_notice(r[0], f"assessment.published:{a.id}:{r[0]}", **fields) for r in rows]
+
+
+async def _assessment_attempt(session: AsyncSession, event: OutboxEvent) -> list[dict[str, Any]]:
+    """The student whose attempt was graded by hand or ended by the proctoring limit."""
+    attempt = await session.get(AssessmentAttempt, event.entity_id)
+    if attempt is None:
+        return []
+    a = await session.get(Assessment, attempt.assessment_id)
+    uid = (
+        await session.execute(
+            select(StudentProfile.user_id).where(StudentProfile.id == attempt.student_id)
+        )
+    ).scalar_one_or_none()
+    if a is None or uid is None:
+        return []
+    graded = event.event_type.endswith("graded")
+    return [
+        _notice(
+            uid,
+            f"{event.event_type}:{attempt.id}:{attempt.graded_at if graded else ''}",
+            category="learning",
+            kind="assessment_graded" if graded else "assessment_terminated",
+            title=(f"Result ready: {a.title}" if graded else f"Attempt ended: {a.title}"),
+            body=(
+                "Your descriptive answers have been graded."
+                if graded
+                else "It was ended because the proctoring warning limit was reached."
+            ),
+            priority="normal",
+            resource_type="assessment_attempt",
+            resource_id=attempt.id,
+            course_id=a.course_id,
+        )
+    ]
+
+
 # ----------------------------------------------------------------------------- outbox handler
 async def notify_inapp(session: AsyncSession, settings: Settings, event: OutboxEvent) -> None:
     kind = event.event_type
@@ -337,6 +426,10 @@ async def notify_inapp(session: AsyncSession, settings: Settings, event: OutboxE
                 rows = await _course_published(own, event)
             elif kind == "lms.lesson.revision_published":
                 rows = await _lesson_published(own, event)
+            elif kind == "assessment.published":
+                rows = await _assessment_published(own, event)
+            elif kind.startswith("assessment.attempt_"):
+                rows = await _assessment_attempt(own, event)
             else:
                 rows = await _course_completed(own, event)
             await _insert(own, tenant_id, rows)

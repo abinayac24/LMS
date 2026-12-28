@@ -34,12 +34,15 @@ export function destination(n: AppNotification, student: boolean): string | null
   if (!t || !id) return null;
   if (student) {
     if (t === "assignment") return `/student/assignments/${id}`;
+    if (t === "assessment") return `/student/assessments/${id}`;
+    if (t === "assessment_attempt") return `/student/assessments/attempt/${id}/result`;
     if (t === "course") return `/student/learning/${id}`;
     if (t === "lesson" && c) return `/student/learning/${c}/lessons/${id}`;
     return null;
   }
   if (!c) return null;
   if (t === "submission_review") return `/app/lms/courses/${c}/assignments/${id}/submissions`;
+  if (t === "assessment") return `/app/lms/courses/${c}/assessments/${id}`;
   if (t === "assignment") return `/app/lms/courses/${c}/assignments`;
   if (t === "course" || t === "lesson") return `/app/lms/courses/${c}/content`;
   return null;

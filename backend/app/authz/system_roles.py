@@ -363,6 +363,7 @@ STUDENT = SystemRole(
         P.DASHBOARD_VIEW,
         P.SELF_PROFILE_MANAGE,
         P.LMS_LEARNING_ACCESS,
+        P.ASSESSMENT_ATTEMPT,
         P.INSTITUTION_CALENDAR_READ,
     ),
     assignable_scope="tenant",

@@ -59,6 +59,24 @@ function EnrollDialog({ student, open, onOpenChange }: { student: Row | null; op
 }
 
 /* -------------------------------------------------------- status dialog */
+/** Permanent delete (Institution Admin only). Plain Confirm / Cancel: the API removes the student and their records. */
+function DeleteStudentDialog({ student, onClose }: { student: Row | null; onClose: () => void }) {
+  const invalidate = useInvalidate();
+  const run = useMutation({
+    mutationFn: () => api.del(`/students/${student!.id}`),
+    onSuccess: () => { invalidate("/students", `/students/${student?.id}`); toast.success("Student deleted"); onClose(); },
+    onError: (e) => { toast.error(errorMessage(e)); onClose(); },
+  });
+  return (
+    <ConfirmDialog
+      open={!!student} onOpenChange={(o) => !o && onClose()} destructive
+      title={`Delete ${student?.fullName ?? "this student"}?`}
+      description="This permanently deletes the student and all of their records: enrollments, documents, progress and submissions. This cannot be undone. To keep the records, change the status instead."
+      confirmLabel="Delete" loading={run.isPending} onConfirm={() => run.mutate()}
+    />
+  );
+}
+
 function StatusDialog({ student, onClose }: { student: Row | null; onClose: () => void }) {
   const invalidate = useInvalidate();
   const [status, setStatus] = React.useState("");
@@ -276,6 +294,7 @@ export function StudentsPage() {
   const [detail, setDetail] = React.useState<string | null>(null);
   const [enroll, setEnroll] = React.useState<Row | null>(null);
   const [status, setStatus] = React.useState<Row | null>(null);
+  const [removing, setRemoving] = React.useState<Row | null>(null);
 
   const config: ResourceConfig = {
     title: "Students", singular: "student", endpoint: "/students", defaultSort: "fullName",
@@ -312,6 +331,7 @@ export function StudentsPage() {
         label: "Resend invitation", icon: <Send />, permission: P.STUDENT_MANAGE,
         run: (r) => { void resendInvitation(r); },
       },
+      { label: "Delete student", destructive: true, permission: P.STUDENT_DELETE, run: (r) => setRemoving(r) },
     ],
     onRowClick: (r) => setDetail(r.id),
   };
@@ -338,6 +358,7 @@ export function StudentsPage() {
       <StudentDetail studentId={detail} onClose={() => setDetail(null)} onEnroll={(s) => setEnroll(s)} />
       <EnrollDialog student={enroll} open={!!enroll} onOpenChange={(o) => !o && setEnroll(null)} />
       <StatusDialog student={status} onClose={() => setStatus(null)} />
+      <DeleteStudentDialog student={removing} onClose={() => setRemoving(null)} />
     </>
   );
 }

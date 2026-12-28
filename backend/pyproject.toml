@@ -17,6 +17,8 @@ dependencies = [
     "arq>=0.26,<1",
     "structlog>=24.4,<26",
     "cryptography>=43,<46",
+    "pypdf>=5,<8",
+    "openpyxl>=3.1,<4",
 ]
 
 [dependency-groups]
@@ -79,3 +81,8 @@ search_paths = [
     ".venv/lib/python3.12/site-packages",
     "."
 ]
+
+[[tool.mypy.overrides]]
+# openpyxl ships no type information (adding a stubs package was not approved).
+module = "openpyxl.*"
+ignore_missing_imports = true

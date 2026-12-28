@@ -13,7 +13,9 @@ import { cn } from "@/lib/utils";
 /** One dated item. `status` is the learner's state (student calendar) or the lifecycle (staff calendar). */
 export interface CalendarEvent {
   id: string;
-  kind: "published" | "scheduled" | "deadline" | "closed" | "submitted" | "evaluated" | "event";
+  kind: "published" | "scheduled" | "deadline" | "closed" | "submitted" | "evaluated" | "event" | "assessment_opens" | "assessment_closes" | "assessment_result";
+  assessmentId?: string;
+  attemptId?: string;
   at: string;
   title: string;
   courseId?: string;
@@ -36,6 +38,9 @@ const KIND: Record<CalendarEvent["kind"], { label: string; dot: string; chip: st
   submitted: { label: "Submitted", dot: "bg-primary", chip: "bg-accent text-accent-foreground" },
   evaluated: { label: "Result returned", dot: "bg-success", chip: "bg-success-subtle text-success-text" },
   event: { label: "Institution", dot: "bg-warning", chip: "bg-warning-subtle text-warning-text" },
+  assessment_opens: { label: "Assessment opens", dot: "bg-info", chip: "bg-info-subtle text-info-text" },
+  assessment_closes: { label: "Assessment closes", dot: "bg-danger", chip: "bg-danger-subtle text-danger-text" },
+  assessment_result: { label: "Assessment result", dot: "bg-success", chip: "bg-success-subtle text-success-text" },
 };
 
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -88,7 +93,7 @@ function Row({ e, href }: { e: CalendarEvent; href: string | null }) {
         <span className="block truncate text-sm font-medium">{e.title}</span>
         <span className="block truncate text-xs text-muted-foreground">
           {k.label}{e.kind === "deadline" && e.extended ? " · extended" : ""}{e.courseTitle ? ` · ${e.courseTitle}` : ""}
-          {e.kind === "evaluated" && e.marks != null && e.maxMarks != null ? ` · ${e.marks}/${e.maxMarks}` : ""}
+          {(e.kind === "evaluated" || e.kind === "assessment_result") && e.marks != null && e.maxMarks != null ? ` · ${e.marks}/${e.maxMarks}` : ""}
         </span>
       </span>
       {e.kind === "deadline" && e.status && (
@@ -107,12 +112,13 @@ function Row({ e, href }: { e: CalendarEvent; href: string | null }) {
  * Events come from the API only; `extra` lets the caller merge other real sources (institution events).
  */
 export function CourseworkCalendar({
-  queryKey, endpoint, hrefFor, extra,
+  queryKey, endpoint, hrefFor, extra, assessmentEndpoint,
 }: {
   queryKey: string;
   endpoint: string;
   hrefFor: (e: CalendarEvent) => string | null;
   extra?: (from: Date, to: Date) => { queryKey: unknown[]; fetch: () => Promise<CalendarEvent[]> };
+  assessmentEndpoint?: string;
 }) {
   const [view, setView] = React.useState<View>("month");
   const [cursor, setCursor] = React.useState(() => startOfDay(new Date()));
@@ -130,10 +136,15 @@ export function CourseworkCalendar({
     enabled: !!ex,
     queryFn: ex?.fetch ?? (async () => []),
   });
+  const assess = useQuery({
+    queryKey: ["assessment-calendar", assessmentEndpoint, from.toISOString(), to.toISOString()],
+    enabled: !!assessmentEndpoint,
+    queryFn: async () => (await api.get<CalendarEvent[]>(assessmentEndpoint ?? "", { from: from.toISOString(), to: to.toISOString() })).data,
+  });
 
   const events = React.useMemo(
-    () => [...(main.data ?? []), ...(side.data ?? [])].filter((e) => !hidden.has(e.kind)).sort((a, b) => a.at.localeCompare(b.at)),
-    [main.data, side.data, hidden],
+    () => [...(main.data ?? []), ...(side.data ?? []), ...(assess.data ?? [])].filter((e) => !hidden.has(e.kind)).sort((a, b) => a.at.localeCompare(b.at)),
+    [main.data, side.data, assess.data, hidden],
   );
   const byDay = React.useMemo(() => {
     const m = new Map<string, CalendarEvent[]>();

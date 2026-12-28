@@ -17,12 +17,13 @@ export function StudentCalendarPage() {
         <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
           <CalendarDays className="size-6 text-primary" aria-hidden /> Calendar
         </h1>
-        <p className="text-sm text-muted-foreground">Assignment publication, deadlines, closures and results, plus institution events.</p>
+        <p className="text-sm text-muted-foreground">Assignment and assessment dates, deadlines, closures and results, plus institution events.</p>
       </div>
       <CourseworkCalendar
         queryKey="/learn/calendar"
         endpoint="/learn/calendar"
-        hrefFor={(e) => (e.assignmentId ? `/student/assignments/${e.assignmentId}` : null)}
+        assessmentEndpoint="/learn/assessment-calendar"
+        hrefFor={(e) => (e.assessmentId ? (e.attemptId ? `/student/assessments/attempt/${e.attemptId}/result` : `/student/assessments/${e.assessmentId}`) : e.assignmentId ? `/student/assignments/${e.assignmentId}` : null)}
         extra={(from, to) => ({
           queryKey: ["/calendar-events", "range", ymd(from), ymd(to)],
           fetch: async () => {
@@ -47,7 +48,9 @@ export function StaffCalendarPage() {
       <CourseworkCalendar
         queryKey="/coursework/calendar"
         endpoint="/coursework/calendar"
+        assessmentEndpoint={can.includes(P.ASSESSMENT_READ) ? "/assessment-calendar" : undefined}
         hrefFor={(e) => {
+          if (e.assessmentId) return e.courseId ? `/app/lms/courses/${e.courseId}/assessments/${e.assessmentId}` : `/app/lms/assessments/${e.assessmentId}`;
           if (!e.courseId) return null;
           const base = `/app/lms/courses/${e.courseId}/assignments`;
           return manage && e.assignmentId && (e.kind === "deadline" || e.kind === "closed") ? `${base}/${e.assignmentId}/submissions` : base;

@@ -204,7 +204,9 @@ async def process_item(
             return "skipped"
         import_id = item.import_id
         dataset_key = item.dataset_key
-        if import_id is not None and await _governance_blocked(settings, dataset_key, item.package_sha256):
+        if import_id is not None and await _governance_blocked(
+            settings, dataset_key, item.package_sha256
+        ):
             item.status = "failed"
             item.error_code = "GOVERNANCE_BLOCKED"
             item.error_message = GOVERNANCE_MESSAGE
@@ -250,7 +252,9 @@ async def process_run(
             await session.rollback()
             return "skipped"
         import_id = run.import_id
-        if import_id is not None and await _governance_blocked(settings, run.dataset_key, run.package_sha256):
+        if import_id is not None and await _governance_blocked(
+            settings, run.dataset_key, run.package_sha256
+        ):
             run.status = "failed"
             run.error_code = "GOVERNANCE_BLOCKED"
             run.error_message = GOVERNANCE_MESSAGE

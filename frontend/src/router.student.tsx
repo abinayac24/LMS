@@ -20,6 +20,11 @@ import { LessonPage } from "@/features/learning/LessonPage";
 import { MyLearningPage } from "@/features/learning/MyLearningPage";
 import { StudentAssignmentPage } from "@/features/learning/StudentAssignmentPage";
 import { StudentAssignmentsPage } from "@/features/learning/StudentAssignmentsPage";
+import { AttemptPage } from "@/features/assessments/student/AttemptPage";
+import { AttemptResultPage } from "@/features/assessments/student/AttemptResultPage";
+import { MyProgressPage } from "@/features/assessments/student/MyProgressPage";
+import { StudentAssessmentDetailPage } from "@/features/assessments/student/StudentAssessmentDetailPage";
+import { StudentAssessmentsPage } from "@/features/assessments/student/StudentAssessmentsPage";
 import { NotificationsPage } from "@/features/notifications/NotificationsPage";
 import { StudentLayout } from "@/layouts/StudentLayout";
 import { studentNav } from "@/navigation/nav";
@@ -63,6 +68,10 @@ export const router = createBrowserRouter([
     element: <StudentGuard />,
     children: [
       {
+        // the attempt screen is full screen on purpose (no sidebar to navigate away to by accident)
+        path: "assessments/attempt/:attemptId", element: <AttemptPage />,
+      },
+      {
         element: <StudentLayout />,
         children: [
           { index: true, element: <StudentDashboard /> },
@@ -72,6 +81,10 @@ export const router = createBrowserRouter([
           { path: "learning", element: <MyLearningPage /> },
           { path: "learning/:courseId", element: <CourseDetailPage /> },
           { path: "learning/:courseId/lessons/:lessonId", element: <LessonPage /> },
+          { path: "assessments", element: <StudentAssessmentsPage /> },
+          { path: "assessments/:assessmentId", element: <StudentAssessmentDetailPage /> },
+          { path: "assessments/attempt/:attemptId/result", element: <AttemptResultPage /> },
+          { path: "progress", element: <MyProgressPage /> },
           { path: "assignments", element: <StudentAssignmentsPage /> },
           { path: "assignments/:assignmentId", element: <StudentAssignmentPage /> },
           ...studentNav

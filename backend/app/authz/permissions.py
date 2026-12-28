@@ -90,6 +90,7 @@ class P:
     PEOPLE_USER_MANAGE = "people.user.manage"
     PEOPLE_STUDENT_READ = "people.student.read"
     PEOPLE_STUDENT_MANAGE = "people.student.manage"
+    PEOPLE_STUDENT_DELETE = "people.student.delete"
     PEOPLE_FACULTY_READ = "people.faculty.read"
     PEOPLE_FACULTY_MANAGE = "people.faculty.manage"
     PEOPLE_TRAINER_READ = "people.trainer.read"
@@ -123,6 +124,7 @@ class P:
 
     ASSESSMENT_READ = "assessment.read"
     ASSESSMENT_MANAGE = "assessment.manage"
+    ASSESSMENT_ATTEMPT = "assessment.attempt"
     PERFORMANCE_READ = "performance.read"
     AUDIT_READ = "audit.read"
 
@@ -185,6 +187,7 @@ PERMISSIONS: tuple[PermissionDef, ...] = (
     PermissionDef(P.PEOPLE_USER_MANAGE, "Create and manage staff users"),
     PermissionDef(P.PEOPLE_STUDENT_READ, "Read students", True),
     PermissionDef(P.PEOPLE_STUDENT_MANAGE, "Create and manage students", True),
+    PermissionDef(P.PEOPLE_STUDENT_DELETE, "Permanently delete students and their records"),
     PermissionDef(P.PEOPLE_FACULTY_READ, "Read faculty", True),
     PermissionDef(P.PEOPLE_FACULTY_MANAGE, "Create and manage faculty", True),
     PermissionDef(P.PEOPLE_TRAINER_READ, "Read trainers"),
@@ -213,6 +216,7 @@ PERMISSIONS: tuple[PermissionDef, ...] = (
     PermissionDef(P.LMS_LEARNING_ACCESS, "Access own learning workspace"),
     PermissionDef(P.ASSESSMENT_READ, "Read assessments", True),
     PermissionDef(P.ASSESSMENT_MANAGE, "Create and manage assessments", True),
+    PermissionDef(P.ASSESSMENT_ATTEMPT, "Take assessments (student)"),
     PermissionDef(P.PERFORMANCE_READ, "Read performance analytics", True),
     PermissionDef(P.AUDIT_READ, "Read audit logs"),
 )

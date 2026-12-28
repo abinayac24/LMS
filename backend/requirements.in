@@ -9,3 +9,7 @@ redis
 argon2-cffi
 PyJWT
 cryptography
+
+# Question import (Phase 6): PDF text extraction and Excel reading
+pypdf
+openpyxl

@@ -12,7 +12,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, StringConstraints, model_validator
-from sqlalchemy import Select, and_, func, insert, select, update
+from sqlalchemy import Select, and_, func, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -647,6 +647,73 @@ async def change_student_status(
     )
     await ctx.db.commit()
     return ok(_to_out(StudentOut, await _fetch(ctx, student_id)))
+
+
+@router.delete(
+    "/students/{student_id}",
+    response_model=Envelope[dict[str, Any]],
+    summary="Permanently delete a student and their records",
+)
+async def delete_student(
+    student_id: uuid.UUID,
+    ctx: AuthContext = Depends(require_permission(P.PEOPLE_STUDENT_DELETE)),
+) -> dict[str, Any]:
+    """Hard delete (Institution Admin only; Deactivate/Dropped is the reversible alternative).
+
+    Everything below runs in ONE transaction and is audited before the commit. Progress, activity and
+    submissions (and their file links) leave with the profile through ON DELETE CASCADE; the rest is
+    removed explicitly in dependency order. The global login (``users``) is removed only when nothing
+    else uses it (another institution, an instructor row ...): ``purge_orphan_user`` decides.
+    Uploaded file objects stay in storage (``content_files`` is soft-delete only).
+    """
+    profile = await ctx.db.get(StudentProfile, student_id)
+    if profile is None:
+        raise NotFoundError("Student not found")
+    user = await ctx.db.get(User, profile.user_id)
+    snapshot = {
+        "fullName": user.full_name if user else None,
+        "email": user.email if user else None,
+        "enrollmentNo": profile.enrollment_no,
+        "status": profile.status,
+    }
+    user_id = profile.user_id
+    params = {"tid": ctx.tenant_id, "sid": student_id, "uid": user_id}
+    removed: dict[str, int] = {}
+    for key, sql in (
+        (
+            "enrollments",
+            "DELETE FROM student_enrollments WHERE tenant_id = :tid AND student_id = :sid",
+        ),
+        (
+            "documents",
+            "DELETE FROM student_documents WHERE tenant_id = :tid AND student_id = :sid",
+        ),
+        ("notifications", "DELETE FROM notifications WHERE tenant_id = :tid AND user_id = :uid"),
+        ("invitations", "DELETE FROM user_invitations WHERE tenant_id = :tid AND user_id = :uid"),
+        (
+            "credentialDeliveries",
+            "DELETE FROM credential_deliveries WHERE tenant_id = :tid AND user_id = :uid",
+        ),
+        ("profile", "DELETE FROM student_profiles WHERE tenant_id = :tid AND id = :sid"),
+        (
+            "membership",
+            "DELETE FROM tenant_memberships WHERE tenant_id = :tid AND user_id = :uid",
+        ),
+    ):
+        result = await ctx.db.execute(text(sql), params)
+        removed[key] = result.rowcount or 0  # type: ignore[attr-defined]
+    login_removed = bool(
+        (await ctx.db.execute(text("SELECT purge_orphan_user(:uid)"), {"uid": user_id})).scalar()
+    )
+    await audit(
+        ctx,
+        "people.student.deleted",
+        "student",
+        student_id,
+        {**snapshot, "removed": removed, "loginRemoved": login_removed},
+    )
+    await ctx.db.commit()
+    return ok({"deleted": True, "id": str(student_id), "loginRemoved": login_removed})
 
 
 # --------------------------------------------------------------- enrollments
