@@ -102,7 +102,9 @@ class Settings(BaseSettings):
     storage_s3_access_key: SecretStr | None = None
     storage_s3_secret_key: SecretStr | None = None
     storage_s3_path_style: bool = True  # MinIO / most S3-compatible stores; AWS itself ignores it
-    storage_s3_sse: Literal["", "AES256", "aws:kms"] = ""  # server-side encryption sent on every write
+    storage_s3_sse: Literal["", "AES256", "aws:kms"] = (
+        ""  # server-side encryption sent on every write
+    )
 
     # --- LMS learning resources (Sprint 1C). Uploads arrive in parts through the API (bounded
     # request size); limits are per file category and enforced while streaming.
@@ -138,7 +140,9 @@ class Settings(BaseSettings):
     # "disabled": real backups are refused. "synthetic_test" accepts uploads only in development/test environments
     # (for synthetic fixtures). "enabled" additionally requires moodle_d6_approval_reference (a reference to the
     # written D6 approval of the owner); without it the gate stays closed even in "enabled" mode.
-    moodle_upload_mode: str = Field(default="disabled", pattern="^(disabled|synthetic_test|enabled)$")
+    moodle_upload_mode: str = Field(
+        default="disabled", pattern="^(disabled|synthetic_test|enabled)$"
+    )
     moodle_d6_approval_reference: str = ""
     moodle_upload_max_mb: int = Field(default=200, ge=1, le=2048)
     # where the converter package (moodle_converter) is mounted inside the image (compose mounts ./datasets)
@@ -162,6 +166,8 @@ class Settings(BaseSettings):
     rate_limit_window_seconds: int = Field(default=60, ge=1)
     # Writes per user per window (create / update / transition / settings); generous on purpose.
     rate_limit_write_per_min: int = Field(default=600, ge=1)
+    # Autosave + proctor heartbeat of a running assessment attempt (separate from the write budget).
+    rate_limit_attempt_per_min: int = Field(default=300, ge=1)
     # Online payments, per user per window (an institution gets 3x across all its users).
     rate_limit_payment_start_per_min: int = Field(default=10, ge=1)  # pay an invoice / Buy now
     rate_limit_payment_verify_per_min: int = Field(default=20, ge=1)  # confirm a payment

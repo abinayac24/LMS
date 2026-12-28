@@ -43,6 +43,13 @@ FEATURE_BY_SEGMENT: dict[str, tuple[str, ...]] = {
     "course-categories": ("lms_courses",),
     "courses": ("lms_courses",),
     "coursework": ("lms_courses",),
+    # Assessments are part of the course product (report-only gate, like the rest).
+    "assessments": ("lms_courses",),
+    "question-banks": ("lms_courses",),
+    "question-imports": ("lms_courses",),
+    "question-drafts": ("lms_courses",),
+    "assessment-calendar": ("lms_courses",),
+    "questions": ("lms_courses",),
     "import-packages": ("lms_courses",),
     "learn": ("lms_courses", "student_portal"),
     "files": ("rich_media",),

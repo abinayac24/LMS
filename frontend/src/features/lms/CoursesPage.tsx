@@ -397,6 +397,12 @@ export function CoursesPage() {
               <ClipboardList className="h-4 w-4 mr-2" />
               Assignments
             </DropdownMenuItem>
+            <PermissionGate permission={P.ASSESSMENT_READ}>
+              <DropdownMenuItem onSelect={() => navigate(`/app/lms/courses/${r.id}/assessments`)}>
+                <ClipboardList className="h-4 w-4 mr-2" />
+                Assessments
+              </DropdownMenuItem>
+            </PermissionGate>
             <DropdownMenuItem onSelect={() => navigate(`/app/lms/courses/${r.id}/progress`)}>
               <BarChart3 className="h-4 w-4 mr-2" />
               Student progress

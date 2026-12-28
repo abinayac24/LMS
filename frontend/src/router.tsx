@@ -12,6 +12,11 @@ import {
 } from "@/features/institution/pages";
 import { AssignmentsPage, RolesPage } from "@/features/people/AccessPages";
 import { CategoriesPage } from "@/features/lms/CategoriesPage";
+import { AssessmentEditorPage } from "@/features/assessments/AssessmentEditorPage";
+import { AssessmentsPage } from "@/features/assessments/AssessmentsPage";
+import { CourseAssessmentsPage } from "@/features/assessments/CourseAssessmentsPage";
+import { QuestionBankPage } from "@/features/assessments/QuestionBankPage";
+import { ImportReviewPage } from "@/features/assessments/ImportReviewPage";
 import { CourseBuilderPage } from "@/features/lms/builder/CourseBuilderPage";
 import { AssignmentSubmissionsPage } from "@/features/lms/coursework/AssignmentSubmissionsPage";
 import { NotificationsPage } from "@/features/notifications/NotificationsPage";
@@ -134,6 +139,12 @@ export const router = createBrowserRouter([
           guarded([P.COURSE_VIEW], <StaffCalendarPage />, "lms/calendar"),
           { path: "notifications", element: <NotificationsPage /> },
           guarded([P.COURSE_CATEGORY_MANAGE], <CategoriesPage />, "lms/categories"),
+          guarded([P.ASSESSMENT_READ], <AssessmentsPage />, "lms/assessments"),
+          guarded([P.ASSESSMENT_READ], <AssessmentEditorPage />, "lms/assessments/:assessmentId"),
+          guarded([P.ASSESSMENT_READ], <CourseAssessmentsPage />, "lms/courses/:courseId/assessments"),
+          guarded([P.ASSESSMENT_READ], <AssessmentEditorPage />, "lms/courses/:courseId/assessments/:assessmentId"),
+          guarded([P.ASSESSMENT_READ], <QuestionBankPage />, "lms/question-bank"),
+          guarded([P.ASSESSMENT_READ], <ImportReviewPage />, "lms/question-bank/imports/:batchId"),
           { path: "*", element: <NotFound /> },
         ],
       },

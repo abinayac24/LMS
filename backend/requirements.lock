@@ -8,11 +8,13 @@ argon2-cffi-bindings==26.2.0
 cffi==2.1.1
 click==8.5.1
 cryptography==50.0.2
+et_xmlfile==2.0.0
 fastapi==0.162.5
 h11==0.16.0
 idna==3.20
 Mako==1.4.3
 MarkupSafe==3.0.4
+openpyxl==3.1.5
 opentelemetry-api==1.45.2
 psycopg==3.3.9
 psycopg-binary==3.3.9
@@ -20,6 +22,7 @@ pycparser==3.12
 pydantic==2.14.3
 pydantic-settings==2.16.3
 pydantic_core==2.50.4
+pypdf==7.4.2
 PyJWT==2.15.1
 python-dotenv==1.2.4
 redis==8.1.0

@@ -65,6 +65,7 @@ export function CourseTabs({ courseId }: { courseId: string }) {
     <nav aria-label="Course sections" className="flex gap-1 border-b border-border">
       <NavLink to={`/app/lms/courses/${courseId}/content`} className={tab}>Content</NavLink>
       {can(P.COURSE_VIEW) && <NavLink to={`/app/lms/courses/${courseId}/assignments`} className={tab}>Assignments</NavLink>}
+      {can(P.ASSESSMENT_READ) && <NavLink to={`/app/lms/courses/${courseId}/assessments`} className={tab}>Assessments</NavLink>}
       {can(P.COURSE_VIEW) && <NavLink to={`/app/lms/courses/${courseId}/progress`} className={tab}>Progress</NavLink>}
     </nav>
   );

@@ -23,6 +23,7 @@ from app.modules.crud.idempotency import TTL
 from app.modules.lms.services.moodle_submissions import process as process_moodle
 from app.modules.outbox.models import IdempotencyKey
 from app.modules.tenants.models import Tenant
+from app.workers.assessment_expiry import expire_attempts
 from app.workers.coursework_notifications import (
     activate_scheduled,
     cleanup_orphan_uploads,
@@ -140,6 +141,10 @@ async def inapp_due_soon(ctx: dict[str, Any]) -> int:
     return await notify_due_soon(ctx["factory"])
 
 
+async def assessment_expire_attempts(ctx: dict[str, Any]) -> int:
+    return await expire_attempts(ctx["factory"])
+
+
 async def inapp_purge(ctx: dict[str, Any]) -> int:
     return await purge_notifications(ctx["factory"])
 
@@ -154,6 +159,7 @@ class WorkerSettings:
         coursework_cleanup_uploads,
         inapp_due_soon,
         inapp_purge,
+        assessment_expire_attempts,
         # long-running, never retried automatically (the job records its own failures)
         func(validate_import_package, timeout=1800, max_tries=1, keep_result=3600),
         func(process_moodle_submission, timeout=3600, max_tries=1, keep_result=3600),
@@ -171,6 +177,7 @@ class WorkerSettings:
         cron(coursework_cleanup_uploads, minute=41, second=0),
         cron(inapp_due_soon, minute={9, 24, 39, 54}, second=0),
         cron(inapp_purge, hour=3, minute=23, second=0),
+        cron(assessment_expire_attempts, second={3, 33}, run_at_startup=True),
     ]
     on_startup = on_startup
     on_shutdown = on_shutdown
