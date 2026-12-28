@@ -30,7 +30,7 @@ from app.authz.dependencies import public_endpoint, require_permission
 from app.authz.permissions import P
 from app.authz.types import ResourceRef
 from app.core.config import Settings
-from app.core.errors import NotFoundError
+from app.core.errors import NotFoundError, ServiceUnavailableError
 from app.core.responses import Envelope, ok
 from app.db.tenant_context import bind_tenant
 from app.modules.audit.service import RequestMeta
@@ -218,6 +218,28 @@ def _parse_range(header: str, size: int) -> tuple[int, int] | None:
     return start, min(end, size - 1)
 
 
+async def _require_intact(storage: Any, key: str, size: int, start: int, end: int) -> None:
+    """Refuse cleanly, BEFORE any header is sent, when the stored bytes are gone or damaged.
+
+    A missing object is 404 ``FILE_CONTENT_MISSING``; a size that differs from the recorded one, or (PostgreSQL
+    storage) a missing chunk inside the requested range, is 503 ``FILE_CONTENT_DAMAGED``. Neither exposes storage
+    details, and the signed URL stays valid for the other, healthy files."""
+    try:
+        if await storage.size(key) != size:
+            raise ServiceUnavailableError(
+                "This file is temporarily unavailable.", code="FILE_CONTENT_DAMAGED"
+            )
+        check = getattr(storage, "range_complete", None)
+        if check is not None and not await check(key, start, end):
+            raise ServiceUnavailableError(
+                "This file is temporarily unavailable.", code="FILE_CONTENT_DAMAGED"
+            )
+    except FileNotFoundError:
+        raise NotFoundError(
+            "This file's content is not available.", code="FILE_CONTENT_MISSING"
+        ) from None
+
+
 @router.get(
     "/files/{file_id}/content",
     dependencies=[Depends(public_endpoint)],  # authenticated by the signed token + live checks
@@ -291,6 +313,7 @@ async def file_content(
             code = status.HTTP_206_PARTIAL_CONTENT
             headers["Content-Range"] = f"bytes {start}-{end}/{size}"
     headers["Content-Length"] = str(end - start + 1)
+    await _require_intact(storage, key, size, start, end)
     return StreamingResponse(
         storage.iter_range(key, start, end),
         status_code=code,

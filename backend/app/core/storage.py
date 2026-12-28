@@ -160,9 +160,21 @@ class LocalDiskStorage:
         return int((await asyncio.to_thread(self._path(key).stat)).st_size)
 
 
+_PG_STORAGE: dict[str, ObjectStorage] = {}
+
+
 def get_storage(settings: Settings) -> ObjectStorage:
     if settings.storage_backend == "local":
         return LocalDiskStorage(settings.storage_local_root)
+    if settings.storage_backend == "postgres":
+        # one engine per database URL; imported lazily so the other backends need none of it
+        url = settings.database_url.get_secret_value()
+        if url not in _PG_STORAGE:
+            from app.core.storage_pg import PostgresStorage
+            from app.db.session import create_engine, create_session_factory
+
+            _PG_STORAGE[url] = PostgresStorage(create_session_factory(create_engine(settings)))
+        return _PG_STORAGE[url]
     from app.core.storage_s3 import S3Storage  # imported lazily: the local backend needs none of it
 
     missing = [
